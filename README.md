@@ -4,6 +4,12 @@
 
 Dateien finden, Aufgaben organisieren, Termine planen und Informationen miteinander verbinden: Der Nextcloud Connector von NovaSpace macht unterstützte Funktionen einer angebundenen Nextcloud-Installation für KI-Programme zugänglich. Welche Bereiche eine Verbindung lesen oder bearbeiten darf, wird ausdrücklich festgelegt.
 
+## Fortschritt 30. November 2026 · OCR und freigegebene Ordnersuche lokal abgenommen
+
+In einer separaten **Nextcloud 34.0.2** wurde ein neu hochgeladener PDF-Scan automatisch per OCR verarbeitet. In einer weiteren Probe fand die Ordnersuche ein Wort mit Seitenbeleg im Scan und ein zweites in einer Textdatei. Nach dem Entzug der Lesefreigabe war die Suche über das Gateway und einen separaten MCP-Client gesperrt. Das Eigentümerkonto konnte die Originale weiterhin lesen.
+
+Der nächste Meilenstein ist die Neuinstallation auf einer weiteren Nextcloud mit eigenen Konten und Freigaben. [Prüfbericht zur lokalen Abnahme](docs/updates/rag-lokale-testcloud-2026-11-30.md)
+
 ## Fortschritt 25. November 2026 · Projekt-Lesepilot mit erzeugtem Prompt abgeschlossen
 
 Der **Prompt-Assistent** bietet vier Aufgabenbereiche, eine Vorschau der Arbeitsanweisung und die Übernahme in den eigenen KI-Client. Einbau, persönliche Vorschau sowie Kopieren und Einfügen sind bestätigt.
