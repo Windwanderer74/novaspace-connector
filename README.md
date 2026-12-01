@@ -4,6 +4,14 @@
 
 Dateien finden, Aufgaben organisieren, Termine planen und Informationen miteinander verbinden: Der Nextcloud Connector von NovaSpace macht unterstützte Funktionen einer angebundenen Nextcloud-Installation für KI-Programme zugänglich. Welche Bereiche eine Verbindung lesen oder bearbeiten darf, wird ausdrücklich festgelegt.
 
+## Einstieg für die eigene Nextcloud · App und MCP-Starter
+
+Mit dem **MCP-Starter 1.38.0-rc.1** kannst du einen freigegebenen Nextcloud-Ordner nach Inhalten durchsuchen. Das ZIP enthält die **Steuer-App 0.6.2 RC 1**, den startfertigen lokalen Connector für Linux oder WSL, die Serverhilfen und eine einseitige Prüf-PDF. Du genehmigst die Verbindung im eigenen Nextcloud-Konto und entscheidest, welche Ordner das Dienstkonto lesen darf.
+
+[Gemeinsame Anleitung öffnen](docs/mcp-starter-1.38.0-rc.1.md) · [Installationspaket herunterladen](https://raw.githubusercontent.com/Windwanderer74/novaspace-connector/main/downloads/novaspace-mcp-starter-1.38.0-rc.1.zip) · [SHA-256-Datei](https://raw.githubusercontent.com/Windwanderer74/novaspace-connector/main/downloads/novaspace-mcp-starter-1.38.0-rc.1.zip.sha256)
+
+Der Einstieg ist auf Nextcloud 34.0.2 mit dem RAG-Suchdienst 0.1.0-rc.1 geprüft. Der Live-Lauf führte vom GitHub-Download über die Browser-Genehmigung zum PDF-Treffer auf Seite 1. Nach Entzug der Ordnerfreigabe sperrte dieselbe MCP-Sitzung die Suche. [Prüfbericht und Laufumgebung](docs/updates/mcp-starter-1.38.0-rc.1.md) · [Einzelnes App-Release](https://github.com/Windwanderer74/novaspace-connector/releases/tag/v0.6.2-rc.1)
+
 ## Vorabdownload 0.6.1 · Neuinstallation abgenommen
 
 Auf einer frisch eingerichteten Nextcloud 34.0.2 wurden AppAPI, HaRP, automatische OCR, Ordnersuche und der Entzug der Lesefreigabe geprüft. Das dabei verwendete App-Archiv 0.6.1 ist als Vorabdownload verfügbar. Das veröffentlichte Suchdienst-Image `0.1.0-rc.1` für Linux/AMD64 ist ohne Anmeldung abrufbar. [Einbauanleitung](docs/rag-einbau-0.6.1.md) · [Einbaupaket](downloads/novaspace-rag-einbau-0.6.1.zip). [App-Archiv herunterladen](downloads/novaspace-platform-app-0.6.1.tar.gz) · [Prüfsummen](downloads/SHA256SUMS.txt) · [Abnahmebericht](docs/updates/neuinstallation-0.6.1-2026-11-30.md)
