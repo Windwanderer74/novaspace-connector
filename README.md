@@ -4,6 +4,12 @@
 
 Dateien finden, Aufgaben organisieren, Termine planen und Informationen miteinander verbinden: Der Nextcloud Connector von NovaSpace macht unterstützte Funktionen einer angebundenen Nextcloud-Installation für KI-Programme zugänglich. Welche Bereiche eine Verbindung lesen oder bearbeiten darf, wird ausdrücklich festgelegt.
 
+## Vollständigen Connector für Nextcloud 34 herunterladen
+
+**NovaSpace MCP 1.38.0-pilot.17** ist als Vorabversion verfügbar. Das ZIP enthält den vollständigen Connector-Kern mit 210 registrierten Werkzeugen und 14 App-Archiven. Für den geprüften Einstieg auf Nextcloud 34.0.2 genügen die Steuer-App und Deck. Die Kurzanleitung führt von der Installation bis zum Lesen der ersten eigenen Deckkarte.
+
+[Vollständigen Connector herunterladen (ZIP)](https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.17/novaspace-mcp-1.38.0-pilot.17.zip) · [Kurzanleitung zur ersten Deckkarte](https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.17/NovaSpace-Erste-Deckkarte-pilot.17.md) · [SHA-256-Prüfsumme](https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.17/novaspace-mcp-1.38.0-pilot.17.zip.sha256) · [Geprüfte Funktionen und offene Punkte](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.17)
+
 ## Einstieg für die eigene Nextcloud · App und MCP-Starter
 
 Mit dem **NovaSpace MCP-Starter 1.38.0-rc.3** verbindest du einen KI-Client mit deiner eigenen Nextcloud. Das ZIP enthält die Nextcloud-App, den lokalen Connector für Linux oder WSL, die Einbauanleitung und eine Prüf-PDF.
