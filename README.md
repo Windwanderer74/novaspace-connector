@@ -6,11 +6,18 @@ Dateien finden, Aufgaben organisieren, Termine planen und Informationen miteinan
 
 ## Einstieg für die eigene Nextcloud · App und MCP-Starter
 
-Mit dem **MCP-Starter 1.38.0-rc.1** kannst du einen freigegebenen Nextcloud-Ordner nach Inhalten durchsuchen. Das ZIP enthält die **Steuer-App 0.6.2 RC 1**, den startfertigen lokalen Connector für Linux oder WSL, die Serverhilfen und eine einseitige Prüf-PDF. Du genehmigst die Verbindung im eigenen Nextcloud-Konto und entscheidest, welche Ordner das Dienstkonto lesen darf.
+Mit dem **NovaSpace MCP-Starter 1.38.0-rc.3** verbindest du einen KI-Client mit deiner eigenen Nextcloud. Das ZIP enthält die Nextcloud-App, den lokalen Connector für Linux oder WSL, die Einbauanleitung und eine Prüf-PDF.
 
-[Gemeinsame Anleitung öffnen](docs/mcp-starter-1.38.0-rc.1.md) · [Installationspaket herunterladen](https://raw.githubusercontent.com/Windwanderer74/novaspace-connector/main/downloads/novaspace-mcp-starter-1.38.0-rc.1.zip) · [SHA-256-Datei](https://raw.githubusercontent.com/Windwanderer74/novaspace-connector/main/downloads/novaspace-mcp-starter-1.38.0-rc.1.zip.sha256)
+[App und MCP-Starter herunterladen (ZIP)](downloads/novaspace-mcp-starter-1.38.0-rc.3.zip?raw=true) · [SHA-256-Datei](downloads/novaspace-mcp-starter-1.38.0-rc.3.zip.sha256?raw=true) · [Einbauanleitung öffnen](docs/mcp-starter-1.38.0-rc.3.md)
 
-Der Einstieg ist auf Nextcloud 34.0.2 mit dem RAG-Suchdienst 0.1.0-rc.1 geprüft. Der Live-Lauf führte vom GitHub-Download über die Browser-Genehmigung zum PDF-Treffer auf Seite 1. Nach Entzug der Ordnerfreigabe sperrte dieselbe MCP-Sitzung die Suche. [Prüfbericht und Laufumgebung](docs/updates/mcp-starter-1.38.0-rc.1.md) · [Einzelnes App-Release](https://github.com/Windwanderer74/novaspace-connector/releases/tag/v0.6.2-rc.1)
+| Was möchtest du tun? | Was braucht deine Nextcloud dafür? |
+| --- | --- |
+| Eine Projekt-Mindmap am Dateinamen finden, öffnen und die verknüpfte Karte lesen | Die Nextcloud-App Deck und Lesefreigaben für den Projektordner und das zugehörige Board. |
+| Eine Textstelle in einer PDF finden und die Seite im Original prüfen | Den NovaSpace-Suchdienst und einen freigegebenen, indexierten Ordner. Für die Neueinrichtung des Suchdienstes brauchst du AppAPI und einen HaRP-Deploy-Daemon mit Docker auf Linux/AMD64. |
+
+Für den Einbau brauchst du Zugriff auf den App-Ordner und den Nextcloud-Befehl `occ`. Der Starter läuft mit Node.js 22. In deinem Eigentümerkonto bestätigst du die Verbindung und wählst die erlaubten Funktionen. Du teilst die gewünschten Inhalte mit einem separaten Dienstkonto.
+
+Beide Arbeitswege wurden mit Nextcloud 34.0.2 geprüft. Nach dem Entzug der jeweiligen Freigabe wurde der Zugriff auch in der laufenden MCP-Sitzung gesperrt.
 
 ## Vorabdownload 0.6.1 · Neuinstallation abgenommen
 
