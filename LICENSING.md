@@ -23,3 +23,17 @@ Für weitere AGPL-gebundene beziehungsweise entsprechend eingebundene Nextcloud-
 Für rechtlich eigenständige eigene Bestandteile können gesonderte kommerzielle Nutzungs- und Weiterverwendungsbedingungen vorgesehen werden, soweit Rechte und Abhängigkeiten dies erlauben. Die bloße Einordnung außerhalb von Nextcloud genügt dafür nicht. Solche weiteren Bestandteile werden hier noch nicht unter einer kommerziellen Lizenz ausgeliefert; konkrete Vertragsbedingungen sind damit nicht vorweggenommen.
 
 Fremdsoftware behält ihre eigenen Lizenzbedingungen. Die [Quellübersicht](docs/SOURCE_STATUS.md) beschreibt den bisherigen Bestand und die noch offenen Prüfungen. Die Dokumentation oder eine geplante Zuordnung erteilt keine pauschale Nutzungslizenz für unveröffentlichten Connector-Code.
+
+## MCP-Pilotpaket und XML-Parser
+
+Im MCP-Paket 1.38.0-pilot.18 verwendet `fast-xml-parser` 5.11.1 die Bibliothek `@nodable/entities` 3.1.0. Der gebündelte Code enthält Teile dieser Bibliothek. Für diese Teile gilt die MIT-Lizenz mit dem Vermerk „Copyright (c) 2026 Nodable“. Der vollständige Originaltext gehört bei Paketbauten mit dieser Bibliotheksfassung unter `licenses/@nodable/entities/LICENSE` in das ZIP und in dessen `SHA256SUMS.txt`.
+
+[Mitgelieferter Lizenztext](licenses/@nodable/entities/LICENSE) · [Original zum veröffentlichten npm-Quellstand](https://github.com/nodable/val-parsers/blob/ac48e7ea591da372be023a481875c747535812b3/LICENSE)
+
+Das Korrekturpaket 1.38.0-pilot.18.1 lässt sich mit Python ab 3.11 aus dem [veröffentlichten pilot.18-ZIP](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18) erstellen:
+
+```sh
+python3 tools/package-mcp-pilot18-license.py novaspace-mcp-1.38.0-pilot.18.zip dist/
+```
+
+Der Paketbau prüft die SHA-256-Werte von Ausgangsarchiv und Original-Lizenztext. Er erzeugt das versionierte ZIP, sein Dateiprüfverzeichnis und die zugehörige SHA-256-Datei.
