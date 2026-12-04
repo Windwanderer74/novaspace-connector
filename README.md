@@ -6,9 +6,11 @@ Dateien finden, Aufgaben organisieren, Termine planen und Informationen miteinan
 
 ## Vollständigen Connector für Nextcloud 34 herunterladen
 
-**NovaSpace MCP 1.38.0-pilot.17** ist als Vorabversion verfügbar. Das ZIP enthält den vollständigen Connector-Kern mit 210 registrierten Werkzeugen und 14 App-Archiven. Für den geprüften Einstieg auf Nextcloud 34.0.2 genügen die Steuer-App und Deck. Die Kurzanleitung führt von der Installation bis zum Lesen der ersten eigenen Deckkarte.
+**NovaSpace MCP 1.38.0-pilot.18** ist als Vorabversion verfügbar. Das ZIP enthält den Connector, seinen Quellcode und die mitgelieferten Nextcloud-Apps. Für den Einstieg mit einem eigenen Deck-Board brauchst du die Steuer-App 0.6.3 und Deck 1.18.7. Die Kurzanleitung führt von der Installation bis zum Lesen der ersten Karte. Die PDF eignet sich zum Vorlesen und enthält die Befehle im Anhang.
 
-[Vollständigen Connector herunterladen (ZIP)](https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.17/novaspace-mcp-1.38.0-pilot.17.zip) · [Kurzanleitung zur ersten Deckkarte](https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.17/NovaSpace-Erste-Deckkarte-pilot.17.md) · [SHA-256-Prüfsumme](https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.17/novaspace-mcp-1.38.0-pilot.17.zip.sha256) · [Geprüfte Funktionen und offene Punkte](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.17)
+Im Test mit einem simulierten Nextcloud-Server konnte der Connector Titel und Beschreibung einer Karte lesen. Nach dem Entzug der Leseberechtigung war der nächste Abruf gesperrt. Der Praxistest mit LM Studio unter Windows und einer echten Nextcloud steht für diese Version noch aus.
+
+[Vollständigen Connector herunterladen (ZIP)](https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.18/novaspace-mcp-1.38.0-pilot.18.zip) · [SHA-256-Prüfsumme](https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.18/novaspace-mcp-1.38.0-pilot.18.zip.sha256) · [Kurzanleitung zur ersten Deckkarte](https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.18/NovaSpace-Erste-Deckkarte-pilot.18.md) · [PDF zum Vorlesen](https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.18/NovaSpace-Erste-Deckkarte-pilot18-Hoerfassung.pdf) · [Änderungen und Prüfergebnisse](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18)
 
 ## Einstieg für die eigene Nextcloud · App und MCP-Starter
 
