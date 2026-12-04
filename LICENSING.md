@@ -1,6 +1,6 @@
 # Lizenzzuordnung
 
-Stand: **31. Oktober 2026**.
+Stand: **5. Dezember 2026**.
 
 Die Lizenz gilt jeweils für die ausdrücklich zugeordneten Dateien. Dieses Repository enthält die native GitHub-Brücke, das zusammengeführte native App-Quellpaket, bereinigte Online-/LM-Studio-Quellfassungen sowie die Projekt- und Entwicklungsdokumentation.
 
@@ -23,6 +23,12 @@ Für weitere AGPL-gebundene beziehungsweise entsprechend eingebundene Nextcloud-
 Für rechtlich eigenständige eigene Bestandteile können gesonderte kommerzielle Nutzungs- und Weiterverwendungsbedingungen vorgesehen werden, soweit Rechte und Abhängigkeiten dies erlauben. Die bloße Einordnung außerhalb von Nextcloud genügt dafür nicht. Solche weiteren Bestandteile werden hier noch nicht unter einer kommerziellen Lizenz ausgeliefert; konkrete Vertragsbedingungen sind damit nicht vorweggenommen.
 
 Fremdsoftware behält ihre eigenen Lizenzbedingungen. Die [Quellübersicht](docs/SOURCE_STATUS.md) beschreibt den bisherigen Bestand und die noch offenen Prüfungen. Die Dokumentation oder eine geplante Zuordnung erteilt keine pauschale Nutzungslizenz für unveröffentlichten Connector-Code.
+
+## Lizenz des MCP-Connector-Kerns
+
+Der von NovaSpace entwickelte Connector-Kern im [Release `1.38.0-pilot.18.1`](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18.1) steht unter **AGPL-3.0-or-later** (GNU Affero General Public License, Version 3 oder eine spätere Version). Im Release-ZIP trägt `src/stdio.ts` diese SPDX-Kennung. Der vollständige Lizenztext liegt dort in `LICENSE`. Für eingebundene Fremdsoftware gelten die jeweiligen Lizenzhinweise des Pakets.
+
+[Vollständiger Lizenztext im Repository](https://github.com/Windwanderer74/novaspace-connector/blob/mcp-1.38.0-pilot.18.1/components/online/connector/LICENSE)
 
 ## MCP-Pilotpaket und XML-Parser
 
