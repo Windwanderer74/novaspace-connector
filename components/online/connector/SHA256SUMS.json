@@ -325,7 +325,7 @@
     "tests/project-capsule-card.test.mjs": "9a7ed3ad57a91f9f401578668d3a0cf6425e88809e23735b5954ff805bb295d8",
     "tests/project-capsule-resume.test.mjs": "fc2003900578af36ecb7a92d02b8ae50c2d406053e5e7f44b41340de48d9ec2f",
     "tests/project-creation.test.mjs": "d856038805fe296a66ebf0faacda9d51469997eca1ecb26bb571978ce7937f43",
-    "tests/rendered-html.test.mjs": "d14b3db2398d0a458fc321f40247d81541225910f27f38e80d90bd20071f9827",
+    "tests/rendered-html.test.mjs": "ad59d5bf9baba7d4f4f2218334832fe720512d3208a900eacb023858692978aa",
     "tests/shared-task-content.test.mjs": "6163eda5a66e9404c8f8d49f9512b8bbc04fdbc3dc3a6b382dadd836c79e1e1d",
     "tests/source-capsule.test.mjs": "ac79eb1fec539e7da0bb6ce04fc9f25c70a3017f5b46aa312ecaa7540c733f66",
     "tests/tables-image-read.test.mjs": "dc89e0de95232b323c14641290d5fbbd4ec5062482581ee985f31068d585fa6c",

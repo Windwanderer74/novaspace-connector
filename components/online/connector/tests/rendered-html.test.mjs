@@ -57,3 +57,44 @@ test("serves the connector and its linked user guide", async () => {
   assert.match(guideText, /eigene Adressbücher anlegen/);
   assert.match(guideText, /eigene Aufgabenliste anlegen/);
 });
+
+test("serves consistent OAuth discovery metadata from the built Worker", async (t) => {
+  const origin = "https://connector.example.test";
+  const upstreamFetch = t.mock.method(globalThis, "fetch", async () => {
+    throw new Error("OAuth discovery must not contact an upstream service");
+  });
+  const workerUrl = new URL("../dist/server/index.js?test=oauth-discovery", import.meta.url);
+  const { default: worker } = await import(workerUrl.href);
+  const env = {
+    ASSETS: { fetch: async () => new Response(null, { status: 404 }) },
+    NEXTCLOUD_BASE_URL: "https://cloud.example.test/portal",
+    NEXTCLOUD_LOGIN_NAME: "fixture-only",
+    NEXTCLOUD_APP_PASSWORD: "fixture-only",
+    OAUTH_SIGNING_SECRET: "example-fixture-not-used-outside-tests",
+    CONNECTOR_ALLOWED_EMAIL: "owner@example.test",
+    CONNECTOR_PUBLIC_ORIGIN: origin,
+  };
+  const ctx = { waitUntil() {}, passThroughOnException() {} };
+
+  async function discovery(path) {
+    const response = await worker.fetch(new Request(origin + path), env, ctx);
+    assert.equal(response.status, 200, path);
+    assert.match(response.headers.get("content-type") ?? "", /^application\/json\b/i, path);
+    return response.json();
+  }
+
+  const authServer = await discovery("/.well-known/oauth-authorization-server");
+  assert.equal(authServer.issuer, origin);
+  assert.equal(authServer.authorization_endpoint, `${origin}/oauth/authorize`);
+  assert.equal(authServer.token_endpoint, `${origin}/oauth/token`);
+  assert.equal(authServer.registration_endpoint, `${origin}/oauth/register`);
+  assert.deepEqual(authServer.code_challenge_methods_supported, ["S256"]);
+  assert.ok(Array.isArray(authServer.scopes_supported) && authServer.scopes_supported.length > 0);
+
+  const resource = await discovery("/.well-known/oauth-protected-resource");
+  assert.equal(resource.resource, `${origin}/deck-mcp`);
+  assert.deepEqual(resource.authorization_servers, [authServer.issuer]);
+  assert.deepEqual(resource.scopes_supported, authServer.scopes_supported);
+  assert.deepEqual(await discovery("/.well-known/oauth-protected-resource/deck-mcp"), resource);
+  assert.equal(upstreamFetch.mock.callCount(), 0);
+});
