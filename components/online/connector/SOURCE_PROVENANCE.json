@@ -362,9 +362,10 @@
       "path": "lib/calendar-exchange.ts",
       "sourcePath": "lib/calendar-exchange.ts",
       "sourceSha256": "251a0b8a14abe24d660fb77e997164d2853bcfb44debd48c3d55f5dfb8afd18b",
-      "publishedSha256": "16c4d5ef2f497c2d6b02db23093aa08f4997ca3536a984de81d404c7119a7a3b",
+      "publishedSha256": "cefaf2048673feb08d759137efbfe63a87e16bc5668db267d5d72fffe3c288b4",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Infer the calendar export write and snapshot result types without changing operations"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -372,9 +373,10 @@
       "path": "lib/calendar-invitations.ts",
       "sourcePath": "lib/calendar-invitations.ts",
       "sourceSha256": "85cef20ddc61a7c57f54296e71dc38f940fa343f09f85b4aaa5db627d78cef31",
-      "publishedSha256": "f2d8ca5c787e97c0fb1130bb9537ef8f4626d69621f2b95ea9dae8ff0042dc80",
+      "publishedSha256": "714c5e2571b823bbf4a9b72d334687b0353729a589bef686d6063901eada99f6",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type the native scheduling address and endpoint text values without changing operations"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -382,10 +384,11 @@
       "path": "lib/calendar-links.ts",
       "sourcePath": "lib/calendar-links.ts",
       "sourceSha256": "3d09d26802e5ae72d15c08b31f29f51c472a9754a7aa480eaddc8ae4fd45e498",
-      "publishedSha256": "d77cc0268a28878a78c574e544bd1f9f41fc572b390c41570eaf6461b1a8cb2c",
+      "publishedSha256": "24fb82d4aebb612bd34aa437d3b9b5388dd23c7a860c78114262eec47b2eec6a",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Drop an unused local property binding while preserving the original parser call"
+        "Drop an unused local property binding while preserving the original parser call",
+        "Type the calendar properties compared during file reference updates without changing operations"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -393,9 +396,10 @@
       "path": "lib/calendar-management.ts",
       "sourcePath": "lib/calendar-management.ts",
       "sourceSha256": "c72d1b23c11dec4388c3a4f1b5dc2386f09d1d25b2bb26961923ff1263076841",
-      "publishedSha256": "27e728122876d919fde4920f7c4da006eec82665acc41ca388d0c7c3d54efeb1",
+      "publishedSha256": "625dcb5573ab88caf493064c3a60dc895e9a9987e64c13aba45524476ed4bc84",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type native direct share rows and comparable calendar properties without changing operations"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -403,10 +407,11 @@
       "path": "lib/calendar-meetings.ts",
       "sourcePath": "lib/calendar-meetings.ts",
       "sourceSha256": "457159e9742b87b3d09a58ce1e54bf381f58ffc4d2592cd0792fbdfca16e5370",
-      "publishedSha256": "60902f4911e99672412144f16e71a5b884c4235d6d9eef930d3a519e3a88d1d8",
+      "publishedSha256": "da0ccc809ba566f17e323d8b07c15beb6c517e53c94b08815139fbc7bf2fa005",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Use const for the existing mutable array binding"
+        "Use const for the existing mutable array binding",
+        "Type the native scheduling privilege rows and DAV text without changing operations"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -414,9 +419,10 @@
       "path": "lib/calendar-occurrences.ts",
       "sourcePath": "lib/calendar-occurrences.ts",
       "sourceSha256": "9458dea900e4437fc7b5d0801683f3a2e666ffee77a57a04a2ae39fff4fd7a13",
-      "publishedSha256": "96b9afc6951aa66f97a87574afa2c35b8401d9bfcfbd3f38b0b2544292183cff",
+      "publishedSha256": "346db7b82317ed0944c49fecde231cbb4cca395d1d9d36b6f416fcf8a107fc33",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Use literal keys for the existing occurrence patch fields without changing operations"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -424,10 +430,11 @@
       "path": "lib/calendar-planning.ts",
       "sourcePath": "lib/calendar-planning.ts",
       "sourceSha256": "49ecade071be5d5e5f8aedbd7b371dcb5b947e92d5cde98d997df841d01eed32",
-      "publishedSha256": "7c122dd27aa7f83297b33d998b661d5cb2bf3709c1d004efe5d57695fd3b0038",
+      "publishedSha256": "c9a4159a235862dace92b57ab5107f81fd53dd2c7365e33b88637ee06e12252a",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Remove an unused import binding without removing the module import"
+        "Remove an unused import binding without removing the module import",
+        "Type the native DAV values read during calendar planning without changing operations"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -435,9 +442,10 @@
       "path": "lib/calendar-recovery.ts",
       "sourcePath": "lib/calendar-recovery.ts",
       "sourceSha256": "c1f38e8fb225b068d21528cf12b349dbb4366b2354a99c9b23814cff92d7d528",
-      "publishedSha256": "3bad2073a4f1e7f1a5845e813da98b59ff0e42f3b508db8fd4f5b4ebab3f1e01",
+      "publishedSha256": "e8e2cf46c6f4978790a5f010254dd7d0ac8bb4ed67218827d5e8a95d1bcbba61",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type the calendar properties compared during native recovery without changing operations"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -465,9 +473,10 @@
       "path": "lib/calendar-settings.ts",
       "sourcePath": "lib/calendar-settings.ts",
       "sourceSha256": "4c350b9f60734c5bc5fa5801ce35e4592291f4547d632faf07247be69d15571c",
-      "publishedSha256": "cbaf33717be9db76652647ca57f7ca9918e905bf0446d15ddf718ca8ac3383d7",
+      "publishedSha256": "db980c05049a2aa1ba99e641c5d0eb8d0f6860b1c04c4fd21dbedfe53d8f3d42",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Model native calendar DAV fields and typed metadata patch keys without changing operations"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -475,9 +484,10 @@
       "path": "lib/calendar-trash.ts",
       "sourcePath": "lib/calendar-trash.ts",
       "sourceSha256": "4b6f3f599c5edd9beee9a2e3837f99c7d8dbd43fb04014febc345ef0707ef781",
-      "publishedSha256": "8c391aa12d80b72fb4fb4e2ea485f840aa4f7cfe3ca105428070534e4f10b7b6",
+      "publishedSha256": "93a5c7ae2a45656bcdc173989cd5aef1ad9071e92382180791b3b565796ba828",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type the native DAV text values read from the calendar trash without changing operations"
       ],
       "license": "AGPL-3.0-or-later"
     },

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import {nextcloudAccount,davFetch,davDestination,readBody,safeDavPath} from './nextcloud-read';
-import {readCalendarSettingsAt} from './calendar-settings';
+import {readCalendarSettingsAt,type CalendarSettings} from './calendar-settings';
 import {calendarWriteInternals as dav} from './calendar-write';
 import {calendarObjectInternals as object} from './calendar-series';
 import {calendarExchangeInternals as exchange} from './calendar-exchange';
@@ -34,7 +34,7 @@ export async function restoreCalendarEvent(a:{expectedAccount:string;trashPath:s
  try{
   const account=await identity(a.expectedAccount),trash=await calendarTrashMetadata(account),active=await exchange.uidMatches(before.data.calendarPath,before.data.uid);
   if(account.principal!==before.account.principal||account.calendarHome!==before.account.calendarHome||active.matches.length!==1||trash.objects.some(o=>o.path===before.data.trashPath)||await planningVersion(trash.objects)!==await planningVersion(before.trash.objects.filter(o=>o.path!==before.data.trashPath)))return unknown();
-  const target=await dav.readAt(before.data.calendarPath,active.matches[0].eventPath),settings=await readCalendarSettingsAt(account,before.data.calendarPath),stable=(c:any)=>Object.fromEntries(Object.entries(c).filter(([k])=>!['version','ctag','syncToken'].includes(k)));
+  const target=await dav.readAt(before.data.calendarPath,active.matches[0].eventPath),settings=await readCalendarSettingsAt(account,before.data.calendarPath),stable=(c:CalendarSettings)=>Object.fromEntries(Object.entries(c).filter(([k])=>!['version','ctag','syncToken'].includes(k)));
   const absent=await davFetch(before.data.trashPath,{method:'GET',headers:{Accept:'text/calendar'}});const sourceAbsent=absent.status===404;await absent.body?.cancel();
   if(!sourceAbsent||!target.found||object.canonical(object.structure(target.calendarData).component)!==object.canonical(object.structure(before.body).component)||await planningVersion(stable(settings))!==await planningVersion(stable(before.settings)))return unknown();dav.strongEtag(target.etag);
   return {...unknown(),outcome:'verified',verified:true,eventPath:target.eventPath,etag:target.etag,uidPreserved:true,originalContentPreserved:true,note:'Ein nativer MOVE; ursprüngliche UID, vollständig gespeicherter Originalinhalt und Kalenderdaten zurückgelesen, Papierkorbkennung fehlt. Keine neue Einladung/Antwort oder Zustellung zugesagt. Kein atomarer Schutz über andere Objekte.'};

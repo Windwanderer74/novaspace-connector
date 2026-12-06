@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import {nextcloudAccount,davFetch,parseDav,safeDavPath} from './nextcloud-read';
-import {readCalendarSettings,calendarPath,calendarRequest,calendarSettingsInternals} from './calendar-settings';
+import {readCalendarSettings,calendarPath,calendarRequest,calendarSettingsInternals,type CalendarDavText,type CalendarSettings} from './calendar-settings';
 import {calendarWriteInternals as eventDav} from './calendar-write';
 import {calendarObjectInternals as object} from './calendar-series';
 import {planningVersion} from './planning-json';
@@ -10,8 +10,9 @@ import {calendarTrashMetadata} from './calendar-trash';
 
 type Ref={calendarPath:string;expectedAccount:string};
 type Recipient={recipientType:'user'|'group';recipientId:string};
-const many=(v:any):any[]=>v===undefined?[]:Array.isArray(v)?v:[v];
-const text=(v:any):string=>typeof v==='string'?v:typeof v?.['#text']==='string'?v['#text']:'';
+type DavInviteUser={href?:CalendarDavText;access?:Record<string,unknown> | null;'common-name'?:CalendarDavText};
+const many=<T>(v:T | T[] | undefined):T[]=>v===undefined?[]:Array.isArray(v)?v:[v];
+const text=(v:CalendarDavText):string=>typeof v==='string'?v:typeof v?.['#text']==='string'?v['#text']:'';
 const same=async(a:unknown,b:unknown)=>await planningVersion(a)===await planningVersion(b);
 const ns='xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav" xmlns:cs="http://calendarserver.org/ns/" xmlns:a="http://apple.com/ns/ical/" xmlns:oc="http://owncloud.org/ns" xmlns:n="http://nextcloud.com/ns"';
 const props='<d:resourcetype/><d:displayname/><d:owner/><d:current-user-privilege-set/><d:supported-report-set/><d:sync-token/><cs:getctag/><c:supported-calendar-component-set/><c:calendar-description/><c:calendar-timezone/><a:calendar-color/><a:calendar-order/><oc:invite/><cs:publish-url/><cs:source/><n:deleted-at/>';
@@ -24,7 +25,7 @@ async function collectionAt(account:Awaited<ReturnType<typeof nextcloudAccount>>
  if(!calendar.ownedByAccount||!active&&!deleted||calendar.components.join(',')!=='VEVENT'||name==='contact_birthdays'||name.startsWith('app-generated')||Object.hasOwn(p,'source')||!calendar.privileges.some(v=>['read','all'].includes(v))||!calendar.syncToken&&!calendar.ctag)throw Error('Eigenen regulären vollständigen VEVENT-Kalender wählen; keine fremde, gemischte, abgeleitete oder abonnierte Quelle.');
  const deletedAt=text(p['deleted-at']);if(deleted&&(!deletedAt||!Number.isFinite(Date.parse(deletedAt)))||active&&deletedAt)throw Error('Nativer Löschzustand nicht eindeutig.');
  const raw=p.invite;if(!Object.hasOwn(p,'invite')||raw!==''&&(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(k=>!['user','organizer'].includes(k))))throw Error('Native direkte Freigaben nicht vollständig bestätigt.');
- const shares=many(raw?.user).map(u=>{const href=text(u?.href),m=/^principal:principals\/(users|groups|circles|remote-users)\/(.+)$/.exec(href),roles=Object.keys(u?.access??{});if(!m||roles.length!==1||!['read','read-write'].includes(roles[0]))throw Error('Native Freigabe nicht eindeutig.');return {href,recipientType:m[1]==='users'?'user':m[1]==='groups'?'group':m[1],recipientId:m[2],role:roles[0],commonName:text(u['common-name'])};}).sort((a,b)=>a.href.localeCompare(b.href));
+ const shares=many<DavInviteUser>(raw?.user).map(u=>{const href=text(u?.href),m=/^principal:principals\/(users|groups|circles|remote-users)\/(.+)$/.exec(href),roles=Object.keys(u?.access??{});if(!m||roles.length!==1||!['read','read-write'].includes(roles[0]))throw Error('Native Freigabe nicht eindeutig.');return {href,recipientType:m[1]==='users'?'user':m[1]==='groups'?'group':m[1],recipientId:m[2],role:roles[0],commonName:text(u['common-name'])};}).sort((a,b)=>a.href.localeCompare(b.href));
  if(shares.length>100||new Set(shares.map(s=>s.href)).size!==shares.length)throw Error('Mehr als100 oder doppelte Freigaben.');
  const publication=p['publish-url'];return {calendar,deleted,deletedAt:deletedAt||null,shares,published:Boolean(publication&&text(publication?.href??publication)),publicationVersion:await planningVersion(publication??null)};
 }
@@ -57,7 +58,7 @@ export async function readCalendarManagement(a:Ref){
  const s=await snapshot(a),c=s.data.calendar,canWrite=c.privileges.some(p=>['all','write'].includes(p));
  return {...s.data,version:s.version,objectCount:s.data.contents.length,previouslyDeletedObjectCount:s.data.previouslyDeletedObjects.length,meetingObjectCount:s.data.contents.filter(c=>c.meeting).length,removalMode:s.data.retentionSeconds>0?'trash':'permanent',canDelete:!s.data.deleted&&canWrite&&s.home.privileges.some(p=>['all','write','unbind'].includes(p)),canRestore:s.data.deleted&&canWrite&&s.home.privileges.some(p=>['all','write','bind'].includes(p)),canChangeDirectShares:!s.data.deleted&&c.privileges.some(p=>['all','write-acl'].includes(p)),atomic:false,note:'Nur Umfangsvorschau: gesamter eigener Kalender einschließlich aller aufgelisteten Originale und bestehenden Zugriffsbeziehungen. Bei positiver Aufbewahrung bleibt die native Kennung als deleted-calendar bestehen; Wiederherstellen kann bisherige direkte und sonstige native Zugriffe wieder wirksam machen. Vorher einzeln gelöschte Originale werden damit nicht wiederhergestellt und sind während der gesamten Kalenderlöschung nicht getrennt sichtbar. Bei0Sekunden ist Entfernen samt zuvor einzeln gelöschten Originalen dauerhaft. Kalenderentfernen ist keine einzelne Besprechungsabsage; bei anderen Teilnehmern können Termine fortbestehen. Keine Versand-/Zugriffsaufhebungszusage. Parallele Änderungen zwischen Prüfung und Sammlungsschreiben sind nicht atomar ausgeschlossen.'};
 }
-const invariant=(c:any)=>Object.fromEntries(Object.entries(c).filter(([k])=>!['version','ctag','syncToken'].includes(k)));
+const invariant=(c:Omit<CalendarSettings,'version'>)=>Object.fromEntries(Object.entries(c).filter(([k])=>!['version','ctag','syncToken'].includes(k)));
 function stableState(d:Awaited<ReturnType<typeof snapshot>>['data']){return {calendar:Object.fromEntries(Object.entries(invariant(d.calendar)).filter(([k])=>k!=='resourceTypes')),contents:d.contents,shares:d.shares,published:d.published,publicationVersion:d.publicationVersion};}
 async function othersSame(before:Awaited<ReturnType<typeof snapshot>>,home:Awaited<ReturnType<typeof readCalendarSettings>>,keepEntry:boolean){if(!('calendars'in home)||home.account!==before.account.uid)return false;const path=before.data.calendarPath;return await same(before.home.entries.filter(p=>p!==path),home.entries.filter(p=>p!==path))&&home.entries.includes(path)===keepEntry&&await same(before.home.calendars.filter(c=>c.path!==path).map(invariant),home.calendars.filter(c=>c.path!==path).map(invariant));}
 async function removeOrRestore(a:Ref&{expectedVersion:string;acknowledgeContents:true;acknowledgeAccess:true;acknowledgeRetention:true;acknowledgeNoMeetingCancellation:true},restore:boolean){

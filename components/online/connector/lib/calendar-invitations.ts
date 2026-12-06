@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import ICAL from 'ical.js';
 import { nextcloudAccount, davFetch, parseDav, safeDavPath } from './nextcloud-read';
-import { calendarRequest, calendarPath, readCalendarSettingsAt, fullCalendarAccess } from './calendar-settings';
+import { calendarRequest, calendarPath, readCalendarSettingsAt, fullCalendarAccess, type CalendarDavText } from './calendar-settings';
 import { calendarWriteInternals as dav } from './calendar-write';
 import { calendarObjectInternals as object } from './calendar-series';
 import { planningVersion } from './planning-json';
 
-const list = (v: any): any[] => v === undefined ? [] : Array.isArray(v) ? v : [v];
-const text = (v: any): string => typeof v === 'string' ? v : typeof v?.['#text'] === 'string' ? v['#text'] : '';
+const list = <T>(v: T | T[] | undefined): T[] => v === undefined ? [] : Array.isArray(v) ? v : [v];
+const text = (v: CalendarDavText): string => typeof v === 'string' ? v : typeof v?.['#text'] === 'string' ? v['#text'] : '';
 const name = (line: string) => line.split(/[;:]/, 1)[0].toUpperCase();
 export type InvitationResponseScope = 'single' | 'series';
 function checkedResponseScope(value: InvitationResponseScope | undefined): InvitationResponseScope {
@@ -29,11 +29,11 @@ export async function readCalendarScheduling() {
   if (r.status !== 207) throw Error('Native Kalenderidentität nicht bestätigt.');
   const rows = parseDav(r.text);
   if (rows.length !== 1 || safeDavPath(rows[0].href, account.principal) !== account.principal) throw Error('Kalenderidentität gehört nicht eindeutig zum verbundenen Konto.');
-  const p = rows[0].props, raw = list(p['calendar-user-address-set']?.href).map(text);
+  const p = rows[0].props, raw = list<CalendarDavText>(p['calendar-user-address-set']?.href).map(text);
   if (raw.length > 50 || raw.some(x => !x || x.length > 1024)) throw Error('Kalenderadressensatz unvollständig oder zu groß.');
   const addresses = [...new Set(raw.filter(x => /^mailto:/i.test(x)).map(mailbox))].sort();
   function endpoint(key: string) {
-    const values = list(p[key]?.href); if (!values.length) return null;
+    const values = list<CalendarDavText>(p[key]?.href); if (!values.length) return null;
     if (values.length !== 1) throw Error('Mehrdeutiger Scheduling-Endpunkt.');
     const path = safeDavPath(text(values[0]), account.calendarHome);
     if (!/^[^/]+\/$/.test(path.slice(account.calendarHome.length))) throw Error('Fremder Scheduling-Endpunkt.');

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { nextcloudAccount, parseDav, safeDavPath } from './nextcloud-read';
-import { calendarPath, calendarRequest, fullCalendarAccess, readCalendarSettingsAt } from './calendar-settings';
+import { calendarPath, calendarRequest, fullCalendarAccess, readCalendarSettingsAt, type CalendarDavText } from './calendar-settings';
 import { planningVersion } from './planning-json';
 import { unfoldGroupware, propertyName, propertyValue, utcGroupwareStamp } from './groupware-codec';
 
@@ -14,7 +14,7 @@ export function planningInstant(input:string){
  return n;
 }
 function range(a:Span){const start=planningInstant(a.start),end=planningInstant(a.end);if(end<=start||end-start>31*86400000)throw new Error('Zeitraum muss positiv und höchstens31Tage lang sein.');return {start,end};}
-const value=(x:any)=>typeof x==='string'?x:typeof x?.['#text']==='string'?x['#text']:'';
+const value=(x:CalendarDavText)=>typeof x==='string'?x:typeof x?.['#text']==='string'?x['#text']:'';
 function utc(input:string){if(!/^\d{8}T\d{6}Z$/.test(input))throw new Error('Belegungsantwort benötigt UTC-Zeitpunkte.');return planningInstant(input.replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/,'$1-$2-$3T$4:$5:$6Z'));}
 function duration(input:string){
  const m=/^P(?:(\d+)W|(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?)$/.exec(input);

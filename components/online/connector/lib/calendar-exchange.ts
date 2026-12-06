@@ -99,8 +99,8 @@ export async function exportCalendarIcs(a:{calendarPath:string;eventPath:string;
  const contentEtag=raw.headers.get('etag');if(!contentEtag||!contentEtag.startsWith('W/')&&contentEtag!==before.etag){await raw.body?.cancel();throw Error('Originalantwort ohne passende Versionskennung.');}
  const content=await readBody(raw,MAX),rawInfo=original(content);if(rawInfo.uid!==info.uid||object.canonical(rawInfo.p.component)!==object.canonical(info.p.component))throw Error('Originaltext und DAV-Prüfobjekt widersprechen sich.');
  const latest=await dav.readAt(t.calendar,t.path!);if(!latest.found||latest.etag!==before.etag||latest.calendarData!==before.calendarData||(await nextcloudIdentity()).uid!==a.expectedAccount)throw Error('Exportquelle inzwischen verändert.');
- let written:any=null;try{written=await createTextFile(a.destination,content,a.expectedAccount);}catch{/* Race or lost response: inspect the same destination, never retry. */}
- let target:any=null,targetVerified=false,sourcePreserved:boolean|null=null;
+ let written:(Awaited<ReturnType<typeof createTextFile>> & {fileId?:string}) | null=null;try{written=await createTextFile(a.destination,content,a.expectedAccount);}catch{/* Race or lost response: inspect the same destination, never retry. */}
+ let target:Awaited<ReturnType<typeof readTextSnapshot>> | null=null,targetVerified=false,sourcePreserved:boolean|null=null;
  try{target=await readTextSnapshot(account,a.destination,true);targetVerified=target.text===content&&target.permissions.includes('G');}catch{}
  try{const after=await dav.readAt(t.calendar,t.path!);sourcePreserved=after.found&&after.etag===before.etag&&after.calendarData===before.calendarData&&(await nextcloudAccount()).uid===a.expectedAccount;}catch{}
  const verified=written?.writeAccepted===true&&written?.verified===true&&targetVerified&&sourcePreserved===true;

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import ICAL from 'ical.js';
 import {nextcloudAccount,davFetch,parseDav,safeDavPath} from './nextcloud-read';
-import {readCalendarSettingsAt,calendarRequest} from './calendar-settings';
+import {readCalendarSettingsAt,calendarRequest,type CalendarDavText} from './calendar-settings';
 import {calendarEventDraft,calendarWriteInternals as dav,type EventInput} from './calendar-write';
 import {namedEventRange} from './calendar-event-options';
 import {calendarObjectInternals as object} from './calendar-series';
@@ -13,8 +13,8 @@ import {planningInstant} from './calendar-planning';
 export type MeetingDetails=Pick<Partial<EventInput>,'title'|'description'|'location'|'start'|'end'|'startDate'|'endDate'|'timeZone'>;
 export type MeetingInput={action:'create'|'update'|'cancel';calendarPath:string;expectedAccount:string;organizerAddress:string;eventId?:string;eventPath?:string;etag?:string;expectedUid?:string;details?:MeetingDetails;attendees?:string[];preparedAt?:string};
 const key=(s:string)=>s.split(/[;:]/,1)[0].toUpperCase();
-const array=(v:any):any[]=>v===undefined?[]:Array.isArray(v)?v:[v];
-const text=(v:any):string=>typeof v==='string'?v:typeof v?.['#text']==='string'?v['#text']:'';
+const array=<T>(v:T | T[] | undefined):T[]=>v===undefined?[]:Array.isArray(v)?v:[v];
+const text=(v:CalendarDavText):string=>typeof v==='string'?v:typeof v?.['#text']==='string'?v['#text']:'';
 const address=(v:string)=>invitation.mailbox(/^mailto:/i.test(v)?v:'mailto:'+v);
 function validate(a:MeetingInput){
  if(!a||!['create','update','cancel'].includes(a.action)||typeof a.expectedAccount!=='string'||!a.expectedAccount||a.expectedAccount.length>255||typeof a.organizerAddress!=='string')throw Error('Aktion, tatsächliches Konto und eigene Organisatoradresse erforderlich.');
@@ -44,7 +44,7 @@ async function outboxProof(s:Awaited<ReturnType<typeof readCalendarScheduling>>)
  if(!s.autoSchedulingAdvertised||!s.inbox||!s.outbox||!s.addresses.length)throw Error('Native Kalenderadresse und Scheduling-Unterstützung nicht bestätigt.');
  const r=await calendarRequest(s.outbox,'PROPFIND','<?xml version="1.0"?><d:propfind xmlns:d="DAV:"><d:prop><d:resourcetype/><d:owner/><d:current-user-privilege-set/></d:prop></d:propfind>','0',64*1024);
  const rows=parseDav(r.text);if(r.status!==207||rows.length!==1||safeDavPath(rows[0].href,s.calendarHome)!==s.outbox)throw Error('Eigene Scheduling-Outbox nicht eindeutig.');
- const props=rows[0].props,types=Object.keys(props.resourcetype??{}).sort(),privileges=array(props['current-user-privilege-set']?.privilege).flatMap(v=>Object.keys(v)).sort();
+ const props=rows[0].props,types=Object.keys(props.resourcetype??{}).sort(),privileges=array<Record<string,unknown>>(props['current-user-privilege-set']?.privilege).flatMap(v=>Object.keys(v)).sort();
  if(types.join(',')!=='collection,schedule-outbox'||safeDavPath(text(props.owner?.href),s.principal)!==s.principal||!privileges.some(p=>['all','schedule-send','schedule-send-invite'].includes(p)))throw Error('Eigenes natives Organisator-Senderecht auf der Outbox fehlt.');
  return {path:s.outbox,version:await planningVersion({path:s.outbox,owner:s.principal,types,privileges})};
 }
