@@ -14,6 +14,7 @@
     "lint": "bash scripts/sites-env.sh -- eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate",
     "build:browser": "node scripts/build-browser-workflow.mjs",
+    "check:browser": "node scripts/build-browser-workflow.mjs --check",
     "test:unit": "node scripts/test-unit.mjs",
     "test:built": "node --test tests/rendered-html.test.mjs tests/intake-downloads.test.mjs"
   },

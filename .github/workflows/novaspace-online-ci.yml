@@ -45,8 +45,8 @@ jobs:
           npm --version
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Build browser bundle
-        run: npm run build:browser
+      - name: Check browser bundle syntax and reproducibility
+        run: npm run check:browser
       - name: Build server component
         run: npm run build
       - name: Test build output

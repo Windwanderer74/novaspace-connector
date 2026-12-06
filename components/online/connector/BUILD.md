@@ -7,12 +7,16 @@ Im Verzeichnis dieser Komponente ausführen:
 ```sh
 npm run install:ci
 npm run test:unit
-npm run build:browser
+npm run check:browser
 npm run build
 npm run test:built
 ```
 
-`npm ci` verwendet das Lockfile. Die Installationshilfe installiert ausschließlich Projektabhängigkeiten und startet keinen Dienst. Die Browser-Paketierung erzeugt `browser/jsloader-mindmap-v1.js` aus bearbeitbaren Quellen und schreibt ihre Eingaben nach `.sites-runtime/browser-build-inputs.json`. Die Worker-Paketierung erzeugt `dist/`. Beide Ausgaben sind lokale Bauprodukte und kein Deployment. Nach erfolgreicher Prüfung kann das Quellarchiv erzeugt werden:
+`npm ci` verwendet das Lockfile. Die Installationshilfe installiert ausschließlich Projektabhängigkeiten und startet keinen Dienst. Bei Änderungen an den Browserquellen erzeugt `npm run build:browser` `browser/jsloader-mindmap-v1.js` aus bearbeitbaren Quellen und schreibt ihre Eingaben nach `.sites-runtime/browser-build-inputs.json`. Die Worker-Paketierung erzeugt `dist/`. Beide Ausgaben sind lokale Bauprodukte und kein Deployment.
+
+`npm run check:browser` prüft die Syntax der mitgelieferten JavaScript-Datei und vergleicht sie bytegenau mit einem Neubau im Speicher. Die Prüfung überschreibt nichts und läuft auch auf GitHub. `npm run lint` lässt nur diese erzeugte Browserdatei aus. Ihre Quellmodule und die Vorlage bleiben im Lint, dessen bestehende Befunde separat behoben werden.
+
+Nach erfolgreicher Prüfung kann das Quellarchiv erzeugt werden:
 
 ```sh
 python3 tools/package.py --output /tmp/novaspace-online-source.tar.gz
