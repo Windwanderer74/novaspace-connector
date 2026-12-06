@@ -161,10 +161,11 @@
       "path": "browser/deck-mindmap-ui.ts",
       "sourcePath": "browser/deck-mindmap-ui.ts",
       "sourceSha256": "acd351fd0bf0183e1879488a84a83834ee72f08b81e70d56547aaa5551cf40aa",
-      "publishedSha256": "56ccf6bab32deaa33c75fbfe3d2a561c4f346a4163f493a724ff3f4d96a96def",
+      "publishedSha256": "69ea9afdda8ab990c3935959f45d8bcc2953934bce7fea15de538ed2f696f284",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Use the explicit call type of XMLHttpRequest.open without changing the emitted JavaScript"
+        "Use the explicit call type of XMLHttpRequest.open without changing the emitted JavaScript",
+        "Remove an unused type-only import binding"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -381,9 +382,10 @@
       "path": "lib/calendar-links.ts",
       "sourcePath": "lib/calendar-links.ts",
       "sourceSha256": "3d09d26802e5ae72d15c08b31f29f51c472a9754a7aa480eaddc8ae4fd45e498",
-      "publishedSha256": "257fa3467483205cb30df7670fc0be84549bbc9d1684da0e8d5ec173451e3261",
+      "publishedSha256": "d77cc0268a28878a78c574e544bd1f9f41fc572b390c41570eaf6461b1a8cb2c",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Drop an unused local property binding while preserving the original parser call"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -422,9 +424,10 @@
       "path": "lib/calendar-planning.ts",
       "sourcePath": "lib/calendar-planning.ts",
       "sourceSha256": "49ecade071be5d5e5f8aedbd7b371dcb5b947e92d5cde98d997df841d01eed32",
-      "publishedSha256": "b9cfc4c4fa9aa564a7c0704ba1c8e0e69e515129bbaa99fbda47179f2100a5f5",
+      "publishedSha256": "7c122dd27aa7f83297b33d998b661d5cb2bf3709c1d004efe5d57695fd3b0038",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Remove an unused import binding without removing the module import"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1272,9 +1275,10 @@
       "path": "lib/mcp.ts",
       "sourcePath": "lib/mcp.ts",
       "sourceSha256": "aac67e48868c02b2bb60c5546cdfe6e8ab60677f6c9bc961cf4b9ed34d644f67",
-      "publishedSha256": "25abe53015ec21e40c021d1b1d9100b340ec0453a72b51da8b6c50ee06a50f2a",
+      "publishedSha256": "fd76110ef0cb8dbcb2f5a06ca467a102f14aaecfc892d178df93e34ae9d57f51",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Remove two unused import bindings without removing the module import"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2015,9 +2019,10 @@
       "path": "tests/announcements-read.test.mjs",
       "sourcePath": "tests/announcements-read.test.mjs",
       "sourceSha256": "bbdbec6637b831c08a9eaa846d73958b9ea15423c2a1e3b6d89ddb1b0b334058",
-      "publishedSha256": "83df61a0e501bc1959dd2fdc0c4a3598ec5f7905251fbeed1670013bde49256b",
+      "publishedSha256": "04de383c76b94d59f8408202abc00d3e41656c89b1ab59b4ca8dfd9f1c6bc92a",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Remove three unused test fixture declarations"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2025,9 +2030,10 @@
       "path": "tests/attachments.test.mjs",
       "sourcePath": "tests/attachments.test.mjs",
       "sourceSha256": "68cec9df4cdd82e278e7f1920ac284a6b7ff167a5ecebe21349dbeb86714e5ee",
-      "publishedSha256": "c5c612c513ca0c4f6843a3ae068daae47850b3fdd83948685fd0e8a785a440be",
+      "publishedSha256": "be40eceac6adefe9fda0aef214d7bbbd7a9e73d83bbec6d16d97ff51c62fe589",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Remove an unused test fixture helper"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2035,9 +2041,10 @@
       "path": "tests/calendar-comfort.test.mjs",
       "sourcePath": "tests/calendar-comfort.test.mjs",
       "sourceSha256": "0412a3596282f5ad9791ab9c0222dc070911caf3a9b1fe25ba3a749702d9db05",
-      "publishedSha256": "4646c339f2e1545b7679053c4909d35e4828d75631a1ef547da7bba881998454",
+      "publishedSha256": "4dd62195c618a1eb3d67e4fe777aaf8a5084cd47ff19e60c8b0799a28a593610",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Remove unused fixture helpers without changing installed test cases"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2115,9 +2122,10 @@
       "path": "tests/calendar-series-care.test.mjs",
       "sourcePath": "tests/calendar-series-care.test.mjs",
       "sourceSha256": "c8af9cc9a888c8be1f783ec76062b4cc3990683b047a3a5ff71551da815d58c3",
-      "publishedSha256": "07d651f5bcf78465e43d7cecc01872a8e0638a290d12e781776d0cdd3e4f475d",
+      "publishedSha256": "f26cb1496c3befd525954cc0c39846009676ae773348155f1764199fa9039bb3",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Remove unused fixture helpers without changing installed test cases"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2215,9 +2223,10 @@
       "path": "tests/contact-transfer.test.mjs",
       "sourcePath": "tests/contact-transfer.test.mjs",
       "sourceSha256": "6099aace8efc47c8e0f7d9d810710f961c097f99a8510bcb9515f8b9cdf02480",
-      "publishedSha256": "24d29877705c2e6eca236ef5b6b44532ecff971e564ee22a2d10f9fcc03ccbb4",
+      "publishedSha256": "dc1e4b70eec873b291b5ab76596d619626aaeade19c076502a0847b5d30fc224",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Remove an unobserved fixture counter; requests and assertions remain unchanged"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2225,9 +2234,10 @@
       "path": "tests/contact-work.test.mjs",
       "sourcePath": "tests/contact-work.test.mjs",
       "sourceSha256": "cb6c02d14528424ca2794dfbec83b31bd928eae683ef55e97084810b97b1a60f",
-      "publishedSha256": "b6d8587ebd5d1e17d6b483fc3ccae5a01ac99eef0f915c7fa932248326991b08",
+      "publishedSha256": "cefc02238f77d254d66411297e5bcb824822a334b66c850c01723fd4586efc09",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Remove an unobserved fixture counter and retain the awaited read without binding its unused result"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2433,9 +2443,10 @@
       "path": "tests/mail-read.test.mjs",
       "sourcePath": "tests/mail-read.test.mjs",
       "sourceSha256": "849f6142a71af50b5d827919840312bbb3c910a13ce429d5936dac651b51a81b",
-      "publishedSha256": "e23e297b1325cbe77fef08014d27137d79242ee2b4cfe7e1855e3a4f19ed591e",
+      "publishedSha256": "cf516c4a3d232af00fb698cc55eb686cc4fd8f32c45078a7b8895f54c5db7d8e",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Remove three unused test fixture declarations"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2614,9 +2625,10 @@
       "path": "tests/project-creation.test.mjs",
       "sourcePath": "tests/project-creation.test.mjs",
       "sourceSha256": "f13a58831783e2abdc4ec69740ba9c7ce4a10a3e98cf70331767ed82db588049",
-      "publishedSha256": "cca8cb121731384404abe8171f116d04a62b31698f1268b786bd7bfbb3a8f411",
+      "publishedSha256": "3c5bbf05f9710f9571a9d7b472d55dd20fd68ccb91a69f00e8aae3951ded7eb5",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Remove an unobserved fixture counter while retaining the read and header assertion"
       ],
       "license": "AGPL-3.0-or-later"
     },

@@ -11,7 +11,6 @@ const original=globalThis.fetch;after(()=>globalThis.fetch=original);
 const root='/index.php/apps/deck/api/v1.0/boards/5',aroot='/index.php/apps/deck/api/v1.1/boards/5/stacks/20/cards/30/attachments',dav='/remote.php/dav/files/ChatGPT';
 const png=Uint8Array.from([137,80,78,71,13,10,26,10,0,1,2,3]);
 let board,card,attachments,note,files,calls,fault;
-const copy=x=>JSON.parse(JSON.stringify(x));
 const modern=(patch={})=>({id:70,cardId:30,type:'file',data:'Bild.png',deletedAt:0,extendedData:{path:'/Bild.png',fileid:90,permissions:1},...patch});
 function reset(){
  board={id:5,title:'Planung',archived:false,labels:[],users:[{uid:'ChatGPT'}],acl:[],permissions:{PERMISSION_READ:true,PERMISSION_EDIT:true}};

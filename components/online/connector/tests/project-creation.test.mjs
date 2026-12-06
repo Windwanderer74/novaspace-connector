@@ -10,10 +10,10 @@ const handler=createMcpHandler(()=>a.createDeckMcpServer(),{legacy:'stateless',r
 const scope=['deck:read','deck:write','files:read','files:write'],id='b'.repeat(32),ref={creationId:id,expectedAccount:'ChatGPT'};
 const rootId='ns_project_'+id,api='/index.php/apps/novaspace_capsules/api';
 const stacks=a.PROJECT_MATRIX.map((title,order)=>({id:10+order,boardId:77,title,order}));
-let state,original,map,path,requests,fault,posts,statusReads,infoReads;
+let state,original,map,path,requests,fault,posts,statusReads;
 function reset(phase='not-found'){
  state=phase;original={title:'Projekt',description:'Original',folder:'/Projekte/Projekt',folderMode:'auto',color:'DDCB55',stackName:'Neu'};
- path='/Projekte/Projekt/Projekt.km';requests=[];fault='';posts=[];statusReads=0;infoReads=0;
+ path='/Projekte/Projekt/Projekt.km';requests=[];fault='';posts=[];statusReads=0;
  map={root:{data:{id:rootId,text:'Projekt',note:'Planning remains independent',nfProjectCapsule:{version:1,creationId:id,boardId:77,frameworkVersion:1,stacks:stacks.map(({boardId,...s})=>s)},nfDeckTarget:{version:1,boardId:77,stackId:10}},children:[{data:{id:rootId+':board',text:'Deck',hyperlink:'https://cloud.example.test/index.php/apps/deck/#/board/77'},children:[]}]},theme:'classic-compact'};
 }
 function status(){
@@ -27,7 +27,7 @@ globalThis.fetch=async(raw,options)=>{
  const url=new URL(raw),method=options.method??'GET';assert.equal(url.origin,'https://cloud.example.test');assert.equal(options.redirect,'manual');requests.push({path:url.pathname+url.search,method});
  assert.match(new Headers(options.headers).get('Authorization'),/^Basic /);
  if(url.pathname===api+'/project-creation'){
-  assert.equal(new Headers(options.headers).get('X-NovaSpace-Project-Access'),'files-read-write-v1');infoReads++;
+  assert.equal(new Headers(options.headers).get('X-NovaSpace-Project-Access'),'files-read-write-v1');
   if(fault==='old-api')return new Response(null,{status:404});
   return Response.json({projectCreationApiVersion:1,account:fault==='wrong-account'?'Soul':'ChatGPT',matrix:a.PROJECT_MATRIX,folderModes:['auto','custom'],readOnly:true});
  }

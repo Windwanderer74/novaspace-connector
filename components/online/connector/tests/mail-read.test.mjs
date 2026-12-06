@@ -14,9 +14,6 @@ let requests=[],replies=[];
 globalThis.fetch=async(url,options)=>{requests.push({url,options});const reply=replies.shift();assert.ok(reply,'Unexpected upstream request');return new Response(reply.body,{status:reply.status??200,headers:reply.headers??{'content-type':'application/json'}});};
 const ocs=data=>({body:JSON.stringify({ocs:{meta:{status:'ok',statuscode:200},data}})});
 const identity=()=>({status:207,body:'<d:multistatus xmlns:d="DAV:"><d:response><d:href>/portal/remote.php/dav/</d:href><d:propstat><d:prop><d:current-user-principal><d:href>/portal/remote.php/dav/principals/users/ChatGPT/</d:href></d:current-user-principal></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>'});
-const caps=(features=['chat-keep-notifications','chat-read-marker'])=>ocs({version:{string:'34.0.4'},capabilities:{spreed:{features,config:{secret:'not-returned'}},core:{}}});
-const room=(token='abcd1234',name='Pilot')=>({id:1,token,name,displayName:name,attendeePin:'PRIVATE-PIN',sessionId:'PRIVATE-SESSION',lastMessage:{message:'PRIVATE-PREVIEW'},lastReadMessage:12,unreadMessages:4});
-const message=(id=30,token='abcd1234')=>({id,token,message:'Grüße {user}',messageParameters:{user:{type:'user',id:'Soul',name:'Soul'}},timestamp:1700000000,actorType:'users',actorId:'Soul',systemMessage:''});
 const reset=(data=[])=>{requests=[];replies=data;};
 async function call(name,args={},scopes=['mail:read']){
  const response=await handler.fetch(new Request('https://connector.example.test/deck-mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream','mcp-protocol-version':'2025-06-18'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}})}),{authInfo:{token:'mock',clientId:'mock',scopes,resource:new URL('https://connector.example.test/deck-mcp')}});

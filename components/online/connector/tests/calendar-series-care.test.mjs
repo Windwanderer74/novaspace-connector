@@ -54,16 +54,9 @@ globalThis.fetch=async(url,o)=>{
  }
  throw Error('Unexpected fixture '+method+' '+p);
 };
-const ref=(patch={})=>({calendarPath,eventId,expectedAccount:'ChatGPT',sourcePath:'/Import.ics',fileId:'9',etag:'"f1"',...patch});
-async function importOne(patch={}){const a=ref(patch),p=await api.prepareCalendarIcsImport(a);return api.importCalendarIcs({...a,expectedImportVersion:p.version,acknowledgeImport:true});}
-const exp=(patch={})=>({calendarPath,eventPath:originalPath,etag:'"o1"',expectedUid:uid,expectedAccount:'ChatGPT',destination:'/Exports/Termin.ics',...patch});
-const seed=extra=>objects.set(originalPath,{text:event(extra),etag:'"o1"'});
 
 
-const copyRef=(patch={})=>({calendarPath,eventPath:originalPath,etag:'"o1"',expectedUid:uid,expectedAccount:'ChatGPT',destinationCalendarPath:calendarPath,eventId,...patch});
-async function copyOne(patch={}){const a=copyRef(patch),p=await api.prepareCalendarCopy(a);return api.copyCalendarEvent({...a,expectedCopyVersion:p.version,acknowledgeIndependentCopy:true});}
 const alarm=(minutes,extra=[])=>['BEGIN:VALARM','ACTION:DISPLAY',`TRIGGER:-PT${minutes}M`,'DESCRIPTION:Erinnerung',...extra,'END:VALARM'];
-const agenda=(patch={})=>({calendarPaths:[calendarPath],start:'2026-10-01T00:00:00Z',end:'2026-12-01T00:00:00Z',timeZone:'Europe/Berlin',...patch});
 
 const ovId='20261031T170000Z',excludedId='20261107T170000Z';
 function seedSeries({override=true,exclusion=true,local=false,extra=[]}={}){let body=event(['RRULE:FREQ=WEEKLY;COUNT=4',...(exclusion?['EXDATE:'+excludedId]:[]),...alarm(10),...extra]);if(override){const vevent=event(['RECURRENCE-ID:'+ovId,'X-OVERRIDE:keep']).split('BEGIN:VEVENT\r\n')[1].split('END:VEVENT')[0].replace('DTSTART:20261024T170000Z','DTSTART:20261031T180000Z').replace('DTEND:20261024T180000Z','DTEND:20261031T190000Z');body=body.replace('END:VCALENDAR','BEGIN:VEVENT\r\n'+vevent+'END:VEVENT\r\nEND:VCALENDAR');}if(local)body=body.replace('BEGIN:VEVENT',zone+'BEGIN:VEVENT').replaceAll('20261024T170000Z','20261024T190000').replaceAll('20261024T180000Z','20261024T200000').replaceAll('20261031T170000Z','20261031T190000').replaceAll('20261031T180000Z','20261031T200000').replaceAll('20261031T190000Z','20261031T210000').replaceAll('20261107T170000Z','20261107T190000').replace(/(DTSTART|DTEND|EXDATE|RECURRENCE-ID):/g,'$1;TZID=Europe/Berlin:');objects.set(originalPath,{text:body,etag:'"o1"'});}

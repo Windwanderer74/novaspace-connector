@@ -2,7 +2,7 @@
 import { nextcloudAccount, parseDav, safeDavPath } from './nextcloud-read';
 import { calendarPath, calendarRequest, fullCalendarAccess, readCalendarSettingsAt } from './calendar-settings';
 import { planningVersion } from './planning-json';
-import { unfoldGroupware, propertyName, propertyValue, utcGroupwareStamp, xmlText } from './groupware-codec';
+import { unfoldGroupware, propertyName, propertyValue, utcGroupwareStamp } from './groupware-codec';
 
 type Span={start:string;end:string};
 type Interval={start:number;end:number};
