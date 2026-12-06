@@ -11,8 +11,8 @@ Komponenten und der separate MCP-Pilotdownload sind nicht erfasst.
 - Der öffentliche Quellcode liegt auf [`main`](https://github.com/Windwanderer74/novaspace-connector/tree/main/components/online/connector).
   Das [Komponenten-README](components/online/connector/README.md) erklärt den
   Quellstand. Die [Bauanleitung](components/online/connector/BUILD.md) führt
-  durch den lokalen Aufbau. [Versionshinweise](CHANGELOG.md) und
-  [Schnittstellenreferenz](docs/online-connector-interface.md) helfen bei der
+  durch den lokalen Aufbau. [Versionshinweise und Freigaberegel](CHANGELOG.md)
+  und [Schnittstellenreferenz](docs/online-connector-interface.md) helfen bei der
   Einordnung.
 - Gewöhnliche Fehler und Verbesserungsideen gehören in
   [GitHub Issues](https://github.com/Windwanderer74/novaspace-connector/issues).
