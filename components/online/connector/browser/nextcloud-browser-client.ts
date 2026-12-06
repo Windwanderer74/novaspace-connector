@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { mindmapPath } from '../lib/mindmap-core';
-import type { CardRef, Client } from './deck-mindmap-client';
+import type { BrowserDeckStack, CardRef, Client } from './deck-mindmap-client';
 export function createNextcloudBrowserClient(uid: string, requesttoken: string) {
   const originalFetch = window.fetch.bind(window);
   const api = '/index.php/apps/deck/api/v1.0';
@@ -25,8 +25,8 @@ export function createNextcloudBrowserClient(uid: string, requesttoken: string) 
   };
   const client: Client = {
     locateCard: async (boardId,cardId) => {
-      const stacks=await (await request(`${api}/boards/${boardId}/stacks`)).json();
-      const matches=stacks.filter((s:any)=>!s.deletedAt && s.cards?.some((c:any)=>c.id===cardId && !c.deletedAt));
+      const stacks=await (await request(`${api}/boards/${boardId}/stacks`)).json() as BrowserDeckStack[];
+      const matches=stacks.filter(s=>!s.deletedAt && s.cards?.some(c=>c.id===cardId && !c.deletedAt));
       if(matches.length!==1) throw Error('Deckkarte ist in diesem Board nicht eindeutig vorhanden.');
       return {boardId,stackId:matches[0].id,cardId};
     },

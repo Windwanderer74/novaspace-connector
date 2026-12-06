@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { cardMindmapBinding, deckProgressTitle, workflowItems, workflowLists } from '../lib/mindmap-workflow-core';
-import { projectDeckChecklist, checklistProgress } from '../lib/mindmap-deck-core';
-import { locateNode, parseMindmap, serializeMindmap, type Mindmap } from '../lib/mindmap-core';
+import { projectDeckChecklist, checklistProgress, type DeckBinding, type ChecklistItem } from '../lib/mindmap-deck-core';
+import { locateNode, parseMindmap, serializeMindmap, type Mindmap, type MindmapNode } from '../lib/mindmap-core';
 import { mapTaskContent, reconcileTaskContent } from '../lib/shared-task-content';
 import { currentCardRef, sameCard, type BrowserCard, type CardRef, type Client } from './deck-mindmap-client';
 
 function projection(map:Mindmap,ref:CardRef,card:BrowserCard,path:string,fileId:string,explicit?:{title:string;description:string}) {
   const binding=cardMindmapBinding(card.description??'');
   if(!binding || binding.path!==path || binding.fileId!==fileId || card.id!==ref.cardId || card.stackId!==ref.stackId || card.deletedAt) throw Error('Aufgabenverbindung hat sich geändert.');
-  const data=locateNode(map,binding.nodeId).node.data,state=data.nfDeckSync as any;
+  const data=locateNode(map,binding.nodeId).node.data,state=data.nfDeckSync as DeckBinding | undefined;
   if(state?.boardId!==ref.boardId || state.cardId!==ref.cardId || state.checklistId!==binding.checklistId) throw Error('Mindmap bestätigt die Aufgabenverbindung nicht.');
   const shared=reconcileTaskContent(map,binding.nodeId,card.title,card.description??'',explicit);
   const items=workflowItems(shared.description,binding),progress=checklistProgress(items);
@@ -44,10 +44,10 @@ export async function editSharedTask(client:Client,expected:SharedTaskSnapshot,i
 export async function syncMindmapTaskEdits(client:Client,path:string,fileId:string,previous:Mindmap,candidate:Mindmap) {
   let map=parseMindmap(serializeMindmap(candidate));
   const changes:{nodeId:string;boardId:number;cardId:number}[]=[];
-  const visit=(node:any)=>{
+  const visit=(node:MindmapNode)=>{
     if(node.data.nfDeckSync) {
       let before;try{before=locateNode(previous,node.data.id).node;}catch{before=undefined;}
-      if(before?.data.nfDeckSync && JSON.stringify(mapTaskContent(previous,node.data.id))!==JSON.stringify(mapTaskContent(candidate,node.data.id))) changes.push({nodeId:node.data.id,boardId:node.data.nfDeckSync.boardId,cardId:node.data.nfDeckSync.cardId});
+      if(before?.data.nfDeckSync && JSON.stringify(mapTaskContent(previous,node.data.id))!==JSON.stringify(mapTaskContent(candidate,node.data.id))) changes.push({nodeId:node.data.id,boardId:(node.data.nfDeckSync as DeckBinding).boardId,cardId:(node.data.nfDeckSync as DeckBinding).cardId});
     }
     for(const child of node.children??[])visit(child);
   };visit(candidate.root);
@@ -57,7 +57,7 @@ export async function syncMindmapTaskEdits(client:Client,path:string,fileId:stri
     if(!client.locateCard)throw Error('Aktuelle Deckspalte kann nicht geprüft werden.');
     const ref=await client.locateCard(change.boardId,change.cardId),card=await client.card(ref);
     const binding=cardMindmapBinding(card.description??'');
-    const state=locateNode(map,change.nodeId).node.data.nfDeckSync as any;
+    const state=locateNode(map,change.nodeId).node.data.nfDeckSync as {items?:ChecklistItem[]};
     if(!binding || JSON.stringify(workflowItems(card.description??'',binding))!==JSON.stringify(state.items)) throw Error('Bedingungen wurden in Deck geändert. Bitte Mindmap neu öffnen, bevor du den Aufgabennamen speicherst.');
     const planned=projection(map,ref,card,path,fileId);
     if(cardMindmapBinding(card.description??'')?.nodeId!==change.nodeId)throw Error('Deckkarte verweist auf eine andere Arbeitskapsel.');
