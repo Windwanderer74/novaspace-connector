@@ -133,9 +133,31 @@ try{
     $config->setAppValue('novaforge_tables','general_selftest_passed','1');$success=true;echo "PASS 3: Datensatzanlage/-aenderung, Spaltenanlage/-titel, Tabellenbeschreibung, Konfliktschutz und alte Bruecken bestaetigt.\nENDE: Allgemeine Tabellen-HTTP-Abnahme bestanden.\nTESTTABELLE: ",$tableId,", TESTZEILE: ",$rowId,"\n";
 }catch(Throwable $e){
     if($config && $swapped && !$success)$config->setAppValue('novaforge_tables','general_http_enabled','0');
-    if(!$swapped && $changed && $active && $backup)foreach(array_reverse($changed) as $p){if(isset($original[$p]))nfHttpReplace($active.'/'.$p,file_get_contents($backup.'/'.$p));elseif(is_file($active.'/'.$p))unlink($active.'/'.$p);}
+    $rollbackComplete=null;
+    if (!$swapped && $changed && $active && $backup) {
+        $rollbackComplete=true;
+        foreach (array_reverse($changed) as $p) {
+            if (isset($original[$p])) {
+                nfHttpReplace($active.'/'.$p,file_get_contents($backup.'/'.$p));
+                continue;
+            }
+            $rollbackPath=$active.'/'.$p;
+            clearstatcache(true,$rollbackPath);
+            if (!file_exists($rollbackPath) && !is_link($rollbackPath)) continue;
+            if (is_link($rollbackPath) || !is_file($rollbackPath)
+                || !hash_equals(hash('sha256',$payload[$p]),@hash_file('sha256',$rollbackPath) ?: '')) {
+                $rollbackComplete=false;
+                fwrite(STDERR,"ROLLBACK_REMOVE_SKIPPED_FILE_CHANGED ".$p."\n");
+                continue;
+            }
+            if (!unlink($rollbackPath)) {
+                $rollbackComplete=false;
+                fwrite(STDERR,"ROLLBACK_REMOVE_FAILED ".$p."\n");
+            }
+        }
+    }
     $code=$e instanceof RuntimeException && preg_match('/^[A-Z0-9_]+$/D',$e->getMessage())?$e->getMessage():'NATIVE_OR_RUNTIME_FAILURE';
-    fwrite(STDERR,'STOPP bei '.$step.': '.$code.'. Allgemeines Schreiben nicht freigegeben; vorhandenes Register bleibt erhalten. Nicht blind wiederholen.'.($backup?' Bericht: '.$backup:'')."\n");if($backup)file_put_contents($backup.'/stop.json',json_encode(['step'=>$step,'code'=>$code,'sourceSwapped'=>$swapped,'journalCreated'=>$journalCreated],JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR),LOCK_EX);
+    fwrite(STDERR,'STOPP bei '.$step.': '.$code.'. Allgemeines Schreiben nicht freigegeben; vorhandenes Register bleibt erhalten. Nicht blind wiederholen.'.($backup?' Bericht: '.$backup:'')."\n");if($backup)file_put_contents($backup.'/stop.json',json_encode(['step'=>$step,'code'=>$code,'rollbackComplete'=>$rollbackComplete,'sourceSwapped'=>$swapped,'journalCreated'=>$journalCreated],JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR),LOCK_EX);
 }finally{
     $password='';if($db && $db->inTransaction())$db->rollBack();if($users)$users->setUser($previous);if(is_resource($lock)){flock($lock,LOCK_UN);fclose($lock);}if($stage && is_dir($stage)){foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($stage,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::CHILD_FIRST) as $entry){if($entry->isDir())rmdir($entry->getPathname());else unlink($entry->getPathname());}rmdir($stage);}
 }

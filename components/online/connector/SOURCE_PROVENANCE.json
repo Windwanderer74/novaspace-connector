@@ -1707,8 +1707,10 @@
       "path": "ops/general-tables-bridge/installer-template.php",
       "sourcePath": "ops/general-tables-bridge/installer-template.php",
       "sourceSha256": "bceb678b1bf8c547fb026a5552fb8852bb1743bd5020ffde668baf2ab4c8e680",
-      "publishedSha256": "bceb678b1bf8c547fb026a5552fb8852bb1743bd5020ffde668baf2ab4c8e680",
-      "changes": [],
+      "publishedSha256": "cc79f4ac66d28e140250d580b270902dfd61a5a7ed8a29187d6f1f696e631325",
+      "changes": [
+        "Guard removal of newly installed files during rollback and record conflicts"
+      ],
       "license": "AGPL-3.0-or-later"
     },
     {
@@ -1731,9 +1733,10 @@
       "path": "ops/general-tables-install-test-0.3.0.php",
       "sourcePath": "ops/general-tables-install-test-0.3.0.php",
       "sourceSha256": "3acb957fb559e93c7b44461477abe7164739cd5b2bc4b909c03d550500a3ff32",
-      "publishedSha256": "f2b504bf74a6a476fb4daa15113421a182d0719e9f110a132d992238890951cf",
+      "publishedSha256": "f7d235ed6511bf8a3a49bbd769c7a68e6afebc17996070db75964646f08c1511",
       "changes": [
-        "Reserved host/contact/secondary-account examples replace installation values"
+        "Reserved host/contact/secondary-account examples replace installation values",
+        "Guard removal of newly installed files during rollback and record conflicts"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1759,9 +1762,10 @@
       "path": "ops/intake-bridge/installer-template.php",
       "sourcePath": "ops/intake-bridge/installer-template.php",
       "sourceSha256": "32297efe9f94cb436c914d8c846e8f6a4f4edbff81072742c097d083699a2820",
-      "publishedSha256": "d647135b6c0229e065816f883daa71cc167ef624f9977faf0658daa82f7eea50",
+      "publishedSha256": "e8b2fc1f0827f30b4b4060802b16812e0b8d0eb23e605dd9ca505da36a9d0c7a",
       "changes": [
-        "Reserved host/contact/secondary-account examples replace installation values"
+        "Reserved host/contact/secondary-account examples replace installation values",
+        "Guard removal of newly installed files during rollback and record conflicts"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1787,9 +1791,10 @@
       "path": "ops/intake-install-test-0.2.1.php",
       "sourcePath": "ops/intake-install-test-0.2.1.php",
       "sourceSha256": "24a1423d8258232426da61a191f6bc2854301a0aa189588719bb7d28403fa7f2",
-      "publishedSha256": "941fda4bd4fda6e2c3229b74433a8c3817d2f3b4c171d46d9a0198947b6ab057",
+      "publishedSha256": "6d8ae0cfbddd79f7191961759fd261a1994174b3501efbce1ce211e2b4d45f83",
       "changes": [
-        "Reserved host/contact/secondary-account examples replace installation values"
+        "Reserved host/contact/secondary-account examples replace installation values",
+        "Guard removal of newly installed files during rollback and record conflicts"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2049,10 +2054,11 @@
       "path": "scripts/pdf-workbench.py",
       "sourcePath": "scripts/pdf-workbench.py",
       "sourceSha256": "a568f58048adf512597b2a5798bae234f049dd9b03250a8b3dc48c40a0cb5e33",
-      "publishedSha256": "99b6fb174e827bbf460b661a27a026b01f879b5521eaf411843189afa6628ac5",
+      "publishedSha256": "13f6865e309f464591e2590faf228471899c775a945a21ae31260b34c94526ab",
       "changes": [
         "Reserved host/contact/secondary-account examples replace installation values",
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Read both child process pipes with independent byte limits and a shared deadline"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2599,9 +2605,10 @@
       "path": "tests/pdf-workbench.test.py",
       "sourcePath": "tests/pdf-workbench.test.py",
       "sourceSha256": "42794bfec3c9b5ba5e935978aefb111294aac28e2399e3c7ea56c1fdd51780ca",
-      "publishedSha256": "50512f8273d40b4a6a22b6466892c9eb8cdfbdeb658c8f052c7af88db9cde0b7",
+      "publishedSha256": "2724c4667bd5e090c3af049455c6103d89e94352253d4746a8421817e4a83bb4",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Add bounded pipe-reader and ordinary subprocess behavior tests"
       ],
       "license": "AGPL-3.0-or-later"
     },

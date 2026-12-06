@@ -124,10 +124,33 @@ try {
     $config->setAppValue('novaforge_tables','register_selftest_passed','1');$success=true;echo "ENDE: Register-HTTP-Abnahme bestanden. Eine eigene synthetische PDF und ein Testeintrag bleiben erhalten. Keine echte Akte aufgenommen.\n";echo "REGISTER: Tabelle ",$schema['tableId'],", Zeile ",$rowId,"\n";echo "PDF-TESTQUELLE: ",$values['sourcePath'],", Datei-ID ",$values['sourceFileId'],", ETag ",$values['sourceEtag'],"\n";echo "NOCH: Neuer Connector-Schreibzugriff und Live-Werkzeugabnahme; danach Aktenaufnahme im richtigen Projekt.\n";
 } catch(Throwable $e) {
     if($config && !$success && $registerConfigTouched){try{$config->setAppValue('novaforge_tables','register_http_enabled','0');}catch(Throwable $x){}}
-    if(!$installed && $changed && $backup && $active){foreach(array_reverse($changed) as $path){if(isset($original[$path]))nfHttpReplace($active.'/'.$path,file_get_contents($backup.'/'.$path));elseif(is_file($active.'/'.$path))unlink($active.'/'.$path);}if($config)$config->setAppValue('novaforge_tables','installed_version','0.1.1');}
+    $rollbackComplete=null;
+    if (!$installed && $changed && $backup && $active) {
+        $rollbackComplete=true;
+        foreach (array_reverse($changed) as $path) {
+            if (isset($original[$path])) {
+                nfHttpReplace($active.'/'.$path,file_get_contents($backup.'/'.$path));
+                continue;
+            }
+            $rollbackPath=$active.'/'.$path;
+            clearstatcache(true,$rollbackPath);
+            if (!file_exists($rollbackPath) && !is_link($rollbackPath)) continue;
+            if (is_link($rollbackPath) || !is_file($rollbackPath)
+                || !hash_equals(hash('sha256',$payload[$path]),@hash_file('sha256',$rollbackPath) ?: '')) {
+                $rollbackComplete=false;
+                fwrite(STDERR,"ROLLBACK_REMOVE_SKIPPED_FILE_CHANGED ".$path."\n");
+                continue;
+            }
+            if (!unlink($rollbackPath)) {
+                $rollbackComplete=false;
+                fwrite(STDERR,"ROLLBACK_REMOVE_FAILED ".$path."\n");
+            }
+        }
+        if ($config && $rollbackComplete) $config->setAppValue('novaforge_tables','installed_version','0.1.1');
+    }
     $code=$e instanceof RuntimeException && preg_match('/^[A-Z0-9_]+$/D',$e->getMessage())?$e->getMessage():'RUNTIME_FAILURE';
     $state=$registerConfigTouched?'Registerschreiben deaktiviert; nicht blind wiederholen.':'Keine Registerkonfiguration oder Registerdaten durch diesen Lauf geaendert.';
-    fwrite(STDERR,"STOPP bei ".$step.": ".$code.". ".$state.($backup?' Bericht: '.$backup:' Kein Berichtverzeichnis angelegt.')."\n");if($backup)file_put_contents($backup.'/stop.json',json_encode(['step'=>$step,'code'=>$code,'installed'=>$installed,'registerConfigurationTouched'=>$registerConfigTouched],JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR),LOCK_EX);
+    fwrite(STDERR,"STOPP bei ".$step.": ".$code.". ".$state.($backup?' Bericht: '.$backup:' Kein Berichtverzeichnis angelegt.')."\n");if($backup)file_put_contents($backup.'/stop.json',json_encode(['step'=>$step,'code'=>$code,'rollbackComplete'=>$rollbackComplete,'installed'=>$installed,'registerConfigurationTouched'=>$registerConfigTouched],JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR),LOCK_EX);
 } finally {
     $password='';if($db && $db->inTransaction())$db->rollBack();if($users)$users->setUser($previous);if(is_resource($lock)){flock($lock,LOCK_UN);fclose($lock);}if($stage && is_dir($stage)){foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($stage,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::CHILD_FIRST) as $entry){if($entry->isDir())rmdir($entry->getPathname());else unlink($entry->getPathname());}rmdir($stage);}
 }
