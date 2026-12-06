@@ -312,9 +312,10 @@
       "path": "eslint.config.mjs",
       "sourcePath": "eslint.config.mjs",
       "sourceSha256": "870f1adccecf3051cbcd9fd307cef51d7633cf510979c181a81f4b1797273493",
-      "publishedSha256": "ab1a5502ca124322ef84c93bd4bb8c82cbc0db0281a4933aca53c61b4ef5dcbd",
+      "publishedSha256": "872481f12393550de463a39e0ee69ca516a520e154463dda59b421d51c99ce8f",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Lint the browser source and snapshot, and validate the generated bundle separately"
       ],
       "license": "AGPL-3.0-or-later"
     },

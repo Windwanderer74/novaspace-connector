@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated and checked separately by npm run check:browser.
+    "browser/jsloader-mindmap-v1.js",
   ]),
 ]);
 
