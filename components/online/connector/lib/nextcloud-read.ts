@@ -4,10 +4,39 @@ import { getDeckRuntimeConfig } from "./runtime-config";
 import { textFileMaxBytes } from './text-file-limits';
 
 const MAX_XML = 2 * 1024 * 1024;
-type Node = Record<string, any>; // DAV elements are validated structurally below.
-const list = (value: any): any[] => value === undefined ? [] : Array.isArray(value) ? value : [value];
-const value = (input: any): string => typeof input === "string" ? input : typeof input?.["#text"] === "string" ? input["#text"] : "";
-const present = (node: any, key: string) => node != null && Object.prototype.hasOwnProperty.call(node, key);
+type DavRecord = Record<string, unknown>;
+export type DavText = string | { "#text"?: unknown } | null | undefined;
+type DavList<T> = T | T[];
+type DavHref = { href?: DavText } | null;
+type DavInviteUser = { href?: DavText; access?: DavRecord | null; "common-name"?: DavText };
+type DavProperties = DavRecord & Partial<Record<
+  "displayname" | "getetag" | "getcontentlength" | "getcontenttype" | "fileid" | "permissions" |
+  "calendar-data" | "address-data" | "calendar-order" | "calendar-description" | "calendar-color" |
+  "calendar-timezone" | "addressbook-description" | "sync-token" | "getctag" | "deleted-at" |
+  "calendar-owner-principal-uri" | "delegator" | "calendar-uri" | "source-calendar-uri" |
+  "owner-id" | "mount-type" | "is-mount-root" | "trash-bin-retention-duration" |
+   "trashbin-filename" | "trashbin-original-location" | "trashbin-deletion-time",
+  DavText
+>> & {
+  "current-user-principal"?: DavHref;
+  "calendar-home-set"?: DavHref;
+  "addressbook-home-set"?: DavHref;
+  owner?: DavHref;
+  "calendar-user-address-set"?: { href?: DavList<NonNullable<DavText>> } | null;
+  "schedule-inbox-URL"?: DavHref;
+  "schedule-outbox-URL"?: DavHref;
+  favorite?: string | number | boolean;
+  "current-user-privilege-set"?: { privilege?: DavList<DavRecord> } | null;
+  "supported-calendar-component-set"?: { comp?: DavList<{ "@_name"?: string }> } | null;
+  "supported-report-set"?: { "supported-report"?: DavList<{ report?: DavRecord | null } | null> } | null;
+  "publish-url"?: string | { href?: DavText; "#text"?: unknown } | null;
+  invite?: "" | { user?: DavList<DavInviteUser>; organizer?: unknown };
+};
+type DavResponse = { href?: DavText; status?: DavText; propstat?: DavList<{ status?: DavText; prop?: DavProperties }> };
+type DavDocument = { multistatus?: { response?: DavList<DavResponse> } };
+const list = <T>(value: DavList<T> | undefined): T[] => value === undefined ? [] : Array.isArray(value) ? value : [value];
+const value = (input: unknown): string => typeof input === "string" ? input : typeof (input as { "#text"?: unknown } | null | undefined)?.["#text"] === "string" ? (input as { "#text": string })["#text"] : "";
+const present = (node: unknown, key: string) => node != null && Object.prototype.hasOwnProperty.call(node, key);
 const parser = new XMLParser({ removeNSPrefix: true, ignoreAttributes: false, parseTagValue: false, trimValues: false });
 
 function settings() {
@@ -100,13 +129,14 @@ async function request(path: string, method: "GET" | "PROPFIND" | "REPORT", body
 
 export function parseDav(xml: string, allowMissing = false) {
   if (/<!DOCTYPE|<!ENTITY/i.test(xml) || XMLValidator.validate(xml) !== true) throw new Error("Ungültige DAV-XML-Antwort.");
-  const document = parser.parse(xml);
+  // Expected DAV fields at the XML library boundary. Keep the existing per-field checks.
+  const document = parser.parse(xml) as DavDocument;
   if (!present(document, "multistatus")) throw new Error("Nextcloud lieferte keine DAV-Multistatus-Antwort.");
-  return list(document.multistatus?.response).map((item: Node) => {
+  return list(document.multistatus?.response).map(item => {
     const href = value(item.href).trim();
     if (!href) throw new Error("DAV-Antwort ohne Objektkennung.");
-    if (allowMissing && /^HTTP\/\S+ 404(?:\s|$)/.test(value(item.status).trim())) return { href, props: {} as Node, missing: true };
-    const props: Node = {};
+    if (allowMissing && /^HTTP\/\S+ 404(?:\s|$)/.test(value(item.status).trim())) return { href, props: {} as DavProperties, missing: true };
+    const props: DavProperties = {};
     let successful = false;
     for (const status of list(item.propstat)) {
       if (/^HTTP\/\S+ 200(?:\s|$)/.test(value(status.status).trim())) {

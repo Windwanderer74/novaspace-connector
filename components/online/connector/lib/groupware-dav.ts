@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { davFetch,nextcloudIdentity,listCalendars,parseDav,readBody,safeDavPath } from './nextcloud-read';
+import { davFetch,nextcloudIdentity,listCalendars,parseDav,readBody,safeDavPath,type DavText } from './nextcloud-read';
 import { xmlText,unfoldGroupware } from './groupware-codec';
 import { planningVersion } from './planning-json';
-const many=(x:any):any[]=>x===undefined?[]:Array.isArray(x)?x:[x];
-const value=(x:any):string=>typeof x==='string'?x:typeof x?.['#text']==='string'?x['#text']:'';
+const many=<T>(x:T | T[] | undefined):T[]=>x===undefined?[]:Array.isArray(x)?x:[x];
+const value=(x:DavText):string=>typeof x==='string'?x:typeof x?.['#text']==='string'?x['#text']:'';
 export function strongGroupwareEtag(etag:string) {if(!/^"[^"\x00-\x20\x7f]+"$/.test(etag))throw new Error('Frischer starker ETag erforderlich.');return etag;}
 export async function groupwareProps(path:string,props:string,depth='0') {
   const r=await davFetch(path,{method:'PROPFIND',headers:{Depth:depth,'Content-Type':'application/xml'},body:`<d:propfind xmlns:d="DAV:" xmlns:a="urn:ietf:params:xml:ns:carddav"><d:prop>${props}</d:prop></d:propfind>`});
