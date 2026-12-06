@@ -4,6 +4,8 @@ Diese Anleitung gilt für den **Online-Connector** unter
 [`components/online/connector/`](components/online/connector/). Andere
 Komponenten und der separate MCP-Pilotdownload sind nicht erfasst.
 
+[English quick start and reporting guide](docs/online-connector-quick-start.en.md). Englisch ist für Fehlermeldungen, Pull Requests und Kommentare zum Code willkommen.
+
 ## Quellcode, Rückmeldungen und Änderungen
 
 - Der öffentliche Quellcode liegt auf [`main`](https://github.com/Windwanderer74/novaspace-connector/tree/main/components/online/connector).
