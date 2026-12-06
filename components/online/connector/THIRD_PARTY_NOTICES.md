@@ -8,11 +8,14 @@ Die Browser-Paketierung wurde ausgeführt. Sie verwendet `@nextcloud/files` und 
 
 `ical.js` 2.2.1 bleibt MPL-2.0; die unveränderte Bibliothek wird über das gesperrte Paket bezogen. Ihre Quelle ist im verlinkten Upstream-Repository verfügbar. DOMPurify bietet MPL-2.0 **oder** Apache-2.0 an; die Wahlmöglichkeit bleibt erhalten. Die Python-PDF-Hilfe setzt externe PDF-Werkzeuge voraus und bündelt diese nicht. Die historische PDF-Reparatur lädt smalot/pdfparser separat nach; siehe LEGACY_OPS.md.
 
+Die MCP-Pakete deklarieren Apache-2.0. Der unverändert übernommene gemeinsame Upstream-Lizenztext dokumentiert den Übergang und enthält auch die Hinweise zu den weiterhin unter MIT stehenden Beiträgen.
+
 | Paket | Version | Lizenz laut Paket | Erfasster Einsatz | Unveränderte Hinweise |
 |---|---|---|---|---|
 | @cloudflare/vite-plugin | 1.37.1 | MIT | direct build dependency | Siehe Paketquelle |
 | @file-type/xml | 0.4.4 | MIT | observed browser build input | [LICENSE.txt](THIRD_PARTY_LICENSES/_file-type_xml/LICENSE.txt) |
-| @modelcontextprotocol/server | 2.0.0 | MIT | direct dependency | [LICENSE](THIRD_PARTY_LICENSES/_modelcontextprotocol_server/LICENSE) |
+| @modelcontextprotocol/server | 2.4.0 | Apache-2.0 | direct dependency | [LICENSE](THIRD_PARTY_LICENSES/_modelcontextprotocol_server/LICENSE) |
+| @modelcontextprotocol/core | 2.4.0 | Apache-2.0 | transitive SDK dependency | [Identischer Upstream-Lizenztext](THIRD_PARTY_LICENSES/_modelcontextprotocol_server/LICENSE) |
 | @nextcloud/auth | 2.6.0 | GPL-3.0-or-later | observed browser build input | [LICENSE](THIRD_PARTY_LICENSES/_nextcloud_auth/LICENSE) |
 | @nextcloud/browser-storage | 0.5.0 | GPL-3.0-or-later | observed browser build input | [LICENSE](THIRD_PARTY_LICENSES/_nextcloud_browser-storage/LICENSE) |
 | @nextcloud/capabilities | 1.2.1 | GPL-3.0-or-later | observed browser build input | [LICENSE](THIRD_PARTY_LICENSES/_nextcloud_capabilities/LICENSE) |
@@ -30,7 +33,7 @@ Die Browser-Paketierung wurde ausgeführt. Sie verwendet `@nextcloud/files` und 
 | @types/react-dom | 19.2.3 | MIT | direct build dependency | [LICENSE](THIRD_PARTY_LICENSES/_types_react-dom/LICENSE) |
 | @vitejs/plugin-react | 6.0.2 | MIT | direct build dependency | [LICENSE](THIRD_PARTY_LICENSES/_vitejs_plugin-react/LICENSE) |
 | @vitejs/plugin-rsc | 0.5.26 | MIT | direct build dependency | Siehe Paketquelle |
-| dompurify | 3.4.16 | (MPL-2.0 OR Apache-2.0) | observed browser build input | [LICENSE](THIRD_PARTY_LICENSES/dompurify/LICENSE), [LICENSE-MPL](THIRD_PARTY_LICENSES/dompurify/LICENSE-MPL) |
+| dompurify | 3.5.1 | (MPL-2.0 OR Apache-2.0) | observed browser build input | [LICENSE](THIRD_PARTY_LICENSES/dompurify/LICENSE), [LICENSE-MPL](THIRD_PARTY_LICENSES/dompurify/LICENSE-MPL) |
 | drizzle-kit | 0.31.10 | MIT | direct build dependency | Siehe Paketquelle |
 | drizzle-orm | 0.45.2 | Apache-2.0 | direct dependency | Siehe Paketquelle |
 | escape-html | 1.0.3 | MIT | observed browser build input | [LICENSE](THIRD_PARTY_LICENSES/escape-html/LICENSE) |
@@ -50,6 +53,6 @@ Die Browser-Paketierung wurde ausgeführt. Sie verwendet `@nextcloud/files` und 
 | vinext | 0.0.50 | MIT | direct build dependency | [LICENSE](THIRD_PARTY_LICENSES/vinext/LICENSE) |
 | vite | 8.0.13 | MIT | direct build dependency | [LICENSE.md](THIRD_PARTY_LICENSES/vite/LICENSE.md) |
 | wrangler | 4.92.0 | MIT OR Apache-2.0 | direct build dependency | Siehe Paketquelle |
-| zod | 4.2.1 | MIT | direct dependency | [LICENSE](THIRD_PARTY_LICENSES/zod/LICENSE) |
+| zod | 4.6.7 | MIT | direct dependency | [LICENSE](THIRD_PARTY_LICENSES/zod/LICENSE) |
 
 Die vollständige, datei-/versionsgebundene Inventarliste mit Paketquellen und Integritätswerten steht in [DEPENDENCIES.json](DEPENDENCIES.json). Sie unterscheidet direkte Werkzeuge und tatsächlich beobachtete Browser-Baueingaben. Die genaue vom Worker nach Tree-Shaking verwendete Fremdmodulliste ist damit nicht vollständig nachgewiesen. `tools/dependency-report.py` erzeugt den Bericht nach `npm ci` und `npm run build:browser` erneut.
