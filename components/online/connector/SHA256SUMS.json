@@ -330,7 +330,7 @@
     "tests/source-capsule.test.mjs": "ac79eb1fec539e7da0bb6ce04fc9f25c70a3017f5b46aa312ecaa7540c733f66",
     "tests/tables-image-read.test.mjs": "dc89e0de95232b323c14641290d5fbbd4ec5062482581ee985f31068d585fa6c",
     "tests/tables-write.test.mjs": "8de6b59d820d8b974958461ef93a4a9d8d3b5dd3139fdc2725c09c3363df2bcf",
-    "tests/talk-read.test.mjs": "d57dbdeb450ab243c8e7400d6a12b6e8de19bd7bd0a77d989d17effb666f3b84",
+    "tests/talk-read.test.mjs": "a2d4247f9ca1ef3416f9582136083478ecabb85558ed4f225020919b0d288326",
     "tests/task-lists.test.mjs": "433cfd992f673f94d8534291780fd0ae3173c62af7007bd50587cfa46d247faf",
     "tests/upload-original.test.py": "86b79e5ccc894a30ed89646e45318a0cefd6dbd0b554525653e0c8cf34c5dabe",
     "tests/work-step.test.mjs": "688923cfa19ab657e298c33173b08ef6d9794163e478d372a896aec998e6c7b7",
