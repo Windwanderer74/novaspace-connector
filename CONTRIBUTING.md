@@ -42,3 +42,7 @@ Der [GitHub-Workflow](.github/workflows/novaspace-online-ci.yml) baut den
 Online-Connector und prüft das fertige Build-Ergebnis bei den dafür erfassten
 Änderungen. Er ersetzt weder die passenden fachlichen Tests noch eine
 Produktivabnahme.
+
+Vor größeren Produktionsveröffentlichungen den genauen Release-Kandidaten mit
+der [statischen Prüfung](docs/online-connector-static-analysis.md) analysieren
+und die Befunde vor der Freigabe sichten.
