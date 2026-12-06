@@ -4,8 +4,10 @@ import { checkedFilePath, checkedEtag } from './files-organize';
 import { trashbinCapability } from './nextcloud-talk-read';
 
 type Account = Awaited<ReturnType<typeof nextcloudIdentity>>;
-const scalar = (v: any): string => typeof v === 'string' ? v : typeof v?.['#text'] === 'string' ? v['#text'] : '';
-const own = (v: any, k: string) => v != null && Object.hasOwn(v, k);
+type DavText = string | {'#text'?:unknown} | null | undefined;
+type TrashDavProps = Record<string,unknown> & Partial<Record<'trashbin-filename'|'trashbin-original-location'|'trashbin-deletion-time'|'getcontentlength'|'fileid'|'getetag',DavText>>;
+const scalar = (v: DavText): string => typeof v === 'string' ? v : typeof v?.['#text'] === 'string' ? v['#text'] : '';
+const own = (v: unknown, k: string) => v != null && Object.hasOwn(v as object, k);
 const xmlProps = '<d:resourcetype/><d:getetag/><d:getcontentlength/><oc:fileid/><oc:permissions/><oc:owner-id/><nc:mount-type/><nc:is-mount-root/><nc:trashbin-filename/><nc:trashbin-original-location/><nc:trashbin-deletion-time/>';
 const body = `<?xml version="1.0"?><d:propfind xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns"><d:prop>${xmlProps}</d:prop></d:propfind>`;
 const MAX_ROWS = 1000;
@@ -32,7 +34,7 @@ async function digest(value: object) {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(value)));
   return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('');
 }
-async function entry(a: Account, href: string, props: any) {
+async function entry(a: Account, href: string, props: TrashDavProps) {
   const root = trashHome(a) + 'trash/';
   const target = canonical(href, root);
   const rest = target.slice(root.length);

@@ -3,7 +3,7 @@ import { getDeckRuntimeConfig } from './runtime-config';
 import { nextcloudIdentity, fileMetadata, readBody } from './nextcloud-read';
 import { checkedFilePath, checkedEtag } from './files-organize';
 
-type Obj = Record<string, any>;
+type Obj = Record<string, unknown>;
 const object = (v: unknown): v is Obj => !!v && typeof v === 'object' && !Array.isArray(v);
 const id = (v: unknown) => typeof v === 'string' && /^[1-9]\d*$/.test(v) ? v : Number.isSafeInteger(v) && Number(v) > 0 ? String(v) : undefined;
 function settings() {
@@ -57,23 +57,23 @@ async function resource(path: string, expectedAccount?: string, fileId?: string,
 type Resource = Awaited<ReturnType<typeof resource>>;
 function attributes(raw: Obj) {
   if (raw.attributes === null || raw.attributes === undefined || raw.attributes === '') return [];
-  let a; try { a = typeof raw.attributes === 'string' ? JSON.parse(raw.attributes) : raw.attributes; } catch { throw new Error('Freigabeattribute ungültig.'); }
+  let a: unknown; try { a = typeof raw.attributes === 'string' ? JSON.parse(raw.attributes) : raw.attributes; } catch { throw new Error('Freigabeattribute ungültig.'); }
   if (!Array.isArray(a) || a.length > 50 || a.some(x=>!object(x))) throw new Error('Freigabeattribute ungültig.');
-  return a;
+  return a as Obj[];
 }
 async function share(raw: unknown, context: Resource) {
   if (!object(raw) || !id(raw.id) || id(raw.file_source) !== context.file.fileId || raw.path !== context.path
     || typeof raw.uid_owner !== 'string' || !Number.isInteger(raw.share_type) || !Number.isInteger(raw.permissions)
-    || raw.permissions < 0 || raw.permissions > 31) throw new Error('Freigabe gehört nicht eindeutig zur gewählten Datei.');
-  const attrs = attributes(raw), type = raw.share_type;
+    || (raw.permissions as number) < 0 || (raw.permissions as number) > 31) throw new Error('Freigabe gehört nicht eindeutig zur gewählten Datei.');
+  const attrs = attributes(raw), type = raw.share_type as number;
   const recipient = [0,1].includes(type) && typeof raw.share_with === 'string' ? raw.share_with : null;
   const expiration = typeof raw.expiration === 'string' && /^\d{4}-\d{2}-\d{2}/.test(raw.expiration) ? raw.expiration.slice(0,10) : null;
-  const downloadAllowed = ![true,1,'1'].includes(raw.hide_download) && !attrs.some(x=>x.scope==='permissions'&&x.key==='download'&&[false,0,'false','0'].includes(x.value??x.enabled));
+  const downloadAllowed = !([true,1,'1'] as readonly unknown[]).includes(raw.hide_download) && !attrs.some(x=>x.scope==='permissions'&&x.key==='download'&&([false,0,'false','0'] as readonly unknown[]).includes(x.value??x.enabled));
   let url: string | null = null;
   if (type === 3 && typeof raw.url === 'string') { const u = new URL(raw.url); if (u.origin !== settings().origin || u.username || u.password || u.hash) throw new Error('Freigabelink verweist auf fremdes Ziel.'); url=u.href; }
   const data = { shareId:String(raw.id), fileId:context.file.fileId, path:context.path, owner:raw.uid_owner,
     recipientType:type===0?'user':type===1?'group':type===3?'link':'unsupported', recipientId:recipient,
-    permissions:raw.permissions, expireDate:expiration, passwordProtected:type===3 && typeof raw.password==='string' && raw.password.length>0,
+    permissions:raw.permissions as number, expireDate:expiration, passwordProtected:type===3 && typeof raw.password==='string' && raw.password.length>0,
     downloadAllowed, label:typeof raw.label==='string'?raw.label:'', url,
     canEdit:raw.uid_owner===context.account.uid&&raw.can_edit===true&&[0,1,3].includes(type),
     canRevoke:raw.uid_owner===context.account.uid&&raw.can_delete===true&&[0,1,3].includes(type) };
@@ -137,7 +137,7 @@ export async function updateFileShare(input:UpdateShareInput) {
   if(input.field==='permissions')values.permissions=String(permissions(input.permissions!,s.recipientType,c.file.type));
   if(input.field==='expireDate')values.expireDate=date(input.expireDate!);
   if(input.field==='password'){if(s.recipientType!=='link')throw new Error('Passwortänderung nur für Linkfreigaben.');values.password=password(input.password!);}
-  if(input.field==='downloadAllowed') {if(typeof input.downloadAllowed!=='boolean')throw new Error('Downloadauswahl fehlt.');const raw=await api('GET',input.shareId);if((await share(raw,c)).version!==s.version)throw new Error('Freigabe parallel geändert.');const attrs=attributes(raw).filter(x=>!(x.scope==='permissions'&&x.key==='download'));attrs.push({scope:'permissions',key:'download',value:input.downloadAllowed});values.attributes=JSON.stringify(attrs);}
+  if(input.field==='downloadAllowed') {if(typeof input.downloadAllowed!=='boolean')throw new Error('Downloadauswahl fehlt.');const raw=await api('GET',input.shareId);if((await share(raw,c)).version!==s.version)throw new Error('Freigabe parallel geändert.');const attrs=attributes(raw as Obj).filter(x=>!(x.scope==='permissions'&&x.key==='download'));attrs.push({scope:'permissions',key:'download',value:input.downloadAllowed});values.attributes=JSON.stringify(attrs);}
   try{await api('PUT',input.shareId,values);}catch(e){if(e instanceof ApiFailure&&e.definitive)throw e;return unknown(input.path,input.shareId);}
   try{const current=await read(c,input.shareId);const matches=current&&current.owner===s.owner&&current.recipientType===s.recipientType&&current.recipientId===s.recipientId&&(input.field==='password'?current.passwordProtected:current[input.field]===input[input.field]);return{account:c.account.uid,outcome:matches?'updated':'unverified',writeAccepted:true,share:current,verified:!!matches,atomicVersionCheck:false,passwordValueVerified:false,emailRequested:false,note:'Ein gewählter Freigabewert geändert und zurückgelesen. Versionsvergleich ist eine Vorprüfung, keine atomare Sperre; keine E-Mail angefordert. Bei unklarem Ergebnis neu lesen, nicht wiederholen.'};}catch{return{...unknown(input.path,input.shareId),writeAccepted:true};}
 }

@@ -68,7 +68,7 @@ export async function attachDeckFile(a:Guard&{sourcePath:string;fileId:string;et
   await guarded(a); // Recheck current native audience immediately before POST.
   const last=await fileMetadata(c.account,c.path);if(!last||last.fileId!==a.fileId||last.etag!==a.etag||last.downloadDenied||!last.permissions.includes('R')||!last.permissions.includes('G'))throw new Error('Quelldatei oder Weitergaberecht inzwischen verändert.');
   let share:NativeShareFields;
-  try {share=await createDeckFileShare(c.path,a.cardId);}catch{return {outcome:'unknown',cardId:a.cardId,fileId:a.fileId,note};}
+  try {share=await createDeckFileShare(c.path,a.cardId) as NativeShareFields;}catch{return {outcome:'unknown',cardId:a.cardId,fileId:a.fileId,note};}
   const shareId=share&&/^[1-9][0-9]*$/.test(String(share.id))?Number(share.id):null;
   try {
     const after=await listDeckAttachments(a),file=await fileMetadata(c.account,c.path),item=after.attachments.find(v=>v.type==='file'&&v.id===shareId&&!v.deletedAt);

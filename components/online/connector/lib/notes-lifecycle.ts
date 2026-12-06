@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { nextcloudIdentity, fileMetadata, readTextSnapshot } from './nextcloud-read';
 import { resolveNoteSnapshot } from './notes-files';
-import { readNotePresence, updateNote } from './notes';
+import { readNotePresence, updateNote, type NativeNote } from './notes';
 import { checkedFilePath, checkedEtag } from './files-organize';
 import { createTextFile } from './files-write';
 import { inspectOwnedHomeTrash, trashFile } from './files-trash';
@@ -10,7 +10,8 @@ import { planningVersion } from './planning-json';
 
 type Ref={id:number;path?:string};
 type TreeItem={path:string;fileId:string;etag:string;type:string};
-const sameFile=(a:any,b:any):boolean=>Boolean(a&&b&&a.fileId===b.fileId&&a.etag===b.etag&&a.type===b.type);
+type FileIdentity=Pick<TreeItem,'fileId'|'etag'|'type'>;
+const sameFile=(a:FileIdentity | null | undefined,b:FileIdentity | null | undefined):boolean=>Boolean(a&&b&&a.fileId===b.fileId&&a.etag===b.etag&&a.type===b.type);
 function tree(data:object[],root:string,folder:boolean){
  const rows=data as TreeItem[],seen=new Set<string>();
  if(!rows.length||rows.length>(folder?201:1))throw new Error('Löschumfang überschreitet die begrenzte Notiz-/Anhangsauswahl.');
@@ -35,7 +36,7 @@ export async function prepareNoteDelete(a:Ref&{includeAttachments:boolean}){
 export async function deleteNote(a:Ref&{expectedAccount:string;expectedDeletionVersion:string;includeAttachments:boolean}){
  if((await nextcloudIdentity()).uid!==a.expectedAccount)throw new Error('Kontowechsel: Notizlöschung gestoppt.');
  const plan=await prepareNoteDelete(a);if(plan.account!==a.expectedAccount||plan.version!==a.expectedDeletionVersion||!plan.ready)throw new Error('Löschumfang/Version verändert oder Bilder nicht ausdrücklich eingeschlossen. Vorprüfung neu lesen.');
- const operations:any[]=[];let noteTrashed:boolean|null=null,attachmentsTrashed:boolean|null=plan.attachmentFolderExists?null:false;
+ const operations:(Awaited<ReturnType<typeof trashFile>> & {role:'note'|'attachments'})[]=[];let noteTrashed:boolean|null=null,attachmentsTrashed:boolean|null=plan.attachmentFolderExists?null:false;
  const uncertain=(reason:string)=>({outcome:noteTrashed===true?'partial':'unknown',account:a.expectedAccount,noteId:a.id,notePath:plan.notePath,noteTrashed,attachmentsTrashed,operations,atomic:false,reason,note:'Keine automatische Wiederholung oder Bereinigung. Notiz, bekannte Datei-/Anhangspfade und erhaltene Papierkorbbelege lesen; Wiederherstellung gegebenenfalls ausdrücklich je Beleg beauftragen.'});
  try{
   const first=await trashFile({path:plan.notePath,fileId:plan.noteFileId,etag:plan.noteFileEtag,expectedAccount:a.expectedAccount});operations.push({role:'note',...first});
@@ -55,7 +56,7 @@ export async function deleteNote(a:Ref&{expectedAccount:string;expectedDeletionV
  }catch{return uncertain('Schreibantwort oder Rückprüfung unklar; weitere Schritte gestoppt.');}
 }
 function textPath(path:string){checkedFilePath(path);if(!/\.(md|txt)$/i.test(path))throw new Error('Gewählte UTF-8-Datei mit .md oder .txt erforderlich.');return path;}
-function metadata(note:any){const {content,...rest}=note;return rest;}
+function metadata(note:NativeNote){const rest:Record<string,unknown>={...note};delete rest.content;return rest;}
 export async function exportNoteText(a:Ref&{expectedAccount:string;expectedNoteEtag:string;expectedFileEtag:string;destination:string;acknowledgeTextOnly:true}){
  if(a.acknowledgeTextOnly!==true)throw new Error('Reinen Textexport ausdrücklich bestätigen.');textPath(a.destination);checkedEtag(a.expectedFileEtag);
  const before=await resolveNoteSnapshot(a);if(before.account.uid!==a.expectedAccount||before.note.etag!==a.expectedNoteEtag||before.file.etag!==a.expectedFileEtag||before.file.downloadDenied||!before.file.permissions.includes('G')||a.destination===before.path)throw new Error('Quellkonto/-version/-downloadrecht oder Exportziel nicht bestätigt.');
@@ -75,7 +76,7 @@ export async function importNoteText(a:Ref&{expectedAccount:string;expectedNoteE
  const last=await resolveNoteSnapshot({id:a.id,path:before.path});if(last.account.uid!==a.expectedAccount||last.note.etag!==a.expectedNoteEtag||last.file.etag!==a.expectedFileEtag||last.note.readonly||!last.file.permissions.includes('W'))throw new Error('Notiz inzwischen verändert oder gesperrt.');
  const sourceNow=await fileMetadata(before.account,a.sourcePath);if(!sourceNow||!sameFile(sourceNow,sourceMeta)||sourceNow.downloadDenied||!sourceNow.permissions.includes('G'))throw new Error('Textquelle inzwischen verändert oder gesperrt.');
  if(source.text===before.note.content)return {outcome:'unchanged',noteId:a.id,note:metadata(before.note),sourcePreserved:true,attachmentsCopied:false,newNoteCreated:false,contentChanged:false};
- let written:any;try{written=await updateNote({id:a.id,etag:a.expectedNoteEtag,expectedAccount:a.expectedAccount,content:source.text});}catch{return {outcome:'unknown',noteId:a.id,sourcePath:a.sourcePath,note:'Textübernahme nicht bestätigt. Dieselbe Notiz und Quelldatei lesen; nicht automatisch wiederholen.'};}
+ let written:Awaited<ReturnType<typeof updateNote>>;try{written=await updateNote({id:a.id,etag:a.expectedNoteEtag,expectedAccount:a.expectedAccount,content:source.text});}catch{return {outcome:'unknown',noteId:a.id,sourcePath:a.sourcePath,note:'Textübernahme nicht bestätigt. Dieselbe Notiz und Quelldatei lesen; nicht automatisch wiederholen.'};}
  try{
   const after=await resolveNoteSnapshot({id:a.id,path:before.path}),sourceAfter=await fileMetadata(before.account,a.sourcePath);
   const preserved=sourceAfter!==null&&sameFile(sourceAfter,sourceMeta)&&!sourceAfter.downloadDenied&&sourceAfter.permissions.includes('G'),unchangedFields=['title','category','favorite','readonly'].every(k=>after.note[k]===before.note[k]);
