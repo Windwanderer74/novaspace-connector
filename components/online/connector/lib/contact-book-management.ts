@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import {nextcloudIdentity,davFetch,safeDavPath} from './nextcloud-read';
 import {groupwareProps,strongGroupwareEtag} from './groupware-dav';
-import {readContactBookAt,readContactBookSettings} from './contact-settings';
+import {readContactBookAt,readContactBookSettings,type ContactBook,type ContactDavText} from './contact-settings';
 import {planningVersion} from './planning-json';
 import {xmlText} from './groupware-codec';
 type Ref={addressBookPath:string;expectedAccount:string};
 type Recipient={recipientType:'user'|'group';recipientId:string};
 type Share={href:string;recipientType:string;recipientId:string;role:'read'|'read-write';commonName:string};
-const many=(x:any):any[]=>x===undefined?[]:Array.isArray(x)?x:[x];
-const text=(x:any):string=>typeof x==='string'?x:typeof x?.['#text']==='string'?x['#text']:'';
+type DavShareRow={href?:ContactDavText;access?:unknown;'common-name'?:ContactDavText};
+const many=<T>(x:T | T[] | undefined):T[]=>x===undefined?[]:Array.isArray(x)?x:[x];
+const text=(x:ContactDavText):string=>typeof x==='string'?x:typeof x?.['#text']==='string'?x['#text']:'';
 const same=async(a:unknown,b:unknown)=>await planningVersion(a)===await planningVersion(b);
 function own(book:Awaited<ReturnType<typeof readContactBookAt>>){if(!book.ownedByAccount||book.systemDerived||book.resourceTypes.some(t=>!['collection','addressbook'].includes(t))||!book.privileges.some(p=>['all','read'].includes(p))||!book.privileges.some(p=>['all','write'].includes(p))||!book.ctag&&!book.syncToken)throw Error('Eigenes reguläres lesbares Adressbuch mit nativem Gesamtschreibrecht erforderlich.');}
 function recipient(a:Recipient,account:string){
@@ -21,7 +22,7 @@ async function sharesAt(path:string){
  const rows=await groupwareProps(path,'<oc:invite xmlns:oc="http://owncloud.org/ns"/>');
  if(rows.length!==1||safeDavPath(rows[0].href,path)!==path||!Object.hasOwn(rows[0].props,'invite'))throw Error('Native Freigabeübersicht nicht eindeutig verfügbar.');
  const raw=rows[0].props.invite;if(raw!==''&&(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(k=>!['user','organizer'].includes(k))))throw Error('Unbekannte native Freigabestruktur.');
- const users=many(raw?.user);if(users.length>100)throw Error('Mehr als100 Freigaben.');
+ const users=many<DavShareRow>(raw?.user);if(users.length>100)throw Error('Mehr als100 Freigaben.');
  const result:Share[]=users.map(u=>{
   const href=text(u?.href),match=/^principal:principals\/(users|groups|circles|remote-users)\/(.+)$/.exec(href),access=u?.access;
   if(!match||!access||typeof access!=='object'||Array.isArray(access)||Object.keys(access).length!==1||!['read','read-write'].includes(Object.keys(access)[0]))throw Error('Mehrdeutiger nativer Empfänger oder Freigaberolle.');
@@ -70,7 +71,7 @@ export async function deleteContactBook(a:Ref&{expectedDeleteVersion:string;ackn
  let accepted=false,status:number|null=null;try{const r=await davFetch(a.addressBookPath,{method:'DELETE'});status=r.status;accepted=status===204;await r.body?.cancel();}catch{}
  let absent=false,othersPreserved=false,accountVerified=false;try{
   const after=await readContactBookSettings();accountVerified=after.account===a.expectedAccount;if(!('entries'in after))throw Error();
-  absent=!after.entries.includes(a.addressBookPath);const stable=(b:any)=>Object.fromEntries(Object.entries(b).filter(([k])=>!['version','ctag','syncToken'].includes(k)));
+  absent=!after.entries.includes(a.addressBookPath);const stable=(b:ContactBook)=>Object.fromEntries(Object.entries(b).filter(([k])=>!['version','ctag','syncToken'].includes(k)));
   othersPreserved=await same(before.home.entries.filter(p=>p!==a.addressBookPath),after.entries)&&await same(before.home.books.filter(b=>b.path!==a.addressBookPath).map(stable),after.books.map(stable));
   const r=await davFetch(a.addressBookPath,{method:'PROPFIND',headers:{Depth:'0','Content-Type':'application/xml'},body:'<d:propfind xmlns:d="DAV:"><d:prop><d:resourcetype/></d:prop></d:propfind>'});absent=absent&&r.status===404;await r.body?.cancel();accountVerified=accountVerified&&(await nextcloudIdentity()).uid===a.expectedAccount;
  }catch{}

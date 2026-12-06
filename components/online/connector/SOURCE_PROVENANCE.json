@@ -543,9 +543,10 @@
       "path": "lib/contact-book-management.ts",
       "sourcePath": "lib/contact-book-management.ts",
       "sourceSha256": "d533b0a7539765adcfaf88599834e5ff73443e50066eb627fea86ce43a2fa3a8",
-      "publishedSha256": "bd442e174f6949b889cd32f5f1591e61d24d5d361e6b499684f8c10f972be55e",
+      "publishedSha256": "9927b417d395e6ea074f1c9663e20b5a33bd39aa63457f2b90e1ae8104a6e335",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type native address book share rows and comparable metadata"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -573,9 +574,10 @@
       "path": "lib/contact-duplicates.ts",
       "sourcePath": "lib/contact-duplicates.ts",
       "sourceSha256": "f6a2c0025716aa46b2d9cfd2a241681cf41a05804492e8da2ffc0826aa6e6753",
-      "publishedSha256": "8d4ea71a023cddfbc6caaf40f85eb5545dc505508877337b4d2a11a306eed20f",
+      "publishedSha256": "73b55b530cc4f7752378dd2ca197a07907266ca114e434b139f7c884462197f7",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Store the public candidate summary separately from internal matching signals"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -583,9 +585,10 @@
       "path": "lib/contact-exchange.ts",
       "sourcePath": "lib/contact-exchange.ts",
       "sourceSha256": "d89141be80ca7f08b4a2eafb8bddaf9b8be72b338f41b3c2999c186f80193c4c",
-      "publishedSha256": "0f7627d1d86a02ef805d84b238905ef3aedc9a4eab77c434a1949e3b33c0eef3",
+      "publishedSha256": "9599373f80bf3d2e380d0b878acd6487bf4fb4e2b0671af9d7d39b57595d80bf",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Infer the vCard export write and snapshot result types"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -593,9 +596,10 @@
       "path": "lib/contact-settings.ts",
       "sourcePath": "lib/contact-settings.ts",
       "sourceSha256": "6a899a93a0353a13879faced29572422f86cc099201ce6a46d55b4cdbeb26202",
-      "publishedSha256": "a58337d9bb99176ca053637f165ee354037909eff4357e1fc5d628f2685243b6",
+      "publishedSha256": "86a58ecf27921e0720e86f58accfe0166fca3addff66f7d06c00388da4c89d7f",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Model CardDAV metadata and the existing address book patch keys"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -613,9 +617,10 @@
       "path": "lib/contacts.ts",
       "sourcePath": "lib/contacts.ts",
       "sourceSha256": "e6122a52863a33e818c6192fd042aca0b94c9b2db7a43ffa7c063b0e24950800",
-      "publishedSha256": "c1222bdd3b60f750d16e7d306e596604769040e9f27d7bc6d1f176ed7e631b20",
+      "publishedSha256": "4693642e40f1d8edc72f1802b5d0f7f08086add92c016ab79a30a3d780eac6af",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Reuse the address book, contact, and account arguments already separated from editable fields"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1011,9 +1016,10 @@
       "path": "lib/mcp-contact-comfort.ts",
       "sourcePath": "lib/mcp-contact-comfort.ts",
       "sourceSha256": "a3f1a26d21c645db517b10b0283c8e979607b7ddb96b2223a65593ba148cefe9",
-      "publishedSha256": "ce937786fed90f7207b831be859dc904aad4a5f1ae9697e36b2641629666f6a2",
+      "publishedSha256": "5c92669b19d784bca927d7e0dacd622aee1a1ebd03baf6d223cfd05248866932",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Match tool callbacks to schema output and type structured image responses"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1051,9 +1057,10 @@
       "path": "lib/mcp-contact-work.ts",
       "sourcePath": "lib/mcp-contact-work.ts",
       "sourceSha256": "33d317dad5b455d9457974ca5cc0f6e1648a81310db1253a6c64bd2713380db1",
-      "publishedSha256": "4d4ee3d9017925e009873048191c6c4ce052eb8bf4ddd9d18149a6fc86834e32",
+      "publishedSha256": "2dc5f6af8a2e3543b69a2bf066e546790df1a41b572faf5effc62fe16cd98696",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Match tool callbacks to validated schema output"
       ],
       "license": "AGPL-3.0-or-later"
     },
