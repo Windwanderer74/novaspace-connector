@@ -9,9 +9,12 @@ const request = async (path: string, method = 'GET', body?: unknown) => (await p
 const note = 'Native Deck-API ohne atomare Versionsbedingung. Bei unbekanntem Ergebnis zuerst lesen; keine automatische Wiederholung.';
 type CardRef = { boardId: number; stackId: number; cardId: number };
 type CardGuard = CardRef & { expectedAccount: string; expectedVersion: string; expectedBoardVersion: string };
+type ReplyReference = { objectId?: unknown; id?: unknown };
+type NativeComment = Record<string, unknown> & { replyTo?: ReplyReference | null };
+type DeckComment = NativeComment & { id: number; objectId: number; message: string; actorId: string; actorType: string };
 function object(x: any) { if (!x || typeof x !== 'object' || Array.isArray(x)) throw new Error('Ungültige Deck-Antwort.'); return x; }
 function array(x: any): any[] { if (!Array.isArray(x) || x.length > 5000) throw new Error('Deck-Bestand zu groß oder ungültig.'); return x; }
-function id(x: any): number { const n = typeof x === 'string' && /^[1-9][0-9]*$/.test(x) ? Number(x) : x; if (!Number.isSafeInteger(n) || n < 1) throw new Error('Ungültige Deck-Kennung.'); return n; }
+function id(x: unknown): number { const n = typeof x === 'string' && /^[1-9][0-9]*$/.test(x) ? Number(x) : x; if (!Number.isSafeInteger(n) || (n as number) < 1) throw new Error('Ungültige Deck-Kennung.'); return n as number; }
 function boardItem(x: any) {
   object(x); id(x.id);
   if (typeof x.title !== 'string' || typeof x.color !== 'string' || typeof x.archived !== 'boolean') throw new Error('Unvollständiges Deck-Board.');
@@ -62,7 +65,7 @@ export async function updateDeckBoard(a: { boardId: number; expectedAccount: str
   boardItem(before.board); writable(before.board, 'PERMISSION_MANAGE', true);
   if (before.version !== a.expectedBoardVersion) throw new Error('Board verändert: neu lesen.');
   if (before.board.archived && (a.archived !== false || a.title !== undefined || a.color !== undefined)) throw new Error('Archiviertes Board zuerst gezielt wieder aktivieren.');
-  const patch = Object.fromEntries(['title', 'color', 'archived'].filter(k => (a as any)[k] !== undefined).map(k => [k, (a as any)[k]]));
+  const patch = Object.fromEntries((['title', 'color', 'archived'] as const).filter(k => a[k] !== undefined).map(k => [k, a[k]]));
   if (!Object.keys(patch).length) throw new Error('Keine Änderung angegeben.');
   const input = { ...pick(before.board, ['title', 'color', 'archived']), ...patch };
   if (await same(input, pick(before.board, ['title', 'color', 'archived']))) return { outcome: 'unchanged', ...before, atomic: false };
@@ -97,11 +100,12 @@ export async function saveDeckStack(a: { boardId: number; stackId?: number; titl
   } catch { return { outcome: 'unknown', boardId: a.boardId, stackId: writtenId, note }; }
 }
 
-function comment(x: any, cardId: number) {
+function comment(value: unknown, cardId: number): DeckComment {
+  const x=value as NativeComment;
   object(x);
   if (id(x.objectId) !== cardId || typeof x.message !== 'string' || typeof x.actorId !== 'string' || typeof x.actorType !== 'string') throw new Error('Ungültige Kommentarzuordnung.');
   if (x.replyTo && id(x.replyTo.objectId) !== cardId) throw new Error('Fremder Kommentar im Antwortbezug.');
-  return { ...x, id: id(x.id), objectId: cardId };
+  return { ...x, id: id(x.id), objectId: cardId } as DeckComment;
 }
 async function commentsRequest(cardId: number, method: string, suffix = '', body?: unknown) {
   const r = object(await request(commentsPath(cardId) + suffix, method, body));
@@ -109,7 +113,7 @@ async function commentsRequest(cardId: number, method: string, suffix = '', body
   return r.ocs.data;
 }
 async function allComments(cardId: number) {
-  const result: any[] = [], seen = new Set<number>();
+  const result: DeckComment[] = [], seen = new Set<number>();
   for (let offset = 0; offset <= 500; offset += 100) {
     const page = array(await commentsRequest(cardId, 'GET', `?limit=100&offset=${offset}`));
     if (page.length > 100 || result.length + page.length > 500) throw new Error('Mehr als500 Kommentare oder ungültige Seitengröße; keine vollständige Auswahl möglich.');
@@ -148,7 +152,7 @@ export async function saveDeckComment(a: CardGuard & { message: string; expected
   if (a.parentId !== undefined && !comments.some(c => c.id === a.parentId)) throw new Error('Antwortziel gehört nicht zur gewählten Karte.');
   if (previous && previous.message === a.message) return { outcome: 'unchanged', comment: previous, atomic: false };
   if (!previous && comments.some(c => c.actorType === 'users' && c.actorId === a.expectedAccount && c.message === a.message && (c.replyTo?.id == (a.parentId ?? null) || (!c.replyTo && a.parentId === undefined)))) throw new Error('Identischer eigener Kommentar vorhanden. Vor Wiederholung prüfen.');
-  let written: any;
+  let written: DeckComment;
   try { written = comment(await commentsRequest(a.cardId, previous ? 'PUT' : 'POST', previous ? '/' + previous.id : '', previous ? { message: a.message } : { message: a.message, parentId: a.parentId ?? 0 }), a.cardId); }
   catch { return { outcome: 'unknown', cardId: a.cardId, commentId: a.commentId ?? null, note: 'Kommentarübermittlung nicht bestätigt. Kommentare lesen; nicht automatisch erneut senden.' }; }
   if (written.actorType !== 'users' || written.actorId !== a.expectedAccount || written.message !== a.message || (previous && written.id !== previous.id) || (!previous && comments.some(c => c.id === written.id))) return { outcome: 'unknown', cardId: a.cardId, commentId: written.id, note };
