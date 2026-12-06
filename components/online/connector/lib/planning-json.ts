@@ -48,9 +48,9 @@ export async function planningJson(path: string, method = 'GET', body?: unknown,
 }
 
 export async function planningVersion(data: unknown) {
-  function stable(x: any): any {
+  function stable(x: unknown): unknown {
     if (Array.isArray(x)) return x.map(stable);
-    return x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])) : x;
+    return x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable((x as Record<string,unknown>)[k])])) : x;
   }
   const hash = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(stable(data))));
   return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');

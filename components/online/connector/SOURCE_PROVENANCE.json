@@ -629,10 +629,11 @@
       "path": "lib/deck-attachments.ts",
       "sourcePath": "lib/deck-attachments.ts",
       "sourceSha256": "7a768aa8dd3793d4a3f56016d733904bcde7831eb4dd1b05a2a31c2abad56aad",
-      "publishedSha256": "e61768a43b071c3a829e0634b45bf6efc61c285d2de3bc9a78e75885111373ea",
+      "publishedSha256": "0bb6b542c96ac5225004685cdbfc62c6de2a1d40c82c2a1ccbf73b85e5122049",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Model the native attachment and share fields without altering the existing validation or operations"
+        "Model the native attachment and share fields without altering the existing validation or operations",
+        "Keep the native share response untrusted until the existing attachment readback checks"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -757,9 +758,10 @@
       "path": "lib/files-search-copy.ts",
       "sourcePath": "lib/files-search-copy.ts",
       "sourceSha256": "622ce6d97faf7a04a11fcf285b835919768b648bc74baeef4926689a353299d8",
-      "publishedSha256": "cfe64025410fa372db62151c581b0d660348276ddd28a2864fa3685bb9e87a51",
+      "publishedSha256": "6f298342d01879dcc79735dad097f789bf9cf7ba3c298f5503d5ecc2f7725c64",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type DAV text values used by file search"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -767,9 +769,10 @@
       "path": "lib/files-shares.ts",
       "sourcePath": "lib/files-shares.ts",
       "sourceSha256": "6c10d927425d3c392d19c8f1eafb9885fdc42e6bc2de80e5f4710299c99cb544",
-      "publishedSha256": "500b690e04d07dee0be547bb7b63c7fdbf413f6d7524e6fe3ebddade807f4df0",
+      "publishedSha256": "a66b406df85b46e4a15072318280488fd0b64b73752575570ebb6c69d62a02c5",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Guard OCS records as unknown and type the existing validated share fields"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -777,9 +780,10 @@
       "path": "lib/files-trash.ts",
       "sourcePath": "lib/files-trash.ts",
       "sourceSha256": "de52602df48ed6a01952d532b6f94f03dc86093cdcc9d26f61fd05e89c3bf46a",
-      "publishedSha256": "20011f9421efe3ad403e91839fae6be0139650ec5123a7fcaee7b2b33d09dff2",
+      "publishedSha256": "768f26ac3ecf863edd49bfd134d85f0961d9d36ccf18d082c4ae689e4b674f46",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type native DAV trash metadata and property inputs"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -867,9 +871,10 @@
       "path": "lib/mcp-attachments.ts",
       "sourcePath": "lib/mcp-attachments.ts",
       "sourceSha256": "b1aedb878200aee70600aaeaa2ecde04a6a5e398b3b0b6e0ef7b9dddb021afb5",
-      "publishedSha256": "0a0c1b7e7edcdd3b9b718a965237c27d028ea1a1b445864a60d9eb73cabe54be",
+      "publishedSha256": "756a28514db50aa8320b44d842a3df241a06f5f199e3f885f0203e47d138b95b",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Use the validated access context type for attachment tool gates"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1209,9 +1214,10 @@
       "path": "lib/mcp-notes-lifecycle.ts",
       "sourcePath": "lib/mcp-notes-lifecycle.ts",
       "sourceSha256": "e87b0f03f6cfe2e7ccc1f6be84af87d4cee76f1223902628168568909f7b08cb",
-      "publishedSha256": "36b42f88663d96c7b6d2ddc365998e13b019fe8c3ab63c6d05fb0572dccaf881",
+      "publishedSha256": "d041e7ad91bde1d7d05f61aad4a1d93aff2e614abb113e16f0073c3ebc803253",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Use the validated access context type for note tool gates"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1402,9 +1408,10 @@
       "path": "lib/notes-files.ts",
       "sourcePath": "lib/notes-files.ts",
       "sourceSha256": "848a7068bfada6fca41a561558d40d030d3cdfc30c7ac1f51b73ce515e28a9bd",
-      "publishedSha256": "2502f96229a9184e05b1dab3fd7ac135ae3865258de1825f76bb2bf8258511af",
+      "publishedSha256": "2e16e54dbdccd4eb98d01c521bf46508c9167a60642f828c297b5145d43ef794",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type the selected note path after the existing check and infer file listing entries"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1412,9 +1419,10 @@
       "path": "lib/notes-lifecycle.ts",
       "sourcePath": "lib/notes-lifecycle.ts",
       "sourceSha256": "549ba1d25b50a05601a05b2c7e4d16ce1c40382b4279116529a1734d66771224",
-      "publishedSha256": "0f985c2a81bb8baca975fec7bb0199fd3e038987e1f071adfa64f90d5a495fe9",
+      "publishedSha256": "60eef0f950aeb960427a76c44bfd2d8dede7a9619e76884d9566936c6acbbbe9",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type file identity, trash receipts, and note update results; keep note content out of returned metadata"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1422,9 +1430,10 @@
       "path": "lib/notes.ts",
       "sourcePath": "lib/notes.ts",
       "sourceSha256": "4788841299de64e8aa39e6b450a58fbea189938f1ec256b2c984b68622b80e03",
-      "publishedSha256": "9eae0f21019bc99cf3b8aa5fab3e90f2679f46a2c19826350ce6b6b068d79854",
+      "publishedSha256": "b4f54cd4460807416b96116649afbf29a25f758562f76a01e33e37ed9941790a",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type validated note responses and reuse request guard fields excluded from write payloads"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1462,9 +1471,10 @@
       "path": "lib/planning-json.ts",
       "sourcePath": "lib/planning-json.ts",
       "sourceSha256": "2ef96b7569c5f08abe8076a5792e5408db317be89d3e2ed00da5b2aabf688f6e",
-      "publishedSha256": "df6c3552d4e21e52a25de5d1e344abfda16d57ca09527407a3597f754438bc67",
+      "publishedSha256": "2c01c0b81d67eb3779af308f38eeb384424da8e24d0b627dcb645f690fb06b7d",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type the stable version projection without changing hash inputs"
       ],
       "license": "AGPL-3.0-or-later"
     },

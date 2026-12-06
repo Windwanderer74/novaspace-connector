@@ -3,7 +3,8 @@ import { davFetch, davDestination, nextcloudIdentity, filePath, fileMetadata, pa
 import { checkedFilePath, checkedEtag } from './files-organize';
 
 const xml = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const value = (v: any): string => typeof v === 'string' ? v : typeof v?.['#text'] === 'string' ? v['#text'] : '';
+type DavText=string | {'#text'?:unknown} | null | undefined;
+const value = (v: DavText): string => typeof v === 'string' ? v : typeof v?.['#text'] === 'string' ? v['#text'] : '';
 const parentPath = (p: string) => p.slice(0, p.lastIndexOf('/')) || '/';
 
 /** Literal name fragment, bounded recursive DAV search inside this account only. */

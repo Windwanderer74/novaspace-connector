@@ -7,8 +7,8 @@ import { readVerifiedImage } from './attachment-files';
 type Ref={id:number;path?:string};
 export async function resolveNoteSnapshot(a:Ref) {
   const account=await nextcloudIdentity(),note=(await readNote(a.id)).note;
-  let path=a.path??note.internalPath;if(typeof path!=='string')throw new Error('Notiz liefert keinen Dateipfad. Gewählten Pfad zuerst mit Dateisuche/files_stat ermitteln und ausdrücklich angeben.');
-  if(!path.startsWith('/'))path='/'+path;checkedFilePath(path);
+  const selectedPath=a.path??note.internalPath;if(typeof selectedPath!=='string')throw new Error('Notiz liefert keinen Dateipfad. Gewählten Pfad zuerst mit Dateisuche/files_stat ermitteln und ausdrücklich angeben.');
+  const path=selectedPath.startsWith('/')?selectedPath:'/'+selectedPath;checkedFilePath(path);
   const file=await fileMetadata(account,path);
   if(!file||file.type!=='file'||file.fileId!==String(a.id)||!file.permissions.includes('G'))throw new Error('Dateipfad gehört nicht zur gewählten nativen Notiz oder ist nicht lesbar.');
   const after=(await readNote(a.id)).note,meta=await fileMetadata(account,path);
@@ -20,7 +20,7 @@ export async function resolveNoteFile(a:Ref) {
 }
 export async function listNoteAttachments(a:Ref) {
   const c=await resolveNoteSnapshot(a),folder=c.path.slice(0,c.path.lastIndexOf('/'))+'/.attachments.'+a.id;
-  const meta=await fileMetadata(c.account,folder);let entries:any[]=[];
+  const meta=await fileMetadata(c.account,folder);let entries:Awaited<ReturnType<typeof listFiles>>['entries']=[];
   if(meta){if(meta.type!=='folder')throw new Error('Privater Notiz-Anhangspfad ist kein Ordner.');const list=await listFiles(folder);if(list.account!==c.account.uid)throw new Error('Kontowechsel während Anhangsübersicht.');entries=list.entries;}
   const after=await resolveNoteSnapshot({id:a.id,path:c.path});if(after.note.etag!==c.note.etag||after.file.etag!==c.file.etag)throw new Error('Notiz während Anhangsübersicht verändert.');
   entries.sort((a,b)=>a.path.localeCompare(b.path));

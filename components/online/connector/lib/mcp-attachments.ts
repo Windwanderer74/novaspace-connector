@@ -13,7 +13,7 @@ const note={id,path:path.optional()};
 const read={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 const write={...read,readOnlyHint:false,idempotentHint:false};
 const result=(data:object)=>({content:[{type:'text' as const,text:JSON.stringify(data)}],structuredContent:data as Record<string,unknown>});
-function denied(context:any,scopes:string[]){for(const scope of scopes){const error=requireScope(context,scope);if(error)return error;}}
+function denied(context:Parameters<typeof requireScope>[0],scopes:string[]){for(const scope of scopes){const error=requireScope(context,scope);if(error)return error;}}
 export function registerAttachmentTools(server:McpServer){
  const deckRead=['deck:read'], deckFileRead=['deck:read','files:read'], deckWrite=['deck:write','deck:read','files:read','files:share'];
  const noteRead=['notes:read','files:read'], noteWrite=['notes:write','notes:read','files:read','files:download'];
