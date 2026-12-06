@@ -3,6 +3,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -61,4 +62,30 @@ class Tests(unittest.TestCase):
         self.assertFalse(r['fixtureOnly']);self.assertEqual(r['originalInput'],'received-file');self.assertEqual(r['sha256'],hashlib.sha256(fixture.read_bytes()).hexdigest());self.assertEqual(r['pageCount'],3)
         c=self.config();c['receivedOriginalPath']=str(local)
         with self.assertRaisesRegex(ValueError,'RECEIVED_ORIGINAL_INVALID'):module.run(c)
+    def test_pipe_checks_limit_while_reading(self):
+        for data, accepted in [(b'abcd', True), (b'abcde', False)]:
+            with self.subTest(accepted=accepted):
+                stream=io.BytesIO(data)
+                result=module.SimpleQueue()
+                module.read_process_pipe(stream,4,0,result)
+                index, output, error=result.get_nowait()
+                self.assertEqual(index,0)
+                if accepted:
+                    self.assertEqual(output,b'abcd')
+                    self.assertIsNone(error)
+                else:
+                    self.assertIsNone(output)
+                    self.assertEqual(str(error),'PDF_PROCESS_OUTPUT_LIMIT')
+                    self.assertEqual(stream.tell(),5)
+
+    def test_process_retains_stdout_and_records_stderr(self):
+        warnings=[]
+        command=[sys.executable,'-c','import sys; print("page 1"); print("notice", file=sys.stderr)']
+        self.assertEqual(module.process(command,warnings),'page 1\n')
+        self.assertEqual(warnings,[Path(sys.executable).name])
+
+    def test_process_reports_nonzero_exit(self):
+        with self.assertRaisesRegex(ValueError,'PDF_PROCESS_FAILED'):
+            module.process([sys.executable,'-c','raise SystemExit(2)'])
+
 if __name__=='__main__':unittest.main()

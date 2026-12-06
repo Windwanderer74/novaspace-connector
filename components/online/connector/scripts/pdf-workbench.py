@@ -9,10 +9,12 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from queue import Empty, SimpleQueue
 import re
 import shutil
 import subprocess
 import sys
+from threading import Thread
 import time
 import urllib.request
 from urllib.parse import urlparse
@@ -33,14 +35,48 @@ def tool(name):
     require(value is not None, 'RENDERER_UNAVAILABLE')
     return value
 
+
+def read_process_pipe(stream, limit, index, results):
+    output = bytearray()
+    try:
+        # Read at most one byte past the remaining allowance, not a whole
+        # extra block. Keep stdout and stderr independently bounded.
+        while chunk := stream.read(min(65536, limit - len(output) + 1)):
+            require(len(output) + len(chunk) <= limit, 'PDF_PROCESS_OUTPUT_LIMIT')
+            output.extend(chunk)
+        results.put((index, output, None))
+    except Exception as error:
+        results.put((index, None, error))
+
+
 def process(command, warnings=None):
-    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                            timeout=45, check=False)
-    require(result.returncode == 0, 'PDF_PROCESS_FAILED')
-    require(len(result.stdout) <= 1024 * 1024 and len(result.stderr) <= 65536, 'PDF_PROCESS_OUTPUT_LIMIT')
-    if warnings is not None and result.stderr.strip():
+    deadline = time.monotonic() + 45
+    results = SimpleQueue()
+    output = [None, None]
+    with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          bufsize=0) as child:
+        try:
+            pipes = ((child.stdout, 1024 * 1024), (child.stderr, 65536))
+            for index, (stream, limit) in enumerate(pipes):
+                Thread(target=read_process_pipe, args=(stream, limit, index, results),
+                       daemon=True).start()
+            for _ in output:
+                index, data, error = results.get(timeout=max(0, deadline - time.monotonic()))
+                if error is not None:
+                    raise error
+                output[index] = data
+            require(child.wait(timeout=max(0, deadline - time.monotonic())) == 0,
+                    'PDF_PROCESS_FAILED')
+        except (Empty, subprocess.TimeoutExpired) as error:
+            raise ValueError('PDF_PROCESS_TIMEOUT') from error
+        finally:
+            if child.poll() is None:
+                child.kill()
+    stdout, stderr = output
+    if warnings is not None and stderr.strip():
         warnings.append(Path(command[0]).name)
-    return result.stdout.decode('utf-8', errors='replace')
+    return stdout.decode('utf-8', errors='replace')
+
 
 def run(config):
     source = config['source']
