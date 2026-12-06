@@ -47,9 +47,9 @@ vor der Freigabe durchführen.
   Plattform-App und die Freigaben ihrer Testverbindung prüfen.
   Der veröffentlichte Quellstand wird nicht automatisch ausgerollt.
 
-Belegt durch den [Versionsstand im Komponenten-README](components/online/connector/README.md),
-[Aufbau und Prüfgrenzen](components/online/connector/BUILD.md) und
-[datierte Prüfergebnisse](components/online/connector/TEST_RESULTS.json).
+Belegt durch den [Versionsstand im Komponenten-README](https://github.com/Windwanderer74/novaspace-connector/blob/1cee96f08c726316b14f3e09181d9034804689fa/components/online/connector/README.md),
+[Aufbau und Prüfgrenzen](https://github.com/Windwanderer74/novaspace-connector/blob/1cee96f08c726316b14f3e09181d9034804689fa/components/online/connector/BUILD.md) und
+[datierte Prüfergebnisse](https://github.com/Windwanderer74/novaspace-connector/blob/1cee96f08c726316b14f3e09181d9034804689fa/components/online/connector/TEST_RESULTS.json).
 
 ## 1.36.0 – 29. Oktober 2026 (öffentlicher Beta-Quellstand)
 
@@ -61,8 +61,24 @@ Belegt durch den [Versionsstand im Komponenten-README](components/online/connect
   und kein direkt auszurollendes Update. Für einen eigenen Testbetrieb den
   dokumentierten Bauweg und die Vertrauensgrenze der Anmeldung beachten.
 
-Belegt durch den [historischen Paketstand im Komponenten-README](components/online/connector/README.md), die
-[Bauanleitung](components/online/connector/BUILD.md) und die
-[Dateiherkunft](components/online/connector/SOURCE_PROVENANCE.json).
+Belegt durch den [historischen Paketstand im Komponenten-README](https://github.com/Windwanderer74/novaspace-connector/blob/23c15772560accc7676e6ae868cac2bab16c99ee/components/online/connector/README.md), die
+[Bauanleitung](https://github.com/Windwanderer74/novaspace-connector/blob/23c15772560accc7676e6ae868cac2bab16c99ee/components/online/connector/BUILD.md) und die
+[Dateiherkunft](https://github.com/Windwanderer74/novaspace-connector/blob/23c15772560accc7676e6ae868cac2bab16c99ee/components/online/connector/SOURCE_PROVENANCE.json).
 
 Die [Schnittstellenreferenz](docs/online-connector-interface.md) gilt für 1.37.0.
+
+## Historische öffentliche Quellstände
+
+Die Links zeigen auf die Commits, in denen der jeweilige öffentliche
+Quellstand des Online-Connectors bereitgestellt wurde. Die Versionsnummern
+sind im Komponentenmanifest und in der Sperrdatei am jeweiligen Commit
+nachprüfbar. Die Zuordnung belegt weder einen Git-Tag noch eine
+Veröffentlichung als GitHub Release oder ein Live-Deployment.
+
+| Version | Öffentlicher Quell-Commit |
+| --- | --- |
+| `1.31.1` | [`488e7d8`](https://github.com/Windwanderer74/novaspace-connector/commit/488e7d813d037896e9be868cf53ec46e688ecdc3) |
+| `1.35.0` | [`04cf234`](https://github.com/Windwanderer74/novaspace-connector/commit/04cf234fcf73284fb89ea81760b748f846e24557) |
+| `1.35.1` | [`041cc7c`](https://github.com/Windwanderer74/novaspace-connector/commit/041cc7c11388b348e49600636376b12aeb2d089e) |
+| `1.36.0` | [`23c1577`](https://github.com/Windwanderer74/novaspace-connector/commit/23c15772560accc7676e6ae868cac2bab16c99ee) |
+| `1.37.0` | [`1cee96f`](https://github.com/Windwanderer74/novaspace-connector/commit/1cee96f08c726316b14f3e09181d9034804689fa) |
