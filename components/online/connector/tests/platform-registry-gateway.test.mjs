@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import assert from 'node:assert/strict';
 import { test, after } from 'node:test';
-import { verify } from 'node:crypto';
+import { generateKeyPairSync, verify } from 'node:crypto';
 import { build } from 'esbuild';
 import { mkdir } from 'node:fs/promises';
 import { registryConfig, registryResponse, testPrincipal, hash, publicKey } from './platform-registry-fixture.mjs';
@@ -36,6 +36,7 @@ test('OAuth source is verified and independently registered clients have distinc
   await assert.rejects(async()=>api.principalFromAccessToken(await api.createAccessToken({sub:'owner@example.test',aud:origin+'/deck-mcp',scope:'nextcloud:read',clientId:'unsigned'})));
 });
 test('Real RS256 assertion binds key, purpose, audience, subject and client without raw identity/token',async()=>{
+  assert.equal(publicKey.asymmetricKeyDetails.modulusLength, 2048);
   reset();for(const purpose of ['status','setup']){
     const t=await api.createGatewayAssertion(principal,purpose),[h,c,s]=t.split('.');
     const header=JSON.parse(Buffer.from(h,'base64url')),claims=JSON.parse(Buffer.from(c,'base64url'));
@@ -43,6 +44,20 @@ test('Real RS256 assertion binds key, purpose, audience, subject and client with
     assert.equal(header.alg,'RS256');assert.equal(claims.aud,base+'/ocs/v2.php/apps/novaspace_platform/api/v1/registry/'+purpose);
     assert.equal(claims.purpose,purpose);assert.equal(claims.exp-claims.iat,30);assert.equal(claims.client,principal.clientHash);
     assert.equal(claims.sub,principal.subjectHash);assert.doesNotMatch(JSON.stringify(claims),/owner@example|test-only|service/);
+  }
+});
+test('RSA keys below 2048 bits cannot sign assertions or reach native requests',async()=>{
+  reset();
+  const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 1024 });
+  const jwk = { ...privateKey.export({ format: 'jwk' }), alg: 'RS256', kid: 'a'.repeat(64) };
+  api.setDeckRuntimeConfig({ ...config, NOVASPACE_ASSERTION_JWK: JSON.stringify(jwk) });
+  try {
+    const minimum = /RSA-Signierschlüssel muss mindestens 2048 Bit haben/;
+    await assert.rejects(() => api.createGatewayAssertion(principal, 'status'), minimum);
+    await assert.rejects(() => api.requireConnection(principal), minimum);
+    assert.equal(calls.length, 0);
+  } finally {
+    reset();
   }
 });
 test('Request contexts remain isolated during interleaved asynchronous work and disappear outside request',async()=>{

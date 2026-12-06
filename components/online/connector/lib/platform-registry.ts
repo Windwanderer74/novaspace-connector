@@ -59,6 +59,10 @@ export async function createGatewayAssertion(principal: GatewayPrincipal, purpos
   const c = b64(encoder.encode(JSON.stringify({ iss: oauthOrigin(), aud: base + '/ocs/v2.php/apps/novaspace_platform/api/v1/registry/' + purpose,
     sub: principal.subjectHash, client: principal.clientHash, scope: principal.scopes, purpose, iat: now, exp: now + 30, nonce: crypto.randomUUID(), ...(bodyHash ? { bodyHash } : {}) })));
   const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  const modulusLength = (key.algorithm as RsaHashedKeyAlgorithm).modulusLength;
+  if (!Number.isInteger(modulusLength) || modulusLength < 2048) {
+    throw new Error('RSA-Signierschlüssel muss mindestens 2048 Bit haben.');
+  }
   const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, encoder.encode(h + '.' + c));
   return h + '.' + c + '.' + b64(new Uint8Array(sig));
 }
