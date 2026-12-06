@@ -141,7 +141,7 @@ async function commit(f: Awaited<ReturnType<typeof snapshot>>, body: string) {
 }
 export type OccurrencePatch = { title?: string; description?: string; location?: string; start?: string; end?: string; startDate?: string; endDate?: string };
 export async function updateCalendarOccurrence(a: Guard & OccurrencePatch) {
-  const f = await fresh(a), c = clone(f.component), changes = ['title', 'description', 'location', 'start', 'end', 'startDate', 'endDate'].filter(k => (a as any)[k] !== undefined);
+  const f = await fresh(a), c = clone(f.component), changes = (['title', 'description', 'location', 'start', 'end', 'startDate', 'endDate'] as const).filter(k => a[k] !== undefined);
   if (!changes.length) throw Error('Keine Einzeländerung angegeben.');
   for (const [field, name, max] of [['title', 'summary', 500], ['description', 'description', 10000], ['location', 'location', 1000]] as const) if (a[field] !== undefined) {
     const v = a[field]!; if (typeof v !== 'string' || v.length > max || new TextDecoder().decode(new TextEncoder().encode(v)) !== v || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(v) || field === 'title' && !v.trim()) throw Error('Ungültige Vorkommeneigenschaft.'); c.updatePropertyWithValue(name, v);

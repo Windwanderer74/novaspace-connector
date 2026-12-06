@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import {nextcloudAccount,safeDavPath,parseDav} from './nextcloud-read';
-import {calendarRequest} from './calendar-settings';
+import {calendarRequest,type CalendarDavText} from './calendar-settings';
 import {planningVersion} from './planning-json';
-const text=(v:any):string=>typeof v==='string'?v:typeof v?.['#text']==='string'?v['#text']:'';
+const text=(v:CalendarDavText):string=>typeof v==='string'?v:typeof v?.['#text']==='string'?v['#text']:'';
 export async function calendarTrashMetadata(account:Awaited<ReturnType<typeof nextcloudAccount>>){
  const path=account.calendarHome+'trashbin/objects/',root=await calendarRequest(path,'PROPFIND','<d:propfind xmlns:d="DAV:"><d:prop><d:resourcetype/></d:prop></d:propfind>','0');
  if(root.status!==207)throw Error('Kalenderpapierkorb nicht bestätigt.');const rootRows=parseDav(root.text);if(rootRows.length!==1||safeDavPath(rootRows[0].href,path)!==path||!Object.hasOwn(rootRows[0].props.resourcetype??{},'collection'))throw Error('Papierkorbsammlung nicht bestätigt.');

@@ -3,9 +3,24 @@ import { nextcloudAccount, davFetch, parseDav, safeDavPath, readBody } from './n
 import { planningVersion } from './planning-json';
 import { xmlText } from './groupware-codec';
 
-const list=(x:any):any[]=>x===undefined?[]:Array.isArray(x)?x:[x];
-const text=(x:any):string=>typeof x==='string'?x:typeof x?.['#text']==='string'?x['#text']:'';
-const has=(x:any,k:string)=>x!=null&&Object.hasOwn(x,k);
+export type CalendarDavText=string | {'#text'?:unknown} | null | undefined;
+type DavRecord=Record<string,unknown>;
+type CalendarDavProps=DavRecord & {
+ 'current-user-privilege-set'?:{privilege?:DavRecord | DavRecord[]} | null;
+ 'supported-calendar-component-set'?:{comp?:DavRecord | DavRecord[]} | null;
+ 'supported-report-set'?:{'supported-report'?:({report?:DavRecord | null} | null) | ({report?:DavRecord | null} | null)[]} | null;
+ owner?:{href?:CalendarDavText} | null;
+ 'calendar-order'?:CalendarDavText;
+ displayname?:CalendarDavText;
+ 'calendar-description'?:CalendarDavText;
+ 'calendar-color'?:CalendarDavText;
+ 'calendar-timezone'?:CalendarDavText;
+ 'sync-token'?:CalendarDavText;
+ getctag?:CalendarDavText;
+};
+const list=<T>(x:T | T[] | undefined):T[]=>x===undefined?[]:Array.isArray(x)?x:[x];
+const text=(x:CalendarDavText):string=>typeof x==='string'?x:typeof x?.['#text']==='string'?x['#text']:'';
+const has=(x:unknown,k:string)=>x!=null&&Object.hasOwn(x as object,k);
 const namespaces='xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav" xmlns:a="http://apple.com/ns/ical/" xmlns:cs="http://calendarserver.org/ns/"';
 const properties='<d:resourcetype/><d:displayname/><d:owner/><d:current-user-privilege-set/><d:supported-report-set/><d:sync-token/><cs:getctag/><c:supported-calendar-component-set/><c:calendar-description/><c:calendar-timezone/><a:calendar-color/><a:calendar-order/>';
 export type CalendarAccount=Awaited<ReturnType<typeof nextcloudAccount>>;
@@ -20,7 +35,7 @@ export async function calendarRequest(path:string,method:string,body?:string,dep
  return {status:r.status,headers:r.headers,text:await readBody(r,max)};
 }
 function ownerIsAccount(account:CalendarAccount,owner:string){try{return safeDavPath(owner,account.principal.replace(/users\/[^/]+\/$/,'users/')).replace(/\/$/,'')===account.principal.replace(/\/$/,'');}catch{return false;}}
-function normalize(account:CalendarAccount,row:any){
+function normalize(account:CalendarAccount,row:{href:string;props:CalendarDavProps}){
  const p=row.props,path=calendarPath(account,row.href),privileges=list(p['current-user-privilege-set']?.privilege).flatMap(x=>Object.keys(x)).sort();
  const components=list(p['supported-calendar-component-set']?.comp).map(x=>x?.['@_name']);
  if(components.some(x=>typeof x!=='string')||new Set(components).size!==components.length)throw new Error('Ungültige Kalenderkomponenten.');
@@ -38,7 +53,7 @@ export async function readCalendarSettings(input?:string){
  const account=await nextcloudAccount();
  if(input!==undefined)return {account:account.uid,calendar:await readCalendarSettingsAt(account,input),atomic:false};
  const rows=await propfind(account.calendarHome,'1');if(rows.length>201)throw new Error('Mehr als200 Kalendereinträge.');
- const seen=new Set<string>();let home:any;const calendars:Awaited<ReturnType<typeof readCalendarSettingsAt>>[]=[],entries:string[]=[];
+ const seen=new Set<string>();let home:CalendarDavProps | undefined;const calendars:Awaited<ReturnType<typeof readCalendarSettingsAt>>[]=[],entries:string[]=[];
  for(const row of rows){const p=safeDavPath(row.href,account.calendarHome);if(seen.has(p))throw new Error('Doppelte Kalenderkennung.');seen.add(p);if(p===account.calendarHome){home=row.props;continue;}calendarPath(account,p);entries.push(p);if(has(row.props.resourcetype,'calendar')){const c=normalize(account,row);calendars.push({...c,version:await planningVersion(c)});}}
  if(!home)throw new Error('Kalenderverzeichnis nicht bestätigt.');
  const privileges=list(home['current-user-privilege-set']?.privilege).flatMap(x=>Object.keys(x)).sort();calendars.sort((a,b)=>a.path.localeCompare(b.path));entries.sort();
@@ -47,6 +62,7 @@ export async function readCalendarSettings(input?:string){
 export function fullCalendarAccess(c:Awaited<ReturnType<typeof readCalendarSettingsAt>>){
  return c.ownedByAccount&&c.components.includes('VEVENT')&&!c.resourceTypes.includes('subscribed')&&(c.privileges.includes('read')||c.privileges.includes('all'));
 }
+export type CalendarSettings=Awaited<ReturnType<typeof readCalendarSettingsAt>>;
 type Patch={title?:string;description?:string;color?:string;order?:number};
 function patchXml(patch:Patch){
  const map={title:'d:displayname',description:'c:calendar-description',color:'a:calendar-color',order:'a:calendar-order'};
@@ -57,8 +73,8 @@ function patchXml(patch:Patch){
  }
  return Object.entries(patch).map(([k,v])=>`<${map[k as keyof Patch]}>${xmlText(String(v))}</${map[k as keyof Patch]}>`).join('');
 }
-const matches=(calendar:any,patch:Patch)=>Object.entries(patch).every(([k,v])=>k==='color'?calendar[k].toLowerCase()===String(v).toLowerCase():calendar[k]===v);
-const unchanged=(calendar:any)=>Object.fromEntries(Object.entries(calendar).filter(([k])=>!['version','ctag','syncToken','title','description','color','order'].includes(k)));
+const matches=(calendar:CalendarSettings,patch:Patch)=>Object.entries(patch).every(([k,v])=>k==='color'?calendar[k].toLowerCase()===String(v).toLowerCase():calendar[k as keyof Patch]===v);
+const unchanged=(calendar:CalendarSettings)=>Object.fromEntries(Object.entries(calendar).filter(([k])=>!['version','ctag','syncToken','title','description','color','order'].includes(k)));
 type SettingsUpdate=Patch&{calendarPath:string;expectedAccount:string;expectedVersion:string};
 function ownTaskList(c:Awaited<ReturnType<typeof readCalendarSettingsAt>>){
  const name=decodeURIComponent(c.path.split('/').at(-2)??'');
@@ -74,12 +90,12 @@ async function updateCollectionSettings(a:SettingsUpdate,component:'VEVENT'|'VTO
  if((await nextcloudAccount()).uid!==expectedAccount||(await readCalendarSettingsAt(account,path)).version!==before.version)throw new Error('Konto oder Kalender inzwischen verändert.');
  try{
   const r=await calendarRequest(before.path,'PROPPATCH',`<?xml version="1.0"?><d:propertyupdate ${namespaces}><d:set><d:prop>${xml}</d:prop></d:set></d:propertyupdate>`);
-  if(r.status!==207)throw Error();const rows=parseDav(r.text);const keys=Object.keys(patch).map(k=>({title:'displayname',description:'calendar-description',color:'calendar-color',order:'calendar-order'}[k]));
+  if(r.status!==207)throw Error();const rows=parseDav(r.text);const keys=Object.keys(patch).map(k=>({title:'displayname',description:'calendar-description',color:'calendar-color',order:'calendar-order'}[k as keyof Patch]));
   if(rows.length!==1||safeDavPath(rows[0].href,account.calendarHome)!==before.path||keys.some(k=>!Object.hasOwn(rows[0].props,k!)))throw Error();
   const after=await readCalendarSettingsAt(account,path);
   const verified=(await nextcloudAccount()).uid===expectedAccount&&matches(after,patch)&&await planningVersion(unchanged(after))===await planningVersion(unchanged(before));
   // Compare omitted editable fields separately; change tokens may legitimately advance.
-  const preserved=['title','description','color','order'].every(k=>Object.hasOwn(patch,k)||(after as any)[k]===(before as any)[k]);
+  const preserved=(['title','description','color','order'] as const).every(k=>Object.hasOwn(patch,k)||after[k]===before[k]);
   return {outcome:verified&&preserved?'verified':'unknown',account:account.uid,calendar:after,atomic:false,note:'Nur angegebene Kalender-Metadaten gesetzt, keine Ereignis-/Freigabeänderung beauftragt. Keine atomare Versionsbedingung; bei unknown Eigenschaften lesen.'};
  }catch{return {outcome:'unknown',account:account.uid,calendarPath:before.path,atomic:false,note:'Kalenderänderung nicht vollständig bestätigt. Eigenschaften lesen, nicht automatisch wiederholen.'};}
 }
