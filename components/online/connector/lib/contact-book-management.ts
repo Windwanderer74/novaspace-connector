@@ -22,7 +22,7 @@ async function sharesAt(path:string){
  const rows=await groupwareProps(path,'<oc:invite xmlns:oc="http://owncloud.org/ns"/>');
  if(rows.length!==1||safeDavPath(rows[0].href,path)!==path||!Object.hasOwn(rows[0].props,'invite'))throw Error('Native Freigabeübersicht nicht eindeutig verfügbar.');
  const raw=rows[0].props.invite;if(raw!==''&&(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(k=>!['user','organizer'].includes(k))))throw Error('Unbekannte native Freigabestruktur.');
- const users=many<DavShareRow>(raw?.user);if(users.length>100)throw Error('Mehr als100 Freigaben.');
+ const users=many<DavShareRow>((raw as Exclude<typeof raw, "">)?.user);if(users.length>100)throw Error('Mehr als100 Freigaben.');
  const result:Share[]=users.map(u=>{
   const href=text(u?.href),match=/^principal:principals\/(users|groups|circles|remote-users)\/(.+)$/.exec(href),access=u?.access;
   if(!match||!access||typeof access!=='object'||Array.isArray(access)||Object.keys(access).length!==1||!['read','read-write'].includes(Object.keys(access)[0]))throw Error('Mehrdeutiger nativer Empfänger oder Freigaberolle.');

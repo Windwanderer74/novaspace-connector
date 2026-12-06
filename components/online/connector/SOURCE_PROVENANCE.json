@@ -380,10 +380,11 @@
       "path": "lib/calendar-invitations.ts",
       "sourcePath": "lib/calendar-invitations.ts",
       "sourceSha256": "85cef20ddc61a7c57f54296e71dc38f940fa343f09f85b4aaa5db627d78cef31",
-      "publishedSha256": "714c5e2571b823bbf4a9b72d334687b0353729a589bef686d6063901eada99f6",
+      "publishedSha256": "95762f719f17eb6a7c2a4c3bcb387cf3deea96b48514cb5fdf3ca090bb04e719",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Type the native scheduling address and endpoint text values without changing operations"
+        "Type the native scheduling address and endpoint text values without changing operations",
+        "Type-only DAV response annotations; emitted JavaScript unchanged"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -403,10 +404,11 @@
       "path": "lib/calendar-management.ts",
       "sourcePath": "lib/calendar-management.ts",
       "sourceSha256": "c72d1b23c11dec4388c3a4f1b5dc2386f09d1d25b2bb26961923ff1263076841",
-      "publishedSha256": "625dcb5573ab88caf493064c3a60dc895e9a9987e64c13aba45524476ed4bc84",
+      "publishedSha256": "b602fe0bdaab2c18a35ab189569b768cf87304532b809db5bcc97c4f63d17e9b",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Type native direct share rows and comparable calendar properties without changing operations"
+        "Type native direct share rows and comparable calendar properties without changing operations",
+        "Type-only DAV response annotations; emitted JavaScript unchanged"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -551,10 +553,11 @@
       "path": "lib/contact-book-management.ts",
       "sourcePath": "lib/contact-book-management.ts",
       "sourceSha256": "d533b0a7539765adcfaf88599834e5ff73443e50066eb627fea86ce43a2fa3a8",
-      "publishedSha256": "9927b417d395e6ea074f1c9663e20b5a33bd39aa63457f2b90e1ae8104a6e335",
+      "publishedSha256": "1d25cdd25308f2eb31dc93638fe94355498acbfc057412c8660fe8516b2853e6",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Type native address book share rows and comparable metadata"
+        "Type native address book share rows and comparable metadata",
+        "Type-only DAV response annotations; emitted JavaScript unchanged"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -838,9 +841,10 @@
       "path": "lib/groupware-dav.ts",
       "sourcePath": "lib/groupware-dav.ts",
       "sourceSha256": "17638d7db9ebf7058d8a69f499f3f31f1bd9a80069700f4d97dd14c78b5a0046",
-      "publishedSha256": "ec1bf72727b91c376920f1ada57306ace8fc726d17dfb8b862e7fb0a2de38b48",
+      "publishedSha256": "a33e66938ac8b371c1a30d85a4075ca1329ec43a093450a2730a2965868c7b3d",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type-only DAV response annotations; emitted JavaScript unchanged"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1406,9 +1410,10 @@
       "path": "lib/nextcloud-read.ts",
       "sourcePath": "lib/nextcloud-read.ts",
       "sourceSha256": "fc041f1fe6aacf0b0062d0787f8361e00c90483fc2c1ce2889fa4f6f04f97083",
-      "publishedSha256": "ef848c648ab5f239af79cfc7a3547122187ab4e245800a356eff6763e799561f",
+      "publishedSha256": "269d3f01f265adebe71b9bac6df9e7b2c4cf4af5c36b528c882316aa2dded6e3",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type-only DAV response annotations; emitted JavaScript unchanged"
       ],
       "license": "AGPL-3.0-or-later"
     },

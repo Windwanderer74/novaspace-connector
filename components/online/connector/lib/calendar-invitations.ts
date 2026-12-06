@@ -32,7 +32,7 @@ export async function readCalendarScheduling() {
   const p = rows[0].props, raw = list<CalendarDavText>(p['calendar-user-address-set']?.href).map(text);
   if (raw.length > 50 || raw.some(x => !x || x.length > 1024)) throw Error('Kalenderadressensatz unvollständig oder zu groß.');
   const addresses = [...new Set(raw.filter(x => /^mailto:/i.test(x)).map(mailbox))].sort();
-  function endpoint(key: string) {
+  function endpoint(key: 'schedule-inbox-URL' | 'schedule-outbox-URL') {
     const values = list<CalendarDavText>(p[key]?.href); if (!values.length) return null;
     if (values.length !== 1) throw Error('Mehrdeutiger Scheduling-Endpunkt.');
     const path = safeDavPath(text(values[0]), account.calendarHome);
