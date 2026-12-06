@@ -1,40 +1,44 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { nextcloudIdentity } from './nextcloud-read';
 import { planningJson, planningVersion } from './planning-json';
-import { readPlanningBoard, readPlanningCard } from './deck-planning';
+import { readPlanningBoard, readPlanningCard, type PlanningBoard } from './deck-planning';
 
 const rest = '/index.php/apps/deck/api/v1.0/boards';
 const commentsPath = (id: number) => `/ocs/v2.php/apps/deck/api/v1.0/cards/${id}/comments`;
-const request = async (path: string, method = 'GET', body?: unknown) => (await planningJson(path, method, body)).data;
+const request = async (path: string, method = 'GET', body?: unknown): Promise<unknown> => (await planningJson(path, method, body)).data;
 const note = 'Native Deck-API ohne atomare Versionsbedingung. Bei unbekanntem Ergebnis zuerst lesen; keine automatische Wiederholung.';
 type CardRef = { boardId: number; stackId: number; cardId: number };
 type CardGuard = CardRef & { expectedAccount: string; expectedVersion: string; expectedBoardVersion: string };
+type NativeRecord = Record<string, unknown>;
+type WorkBoard = PlanningBoard & {title: string; color: string; archived: boolean};
+type WorkStack = NativeRecord & {id: number; order: number};
+type NativeCommentEnvelope = {ocs?: {meta?: {status?: unknown; statuscode?: unknown} | null; data?: unknown} | null};
 type ReplyReference = { objectId?: unknown; id?: unknown };
 type NativeComment = Record<string, unknown> & { replyTo?: ReplyReference | null };
 type DeckComment = NativeComment & { id: number; objectId: number; message: string; actorId: string; actorType: string };
-function object(x: any) { if (!x || typeof x !== 'object' || Array.isArray(x)) throw new Error('Ungültige Deck-Antwort.'); return x; }
-function array(x: any): any[] { if (!Array.isArray(x) || x.length > 5000) throw new Error('Deck-Bestand zu groß oder ungültig.'); return x; }
+function object(x: unknown): NativeRecord { if (!x || typeof x !== 'object' || Array.isArray(x)) throw new Error('Ungültige Deck-Antwort.'); return x as NativeRecord; }
+function array<T>(x: unknown): T[] { if (!Array.isArray(x) || x.length > 5000) throw new Error('Deck-Bestand zu groß oder ungültig.'); return x as T[]; }
 function id(x: unknown): number { const n = typeof x === 'string' && /^[1-9][0-9]*$/.test(x) ? Number(x) : x; if (!Number.isSafeInteger(n) || (n as number) < 1) throw new Error('Ungültige Deck-Kennung.'); return n as number; }
-function boardItem(x: any) {
+function boardItem(x: NativeRecord): WorkBoard {
   object(x); id(x.id);
   if (typeof x.title !== 'string' || typeof x.color !== 'string' || typeof x.archived !== 'boolean') throw new Error('Unvollständiges Deck-Board.');
-  return x;
+  return x as WorkBoard;
 }
 function same(a: unknown, b: unknown) { return planningVersion(a).then(v => planningVersion(b).then(w => v === w)); }
-const pick = (x: any, fields: string[]) => Object.fromEntries(fields.map(k => [k, x[k] ?? null]));
+const pick = (x: NativeRecord, fields: string[]) => Object.fromEntries(fields.map(k => [k, x[k] ?? null]));
 async function account(expected: string) { if ((await nextcloudIdentity()).uid !== expected) throw new Error('Kontowechsel: Änderung gestoppt.'); }
-function writable(board: any, permission: 'PERMISSION_MANAGE' | 'PERMISSION_READ', allowArchived = false) {
+function writable(board: PlanningBoard, permission: 'PERMISSION_MANAGE' | 'PERMISSION_READ', allowArchived = false) {
   if (board.deletedAt || (!allowArchived && board.archived) || board.permissions?.[permission] !== true) throw new Error('Board archiviert oder native Berechtigung fehlt.');
 }
 async function boards() {
-  const items = array(await request(rest)).filter(b => !b.deletedAt).map(boardItem).sort((a, b) => a.id - b.id);
+  const items = array<NativeRecord>(await request(rest)).filter(b => !b.deletedAt).map(boardItem).sort((a, b) => a.id - b.id);
   if (new Set(items.map(b => b.id)).size !== items.length) throw new Error('Doppelte Board-Kennung.');
   return { boards: items, version: await planningVersion(items) };
 }
 async function structure(boardId: number) {
   const { board, version: boardVersion } = await readPlanningBoard(boardId);
   boardItem(board);
-  const stacks = array(await request(`${rest}/${boardId}/stacks`)).filter(s => !s.deletedAt).map(s => {
+  const stacks = array<WorkStack>(await request(`${rest}/${boardId}/stacks`)).filter(s => !s.deletedAt).map(s => {
     object(s); id(s.id);
     if (s.boardId !== boardId || typeof s.title !== 'string' || !Number.isSafeInteger(s.order)) throw new Error('Ungültige Listenzuordnung.');
     return { id: s.id, boardId, title: s.title, order: s.order };
@@ -50,13 +54,13 @@ export async function createDeckBoard(a: { title: string; color: string; expecte
   const before = await boards();
   if (before.version !== a.expectedVersion) throw new Error('Boardbestand verändert: neu lesen.');
   if (before.boards.some(b => b.title.toLocaleLowerCase('de') === a.title.toLocaleLowerCase('de'))) throw new Error('Boardtitel bereits vorhanden. Vorhandene Kennung prüfen.');
-  let created: any;
-  try { created = boardItem(await request(rest, 'POST', { title: a.title, color: a.color })); }
+  let created: WorkBoard;
+  try { created = boardItem(await request(rest, 'POST', { title: a.title, color: a.color }) as NativeRecord); }
   catch { return { outcome: 'unknown', note: 'Boardanlage nicht bestätigt. Boardübersicht lesen; nicht erneut anlegen.' }; }
   if (before.boards.some(b => b.id === created.id)) return { outcome: 'unknown', boardId: created.id, note };
   try {
     const after = await readPlanningBoard(created.id);
-    return { outcome: after.board.title === a.title && after.board.color.toUpperCase() === a.color.toUpperCase() && !after.board.archived ? 'verified' : 'unknown', ...after, atomic: false, note };
+    return { outcome: after.board.title === a.title && (after.board.color as string).toUpperCase() === a.color.toUpperCase() && !after.board.archived ? 'verified' : 'unknown', ...after, atomic: false, note };
   } catch { return { outcome: 'unknown', boardId: created.id, note }; }
 }
 export async function updateDeckBoard(a: { boardId: number; expectedAccount: string; expectedBoardVersion: string; title?: string; color?: string; archived?: boolean }) {
@@ -87,7 +91,7 @@ export async function saveDeckStack(a: { boardId: number; stackId?: number; titl
   const input = { title: a.title ?? previous!.title, order: a.order ?? previous!.order };
   if (!previous && before.stacks.some(s => s.title.toLocaleLowerCase('de') === input.title.toLocaleLowerCase('de'))) throw new Error('Listentitel bereits vorhanden. Vorhandene Kennung prüfen.');
   if (previous && await same(input, pick(previous, ['title', 'order']))) return { outcome: 'unchanged', ...before, stackId: previous.id, atomic: false };
-  let written: any;
+  let written: NativeRecord;
   try { written = object(await request(`${rest}/${a.boardId}/stacks${previous ? '/' + previous.id : ''}`, previous ? 'PUT' : 'POST', input)); id(written.id); }
   catch { return { outcome: 'unknown', boardId: a.boardId, stackId: a.stackId ?? null, note: 'Listenänderung nicht bestätigt. Struktur lesen; keine erneute Anlage.' }; }
   const writtenId = id(written.id);
@@ -108,7 +112,7 @@ function comment(value: unknown, cardId: number): DeckComment {
   return { ...x, id: id(x.id), objectId: cardId } as DeckComment;
 }
 async function commentsRequest(cardId: number, method: string, suffix = '', body?: unknown) {
-  const r = object(await request(commentsPath(cardId) + suffix, method, body));
+  const r = object(await request(commentsPath(cardId) + suffix, method, body)) as NativeCommentEnvelope;
   if (!r.ocs || !r.ocs.meta || r.ocs.meta.status !== 'ok' || ![100, 200].includes(Number(r.ocs.meta.statuscode)) || !Object.hasOwn(r.ocs, 'data')) throw new Error(method === 'GET' ? 'Ungültige OCS-Kommentarantwort.' : 'Kommentarschreibergebnis unbekannt. Bekannte Karte lesen; nicht wiederholen.');
   return r.ocs.data;
 }
