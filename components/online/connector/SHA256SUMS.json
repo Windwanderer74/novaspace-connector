@@ -244,7 +244,7 @@
     "ops/tables-read-bridge/info.xml": "3947dcb754b409e6d1cce0ebde89d2bb346add0f738f6684fd74e70818020834",
     "ops/tables-read-bridge/routes.php": "b13eb73685c7c84286a01e2d85532cc09e00876551d94798f69254b5ac021b5a",
     "ops/tables-write-pilot-0.1.1.php": "3d46b4c309a48d9927527a111f91d70a17364fdfd7007244b4835a67b403d81e",
-    "package-lock.json": "72b16929a0baee208fc24320662c0b05b88449f44facbe5f5928539ba287a6b7",
+    "package-lock.json": "2dcfc1dda13ba6378d03f296a7df107d88f5dfda794a802af02b19d5b1fcadf6",
     "package.json": "eca5f897a5d166a38f56227b30f5e023b63f80d666a482e730f8e92ca04bbd3f",
     "postcss.config.mjs": "b5d6cd3c327c46d2589524e3c601c4beab7e5e9c2357a4b6806a62fac3f3860c",
     "public/favicon.svg": "e6d2e59b7b5bbb0342e0fb496dfc262decbfe4426bbb7b047aec8d467d1dc6f7",
