@@ -5,10 +5,10 @@ import { build } from 'esbuild';
 import { mkdir } from 'node:fs/promises';
 await mkdir('.sites-runtime/test', { recursive: true });
 await build({stdin:{ contents:`export { createDeckMcpServer } from './lib/mcp'; export { ALL_SCOPES } from './lib/oauth'; export * from './lib/nextcloud-read'; export { setDeckRuntimeConfig } from './lib/runtime-config'; export { GET as consent } from './app/oauth/authorize/route'; export { createClientId } from './lib/oauth';`,resolveDir:process.cwd(),loader:'ts'},bundle:true,platform:'node',format:'esm',packages:'external',outfile:'.sites-runtime/test/nextcloud.mjs'});
-const module = await import('../.sites-runtime/test/nextcloud.mjs');
+const nextcloudModule = await import('../.sites-runtime/test/nextcloud.mjs');
 const { createMcpHandler } = await import('@modelcontextprotocol/server');
-module.setDeckRuntimeConfig({ NEXTCLOUD_BASE_URL:'https://cloud.example.test', NEXTCLOUD_LOGIN_NAME:'service-login', NEXTCLOUD_APP_PASSWORD:'test-only', OAUTH_SIGNING_SECRET:'local-test-key-not-a-production-key-123',CONNECTOR_ALLOWED_EMAIL:'owner@example.test',CONNECTOR_PUBLIC_ORIGIN:'https://connector.example.test' });
-const handler = createMcpHandler(()=>module.createDeckMcpServer(),{legacy:'stateless',responseMode:'json'});
+nextcloudModule.setDeckRuntimeConfig({ NEXTCLOUD_BASE_URL:'https://cloud.example.test', NEXTCLOUD_LOGIN_NAME:'service-login', NEXTCLOUD_APP_PASSWORD:'test-only', OAUTH_SIGNING_SECRET:'local-test-key-not-a-production-key-123',CONNECTOR_ALLOWED_EMAIL:'owner@example.test',CONNECTOR_PUBLIC_ORIGIN:'https://connector.example.test' });
+const handler = createMcpHandler(()=>nextcloudModule.createDeckMcpServer(),{legacy:'stateless',responseMode:'json'});
 const nativeFetch = globalThis.fetch;
 let fetched = [];
 let replies = [];
@@ -60,7 +60,7 @@ test('Tool discovery advertises valid OAuth scopes and explicit exchange require
   assert.equal(schemes[0].type,'oauth2',tool.name);
   assert.ok(schemes[0].scopes.length>0,tool.name);
   assert.equal(new Set(schemes[0].scopes).size,schemes[0].scopes.length,tool.name);
-  for(const scope of schemes[0].scopes)assert.ok(module.ALL_SCOPES.includes(scope),tool.name+':'+scope);
+  for(const scope of schemes[0].scopes)assert.ok(nextcloudModule.ALL_SCOPES.includes(scope),tool.name+':'+scope);
  }
  const expected={
   deck_prepare_card_move:['deck:read'],deck_move_card_to_board:['deck:write','deck:read'],deck_reconcile_card_move:['deck:read','files:read','files:write'],
@@ -139,14 +139,14 @@ test('Folder self row is excluded when comma and Unicode use equivalent DAV enco
  assert.equal(r.structuredContent.entries[0].path,'/Prüfung, Ordner/note.md');
 });
 test('Malformed XML, entity definitions and partial access errors fail explicitly',()=>{
- assert.throws(()=>module.parseDav('<broken>'));
- assert.throws(()=>module.parseDav('<!DOCTYPE x [<!ENTITY a "xx">]><x/>'));
- assert.throws(()=>module.parseDav(wrap('<x:response><x:href>/test</x:href><x:propstat><x:prop/><x:status>HTTP/1.1 403 Forbidden</x:status></x:propstat></x:response>')));
+ assert.throws(()=>nextcloudModule.parseDav('<broken>'));
+ assert.throws(()=>nextcloudModule.parseDav('<!DOCTYPE x [<!ENTITY a "xx">]><x/>'));
+ assert.throws(()=>nextcloudModule.parseDav(wrap('<x:response><x:href>/test</x:href><x:propstat><x:prop/><x:status>HTTP/1.1 403 Forbidden</x:status></x:propstat></x:response>')));
 });
 test('Cross-origin and user-path escape rejected; unsupported files rejected before fetch',async()=>{
- assert.throws(()=>module.safeDavPath('https://evil.test/remote.php/dav/files/ChatGPT/a','/remote.php/dav/'));
- assert.throws(()=>module.safeDavPath('/remote.php/dav/files/Soul/a','/remote.php/dav/files/ChatGPT/'));
- assert.throws(()=>module.filePath('/remote.php/dav/files/ChatGPT/','/../Soul/a'));
+ assert.throws(()=>nextcloudModule.safeDavPath('https://evil.test/remote.php/dav/files/ChatGPT/a','/remote.php/dav/'));
+ assert.throws(()=>nextcloudModule.safeDavPath('/remote.php/dav/files/Soul/a','/remote.php/dav/files/ChatGPT/'));
+ assert.throws(()=>nextcloudModule.filePath('/remote.php/dav/files/ChatGPT/','/../Soul/a'));
  setup();const r=await call('files_read_text',{path:'/document.pdf'},['files:read']);assert.equal(r.isError,true);assert.equal(fetched.length,0);
 });
 test('HTTP failures and oversized bodies are errors, never empty results',async()=>{
@@ -165,9 +165,9 @@ test('Worker-compatible redirect handling rejects redirects without following th
  }
 });
 test('Consent distinguishes requested permissions from unchecked optional read permissions',async()=>{
- const redirect='https://chatgpt.com/connector_platform_oauth_redirect';const client=await module.createClientId([redirect]);
+ const redirect='https://chatgpt.com/connector_platform_oauth_redirect';const client=await nextcloudModule.createClientId([redirect]);
  const query=new URLSearchParams({response_type:'code',client_id:client,redirect_uri:redirect,state:'test',code_challenge:'test',code_challenge_method:'S256',resource:'https://connector.example.test/deck-mcp',scope:'calendar:read'});
- const response=await module.consent(new Request('https://connector.example.test/oauth/authorize?'+query,{headers:{'oai-authenticated-user-email':'owner@example.test'}}));const html=await response.text();assert.equal(response.status,200);assert.match(html,/Kalender und Termine lesen/);assert.doesNotMatch(html,/Karten anlegen/);assert.match(html, /name="additional_scope" value="files:read"/);assert.doesNotMatch(html, /checked/);
+ const response=await nextcloudModule.consent(new Request('https://connector.example.test/oauth/authorize?'+query,{headers:{'oai-authenticated-user-email':'owner@example.test'}}));const html=await response.text();assert.equal(response.status,200);assert.match(html,/Kalender und Termine lesen/);assert.doesNotMatch(html,/Karten anlegen/);assert.match(html, /name="additional_scope" value="files:read"/);assert.doesNotMatch(html, /checked/);
 });
 process.on('exit',()=>{globalThis.fetch=nativeFetch});
 

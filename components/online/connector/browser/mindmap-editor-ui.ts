@@ -77,7 +77,7 @@ import { taskContentEditor } from './task-content-editor-ui';
       const owner = (window as any).OCA?.FilesMindMap;
       if (owner?.save) {
         const previous = owner.save;
-        owner.save = function(text: string, success: Function, failure: Function) {
+        owner.save = function(text: string, success: (message: string) => void, failure: (message: string) => void) {
           if (!frame.isConnected || minder.getRoot().getData('nfDeckAutoNodes') !== 1) return previous.call(this,text,success,failure);
           queue = queue.then(async () => { try { await persist(serializeMindmap(parseMindmap(JSON.stringify(minder.exportJson())))); feedback.textContent = 'Arbeitsplan gespeichert.'; success('Gespeichert'); } catch (e: any) { feedback.textContent=e.message; failure(e.message); } });
         };
