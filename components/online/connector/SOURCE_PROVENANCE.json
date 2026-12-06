@@ -1536,9 +1536,10 @@
       "path": "lib/platform-registry.ts",
       "sourcePath": "lib/platform-registry.ts",
       "sourceSha256": "847ce6367d74e4d6fb0415e58bc4811c0854616c298c268501bffb4bb00f13f5",
-      "publishedSha256": "b93681ef76d1e212aa6a7654d298172b78cc1e3e48af64cffbdde89480b4c5a4",
+      "publishedSha256": "ef5cfba9912cd651517e04068c5cb024737b10ea7aebe553c0f9008dca4e719a",
       "changes": [
-        "SPDX identifier; catalogue output path points to the published native component."
+        "SPDX identifier; catalogue output path points to the published native component.",
+        "Reject imported RSA assertion signing keys below 2048 bits before signing."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2666,9 +2667,10 @@
       "path": "tests/platform-registry-gateway.test.mjs",
       "sourcePath": "tests/platform-registry-gateway.test.mjs",
       "sourceSha256": "6de1b5d51097458b9edf3f82b700ae1b842cc8ff07a8c6db53df7e0c79b1faf4",
-      "publishedSha256": "a19faef2374df44ba8330206dd08950b4cdc24d592dec4002fb165ea8d6d1a7f",
+      "publishedSha256": "5057a529514b69dd8cd0d83a61d24c38732af1fd708571f4693275209474bc94",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Test rejection below the RSA signing minimum and verify the accepted 2048-bit signature."
       ],
       "license": "AGPL-3.0-or-later"
     },
