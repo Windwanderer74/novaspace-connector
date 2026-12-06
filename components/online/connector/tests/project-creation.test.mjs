@@ -14,13 +14,13 @@ let state,original,map,path,requests,fault,posts,statusReads;
 function reset(phase='not-found'){
  state=phase;original={title:'Projekt',description:'Original',folder:'/Projekte/Projekt',folderMode:'auto',color:'DDCB55',stackName:'Neu'};
  path='/Projekte/Projekt/Projekt.km';requests=[];fault='';posts=[];statusReads=0;
- map={root:{data:{id:rootId,text:'Projekt',note:'Planning remains independent',nfProjectCapsule:{version:1,creationId:id,boardId:77,frameworkVersion:1,stacks:stacks.map(({boardId,...s})=>s)},nfDeckTarget:{version:1,boardId:77,stackId:10}},children:[{data:{id:rootId+':board',text:'Deck',hyperlink:'https://cloud.example.test/index.php/apps/deck/#/board/77'},children:[]}]},theme:'classic-compact'};
+ map={root:{data:{id:rootId,text:'Projekt',note:'Planning remains independent',nfProjectCapsule:{version:1,creationId:id,boardId:77,frameworkVersion:1,stacks:stacks.map(({id,title,order})=>({id,title,order}))},nfDeckTarget:{version:1,boardId:77,stackId:10}},children:[{data:{id:rootId+':board',text:'Deck',hyperlink:'https://cloud.example.test/index.php/apps/deck/#/board/77'},children:[]}]},theme:'classic-compact'};
 }
 function status(){
  const common={projectCreationApiVersion:1,account:'ChatGPT',creationId:id};
  if(state==='not-found')return {...common,state};
  if(state==='partial')return {...common,state,phase:fault==='bad-phase'?'other':'map-creating',boardId:77,fileId:null,input:original};
- return {...common,state:'complete',verified:true,boardId:77,stackId:10,fileId:fault==='status-race'&&statusReads>1?100:99,mindmapPath:path,rootId,framework:{frameworkVersion:1,stacks:stacks.map(({boardId,...s})=>s)},boardUrl:'https://cloud.example.test/index.php/apps/deck/#/board/77',mindmapUrl:fault==='evil-link'?'https://evil.example/secret':'https://cloud.example.test/index.php/f/99'};
+ return {...common,state:'complete',verified:true,boardId:77,stackId:10,fileId:fault==='status-race'&&statusReads>1?100:99,mindmapPath:path,rootId,framework:{frameworkVersion:1,stacks:stacks.map(({id,title,order})=>({id,title,order}))},boardUrl:'https://cloud.example.test/index.php/apps/deck/#/board/77',mindmapUrl:fault==='evil-link'?'https://evil.example/secret':'https://cloud.example.test/index.php/f/99'};
 }
 const savedFetch=globalThis.fetch;
 globalThis.fetch=async(raw,options)=>{

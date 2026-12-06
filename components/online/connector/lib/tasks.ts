@@ -69,9 +69,10 @@ function changedTask(body:string,patch:TaskPatch,creating=false) {
 }
 export async function createTask(a:{listPath:string;taskId:string;expectedAccount:string}&TaskPatch) {
   if(!/^[A-Za-z0-9][A-Za-z0-9_-]{7,79}$/.test(a.taskId)||!a.title)throw new Error('Stabile Aufgabenkennung und Titel erforderlich.');
-  const t=await groupwareTarget('tasks',a.listPath,undefined,a.expectedAccount);assertGroupwareWrite(t,'create');t.path=t.collection+a.taskId+'.ics';
-  const base=foldGroupware(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NOVAFORGE//Tasks//DE','BEGIN:VTODO',`UID:${a.taskId}@novaforge`,`CREATED:${stamp()}`,'END:VTODO','END:VCALENDAR']);
-  const {listPath,taskId,expectedAccount,...patch}=a;return writeGroupwareObject(t,'tasks',null,changedTask(base,{status:'NEEDS-ACTION',...patch},true));
+  const {listPath,taskId,expectedAccount,...patch}=a;
+  const t=await groupwareTarget('tasks',listPath,undefined,expectedAccount);assertGroupwareWrite(t,'create');t.path=t.collection+taskId+'.ics';
+  const base=foldGroupware(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NOVAFORGE//Tasks//DE','BEGIN:VTODO',`UID:${taskId}@novaforge`,`CREATED:${stamp()}`,'END:VTODO','END:VCALENDAR']);
+  return writeGroupwareObject(t,'tasks',null,changedTask(base,{status:'NEEDS-ACTION',...patch},true));
 }
 export async function updateTask(a:{listPath:string;taskPath:string;etag:string;expectedAccount:string}&TaskPatch) {
   strongGroupwareEtag(a.etag);const {listPath,taskPath,etag,expectedAccount,...patch}=a;

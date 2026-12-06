@@ -7,7 +7,7 @@ export const DECK_CARD_MOVE_TOOLS=['deck_prepare_card_move','deck_move_card_to_b
 const id=z.number().int().positive().max(Number.MAX_SAFE_INTEGER),version=z.string().regex(/^[a-f0-9]{64}$/);
 const ref={sourceBoardId:id,sourceStackId:id,targetBoardId:id,targetStackId:id,cardId:id,expectedAccount:z.string().min(1).max(255),order:z.number().int().min(0).max(2147483647).optional()};
 const result=(data:object)=>({content:[{type:'text' as const,text:JSON.stringify(data)}],structuredContent:data as Record<string,unknown>});
-const scopes=(c:any)=>c.http?.authInfo?.scopes??[];
+const scopes=(c:Parameters<typeof requireScope>[0])=>c.http?.authInfo?.scopes??[];
 const read={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 export function registerDeckCardMoveTools(server:McpServer){
  server.registerTool(DECK_CARD_MOVE_TOOLS[0],{...scopeMetadata('deck:read'),title:'Boardwechsel einer vorhandenen Deckkarte vorbereiten',description:'Prüft genau eine aktuelle Karte und verschiedene lokale Quell-/Zielboards samt Listen, EDIT-Rechten, Empfängern, Schlagworten, Zuständigkeiten, Kommentaren und Anhangskennungen. Liefert version für denselben Boardwechsel. Explizite Mindmapbindung benötigt files:read. Keine Verschiebung. Archivierte Karten gesondert behandeln; GitHub-Zuordnungen separat abgleichen.',inputSchema:z.object(ref).strict(),annotations:read},async(a,c)=>requireScope(c,'deck:read')??result(await prepareDeckBoardMove(a,scopes(c))));

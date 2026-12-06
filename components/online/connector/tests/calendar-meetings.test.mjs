@@ -46,7 +46,7 @@ globalThis.fetch=async(url,o)=>{
 };
 const create=()=>({action:'create',calendarPath,expectedAccount:'ChatGPT',organizerAddress:'mailto:chatgpt@example.test',eventId,details:{title:'Neue Besprechung',description:'Einladung mit vollständigem Text',start:'2026-10-29T19:00:00Z',end:'2026-10-29T20:00:00Z'},attendees:['first@example.test','second@example.test']});
 const update=(details={title:'Neuer Titel'})=>({action:'update',calendarPath,expectedAccount:'ChatGPT',organizerAddress:'mailto:chatgpt@example.test',eventPath,etag:'"v1"',expectedUid:'meeting_001@novaforge',details});
-const cancel=()=>{const {details,...a}=update();return {...a,action:'cancel'};};
+const cancel=()=>{const a=update();delete a.details;return {...a,action:'cancel'};};
 const prepared=async a=>{const p=await api.prepareCalendarMeeting(a);return {...a,preparedAt:p.preparedAt,expectedProposalVersion:p.proposalVersion,acknowledgeNativeScheduling:true};};
 const unfold=s=>s.replace(/\r\n[ \t]/g,'');
 test('Creation preview binds own address, native outbox rights, UID and selected audience without writes',async()=>{reset();const p=await api.prepareCalendarMeeting(create());assert.equal(p.ready,true);assert.equal(p.uid,eventId+'@novaforge');assert.equal(p.eventPath,eventPath);assert.deepEqual(p.recipients,['mailto:first@example.test','mailto:second@example.test']);assert.equal(p.nativeSchedulingRequested,false);assert.equal(p.nativeDeliveryVerified,false);assert.equal(p.proposalVersion.length,64);assert.equal(writes().length,0);});

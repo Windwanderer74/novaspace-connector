@@ -12,7 +12,7 @@ const card = { boardId: id, stackId: id, cardId: id };
 const guard = { ...card, expectedAccount: account, expectedVersion: version, expectedBoardVersion: version, expectedSnapshot: version };
 const read = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const write = { ...read, readOnlyHint: false, idempotentHint: false };
-const authorized = (context: any) => requireScope(context, 'deck:write') ?? requireScope(context, 'deck:read');
+const authorized = (context:Parameters<typeof requireScope>[0]) => requireScope(context, 'deck:write') ?? requireScope(context, 'deck:read');
 
 export function registerDeckWorkTools(server: McpServer) {
   server.registerTool('deck_read_structure', { ...scopeMetadata('deck:read'), title: 'Deck-Boards oder Listenstruktur mit Version lesen', description: 'Ohne boardId sichtbare aktive/archivierte Boards und Bestandsversion lesen; mit boardId genau dessen Listen samt Sortierwert und Strukturversion. Keine Karteninhalte, keine Änderung. Maximal5000 Einträge/2MiB je nativer Antwort, kein atomarer Gesamtsnapshot. Versionsnachweis vor Board-/Listenanlage verwenden.', inputSchema: z.object({ boardId: id.optional() }).strict(), annotations: read }, async (a, c) => requireScope(c, 'deck:read') ?? result(await readDeckStructure(a.boardId)));
