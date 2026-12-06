@@ -7,8 +7,12 @@ const path=z.string().min(1).max(4096),etag=z.string().regex(/^"[^"\x00-\x20\x7f
 const ref={addressBookPath:path,contactPath:path},bound={...ref,etag,expectedAccount:z.string().min(1).max(255),expectedUid:z.string().min(1).max(1024)};
 const read={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 export const CONTACT_COMFORT_TOOLS=['contacts_read_options','contacts_set_favorite','contacts_read_photo','contacts_set_photo','contacts_remove_photo'] as const;
+type ContactPhoto=Awaited<ReturnType<typeof readContactPhoto>>;
+type ComfortResult=Record<string,unknown> & (
+ {image:NonNullable<ContactPhoto['image']>;metadata:ContactPhoto['metadata']} | {image?:undefined}
+);
 export function registerContactComfortTools(server:McpServer){
- function add(name:string,title:string,description:string,schema:z.ZodObject<any>,scopes:string[],fn:(a:any)=>Promise<any>,write=false){
+ function add<S extends z.ZodRawShape>(name:string,title:string,description:string,schema:z.ZodObject<S>,scopes:string[],fn:(a:z.output<z.ZodObject<S>>)=>Promise<ComfortResult>,write=false){
   server.registerTool(name,{...scopeMetadata(scopes[0],...scopes.slice(1)),title,description,inputSchema:schema,annotations:{...read,readOnlyHint:!write,idempotentHint:!write}},async(a,c)=>{
    for(const scope of scopes){const denied=requireScope(c,scope);if(denied)return denied;}
    const r=await fn(a),data=r.image?r.metadata:r;return {content:[...(r.image?[r.image]:[]),{type:'text' as const,text:JSON.stringify(data)}],structuredContent:data};

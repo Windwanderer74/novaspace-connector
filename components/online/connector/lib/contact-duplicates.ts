@@ -33,7 +33,7 @@ function view(d:ReturnType<typeof document>){return {uid:d.summary.uid,version:d
 const normalized=(s:string)=>s.normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('de');
 export async function findContactDuplicates(a:{addressBookPaths:string[];expectedAccount:string;matchOn:('email'|'phone'|'name'|'uid')[];limit:number;offset:number;expectedSnapshot?:string}){
  if(!a.addressBookPaths.length||a.addressBookPaths.length>4||new Set(a.addressBookPaths).size!==a.addressBookPaths.length||!a.matchOn.length||new Set(a.matchOn).size!==a.matchOn.length||a.matchOn.some(n=>!['email','phone','name','uid'].includes(n)))throw Error('1–4 verschiedene Adressbücher und explizite Vergleichsmerkmale erforderlich.');
- const found:{addressBookPath:string;path:string;etag:string;uid:string;displayName:string;signals:Map<string,string>}[]=[],versions:unknown[]=[];let unparsed=0;
+ const found:{summary:{addressBookPath:string;path:string;etag:string;uid:string;displayName:string};signals:Map<string,string>}[]=[],versions:unknown[]=[];let unparsed=0;
  for(const path of a.addressBookPaths){const t=await groupwareTarget('contacts',path,undefined,a.expectedAccount),rows=await groupwareQuery(t,'contacts');versions.push([path,rows.map(r=>[r.path,r.etag])]);
   for(const r of rows){const c=contactSummary(r.body);if(!c.editable||!('uid'in c)||!c.uid||c.displayName===undefined||!c.emails||!c.phones){unparsed++;continue;}const signals=new Map<string,string>();
    const add=(type:string,value:string)=>{if(value)signals.set(type+':'+value,type);};
@@ -41,13 +41,13 @@ export async function findContactDuplicates(a:{addressBookPaths:string[];expecte
    if(a.matchOn.includes('name'))add('name',normalized(c.displayName));
    if(a.matchOn.includes('email'))for(const x of c.emails){const v=x.value.trim(),at=v.lastIndexOf('@');if(at>0)add('email',v.slice(0,at)+'@'+v.slice(at+1).toLowerCase());}
    if(a.matchOn.includes('phone'))for(const x of c.phones){const v=x.value.replace(/^tel:/i,'').trim();if(/^\+?[\d ()/.-]+$/.test(v)){const digits=v.replace(/[ ()/.-]/g,'');if(digits.replace(/\D/g,'').length>=5)add('phone',digits);}}
-   found.push({addressBookPath:path,path:r.path,etag:r.etag,uid:c.uid,displayName:c.displayName,signals});
+   found.push({summary:{addressBookPath:path,path:r.path,etag:r.etag,uid:c.uid,displayName:c.displayName},signals});
   }
  }
  if(found.length>1000)throw Error('Mehr als1000 Kontakte insgesamt: Auswahl eingrenzen.');
  const pairs=[];for(let i=0;i<found.length;i++)for(let j=i+1;j<found.length;j++){
   const reasons=[...new Set([...found[i].signals].filter(([key])=>found[j].signals.has(key)).map(([,kind])=>kind))];
-  if(reasons.length){const {signals:_,...left}=found[i],{signals:__,...right}=found[j];pairs.push({left,right,reasons});if(pairs.length>5000)throw Error('Mehr als5000 Kandidatenpaare: Bücher oder Vergleichsmerkmale eingrenzen.');}
+  if(reasons.length){pairs.push({left:found[i].summary,right:found[j].summary,reasons});if(pairs.length>5000)throw Error('Mehr als5000 Kandidatenpaare: Bücher oder Vergleichsmerkmale eingrenzen.');}
  }
  if((await nextcloudIdentity()).uid!==a.expectedAccount)throw Error('Konto während Suche verändert.');
  return {account:a.expectedAccount,...await groupwarePage(pairs,{versions,matchOn:a.matchOn},a.limit,a.offset,a.expectedSnapshot),unparsedObjects:unparsed,note:'Nur Kandidaten anhand gewählter exakter Merkmale, keine Identitätsentscheidung oder automatische Zusammenführung. Namen nur mit normalisierter Groß-/Kleinschreibung/Leerraum; Telefon ohne Länderraten, Mail-Lokalteil unverändert. Unlesbare Antwort ist kein leeres Ergebnis. Keine externen Abrufe.'};

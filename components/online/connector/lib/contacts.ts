@@ -64,9 +64,10 @@ function changedCard(body:string,patch:ContactPatch) {
 }
 export async function createContact(a:{addressBookPath:string;contactId:string;expectedAccount:string}&ContactPatch) {
   if(!/^[A-Za-z0-9][A-Za-z0-9_-]{7,79}$/.test(a.contactId)||!a.displayName)throw new Error('Stabile Kontaktkennung und Anzeigename erforderlich.');
-  const t=await groupwareTarget('contacts',a.addressBookPath,undefined,a.expectedAccount);assertGroupwareWrite(t,'create');t.path=t.collection+a.contactId+'.vcf';
-  const base=foldGroupware(['BEGIN:VCARD','VERSION:3.0',`UID:${a.contactId}@novaforge`,'FN:'+esc(a.displayName),'N:;;;;','END:VCARD']);
-  const {addressBookPath,contactId,expectedAccount,...patch}=a;return writeGroupwareObject(t,'contacts',null,changedCard(base,patch));
+  const {addressBookPath,contactId,expectedAccount,...patch}=a;
+  const t=await groupwareTarget('contacts',addressBookPath,undefined,expectedAccount);assertGroupwareWrite(t,'create');t.path=t.collection+contactId+'.vcf';
+  const base=foldGroupware(['BEGIN:VCARD','VERSION:3.0',`UID:${contactId}@novaforge`,'FN:'+esc(a.displayName),'N:;;;;','END:VCARD']);
+  return writeGroupwareObject(t,'contacts',null,changedCard(base,patch));
 }
 export async function updateContact(a:{addressBookPath:string;contactPath:string;etag:string;expectedAccount:string}&ContactPatch) {
   strongGroupwareEtag(a.etag);const {addressBookPath,contactPath,etag,expectedAccount,...patch}=a;

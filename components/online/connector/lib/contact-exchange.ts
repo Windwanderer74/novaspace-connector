@@ -81,8 +81,8 @@ export async function exportContactVcf(a:{addressBookPath:string;contactPath:str
  const contentEtag=raw.headers.get('etag');if(!contentEtag||!contentEtag.startsWith('W/')&&contentEtag!==before.etag){await raw.body?.cancel();throw Error('Originalantwort ohne passende Versionskennung.');}
  const content=await readBody(raw,MAX);if(card(content).canonical!==parsed.canonical)throw Error('Originaltext und DAV-Prüfobjekt widersprechen sich.');
  const last=await readGroupwareObject(t,'contacts');if(!last.found||last.etag!==before.etag||last.body!==before.body||(await nextcloudIdentity()).uid!==a.expectedAccount)throw Error('Exportquelle inzwischen verändert.');
- let written:any=null;try{written=await createTextFile(a.destination,content,a.expectedAccount);}catch{}
- let target:any=null,targetVerified=false,sourcePreserved:boolean|null=null;
+ let written:(Awaited<ReturnType<typeof createTextFile>> & {fileId?:string}) | null=null;try{written=await createTextFile(a.destination,content,a.expectedAccount);}catch{}
+ let target:Awaited<ReturnType<typeof readTextSnapshot>> | null=null,targetVerified=false,sourcePreserved:boolean|null=null;
  try{target=await readTextSnapshot(account,a.destination,true);targetVerified=target.text===content&&target.permissions.includes('G');}catch{}
  try{const after=await readGroupwareObject(t,'contacts');sourcePreserved=after.found&&after.etag===before.etag&&after.body===before.body&&(await nextcloudIdentity()).uid===a.expectedAccount;}catch{}
  const verified=written?.writeAccepted===true&&written?.verified===true&&targetVerified&&sourcePreserved===true;

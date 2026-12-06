@@ -5,11 +5,21 @@ import {xmlText} from './groupware-codec';
 import {planningVersion} from './planning-json';
 
 type Account=Awaited<ReturnType<typeof nextcloudIdentity>>;
-const many=(v:any):any[]=>v===undefined?[]:Array.isArray(v)?v:[v];
-const text=(v:any):string=>typeof v==='string'?v:typeof v?.['#text']==='string'?v['#text']:'';
+export type ContactDavText=string | {'#text'?:unknown} | null | undefined;
+type DavRecord=Record<string,unknown>;
+type BookDavProps=DavRecord & {
+ 'current-user-privilege-set'?:{privilege?:DavRecord | DavRecord[]} | null;
+ owner?:{href?:ContactDavText} | null;
+ displayname?:ContactDavText;
+ 'addressbook-description'?:ContactDavText;
+ 'sync-token'?:ContactDavText;
+ getctag?:ContactDavText;
+};
+const many=<T>(v:T | T[] | undefined):T[]=>v===undefined?[]:Array.isArray(v)?v:[v];
+const text=(v:ContactDavText):string=>typeof v==='string'?v:typeof v?.['#text']==='string'?v['#text']:'';
 const ns='xmlns:d="DAV:" xmlns:a="urn:ietf:params:xml:ns:carddav" xmlns:cs="http://calendarserver.org/ns/"';
 const props='<d:resourcetype/><d:displayname/><d:owner/><d:current-user-privilege-set/><d:sync-token/><cs:getctag/><a:addressbook-description/>';
-const privileges=(p:any)=>many(p['current-user-privilege-set']?.privilege).flatMap(v=>Object.keys(v)).sort();
+const privileges=(p:BookDavProps)=>many(p['current-user-privilege-set']?.privilege).flatMap(v=>Object.keys(v)).sort();
 export async function contactHome(account:Account){
  const base=account.filesHome.slice(0,account.filesHome.lastIndexOf('/files/'))+'/';
  const rows=await groupwareProps(account.principal,'<a:addressbook-home-set/>');
@@ -28,7 +38,7 @@ async function propfind(path:string,depth:string){
  if(r.status!==207){await r.body?.cancel();throw Error(`Adressbucheigenschaften: HTTP ${r.status}.`);}
  return parseDav(await readBody(r,2*1024*1024));
 }
-function normalize(account:Account,home:string,base:string,row:any){
+function normalize(account:Account,home:string,base:string,row:{href:string;props:BookDavProps}){
  const p=row.props,path=contactBookPath(home,row.href),owner=text(p.owner?.href);
  let ownedByAccount=false;try{ownedByAccount=safeDavPath(owner,base+'principals/users/').replace(/\/$/,'')===account.principal.replace(/\/$/,'');}catch{}
  return {path,title:text(p.displayname),description:text(p['addressbook-description']),owner,ownedByAccount,privileges:privileges(p),resourceTypes:Object.keys(p.resourcetype??{}).sort(),systemDerived:/\/(?:system|z-server-generated--system)(?:--[^/]*)?\/$/.test(path),syncToken:text(p['sync-token']),ctag:text(p.getctag)};
@@ -43,7 +53,7 @@ export async function readContactBookSettings(input?:string){
  if(input!==undefined)return {account:account.uid,book:await readContactBookAt(account,input),atomic:false};
  const {home,base,own}=await contactHome(account),rows=await propfind(home,'1');
  if(rows.length>201)throw Error('Mehr als200 Adressbucheinträge.');
- const seen=new Set<string>(),entries:string[]=[],books:Awaited<ReturnType<typeof readContactBookAt>>[]=[];let homeProps:any;
+ const seen=new Set<string>(),entries:string[]=[],books:Awaited<ReturnType<typeof readContactBookAt>>[]=[];let homeProps:BookDavProps | undefined;
  for(const row of rows){const path=safeDavPath(row.href,home);if(seen.has(path))throw Error('Doppelte Adressbuchkennung.');seen.add(path);if(path===home){homeProps=row.props;continue;}contactBookPath(home,path);entries.push(path);if(Object.hasOwn(row.props.resourcetype??{},'addressbook')){const b=normalize(account,home,base,row);books.push({...b,version:await planningVersion(b)});}}
  if(!homeProps||!Object.hasOwn(homeProps.resourcetype??{},'collection'))throw Error('Adressbuchverzeichnis nicht bestätigt.');
  entries.sort();books.sort((a,b)=>a.path.localeCompare(b.path));
@@ -53,12 +63,13 @@ export async function readContactBookSettings(input?:string){
 export function ownContactBook(book:Awaited<ReturnType<typeof readContactBookAt>>,operation:'create'|'metadata'){
  if(!book.ownedByAccount||book.systemDerived||book.resourceTypes.some(t=>!['collection','addressbook'].includes(t))||!book.privileges.some(p=>['all','read'].includes(p))||!book.privileges.some(p=>['all','write',operation==='create'?'bind':'write-properties'].includes(p))||!book.ctag&&!book.syncToken)throw Error('Eigenes reguläres Adressbuch mit Lese-/Schreibrecht und Änderungskennung erforderlich.');
 }
+export type ContactBook=Awaited<ReturnType<typeof readContactBookAt>>;
 type Patch={title?:string;description?:string};
 function patchXml(patch:Patch){
  for(const [key,v]of Object.entries(patch))if(!['title','description'].includes(key)||typeof v!=='string'||/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(v)||new TextDecoder().decode(new TextEncoder().encode(v))!==v||v.length>(key==='title'?255:4000)||key==='title'&&!v.trim())throw Error('Ungültige Adressbucheigenschaft.');
  return Object.entries(patch).map(([k,v])=>`<${k==='title'?'d:displayname':'a:addressbook-description'}>${xmlText(v)}</${k==='title'?'d:displayname':'a:addressbook-description'}>`).join('');
 }
-const matches=(b:any,p:Patch)=>Object.entries(p).every(([k,v])=>b[k]===v);
+const matches=(b:ContactBook,p:Patch)=>Object.entries(p).every(([k,v])=>b[k as keyof Patch]===v);
 async function mutation(path:string,method:string,body:string){
  const r=await davFetch(path,{method,body,headers:{'Content-Type':'application/xml; charset=utf-8',...(method==='MKCOL'?{'If-None-Match':'*'}:{})}});
  return {status:r.status,text:await readBody(r,2*1024*1024)};
@@ -92,8 +103,8 @@ export async function updateContactBook(a:Patch&{addressBookPath:string;expected
   const r=await mutation(addressBookPath,'PROPPATCH',`<d:propertyupdate ${ns}><d:set><d:prop>${xml}</d:prop></d:set></d:propertyupdate>`);
   if(r.status!==207)throw Error();const rows=parseDav(r.text),keys=Object.keys(patch).map(k=>k==='title'?'displayname':'addressbook-description');
   if(rows.length!==1||safeDavPath(rows[0].href,(await contactHome(account)).home)!==addressBookPath||keys.some(k=>!Object.hasOwn(rows[0].props,k)))throw Error();
-  const after=await readContactBookAt(account,addressBookPath),invariant=(b:any)=>Object.fromEntries(Object.entries(b).filter(([k])=>!['title','description','version','ctag','syncToken'].includes(k)));
-  const verified=(await nextcloudIdentity()).uid===expectedAccount&&matches(after,patch)&&['title','description'].every(k=>Object.hasOwn(patch,k)||(after as any)[k]===(before as any)[k])&&await planningVersion(invariant(after))===await planningVersion(invariant(before));
+  const after=await readContactBookAt(account,addressBookPath),invariant=(b:ContactBook)=>Object.fromEntries(Object.entries(b).filter(([k])=>!['title','description','version','ctag','syncToken'].includes(k)));
+  const verified=(await nextcloudIdentity()).uid===expectedAccount&&matches(after,patch)&&(['title','description'] as const).every(k=>Object.hasOwn(patch,k)||after[k]===before[k])&&await planningVersion(invariant(after))===await planningVersion(invariant(before));
   return {outcome:verified?'verified':'unknown',verified,account:expectedAccount,book:after,atomic:false,note:'Nur angegebene Metadaten gesetzt. Keine atomare Versionsbedingung; bei unknown Eigenschaften lesen, nicht automatisch wiederholen.'};
  }catch{return {outcome:'unknown',verified:false,account:expectedAccount,addressBookPath,atomic:false,note:'Änderung nicht vollständig bestätigt. Genau dieses Adressbuch lesen; nicht automatisch wiederholen.'};}
 }
