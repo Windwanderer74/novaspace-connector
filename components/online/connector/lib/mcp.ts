@@ -16,13 +16,11 @@ import { registerTablesReadTools } from "./mcp-tables";
 import { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 import {
-  createCard,
   deckBoardUrl,
   getCard,
   listBoards,
   listStacks,
   moveCard,
-  updateCard,
   type DeckCard,
 } from "./deck";
 

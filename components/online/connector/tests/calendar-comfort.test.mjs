@@ -54,9 +54,6 @@ globalThis.fetch=async(url,o)=>{
  }
  throw Error('Unexpected fixture '+method+' '+p);
 };
-const ref=(patch={})=>({calendarPath,eventId,expectedAccount:'ChatGPT',sourcePath:'/Import.ics',fileId:'9',etag:'"f1"',...patch});
-async function importOne(patch={}){const a=ref(patch),p=await api.prepareCalendarIcsImport(a);return api.importCalendarIcs({...a,expectedImportVersion:p.version,acknowledgeImport:true});}
-const exp=(patch={})=>({calendarPath,eventPath:originalPath,etag:'"o1"',expectedUid:uid,expectedAccount:'ChatGPT',destination:'/Exports/Termin.ics',...patch});
 const seed=extra=>objects.set(originalPath,{text:event(extra),etag:'"o1"'});
 
 
