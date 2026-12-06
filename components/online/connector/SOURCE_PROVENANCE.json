@@ -613,9 +613,10 @@
       "path": "lib/deck-attachments.ts",
       "sourcePath": "lib/deck-attachments.ts",
       "sourceSha256": "7a768aa8dd3793d4a3f56016d733904bcde7831eb4dd1b05a2a31c2abad56aad",
-      "publishedSha256": "0931e4009bff392acf5e21e4bea879f0102f5cd54b76b2b37c9d8ca40ee4b2aa",
+      "publishedSha256": "e61768a43b071c3a829e0634b45bf6efc61c285d2de3bc9a78e75885111373ea",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Model the native attachment and share fields without altering the existing validation or operations"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -663,9 +664,10 @@
       "path": "lib/deck-shares.ts",
       "sourcePath": "lib/deck-shares.ts",
       "sourceSha256": "025275b727a0f17f68e8ac2f3ec3428c9a59232de9e0b6af0ffa31a6561b45e8",
-      "publishedSha256": "3e237750ffa56b98bd596d9cc4ec5b3188ec30385ba817e89c4d29cf67972979",
+      "publishedSha256": "e9d98240a2d79ff218aeed9e711c65f2ee007b804b6961c2a1c6a859ef47f229",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type native share inputs and infer decoded ACL rows without altering existing validation and mutations"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -684,9 +686,10 @@
       "path": "lib/deck-work.ts",
       "sourcePath": "lib/deck-work.ts",
       "sourceSha256": "a03bbfd40fd98da21d5e8ac7353568fc840a0c3e81f1737d4cf4d4971b620a21",
-      "publishedSha256": "d2ba29d675dac351f9a4a8812631a570f3992075253b318abe791b96a31871bd",
+      "publishedSha256": "0b3a9412a1f320fd6b6ddeda8daa8a54791eae49ab691f2a4e1effb5c66c6801",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type validated comment rows and board patch keys without altering requests or version guards"
       ],
       "license": "AGPL-3.0-or-later"
     },
