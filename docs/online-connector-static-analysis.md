@@ -61,6 +61,25 @@ Skript lokale Regeln und deaktiviert Telemetrie, Versionsabfragen und
 Geheimnisvalidierung. Es verwendet keinen Cloud-Scan.
 [Semgrep CLI](https://semgrep.dev/docs/cli-reference)
 
+## Regelmäßiger CI-Lauf
+
+Der [GitHub-Workflow](../.github/workflows/novaspace-online-static.yml)
+prüft relevante Änderungen auf `main` und Pull Requests aus demselben
+Repository. Zusätzlich ist ein täglicher Lauf um 03:23 UTC auf dem
+Standardbranch vorgesehen. Der Zeitplan wird erst dort wirksam.
+
+Die CI bereitet Quellarchiv, Werkzeug und festgelegtes Regelarchiv vor.
+Der eigentliche Scan läuft in einem getrennten Netzwerk-Namespace mit den
+Rechten des normalen Runner-Benutzers. Fehlt diese Isolation, schlägt der
+Job fehl. Im öffentlichen Laufprotokoll stehen nur Commit, Werkzeug- und
+Regelstand sowie Summen für Umfang, Abdeckungslücken und Treffer. Rohbefunde
+und Scan-Logs werden nicht hochgeladen und beim Jobende entfernt.
+
+Ein erfolgreicher CI-Lauf belegt die regelmäßige Ausführung der statischen
+Analyse. Der Ergebnisstatus bleibt `review_required`. Der CI-Lauf ersetzt
+weder die Sichtung der Ergebnisse noch den gesonderten Nachweis für den
+tatsächlichen Release-Kandidaten.
+
 ## Ergebnis und Release-Entscheidung
 
 `evidence.json` ordnet den Lauf dem angegebenen Commit, der Prüfsumme des
