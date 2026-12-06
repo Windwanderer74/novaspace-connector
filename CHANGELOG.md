@@ -35,6 +35,19 @@ Für größere Produktionsveröffentlichungen zusätzlich die
 [statische Prüfung des konkreten Kandidaten](docs/online-connector-static-analysis.md)
 vor der Freigabe durchführen.
 
+## 1.37.6-rc.1 – öffentlicher Quellkandidat, nicht veröffentlicht
+
+- Aktualisierte Abhängigkeiten und ein neu erzeugtes Browser-Bündel übernehmen
+  die geprüften Korrekturen des öffentlichen Quellstands. Automatische Prüfungen
+  umfassen die Einheitstests und die OAuth-Metadaten des gebauten Workers.
+- Die Software meldet `1.37.6-rc.1`. Der bestehende Freigabekatalog und seine
+  Prüfsumme bleiben bytegenau erhalten. `1.37.0` im Katalog bezeichnet dessen
+  bisherigen Stand, nicht die Softwareversion dieses Kandidaten.
+- Die Quellvorabversion ersetzt nicht die laufende Online-Version `1.37.5`.
+  Der Start einer eigenen Installation setzt weiterhin die dokumentierte
+  Vertrauensgrenze der Anmeldung voraus. Es gibt noch keinen Tag, kein Release
+  und kein Deployment für diesen Kandidaten.
+
 ## 1.37.0 – 31. Oktober 2026
 
 - Die Rechteauswertung unterstützt explizite V2-Einzelregeln aus der nativen

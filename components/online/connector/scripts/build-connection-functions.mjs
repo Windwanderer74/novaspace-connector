@@ -10,7 +10,7 @@ import { McpServer } from '@modelcontextprotocol/server';
 import { createDeckMcpServer } from './lib/mcp';
 export { appForTool } from './lib/connection-policy';
 export { TOPIC_TOOLS, MAIN_TOPICS, MINDMAP_DECK, NOTES_TRASH } from './ops/release-1363/topics/source/selection';
-export { CONNECTOR_VERSION } from './lib/connector-version';
+export { CONNECTION_CATALOGUE_VERSION } from './lib/connector-version';
 export const definitions = [];
 const original = McpServer.prototype.registerTool;
 McpServer.prototype.registerTool = function(name, config, callback) {
@@ -39,7 +39,7 @@ const tools = source.definitions.filter(t => !['nextcloud_capabilities', 'nextcl
 }).sort((a, b) => a.name.localeCompare(b.name, 'en'));
 if (new Set(tools.map(t => t.name)).size !== tools.length || tools.some(t => !t.legacy && !areaIds.includes(t.area))) throw new Error('Ambiguous function catalogue.');
 for (const area of areas) area.write = tools.some(t => t.area === area.id && !t.readOnly);
-const body = { version: 1, connectorVersion: source.CONNECTOR_VERSION, areas, tools };
+const body = { version: 1, connectorVersion: source.CONNECTION_CATALOGUE_VERSION, areas, tools };
 const catalogue = { ...body, hash: createHash('sha256').update(JSON.stringify(body)).digest('hex') };
 const text = JSON.stringify(catalogue, null, 2) + '\n';
 const targets = ['lib/connection-functions.json', '../../nextcloud/platform/app/appinfo/connector-functions.json'];

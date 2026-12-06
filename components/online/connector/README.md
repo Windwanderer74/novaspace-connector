@@ -1,3 +1,13 @@
+## Öffentlicher Quellkandidat 1.37.6-rc.1 – nicht veröffentlicht
+
+Diese Vorabversion wird aus dem öffentlichen Online-Connector-Quellstand
+vorbereitet. Sie ist kein Export, Ersatz oder Update der im
+[Projekt-README](../../../README.md) dokumentierten laufenden Version 1.37.5.
+Die native Plattform-App und der gemeinsame Freigabekatalog bleiben unverändert.
+Für die lokale Prüfung siehe [BUILD.md](BUILD.md).
+
+---
+
 ## Fortschreibung 31. Oktober 2026 · Online 1.37.0
 
 Die Rechteauswertung unterstützt jetzt explizite v2-Einzelregeln aus der nativen
