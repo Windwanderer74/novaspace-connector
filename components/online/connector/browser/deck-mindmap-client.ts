@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { cardMindmapBinding, deckProgressTitle, normalizeCardWorkflow, workflowItems, workflowLists, conditionSection } from '../lib/mindmap-workflow-core';
-import { checklistProgress, parseDeckChecklist, projectDeckChecklist } from '../lib/mindmap-deck-core';
+import { checklistProgress, projectDeckChecklist, type ChecklistItem, type ConditionList, type DeckBinding } from '../lib/mindmap-deck-core';
 import { locateNode, parseMindmap, serializeMindmap } from '../lib/mindmap-core';
 import { reconcileTaskContent } from '../lib/shared-task-content';
 import { sameCard } from '../lib/deck-card-snapshot';
@@ -15,6 +15,8 @@ export function savedLinkedCardId(url: string, method: string, origin: string): 
   return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 export type BrowserCard = { id: number; stackId: number; title: string; description?: string | null; done?: string | null; deletedAt?: number; [key: string]: unknown };
+export type BrowserDeckBoard = {id:number;title:string;archived?:boolean;deletedAt?:number | null;permissions?:{PERMISSION_EDIT?:boolean} | null};
+export type BrowserDeckStack = {id:number;boardId:number;title:string;deletedAt?:number | null;cards?:Pick<BrowserCard,'id'|'title'|'description'|'done'|'deletedAt'>[] | null};
 export type Client = {
   card(ref: CardRef): Promise<BrowserCard>;
   saveCard(ref: CardRef, current: BrowserCard, title: string, description: string): Promise<BrowserCard>;
@@ -46,10 +48,10 @@ export async function syncSavedDeckCard(client: Client, ref: CardRef) {
   if (snapshot.fileId !== binding.fileId) throw new Error('Die Mindmap-Dateikennung hat sich geändert.');
   const source = parseMindmap(snapshot.text);
   const node = locateNode(source, binding.nodeId).node;
-  const state = node.data.nfDeckSync as { version: number; boardId: number; cardId: number; checklistId: string; items: { id: string; text: string; done: boolean }[] } | undefined;
+  const state = node.data.nfDeckSync as (DeckBinding & {version:number;items:ChecklistItem[];lists?:ConditionList[]}) | undefined;
   if (!state || state.version !== 1 || state.boardId !== ref.boardId || state.cardId !== ref.cardId || state.checklistId !== binding.checklistId || !Array.isArray(state.items)) throw new Error('Mindmap bestätigt die Zuordnung nicht.');
   const legacyPrevious = `<!-- nf-checklist:${binding.checklistId}:start -->\n${state.items.map(i => `- [${i.done ? 'x' : ' '}] ${i.text} <!-- nf-task:${i.id} -->`).join('\n')}\n<!-- nf-checklist:${binding.checklistId}:end -->`;
-  const priorLists = (state as any).lists as { id: string; title: string; items: any[] }[] | undefined;
+  const priorLists = state.lists;
   const previous = priorLists ? `<!-- nf-conditions:${JSON.stringify({version:1,lists:priorLists.map(({id,title})=>({id,title}))})} -->\n` + priorLists.map(l=>conditionSection(l,l.items)).join('\n\n') : legacyPrevious;
   const shared = reconcileTaskContent(source,binding.nodeId,current.title,normalizeCardWorkflow(current.description ?? '', binding, previous));
   const description = shared.description;

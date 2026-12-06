@@ -3,7 +3,7 @@ import { locateNode, parseMindmap, serializeMindmap, type Mindmap } from './mind
 
 export type TaskContent = { version: 1; title: string; description: string };
 const start = '<!-- nf-task-content:start -->', end = '<!-- nf-task-content:end -->';
-const record = (v: unknown): v is Record<string, any> => !!v && typeof v === 'object' && !Array.isArray(v);
+const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 export function taskTitle(value: string) {
   const title = value.trim().replace(/^[○◔◑◕●]\s+/u, '');
   if (!title || title.length > 240 || /[\r\n\u0000-\u001f]/u.test(title)) throw Error('Aufgabenname muss 1 bis 240 Zeichen lang sein.');
@@ -45,7 +45,7 @@ export function writeTaskDescription(text: string, description: string) {
   return text + (text.endsWith('\n\n') ? '' : text.endsWith('\n') ? '\n' : '\n\n') + '## Aufgabenbeschreibung\n\n' + start + '\n' + description + '\n' + end;
 }
 export function mapTaskContent(map: Mindmap, nodeId: string): TaskContent {
-  const data=locateNode(map,nodeId).node.data, state=data.nfDeckSync as any;
+  const data=locateNode(map,nodeId).node.data, state=data.nfDeckSync;
   if (!record(state) || state.version !== 1 || typeof state.baseText !== 'string') throw Error('Aufgabe besitzt keine bestätigte Deck-Zuordnung.');
   const suffix = state.total ? ` · ${state.completed}/${state.total} · ${state.percent} %` : undefined;
   let title=data.text;
@@ -53,7 +53,7 @@ export function mapTaskContent(map: Mindmap, nodeId: string): TaskContent {
   else if (!state.total) for (const tail of [' · keine Bedingungen',' · keine Punkte',' · noch keine Ziele']) if (title.endsWith(tail)) {title=title.slice(0,-tail.length);break;}
   const content=data.nfTaskContent;
   if (content !== undefined && (!record(content) || content.version !== 1 || typeof content.description !== 'string')) throw Error('Ungültige gemeinsame Aufgabenbeschreibung.');
-  return {version:1,title:taskTitle(title),description:taskDescription(content?.description ?? '')};
+  return {version:1,title:taskTitle(title),description:taskDescription((content as {description:string} | undefined)?.description ?? '')};
 }
 function merge(field: string, base: string, map: string, card: string) {
   if (map !== base && card !== base && map !== card) throw Error(`${field} wurde in Deck und Mindmap unterschiedlich geändert. Bitte Änderungen prüfen.`);
@@ -61,11 +61,11 @@ function merge(field: string, base: string, map: string, card: string) {
 }
 /** Three-way content reconciliation. Local planning notes and all foreign fields survive. */
 export function reconcileTaskContent(source: Mindmap, nodeId: string, title: string, description: string, explicit?: {title:string;description:string}) {
-  const map=parseMindmap(serializeMindmap(source)), data=locateNode(map,nodeId).node.data, state=data.nfDeckSync as any;
+  const map=parseMindmap(serializeMindmap(source)), data=locateNode(map,nodeId).node.data, state=data.nfDeckSync as {baseText:string;content?:unknown;[key:string]:unknown};
   const current=mapTaskContent(map,nodeId);
   const old=state.content;
   if (old !== undefined && (!record(old) || old.version !== 1 || typeof old.title !== 'string' || typeof old.description !== 'string')) throw Error('Ungültiger gemeinsamer Ausgangsstand.');
-  const baseline:TaskContent=old ?? {version:1,title:state.baseText,description:''};
+  const baseline:TaskContent=(old as TaskContent | undefined) ?? {version:1,title:state.baseText,description:''};
   const card={title:taskTitle(title),description:readTaskDescription(description)};
   const next:TaskContent={version:1,title:merge('Aufgabenname',baseline.title,current.title,card.title),description:merge('Aufgabenbeschreibung',baseline.description,current.description,card.description)};
   // An explicit form is allowed only after the current two-sided state merged.

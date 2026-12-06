@@ -19,7 +19,7 @@ export async function syncMindmapCard(input: { path: string; fileId: string; eta
   const items = conditions ? workflowItems(card.description ?? '', binding!) : parseDeckChecklist(card.description ?? '', input.checklistId);
   const cardUrl = new URL(`/index.php/apps/deck/card/${input.cardId}`, deckBoardUrl(input.boardId)).href;
   const node = locateNode(current.mindmap, input.nodeId).node;
-  if (!binding && (node.data.nfDeckSync as any)?.content !== undefined) throw Error('Gemeinsamer Aufgabeninhalt benötigt die bestätigte Kartenbindung.');
+  if (!binding && (node.data.nfDeckSync as {content?:unknown} | null | undefined)?.content !== undefined) throw Error('Gemeinsamer Aufgabeninhalt benötigt die bestätigte Kartenbindung.');
   const shared = binding && node.data.nfDeckSync !== undefined ? reconcileTaskContent(current.mindmap, input.nodeId, card.title, card.description ?? '') : undefined;
   if (shared && (shared.content.title !== taskTitle(card.title) || shared.description !== (card.description ?? ''))) throw Error('Gemeinsamer Aufgabeninhalt benötigt eine Deck-Änderung. Karte frisch lesen und update_card mit syncTaskContent=true verwenden; kein Schreibversuch.');
   const projected = projectDeckChecklist(shared?.map ?? current.mindmap, input.nodeId, { boardId: input.boardId, cardId: input.cardId, checklistId: input.checklistId }, items, cardUrl, !!card.done, conditions);

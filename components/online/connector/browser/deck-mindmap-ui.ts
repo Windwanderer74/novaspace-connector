@@ -5,7 +5,7 @@ import { conditionEditor } from './condition-editor-ui';
 import { taskContentEditor } from './task-content-editor-ui';
 import { cardPlanningNotes, protectLinkedDescription, clearLinkedDescription, planningNotesView } from './linked-card-notes';
 import { cardMindmapBinding, workflowItems, workflowLists } from '../lib/mindmap-workflow-core';
-import { checklistProgress, parseDeckChecklist } from '../lib/mindmap-deck-core';
+import { checklistProgress } from '../lib/mindmap-deck-core';
 import { savedCardRef, savedLinkedCardId, syncSavedDeckCard, type BrowserCard, type CardRef } from './deck-mindmap-client';
 
 // Installed as an independent final JSLoader block. No credentials or external requests.

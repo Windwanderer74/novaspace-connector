@@ -151,9 +151,10 @@
       "path": "browser/deck-mindmap-client.ts",
       "sourcePath": "browser/deck-mindmap-client.ts",
       "sourceSha256": "417f7f6de7be40074db92ead0aa4e2a20b904c1af57f2dff6b4a98f32aab84bd",
-      "publishedSha256": "4421d639540752aa00c5356e452ab00daee454f61fe548a303b4e800b36da74e",
+      "publishedSha256": "ad1f21bda35ba963891ad1708223caaf1b9534d1360d0bef136381996b88f941",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type native browser Deck board and stack records and managed checklist history; remove unused import"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -161,11 +162,12 @@
       "path": "browser/deck-mindmap-ui.ts",
       "sourcePath": "browser/deck-mindmap-ui.ts",
       "sourceSha256": "acd351fd0bf0183e1879488a84a83834ee72f08b81e70d56547aaa5551cf40aa",
-      "publishedSha256": "69ea9afdda8ab990c3935959f45d8bcc2953934bce7fea15de538ed2f696f284",
+      "publishedSha256": "26f88041f0eadd2222b420baeee2632b9e1a8d40f911c93e0a709157696b5b4d",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
         "Use the explicit call type of XMLHttpRequest.open without changing the emitted JavaScript",
-        "Remove an unused type-only import binding"
+        "Remove an unused type-only import binding",
+        "Remove unused checklist parser import"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -193,10 +195,11 @@
       "path": "browser/mindmap-editor-ui.ts",
       "sourcePath": "browser/mindmap-editor-ui.ts",
       "sourceSha256": "67ec1a20bd093fba4734d9e5529aa268213ed7bf9c11b51e4babd149b87f3031",
-      "publishedSha256": "7c2259ce938bab8299e28ffb2e0e33c3063b876a328d202fab86f17289d5cff5",
+      "publishedSha256": "e16cd473a07f49b79f6c5c01e1585331573a444299c1ed126a452bd5e4953806",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Use explicit save callback signatures without changing the emitted JavaScript"
+        "Use explicit save callback signatures without changing the emitted JavaScript",
+        "Type the native frame editor, node traversal, save callbacks, and Deck rows without changing unminified browser output"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -204,9 +207,10 @@
       "path": "browser/nextcloud-browser-client.ts",
       "sourcePath": "browser/nextcloud-browser-client.ts",
       "sourceSha256": "778ed8eb8446cc5c69875805c4e8cf5ea2bcd1e92d0f6923818ef279689299ee",
-      "publishedSha256": "95602e5f1a2838512051f0e094b1d3d2a8e5f73dda6148f4bf92b4f1b7f9e8d7",
+      "publishedSha256": "6a32979782e2609bac42e32e2d0e9ff4ef9a30bb4c8f67f706464f6f05c4f23d",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type native stack and card rows used for locating the selected card"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -234,9 +238,10 @@
       "path": "browser/task-content-client.ts",
       "sourcePath": "browser/task-content-client.ts",
       "sourceSha256": "7409ce17082de400309568d5e669e8603e9a052f3aa71f1998717dc2abf981ce",
-      "publishedSha256": "25655737abacd855c1d6f55df59c97a79931774ffe39693ee04a9b853670b1d2",
+      "publishedSha256": "cdbed4bc41ae87295761d1ef548c42178cf027e245095c5b1325b66b448377b1",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type Mindmap tree traversal, shared task bindings, and checklist snapshots"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -254,9 +259,10 @@
       "path": "browser/work-step-client.ts",
       "sourcePath": "browser/work-step-client.ts",
       "sourceSha256": "e2d4f7591499751c06b12e42525981e4eea11ff568958d8b1471d4aff523c57a",
-      "publishedSha256": "8132f731ab17122d30944c16a314e2b7c271c076a85ac48b66b576e7586c0ea7",
+      "publishedSha256": "e783eb186078ef6d86a61cb553c88bd90b9ac05ff48f51d21e5fa4b121de8612",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type native board and stack rows and work-step card collection"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1337,9 +1343,10 @@
       "path": "lib/mindmap-deck.ts",
       "sourcePath": "lib/mindmap-deck.ts",
       "sourceSha256": "6c805d25871654b3eb2db840bcd635dffef4a22bc156943c184b5a80d5ee49f9",
-      "publishedSha256": "f51a150d1828b73e205871ab90cbd357e85162b6351578c23cc4f8f37d86087f",
+      "publishedSha256": "f06fbc04bd67525af6fef2f07ec209f957dc4099359902c6a68ec8f9fc8db82d",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type the optional shared content field before the existing binding check"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1562,9 +1569,10 @@
       "path": "lib/shared-task-content.ts",
       "sourcePath": "lib/shared-task-content.ts",
       "sourceSha256": "7b261d0d8e6d260bfd690ebaebdf0a659890e91e5a325ae5dbd56c71d7d94989",
-      "publishedSha256": "dffbfc4e917e89dc8eee127a69c8deb63b0a810aaf88f8f99632ef7cefc2d01a",
+      "publishedSha256": "f78bb5e22ccbeb93be52e43fcdacf9860f29bbd78647fc53131e561117f97954",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Keep received task data unknown until existing shape checks and type the verified reconciliation state"
       ],
       "license": "AGPL-3.0-or-later"
     },
