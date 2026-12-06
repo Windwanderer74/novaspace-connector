@@ -1,0 +1,72 @@
+name: NovaSpace Online Connector static analysis
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'components/online/connector/**'
+      - 'tools/scan-online-connector.py'
+      - '.github/workflows/novaspace-online-static.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'components/online/connector/**'
+      - 'tools/scan-online-connector.py'
+      - '.github/workflows/novaspace-online-static.yml'
+  schedule:
+    - cron: '23 3 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    name: Scan the public Online Connector
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run Semgrep without network and publish only counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          nova_scan_dir=$(mktemp -d "$RUNNER_TEMP/nova-semgrep.XXXXXXXX")
+          trap 'rm -rf -- "$nova_scan_dir"' EXIT
+          nova_scan_commit=$(git rev-parse HEAD)
+          python3 components/online/connector/tools/package.py --output "$nova_scan_dir/source.tar.gz"
+          python3 -m venv "$nova_scan_dir/venv"
+          "$nova_scan_dir/venv/bin/python" -m pip --disable-pip-version-check install 'semgrep==1.188.0' 'ruamel.yaml==0.19.1'
+          curl --proto '=https' --proto-redir '=https' --fail --location --silent --show-error --retry 2 \
+            'https://codeload.github.com/semgrep/semgrep-rules/tar.gz/8eb1ac1eaf0926a8b0434a68552f74edcda40db4' \
+            --output "$nova_scan_dir/rules.tar.gz"
+
+          if ! sudo -n unshare --net -- setpriv --reuid "$(id -u)" --regid "$(id -g)" --clear-groups --no-new-privs \
+            "$nova_scan_dir/venv/bin/python" tools/scan-online-connector.py \
+            --source-archive "$nova_scan_dir/source.tar.gz" \
+            --source-commit "$nova_scan_commit" \
+            --rules-archive "$nova_scan_dir/rules.tar.gz" \
+            --out "$nova_scan_dir/results" > "$nova_scan_dir/scan-output.log" 2>&1; then
+            echo "::error::The isolated Semgrep scan did not complete. Raw logs are not published."
+            exit 1
+          fi
+
+          python3 - "$nova_scan_dir/results/evidence.json" "$nova_scan_commit" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          evidence = json.loads(Path(sys.argv[1]).read_text())
+          if evidence["sourceCommit"] != sys.argv[2] or evidence["status"] != "review_required":
+              raise SystemExit("Unexpected Semgrep evidence metadata")
+          summary = {key: evidence[key] for key in (
+              "sourceCommit", "sourceArchiveSha256", "semgrepVersion", "rulesCommit",
+              "ruleCount", "completelyScannedFiles", "otherAnalysisErrors", "findings", "status",
+          )}
+          summary["partialFiles"] = len(evidence["partialFiles"])
+          summary["unscannedFiles"] = len(evidence["unscannedFiles"])
+          print(json.dumps(summary, sort_keys=True))
+          PY
