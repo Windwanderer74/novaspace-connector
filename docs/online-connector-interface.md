@@ -71,3 +71,23 @@ Die Quellbelege sind die [MCP-Route](../components/online/connector/app/deck-mcp
 [`deck_read_structure`](../components/online/connector/lib/mcp-deck-work.ts) und die
 [OAuth-Metadaten](../components/online/connector/app/.well-known/oauth-authorization-server/route.ts).
 Die [Versionshinweise](../CHANGELOG.md) dokumentieren die Quellstände.
+
+### Signierschlüssel für den Betrieb
+
+Der Online-Connector erzeugt seine Signierschlüssel nicht selbst. Sie werden
+bei der Bereitstellung getrennt eingerichtet.
+
+- Für `OAUTH_SIGNING_SECRET` ein eigenes, kryptografisch zufällig erzeugtes
+  Geheimnis mit mindestens 32 Zufallsbytes verwenden. Eine daraus erzeugte
+  Textdarstellung kann im Secret-Speicher hinterlegt werden. Die Prüfung
+  auf mindestens 32 Zeichen im Connector misst nicht die Zufälligkeit.
+- Für `NOVASPACE_ASSERTION_JWK` einen privaten RSA-Schlüssel mit mindestens
+  2048 Bit für [RS256](https://datatracker.ietf.org/doc/html/rfc7518#section-3.3)
+  verwenden. Entscheidend ist die Bitlänge des RSA-Modulus, nicht die
+  Zeichenanzahl des JWK-Texts. Die Länge vor der Bereitstellung anhand des
+  öffentlichen Schlüsselteils prüfen. Nur der passende öffentliche Teil wird
+  in der nativen Vertrauenskonfiguration hinterlegt.
+
+Diese Angaben sind Vorgaben für die Bereitstellung. Sie belegen weder eine
+automatische Prüfung der RSA-Mindestlänge in dieser Connector-Fassung noch
+die Schlüssellänge einer laufenden Installation.
