@@ -28,7 +28,7 @@ export function registerGroupwareTools(server:McpServer) {
   registerContactBookTools(server);
   registerContactContextTools(server);
   registerTaskListTools(server);
-  function add(name:string,title:string,description:string,schema:z.ZodObject<any>,fn:(a:any)=>Promise<object>,write=false) {
+  function add<S extends z.ZodRawShape>(name:string,title:string,description:string,schema:z.ZodObject<S>,fn:(a:z.output<z.ZodObject<S>>)=>Promise<object>,write=false) {
     const app=name.split('_')[0],scope=app+(write?':write':':read');
     server.registerTool(name,{...scopeMetadata(scope,...(write?[app+':read']:[])),title,description,inputSchema:schema,annotations:{readOnlyHint:!write,destructiveHint:name.endsWith('_delete'),idempotentHint:!write,openWorldHint:false}},async(a,c)=>requireScope(c,scope)??(write?requireScope(c,app+':read'):undefined)??result(await fn(a)));
   }

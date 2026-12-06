@@ -141,8 +141,9 @@ async function prepare(a:MeetingInput){
 }
 export async function prepareCalendarMeeting(a:MeetingInput){const p=await prepare(a);return {...p.data,proposalVersion:p.version,ready:true,submission:{...a,preparedAt:p.data.preparedAt,expectedProposalVersion:p.version,acknowledgeNativeScheduling:false},requiredScopes:['calendar:read','calendar:write','calendar:organize'],nativeSchedulingRequested:false,nativeDeliveryVerified:false,uidCheckAtomic:false,note:'Nur Vorschau. Gewählten Empfängern wird der vollständige Termininhalt zugänglich. Absage entfernt das gespeicherte Original. UID-/Kalenderpapierkorbvorprüfung ist nicht atomar und auf gewählten Kalender/sichtbaren Papierkorb begrenzt. submission enthält den kopierbaren Auftrag; erst nach ausdrücklicher Bestätigung acknowledgeNativeScheduling auf true setzen. Bei Unklarheit dieselbe Zielkennung lesen.'};}
 export async function submitCalendarMeeting(a:MeetingInput&{expectedProposalVersion:string;acknowledgeNativeScheduling:true}){
- if(a.acknowledgeNativeScheduling!==true||!a.preparedAt||!/^[a-f0-9]{64}$/.test(a.expectedProposalVersion))throw Error('Frische Vorschau und native Mitteilung/ganzer Empfängerzugriff ausdrücklich bestätigen.');
- const {expectedProposalVersion,acknowledgeNativeScheduling,...input}=a,p=await prepare(input);
+ const {expectedProposalVersion,acknowledgeNativeScheduling,...input}=a;
+ if(acknowledgeNativeScheduling!==true||!a.preparedAt||!/^[a-f0-9]{64}$/.test(expectedProposalVersion))throw Error('Frische Vorschau und native Mitteilung/ganzer Empfängerzugriff ausdrücklich bestätigen.');
+ const p=await prepare(input);
  if(p.version!==expectedProposalVersion)throw Error('Vorschau, Empfänger oder Besprechungsstand verändert. Neu vorbereiten; keine Mitteilung.');
  const {data}=p;if(!data.changed)return {outcome:'unchanged',account:data.account,eventPath:data.eventPath,uid:data.uid,nativeSchedulingRequested:false,nativeDeliveryVerified:false};
  const method=data.action==='cancel'?'DELETE':'PUT';

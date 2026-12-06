@@ -7,7 +7,7 @@ const result=(data:object)=>({content:[{type:'text' as const,text:JSON.stringify
 const path=z.string().min(1).max(4096),etag=z.string().regex(/^"[^"\x00-\x20\x7f]+"$/),account=z.string().min(1).max(255),version=z.string().regex(/^[a-f0-9]{64}$/);
 const ref={calendarPath:path,eventId:z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{7,79}$/),expectedAccount:account,sourcePath:path,fileId:z.string().regex(/^[1-9]\d*$/),etag};
 const read={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false},write={...read,readOnlyHint:false,idempotentHint:false};
-function denied(c:any,scopes:readonly string[]){for(const s of scopes){const e=requireScope(c,s);if(e)return e;}}
+function denied(c:Parameters<typeof requireScope>[0],scopes:readonly string[]){for(const s of scopes){const e=requireScope(c,s);if(e)return e;}}
 const inputScopes=['calendar:read','files:read','files:download'] as const;
 export const CALENDAR_EXCHANGE_TOOLS=['calendar_export_ics','calendar_prepare_ics_import','calendar_import_ics'] as const;
 export function registerCalendarExchangeTools(server:McpServer){

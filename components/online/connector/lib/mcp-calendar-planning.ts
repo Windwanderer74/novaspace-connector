@@ -10,7 +10,7 @@ const span=z.object({start:instant,end:instant}).strict(),paths=z.array(path).mi
 const text=(max:number)=>z.string().max(max).refine(s=>!/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(s),'Ungültige Steuerzeichen');
 const patch={title:text(255).trim().min(1).optional(),description:text(4000).optional(),color:z.string().regex(/^#[A-Fa-f0-9]{6}(?:[A-Fa-f0-9]{2})?$/).optional(),order:z.number().int().min(0).max(2147483647).optional()};
 const read={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false},write={...read,readOnlyHint:false,idempotentHint:false};
-const allowed=(c:any)=>requireScope(c,'calendar:write')??requireScope(c,'calendar:read');
+const allowed=(c:Parameters<typeof requireScope>[0])=>requireScope(c,'calendar:write')??requireScope(c,'calendar:read');
 export const CALENDAR_PLANNING_TOOLS=['calendar_read_settings','calendar_create_calendar','calendar_update_calendar','calendar_free_busy','calendar_find_slots'] as const;
 export function registerCalendarPlanningTools(server:McpServer){
  server.registerTool('calendar_read_settings',{...scopeMetadata('calendar:read'),title:'Kalendereigenschaften und Bestand mit Version lesen',description:'Ohne calendarPath sichtbaren Kalenderbestand mit version für expectedCollectionVersion lesen; mit calendarPath genau dessen Eigenschaften/Version. Maximal200 Einträge/2MiB. Eigentümer, native Rechte, Komponenten, Belegungsunterstützung und Änderungskennungen ausgeben; keine Ereignisse. Technisches Konto bestimmt das Eigentum neuer Kalender. Kein atomarer Bestandssnapshot.',inputSchema:z.object({calendarPath:path.optional()}).strict(),annotations:read},async(a,c)=>requireScope(c,'calendar:read')??result(await readCalendarSettings(a.calendarPath)));

@@ -9,7 +9,7 @@ const repository = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/).refine(
 const result = (d: Record<string, unknown>) => ({ content: [{ type: 'text' as const, text: JSON.stringify(d) }], structuredContent: d });
 export function registerGithubTools(server: McpServer) {
   const read = { ...scopeMetadata(READ), annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true } };
-  const registerRead = (name: string, description: string, operation: string, schema: z.ZodObject<any>) => server.registerTool(name, {
+  const registerRead = <S extends z.ZodRawShape>(name: string, description: string, operation: string, schema: z.ZodObject<S>) => server.registerTool(name, {
     ...read, title: name, description, inputSchema: schema,
   }, async (a, c) => requireScope(c, READ) ?? result(await githubBridge({ ...a, operation })));
   registerRead('github_connection_status', 'Prüft den persönlichen GitHub-Zugang im bestätigten Nextcloud-Konto. Nennt Konto, GitHub-Login und Brückenversion; keine Zugangsdaten. Cloud: github:read; zusätzlich muss der Deck-Bereich dieser Verbindung aktiv sein.', 'status', z.object({}).strict());

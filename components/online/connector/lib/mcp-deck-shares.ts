@@ -12,7 +12,7 @@ const flags = { permissionEdit: z.boolean(), permissionShare: z.boolean(), permi
 const read = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const write = { ...read, readOnlyHint: false, idempotentHint: false, openWorldHint: true };
 const result = (data: object) => ({ content: [{ type: 'text' as const, text: JSON.stringify(data) }], structuredContent: data as Record<string, unknown> });
-const denied = (c: any) => requireScope(c, 'deck:share') ?? requireScope(c, 'deck:read');
+const denied = (c:Parameters<typeof requireScope>[0]) => requireScope(c, 'deck:share') ?? requireScope(c, 'deck:read');
 
 export function registerDeckShareTools(server: McpServer) {
   server.registerTool(DECK_SHARE_TOOLS[0], { ...scopeMetadata('deck:read'), title: 'Boardfreigaben mit Versionsnachweisen lesen', description: 'Liest direkte ACL-Freigaben genau eines bekannten Boards, höchstens100, ohne Freigabetoken. Liefert boardVersion und sharesVersion für Änderungen. Nutzer-/Gruppenkennung exakt übernehmen; andere Freigabetypen nur anzeigen. Benutzerfreigaben aufheben entfernt nativ auch deren Kartenzuständigkeiten im Board. Weitere direkte/geerbte Zugriffe können bestehen. Keine Mitglieder-/Empfängersuche oder Änderung.', inputSchema: z.object({ boardId: id }).strict(), annotations: read }, async (a, c) => requireScope(c, 'deck:read') ?? result(await readDeckBoardShares(a.boardId)));

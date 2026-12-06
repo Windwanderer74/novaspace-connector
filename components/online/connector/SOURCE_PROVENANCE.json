@@ -414,11 +414,12 @@
       "path": "lib/calendar-meetings.ts",
       "sourcePath": "lib/calendar-meetings.ts",
       "sourceSha256": "457159e9742b87b3d09a58ce1e54bf381f58ffc4d2592cd0792fbdfca16e5370",
-      "publishedSha256": "da0ccc809ba566f17e323d8b07c15beb6c517e53c94b08815139fbc7bf2fa005",
+      "publishedSha256": "ed8881135ba3a577fa0a4dbe4b1de7dc087097ba5a75017adee41d30d83ed267",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
         "Use const for the existing mutable array binding",
-        "Type the native scheduling privilege rows and DAV text without changing operations"
+        "Type the native scheduling privilege rows and DAV text without changing operations",
+        "Use the extracted acknowledgement and proposal version in the existing guard"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -898,9 +899,10 @@
       "path": "lib/mcp-calendar-exchange.ts",
       "sourcePath": "lib/mcp-calendar-exchange.ts",
       "sourceSha256": "839ff31990180246b2e343ef27dd2a9b82df4d0eaaadcc0a34733d1ec080dbac",
-      "publishedSha256": "578d255e27e9cc2a5c69b3537f74db6dd4f1d7d83f06d2ce7c62efafe51aaf5d",
+      "publishedSha256": "bc6bacf570e3810ae9f4b69a97f91251bf2c6ac611f80f19bf47680a980a432b",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type the tool access context from the existing scope checker"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -948,9 +950,10 @@
       "path": "lib/mcp-calendar-occurrences.ts",
       "sourcePath": "lib/mcp-calendar-occurrences.ts",
       "sourceSha256": "a070eb89f116798e3703fcd84de084517bcbe8192b1fca2c7a76c9155befe06d",
-      "publishedSha256": "dcbb4ebb742acb43f8ecdf04209fc74a6aefa0aafa2e0d199478a2aa6e28de24",
+      "publishedSha256": "9f6c5a3b3f62abc00d27c92d8da30ee8487941ed6679b45a27e4940e70128e65",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type the tool access context from the existing scope checker"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -958,9 +961,10 @@
       "path": "lib/mcp-calendar-planning.ts",
       "sourcePath": "lib/mcp-calendar-planning.ts",
       "sourceSha256": "3fa2ef1cb53f6482edf28cdb78e8417154f6047c5e09f3ffd6ca459b8aca8771",
-      "publishedSha256": "4cc4c9244f5b55933b403fc0922c9ef02054d873dc6944838503d8e903fa9d79",
+      "publishedSha256": "efee80722203c985650f8988cdda2ef37dc998f0dc98974bb01eff36a944fda6",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type the tool access context from the existing scope checker"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -988,9 +992,10 @@
       "path": "lib/mcp-calendar-series.ts",
       "sourcePath": "lib/mcp-calendar-series.ts",
       "sourceSha256": "34c27520c0d304e501739f7690a60ce70c3af6258933f8dcd9dca7623c6c5097",
-      "publishedSha256": "1144b7ff8def13061dbcc2f2e14de231fddefce59ba8005e50fb514134a470a6",
+      "publishedSha256": "56a7f183cdcd55d6684902892710bd7a593d13f1f5d08e02c4ee7e48e500d881",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type the tool access context from the existing scope checker"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1080,9 +1085,10 @@
       "path": "lib/mcp-deck-card-move.ts",
       "sourcePath": "lib/mcp-deck-card-move.ts",
       "sourceSha256": "83e8de8ff61bf8ab24f78650c6594c71c4eab4f4d0b121fd18afffc7c087d9c5",
-      "publishedSha256": "9898a676cc6411a2d02b92678f1dbae79aa837eafe56ff6ddfecd03ff5b9e403",
+      "publishedSha256": "01a0132b9f41c13e8b30c28f0d94cabe29cb0ccd15f1da52f1826c27adc910df",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type the tool access context from the existing scope checker"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1090,9 +1096,10 @@
       "path": "lib/mcp-deck-shares.ts",
       "sourcePath": "lib/mcp-deck-shares.ts",
       "sourceSha256": "d171b775d45f97eb7e2a711dc4d829af66f8a54c1ea9817f1791281edeed2795",
-      "publishedSha256": "54e189c66d1c73ccab8f20a30c9689eac3ae3cb86b17b2bce11342d09b05aa0b",
+      "publishedSha256": "7c468b39a3aaedd6a62393169903b451ead04d147c06d513ea04db7e430f81ba",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type the tool access context from the existing scope checker"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1110,9 +1117,10 @@
       "path": "lib/mcp-deck-work.ts",
       "sourcePath": "lib/mcp-deck-work.ts",
       "sourceSha256": "9ac6f6e2e1f5c2ed22e033bb09199ba24710855e61a27d6e499e3419426619c1",
-      "publishedSha256": "df2370f9a00e185de965b82176cfd3a384762c7276faac4b2bce7a5f0e74e35c",
+      "publishedSha256": "eba4198aa3123785a82b439d28b5a557ab72cbca9e3c1d41558cc066622d9f91",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type the tool access context from the existing scope checker"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1160,9 +1168,10 @@
       "path": "lib/mcp-github.ts",
       "sourcePath": "lib/mcp-github.ts",
       "sourceSha256": "c03e8c9445d307fb3b5ec730e9c09350d4c29349989f617169220ce95b1ce86c",
-      "publishedSha256": "29c9061ef3e5f5cec155644bad0436223e6ca3fff7aeee53abd5d631adb8be96",
+      "publishedSha256": "48b6dd9f94d95d080080459fcb6ae56f3decd63f148e15ce89dac45e2a5ec8b3",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type read callback inputs from their validated schemas"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1170,9 +1179,10 @@
       "path": "lib/mcp-groupware.ts",
       "sourcePath": "lib/mcp-groupware.ts",
       "sourceSha256": "c694f650c54695f5e60d31399d9358fa5c3f211b464e30e2fe04b2a52be2455d",
-      "publishedSha256": "accbf4ccc8928c12b446aba69ba462bc6e33a06c4016ce2158543cf4ab9854b1",
+      "publishedSha256": "0d387fa44d5251099f9f4b1480c8558a4db4d7aa73f6084b53a3f6b95ab46dc5",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type tool callback inputs from their validated schemas"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1231,9 +1241,10 @@
       "path": "lib/mcp-permissions.ts",
       "sourcePath": "lib/mcp-permissions.ts",
       "sourceSha256": "1b2746205ea9f7e020e0aa164d049f0bae8e3fa4a51b9e575f11bc3ced8ff200",
-      "publishedSha256": "967fec709bbaf42ffa7ef2b69350726caeaa82de6108960b770d04acd5e7fd1b",
+      "publishedSha256": "e77f3886b8e50354ed9b56100822c8bfe9d66f2d24e6349c663651d79da11268",
       "changes": [
-        "SPDX identifier; catalogue output path points to the published native component."
+        "SPDX identifier; catalogue output path points to the published native component.",
+        "Type SDK registration and callback forwarding without changing policy evaluation"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1251,9 +1262,10 @@
       "path": "lib/mcp-project-creation.ts",
       "sourcePath": "lib/mcp-project-creation.ts",
       "sourceSha256": "9f13f60684cf1385cb4c005ecffe35b95639dc31208af6decfa24fd702dc4e8a",
-      "publishedSha256": "573ff3d4b2f893d60c2ed1a6025c43fa64ab21e1e15da2d414c20ecb83375fda",
+      "publishedSha256": "e8639bf9aaa9be39d60ada2f5ccf3629d602087ea126172f91ab9a8c576ebb8b",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type the tool access context from the existing scope checker"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1539,9 +1551,10 @@
       "path": "lib/project-creation.ts",
       "sourcePath": "lib/project-creation.ts",
       "sourceSha256": "0685c6819c1fba7cfb44c65f70c1d6759036d8a736a0a191b47ba9e46a2fb0fa",
-      "publishedSha256": "27657b9b69542bcf514331188894c5dc352710604d9e01b6917258aac5f67247",
+      "publishedSha256": "3471487035e72b16066d646f8934b113f51662f6435b1a0ad6e2f6fbf543f558",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type native project input and status records, the project matrix, owner, and Mindmap metadata"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1620,9 +1633,10 @@
       "path": "lib/tasks.ts",
       "sourcePath": "lib/tasks.ts",
       "sourceSha256": "8a4276e93b121b79be6fe408e3ec90afd766bec752136331e01e8153f29178f1",
-      "publishedSha256": "4dd5d23dd8abe4471f6f7f3b27d82fd1aa5e4d3b3f050a17eb8e3bfac1477ef8",
+      "publishedSha256": "3639f53cdeee9000b745d3ead7bc99177664fd84cc9d83f01014536cba7b3e02",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Reuse the extracted list, task, and account arguments before applying the property patch"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2135,9 +2149,10 @@
       "path": "tests/calendar-meetings.test.mjs",
       "sourcePath": "tests/calendar-meetings.test.mjs",
       "sourceSha256": "d5cf8ba77663bcefe3fa6d15ef8bac0b0c32bf6f25098d9691981887fae645ac",
-      "publishedSha256": "473f386ce00306a510c36a3ddf5927edf8447160fb12dc8f241551cd2469c114",
+      "publishedSha256": "f710de40e697cd086e9e255c3eefe44920cb57a82c9f7e54e12775d02e109a5d",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Keep cancellation fixture data distinct from update details"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2338,9 +2353,10 @@
       "path": "tests/deck-trash.test.mjs",
       "sourcePath": "tests/deck-trash.test.mjs",
       "sourceSha256": "676a51d3024065bb3c3f557e75974bf49bfa529463ce79e1b53ed5dc6c0adf4b",
-      "publishedSha256": "40fe9c18994fed80f9869e0c7754afdd6a6df3695f5eaa7acf761ec2581ccf7c",
+      "publishedSha256": "8387a4e9dd18a48471d82c59c8c5f8fc1ff7f4ae6469e8a0dce6e5a2fdf0e135",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Remove the preview action field from the mutation fixture without an unused binding"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2668,10 +2684,11 @@
       "path": "tests/project-creation.test.mjs",
       "sourcePath": "tests/project-creation.test.mjs",
       "sourceSha256": "f13a58831783e2abdc4ec69740ba9c7ce4a10a3e98cf70331767ed82db588049",
-      "publishedSha256": "3c5bbf05f9710f9571a9d7b472d55dd20fd68ccb91a69f00e8aae3951ded7eb5",
+      "publishedSha256": "d856038805fe296a66ebf0faacda9d51469997eca1ecb26bb571978ce7937f43",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Remove an unobserved fixture counter while retaining the read and header assertion"
+        "Remove an unobserved fixture counter while retaining the read and header assertion",
+        "Project only the expected matrix fields in the native project response fixture"
       ],
       "license": "AGPL-3.0-or-later"
     },
