@@ -655,9 +655,10 @@
       "path": "lib/deck-planning.ts",
       "sourcePath": "lib/deck-planning.ts",
       "sourceSha256": "d218ceb9341b83493c06466af2d1c3587a9deb31f016bfc0ef899a6c94989b4a",
-      "publishedSha256": "7a856be739e344405a7721fd4907636ad893909b066111be61949b74dc8c4960",
+      "publishedSha256": "3883bae2cb894ea76aff7db3320f6be19bc33089ebdb8c1cdd0bd8820795ce5e",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Type native boards, stacks, cards, labels, and assignees while retaining filter and mutation behavior"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -688,10 +689,11 @@
       "path": "lib/deck-work.ts",
       "sourcePath": "lib/deck-work.ts",
       "sourceSha256": "a03bbfd40fd98da21d5e8ac7353568fc840a0c3e81f1737d4cf4d4971b620a21",
-      "publishedSha256": "0b3a9412a1f320fd6b6ddeda8daa8a54791eae49ab691f2a4e1effb5c66c6801",
+      "publishedSha256": "b8389c1758f9087cf702dfb08624ba0793732cb5fb0e3c621a21ddbcd982aea7",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Type validated comment rows and board patch keys without altering requests or version guards"
+        "Type validated comment rows and board patch keys without altering requests or version guards",
+        "Type native board and stack rows and comment response envelopes without changing validation or operations"
       ],
       "license": "AGPL-3.0-or-later"
     },
