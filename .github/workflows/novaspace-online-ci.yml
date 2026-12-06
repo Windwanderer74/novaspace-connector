@@ -45,6 +45,8 @@ jobs:
           npm --version
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Lint (no warnings allowed)
+        run: npm run lint -- --max-warnings 0
       - name: Check browser bundle syntax and reproducibility
         run: npm run check:browser
       - name: Build server component
