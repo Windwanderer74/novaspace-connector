@@ -5,6 +5,36 @@ Diese Datei dokumentiert die öffentlichen Quellstände unter
 für das separate MCP-Pilotpaket und die übrigen Komponenten des Repositorys.
 Die Versionsangaben sind Quellstände, keine Ankündigung eines Live-Deployments.
 
+## So werden öffentliche Releases versioniert
+
+Für künftige öffentliche Releases des Online-Connectors gilt
+[Semantic Versioning 2.0.0](https://semver.org/). Maßgeblich ist die
+[dokumentierte Web-, MCP- und OAuth-Schnittstelle](docs/online-connector-interface.md).
+
+- `PATCH` für rückwärtskompatible Fehlerkorrekturen.
+- `MINOR` für rückwärtskompatible Erweiterungen der Schnittstelle oder die
+  Ankündigung, dass ein Teil der Schnittstelle künftig entfällt.
+- `MAJOR` für nicht rückwärtskompatible Änderungen der Schnittstelle.
+
+Bei `MINOR` beginnt `PATCH` wieder bei null, bei `MAJOR` beginnen `MINOR` und
+`PATCH` wieder bei null. Öffentliche Vorabversionen können einen Zusatz wie
+`-rc.1` tragen.
+
+Für eine Veröffentlichung die Version im Komponentenmanifest und in der
+Sperrdatei sowie den Versionsabschnitt hier abgleichen. Der Git-Tag
+`online-v<VERSION>` bezeichnet den exakten veröffentlichten Quell-Commit.
+Bei einer späteren Korrektur eine neue Version verwenden und den früheren Tag
+oder das zugehörige Archiv unverändert lassen. Zwischenstände auf `main` sind
+keine eigenen Releases. Die Versionsabschnitte unten belegen Quellstände, keine
+nachträglich angelegten Release-Tags und keine Live-Deployments.
+
+Die Versionshinweise fassen Änderungen und ihre Folgen für Aktualisierungen
+zusammen. Wurden öffentlich bekannte Laufzeitschwachstellen im Connector mit
+CVE oder vergleichbarer Kennung behoben, die Kennungen hier aufführen.
+Für größere Produktionsveröffentlichungen zusätzlich die
+[statische Prüfung des konkreten Kandidaten](docs/online-connector-static-analysis.md)
+vor der Freigabe durchführen.
+
 ## 1.37.0 – 31. Oktober 2026
 
 - Die Rechteauswertung unterstützt explizite V2-Einzelregeln aus der nativen
