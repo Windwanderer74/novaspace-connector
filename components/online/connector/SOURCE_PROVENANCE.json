@@ -624,9 +624,10 @@
       "path": "lib/deck-card-move.ts",
       "sourcePath": "lib/deck-card-move.ts",
       "sourceSha256": "d0e3696e818fa58cbdc67d1ec5229ea07bbd07a8bfb220d56de625d6cca9953b",
-      "publishedSha256": "5491bd752e33d9df94f7e1a0fd06f355d3eb737cf9757debb9d493cb1d14252a",
+      "publishedSha256": "c608d59beaf9a51a74b659c97b954739ac6792a2c9d37616f0f1222329f374e9",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Model native move records and map bindings, and retain the validated attachment type without changing operations"
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -675,10 +676,11 @@
       "path": "lib/deck-trash.ts",
       "sourcePath": "lib/deck-trash.ts",
       "sourceSha256": "f3aebfcdc52794a1ce387a7429f402260167e40e0191932fbc16a9c568168ddb",
-      "publishedSha256": "06a51111a2188b7fef11ffb855f0054663cdd31de838e6bab23810a43f834de1",
+      "publishedSha256": "7285d994286c3f643488f413ae923bfc5a91e32c5a82e1e292a6a6bd4732f917",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Use const for the existing mutable array binding"
+        "Use const for the existing mutable array binding",
+        "Model native card, stack, and trash inventory records without changing validation or operations"
       ],
       "license": "AGPL-3.0-or-later"
     },
