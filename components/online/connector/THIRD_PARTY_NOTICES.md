@@ -39,10 +39,10 @@ Die Browser-Paketierung wurde ausgeführt. Sie verwendet `@nextcloud/files` und 
 | fast-xml-parser | 5.11.1 | MIT | direct dependency | [LICENSE](THIRD_PARTY_LICENSES/fast-xml-parser/LICENSE) |
 | ical.js | 2.2.1 | MPL-2.0 | direct dependency | [LICENSE](THIRD_PARTY_LICENSES/ical.js/LICENSE) |
 | is-svg | 6.1.0 | MIT | observed browser build input | [license](THIRD_PARTY_LICENSES/is-svg/license) |
-| next | 16.2.6 | MIT | direct dependency | [license.md](THIRD_PARTY_LICENSES/next/license.md) |
-| react | 19.2.6 | MIT | direct dependency | [LICENSE](THIRD_PARTY_LICENSES/react/LICENSE) |
-| react-dom | 19.2.6 | MIT | direct dependency | [LICENSE](THIRD_PARTY_LICENSES/react-dom/LICENSE) |
-| react-server-dom-webpack | 19.2.6 | MIT | direct build dependency | [LICENSE](THIRD_PARTY_LICENSES/react-server-dom-webpack/LICENSE) |
+| next | 16.5.0 | MIT | direct dependency | [license.md](THIRD_PARTY_LICENSES/next/license.md) |
+| react | 19.2.9 | MIT | direct dependency | [LICENSE](THIRD_PARTY_LICENSES/react/LICENSE) |
+| react-dom | 19.2.9 | MIT | direct dependency | [LICENSE](THIRD_PARTY_LICENSES/react-dom/LICENSE) |
+| react-server-dom-webpack | 19.2.9 | MIT | direct build dependency | [LICENSE](THIRD_PARTY_LICENSES/react-server-dom-webpack/LICENSE) |
 | sax | 1.6.1 | BlueOak-1.0.0 | observed browser build input | [LICENSE.md](THIRD_PARTY_LICENSES/sax/LICENSE.md) |
 | tailwindcss | 4.2.1 | MIT | direct build dependency | [LICENSE](THIRD_PARTY_LICENSES/tailwindcss/LICENSE) |
 | typescript | 5.9.3 | Apache-2.0 | direct build dependency | [LICENSE.txt](THIRD_PARTY_LICENSES/typescript/LICENSE.txt) |
