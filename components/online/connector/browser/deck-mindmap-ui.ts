@@ -116,7 +116,7 @@ import { savedCardRef, savedLinkedCardId, syncSavedDeckCard, type BrowserCard, t
     const observed = new URL(String(url), location.origin);
     if (observed.origin === location.origin && /\/apps\/deck\//.test(observed.pathname) && ['PUT', 'PATCH'].includes(method.toUpperCase())) this.addEventListener('load', () => { if (this.status >= 200 && this.status < 300) style.dataset.lastDeckSaveRoute = observed.pathname; }, { once: true });
     this.addEventListener('load', () => { if (this.status >= 200 && this.status < 300) nativeSaved(String(url),method); }, { once: true });
-    return (nativeOpen as Function).call(this, method, url, ...rest);
+    return (nativeOpen as (this: XMLHttpRequest, method: string, url: string | URL, ...rest: unknown[]) => void).call(this, method, url, ...rest);
   } as typeof XMLHttpRequest.prototype.open;
   window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     const response = await originalFetch(input, init);

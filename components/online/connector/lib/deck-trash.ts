@@ -39,7 +39,7 @@ async function prepare(a:Ref){
  id(a.boardId);id(a.stackId);if(!['card','stack'].includes(a.kind)||!['delete','restore'].includes(a.action)||a.kind==='card'&&!a.cardId||a.kind==='stack'&&a.cardId!==undefined)throw Error('Genau eine Karte oder Liste und delete/restore wählen.');
  const account=await nextcloudIdentity();if(account.uid!==a.expectedAccount)throw Error('Kontowechsel.');const s=await inventory(a.boardId),permission=a.kind==='stack'?'PERMISSION_MANAGE':'PERMISSION_EDIT';
  if(s.board.archived||s.board.externalId||s.board.permissions?.[permission]!==true)throw Error('Aktives reguläres Board und native Bearbeitungs-/Verwaltungsrechte erforderlich.');
- const activeStack=s.active.find(x=>x.id===a.stackId),deletedStack=s.deletedStacks.find(x=>x.id===a.stackId);let item:any,children:any[]=[];
+ const activeStack=s.active.find(x=>x.id===a.stackId),deletedStack=s.deletedStacks.find(x=>x.id===a.stackId);let item:any;const children:any[]=[];
  if(a.kind==='card'){
   if(!activeStack)throw Error('Aktive Elternliste erforderlich. Gelöschte Liste zuerst gezielt wiederherstellen.');
   if(a.action==='restore'){item=s.deletedCards.find(c=>c.id===a.cardId&&c.stackId===a.stackId);if(!item)throw Error('Gewählte Karte nicht im nativen Papierkorb.');}

@@ -112,7 +112,7 @@ async function prepare(a:MeetingInput){
    const rescheduled=range?[0,1].some(i=>originalTimeKey(existing!.c.getFirstProperty(i?'dtend':'dtstart')!,existing!.p.component)!==(details.startDate?'date:'+(i?details.endDate:details.startDate)!.replaceAll('-',''):'instant:'+planningInstant((i?details.end:details.start)!)/1000)):false;
    if(range){changes.set('DTSTART',range[0]);changes.set('DTEND',range[1]);}
    const recipients=input.attendees??existing.attendees.map(v=>v.address),rows=recipients.map(v=>attendeeLine(v,existing!.attendees.find(x=>x.address===v)?.prop,rescheduled&&!s.addresses.includes(v)));
-   const indices=new Set(existing.b.indices),attendeeIndices=new Set(existing.attendees.map(v=>v.index));let lines:string[]=[];
+   const indices=new Set(existing.b.indices),attendeeIndices=new Set(existing.attendees.map(v=>v.index));const lines:string[]=[];
    const nested=existing.p.lines.findIndex((l,i)=>i>existing!.b.start&&i<existing!.b.end&&key(l)==='BEGIN'),insertAt=nested<0?existing.b.end:nested;
    for(let i=0;i<existing.p.lines.length;i++){
     if(i===existing.b.start)lines.push(...zone);
