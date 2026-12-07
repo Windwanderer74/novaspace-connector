@@ -3,8 +3,24 @@ version = 1
 [[annotations]]
 path = [
   "ops/general-tables-bridge/appinfo/info.xml",
+  "ops/general-tables-bridge/appinfo/routes.php",
+  "ops/general-tables-bridge/installer-template.php",
+  "ops/general-tables-bridge/lib/Controller/GeneralController.php",
+  "ops/general-tables-bridge/lib/Service/GeneralWriteService.php",
   "ops/intake-bridge/appinfo/info.xml",
+  "ops/intake-bridge/appinfo/routes.php",
+  "ops/intake-bridge/installer-template.php",
+  "ops/intake-bridge/lib/Controller/RegisterController.php",
+  "ops/intake-bridge/lib/Service/RegisterWriteService.php",
   "ops/tables-pilot-bridge/appinfo/info.xml",
+  "ops/tables-pilot-bridge/appinfo/routes.php",
+  "ops/tables-pilot-bridge/installer-template.php",
+  "ops/tables-pilot-bridge/lib/Controller/PilotController.php",
+  "ops/tables-pilot-bridge/lib/Service/PilotWriteService.php",
+  "ops/tables-pilot-bridge/original-manifest.json",
+  "ops/tables-read-bridge/Controller.php",
+  "ops/tables-read-bridge/info.xml",
+  "ops/tables-read-bridge/routes.php",
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
