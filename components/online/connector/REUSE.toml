@@ -316,3 +316,15 @@ path = [
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party project configuration and the placeholder-only environment example.
+[[annotations]]
+path = [
+  ".gitignore",
+  ".npmrc",
+  "config/environment.example",
+  "package.json",
+  "tsconfig.json",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
