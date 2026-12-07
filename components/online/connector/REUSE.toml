@@ -304,3 +304,15 @@ path = [
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party documentation and reference files verified against the package manifest.
+[[annotations]]
+path = [
+  "BUILD.md",
+  "LEGACY_OPS.md",
+  "README.md",
+  "lib/connection-functions.json",
+  "ops/platform-foundation/schema-reference.sql",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
