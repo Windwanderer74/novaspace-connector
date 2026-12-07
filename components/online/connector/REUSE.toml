@@ -232,3 +232,56 @@ path = [
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# Verified first-party Online Connector app, browser and support sources.
+[[annotations]]
+path = [
+  "app/.well-known/oauth-authorization-server/route.ts",
+  "app/.well-known/oauth-protected-resource/deck-mcp/route.ts",
+  "app/.well-known/oauth-protected-resource/route.ts",
+  "app/anleitung/page.tsx",
+  "app/chatgpt-auth.ts",
+  "app/deck-mcp/route.ts",
+  "app/globals.css",
+  "app/layout.tsx",
+  "app/oauth/authorize/route.ts",
+  "app/oauth/register/route.ts",
+  "app/oauth/token/route.ts",
+  "app/page.tsx",
+  "browser/condition-editor-ui.ts",
+  "browser/deck-mindmap-client.ts",
+  "browser/deck-mindmap-ui.ts",
+  "browser/linked-card-notes.ts",
+  "browser/mindmap-editor-core.ts",
+  "browser/mindmap-editor-ui.ts",
+  "browser/nextcloud-browser-client.ts",
+  "browser/source-capsule-client.ts",
+  "browser/source-capsule-ui.ts",
+  "browser/task-content-client.ts",
+  "browser/task-content-editor-ui.ts",
+  "browser/work-step-client.ts",
+  "build/sites-vite-plugin.ts",
+  "db/index.ts",
+  "db/schema.ts",
+  "drizzle.config.ts",
+  "eslint.config.mjs",
+  "next.config.ts",
+  "ops/pdf-bridge-repair-0.1.1.php",
+  "ops/register-share-soul-0.1.0.php",
+  "ops/release-1363/topics/source/config.ts",
+  "ops/release-1363/topics/source/selection.ts",
+  "ops/tables-http-test-0.1.0.php",
+  "ops/tables-read-bridge-install-0.1.0.php",
+  "ops/tables-write-pilot-0.1.1.php",
+  "postcss.config.mjs",
+  "scripts/assemble-pdf-chunk.py",
+  "scripts/package-general-tables.py",
+  "scripts/package-intake-bridge.py",
+  "scripts/package-tables-http-pilot.py",
+  "scripts/pdf-workbench.py",
+  "scripts/upload-original.py",
+  "vite.config.ts",
+  "worker/index.ts",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
