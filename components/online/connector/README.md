@@ -6,6 +6,11 @@ vorbereitet. Sie ist kein Export, Ersatz oder Update der im
 Die native Plattform-App und der gemeinsame Freigabekatalog bleiben unverändert.
 Für die lokale Prüfung siehe [BUILD.md](BUILD.md).
 
+**Projektkontakt** · Arne Dammann – [novaspace.info](https://novaspace.info/).
+Der Urhebervermerk für die einzeln aufgeführten eigenen Dateien steht in
+[`REUSE.toml`](REUSE.toml). Die [Hinweise zu Fremdsoftware](THIRD_PARTY_NOTICES.md)
+bleiben unverändert.
+
 ---
 
 ## Fortschreibung 31. Oktober 2026 · Online 1.37.0
