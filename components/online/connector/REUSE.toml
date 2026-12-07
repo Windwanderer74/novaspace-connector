@@ -354,3 +354,15 @@ path = ["scripts/build-browser-workflow.mjs"]
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# Historical first-party installers embed code with its own SPDX text.
+# Use the verified outer-file license rather than nested payload strings.
+[[annotations]]
+path = [
+  "ops/general-tables-install-test-0.3.0.php",
+  "ops/intake-install-test-0.2.1.php",
+  "ops/tables-pilot-http-install-0.1.2.php",
+]
+precedence = "override"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
