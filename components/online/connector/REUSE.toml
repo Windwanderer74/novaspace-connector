@@ -285,3 +285,22 @@ path = [
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party files traced through public Git history and current source-package hashes.
+[[annotations]]
+path = [
+  "lib/connector-version.ts",
+  "scripts/build-connection-functions.mjs",
+  "scripts/build-verified.sh",
+  "scripts/install-ci.sh",
+  "scripts/sites-env.sh",
+  "scripts/test-unit.mjs",
+  "tests/browser-task-save-feedback.test.mjs",
+  "tests/browser-work-step-notes.test.mjs",
+  "tests/rendered-html.test.mjs",
+  "tests/talk-read.test.mjs",
+  "tools/dependency-report.py",
+  "tools/package.py",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
