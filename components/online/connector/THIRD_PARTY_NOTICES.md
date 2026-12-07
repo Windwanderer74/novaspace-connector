@@ -39,7 +39,7 @@ Die MCP-Pakete deklarieren Apache-2.0. Der unverändert übernommene gemeinsame 
 | escape-html | 1.0.3 | MIT | observed browser build input | [LICENSE](THIRD_PARTY_LICENSES/escape-html/LICENSE) |
 | eslint | 9.39.4 | MIT | direct build dependency | [LICENSE](THIRD_PARTY_LICENSES/eslint/LICENSE) |
 | eslint-config-next | 16.2.6 | MIT | direct build dependency | Siehe Paketquelle |
-| fast-xml-parser | 5.11.1 | MIT | direct dependency | [LICENSE](THIRD_PARTY_LICENSES/fast-xml-parser/LICENSE) |
+| fast-xml-parser | 5.12.1 | MIT | direct dependency | [LICENSE](THIRD_PARTY_LICENSES/fast-xml-parser/LICENSE) |
 | ical.js | 2.2.1 | MPL-2.0 | direct dependency | [LICENSE](THIRD_PARTY_LICENSES/ical.js/LICENSE) |
 | is-svg | 6.1.0 | MIT | observed browser build input | [license](THIRD_PARTY_LICENSES/is-svg/license) |
 | next | 16.5.0 | MIT | direct dependency | [license.md](THIRD_PARTY_LICENSES/next/license.md) |
