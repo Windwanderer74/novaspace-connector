@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 export const MAIN_TOPICS = ['files', 'deck', 'mindmap', 'calendar', 'mail', 'notes', 'tasks', 'contacts'] as const;
-export const EXTENSIONS = ['tables', 'talk', 'announcements', 'sharing', 'trash', 'boardShares', 'invitationReplies', 'calendarInvitations', 'calendarManagement', 'contactBooks', 'deckTrash'] as const;
+export const EXTENSIONS = ['tables', 'talk', 'announcements', 'forms', 'sharing', 'trash', 'boardShares', 'invitationReplies', 'calendarInvitations', 'calendarManagement', 'contactBooks', 'deckTrash'] as const;
 export type Topic = typeof MAIN_TOPICS[number] | typeof EXTENSIONS[number];
 export const SOURCE_PLUGIN = 'mcp/nextcloud-pilot-next2';
 export const BASE_TOOLS = ['nextcloud_account', 'nextcloud_capabilities', 'novaspace_connector_help'];
@@ -32,6 +32,7 @@ export const TOPIC_TOOLS: Record<Topic, readonly string[]> = {
   tables: ['tables_status','tables_list','tables_read','tables_list_rows',
     'tables_read_row','tables_search_rows'],
   talk: ['talk_list_rooms','talk_read_messages'],
+  forms: ['forms_list','forms_list_submissions','forms_read_submission'],
   announcements: ['announcements_status','announcements_list','announcements_read'],
 };
 export const MINDMAP_FILES = ['files_list','files_stat','files_read_text',

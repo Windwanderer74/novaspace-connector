@@ -6,6 +6,7 @@ export const APP_ACCESS = {
   calendar: { label: 'Kalender', write: true }, mindmap: { label: 'Mindmap', write: true },
   tables: { label: 'Tabellen', write: true }, mail: { label: 'Mail', write: false },
   talk: { label: 'Talk', write: false }, announcements: { label: 'Mitteilungen', write: false },
+  forms: { label: 'Formulare', write: false },
   inventory: { label: 'Inventory', write: true },
   notes: { label: 'Notizen', write: true }, tasks: { label: 'Aufgaben', write: true }, contacts: { label: 'Kontakte', write: true },
 } as const;
@@ -18,16 +19,16 @@ export class ConnectionPolicyDenied extends Error {
     nextStep: 'Meine KI-Verbindungen und den Freigabestatus prüfen; keine automatische Neuanmeldung.' }, { status: this.outcome === 'registry_unverified' ? 503 : 403, headers: { 'Cache-Control': 'no-store' } }); }
 }
 export function inheritedPolicy(): ConnectionPolicy {
-  return { version: 1, configured: false, enabled: true, apps: Object.fromEntries(Object.entries(APP_ACCESS).map(([k,v]) => [k,['notes','tasks','contacts'].includes(k) ? 'off' : v.write ? 'write' : 'read'])) as Record<AppName, AccessMode> };
+  return { version: 1, configured: false, enabled: true, apps: Object.fromEntries(Object.entries(APP_ACCESS).map(([k,v]) => [k,['notes','tasks','contacts','forms'].includes(k) ? 'off' : v.write ? 'write' : 'read'])) as Record<AppName, AccessMode> };
 }
 export function parseConnectionPolicy(value: unknown): ConnectionPolicy {
   if (value === undefined) return inheritedPolicy(); // Old native app: preserve existing OAuth/native limits.
   const p = value as ConnectionPolicy;
   if (!p || typeof p !== 'object' || Array.isArray(p) || p.version !== 1 || typeof p.configured !== 'boolean'
     || typeof p.enabled !== 'boolean' || !p.apps || typeof p.apps !== 'object' || Array.isArray(p.apps)
-    || ![Object.keys(APP_ACCESS),Object.keys(APP_ACCESS).filter(k=>!['tasks','contacts'].includes(k)),Object.keys(APP_ACCESS).filter(k=>!['notes','tasks','contacts'].includes(k))].map(keys=>keys.sort().join(',')).includes(Object.keys(p.apps).sort().join(','))) throw new Error('App-Freigabestatus nicht bestätigt.');
+    || ![[],['forms'],['tasks','contacts'],['tasks','contacts','forms'],['notes','tasks','contacts'],['notes','tasks','contacts','forms']].map(omitted=>Object.keys(APP_ACCESS).filter(k=>!omitted.includes(k)).sort().join(',')).includes(Object.keys(p.apps).sort().join(','))) throw new Error('App-Freigabestatus nicht bestätigt.');
   const apps = { ...p.apps };
-  for(const app of ['notes','tasks','contacts'] as const)if(!Object.hasOwn(apps,app))apps[app]='off';
+  for(const app of ['notes','tasks','contacts','forms'] as const)if(!Object.hasOwn(apps,app))apps[app]='off';
   for (const app of Object.keys(APP_ACCESS) as AppName[]) if (!['off','read','write'].includes(apps[app]) || (!APP_ACCESS[app].write && apps[app] === 'write')) throw new Error('App-Freigabestatus nicht bestätigt.');
   return { version: 1, configured: p.configured, enabled: p.enabled, apps };
 }

@@ -13,6 +13,7 @@ final class ConnectionPolicy {
 		'calendar' => ['label' => 'Kalender', 'write' => true, 'changes' => 'Einzeltermine mit Uhrzeit oder ganztägig anlegen, bearbeiten und löschen; eine lokale DISPLAY-Erinnerung pflegen; eigene Terminkalender anlegen und Name/Beschreibung/Farbe/Reihenfolge ändern; vollständige eigene Belegung und freie Zeitfenster prüfen; einfache begrenzte Serien im eigenen Kalender anlegen, Originalserie lesen, Titel/Beschreibung/Ort oder einfache Regel der Masterserie versionsgebunden ändern und bestätigtes Originalvorkommen ausschließen; einzelne Vorkommen begrenzter eigener Serien ohne Einladungen/Anhänge gezielt ändern, verschieben oder ihre direkte Abweichung zurücksetzen; ursprüngliche Kennung und andere Vorkommen erhalten; keine Organisatorserien oder Änderungen ab einem Vorkommen; vorhandene Einzeleinladungen oder ausdrücklich ganze gespeicherte Masterserien ohne abweichende Einzeltermine lesen und eigene Zusage/vorläufige Zusage/Absage im zuvor geprüften Antwortumfang nur mit bewusstem calendar:schedule übermitteln, kann native Mitteilung an Organisator auslösen; eigene neue Einzelbesprechungen, Änderungen und Absagen nach gebundener Vorschau nur mit getrenntem bewusstem calendar:organize plus Kalender-Lese-/Schreibrecht und nativen Organisatorrechten; konkrete Teilnehmer erhalten den vollständigen Termininhalt, Absage entfernt das Original und kann native Mitteilungen/E-Mails auslösen; tatsächliche Zustellung unbestätigt, unklare Vorgänge nicht automatisch wiederholen; eigene Kalender nach vollständiger Umfangsvorschau nur mit getrenntem calendar:manage entfernen/nativ wiederherstellen, Aufbewahrung0 bedeutet dauerhaft und Sammlungslöschung ist keine einzelne Besprechungsabsage; direkte lokale Nutzer-/Gruppenfreigaben nur mit getrenntem calendar:share pflegen, alte Zugriffe können bei Wiederherstellung wieder gelten; bestehende Verweise lesen, vorhandene Datei nach Vorschau als unmanaged URI ohne neue Dateirechte an eigenen Einzeltermin ohne Besprechung/Serie hängen, Originale im nativen Papierkorb gezielt wiederherstellen; ausgewählte Kalenderoriginale als neue ICS-Datei sichern und einzelne unterstützte ICS-Datei nach Vorschau gezielt neu importieren, mit Datei-/Downloadrechten und UID-/Kalenderpapierkorbprüfung'],
 		'mindmap' => ['label' => 'Mindmap', 'write' => true, 'changes' => 'Mindmaps und Knoten ergänzen, bearbeiten und verknüpfen; benötigt auch Dateirechte'],
 		'tables' => ['label' => 'Tabellen', 'write' => true, 'changes' => 'Unterstützte Tabellen, Spalten und Datensätze anlegen und bearbeiten'],
+		'forms' => ['label' => 'Formulare', 'write' => false, 'changes' => 'Formulare und berechtigte Eingänge lesen; keine Änderung'],
 		'mail' => ['label' => 'Mail', 'write' => false, 'changes' => 'Nur Lesen; kein Versand und keine Entwürfe'],
 		'talk' => ['label' => 'Talk', 'write' => false, 'changes' => 'Nur Räume und Nachrichten lesen; kein Versand'],
 		'announcements' => ['label' => 'Mitteilungen', 'write' => false, 'changes' => 'Nur Lesen; keine Veröffentlichung'],
@@ -20,16 +21,21 @@ final class ConnectionPolicy {
 	];
 	public static function defaults(): array {
 		return ['version' => 1, 'configured' => false, 'enabled' => true,
-			'apps' => array_replace(array_map(fn($a) => $a['write'] ? 'write' : 'read', self::APPS), ['notes' => 'off', 'tasks' => 'off', 'contacts' => 'off'])];
+			'apps' => array_replace(array_map(fn($a) => $a['write'] ? 'write' : 'read', self::APPS), ['notes' => 'off', 'tasks' => 'off', 'contacts' => 'off', 'forms' => 'off'])];
 	}
 	public static function modes(array $apps): array {
 		$keys = array_keys($apps); sort($keys);
 		$all = array_keys(self::APPS);
 		$legacy10 = array_values(array_diff($all, ['tasks', 'contacts']));
 		$legacy9 = array_values(array_diff($all, ['notes', 'tasks', 'contacts']));
-		sort($all); sort($legacy10); sort($legacy9);
-		if ($keys !== $all && $keys !== $legacy10 && $keys !== $legacy9) { throw new PlatformDenied('permission_apps_invalid'); }
-		foreach (['notes', 'tasks', 'contacts'] as $newApp) { if (!array_key_exists($newApp, $apps)) { $apps[$newApp] = 'off'; } }
+		$compatible = [];
+		foreach ([$all, $legacy10, $legacy9] as $set) {
+			sort($set);
+			$compatible[] = $set;
+			$compatible[] = array_values(array_diff($set, ['forms']));
+		}
+		if (!in_array($keys, $compatible, true)) { throw new PlatformDenied('permission_apps_invalid'); }
+		foreach (['notes', 'tasks', 'contacts', 'forms'] as $newApp) { if (!array_key_exists($newApp, $apps)) { $apps[$newApp] = 'off'; } }
 		$out = [];
 		foreach (self::APPS as $key => $info) {
 			$mode = $apps[$key];

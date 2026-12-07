@@ -63,5 +63,5 @@ rt('Rendered UI includes autosave fallback and current product name without chan
  ob_start();include __DIR__.'/../app/templates/connections.php';$h=ob_get_clean();
  foreach(['NovaSpace KI Connector','data-autosave-url=','data-save-status','Ändern','Lesen / Prüfen','<noscript>','Änderungen speichern']as$s)check(str_contains($h,$s));
  if(getenv('NF_UI_RENDER')==='1')echo '\nNS_UI_RENDER:'.base64_encode($h).'\n';
- check(!str_contains($h,'NOVAFORGE Cloud-Konnektor')&&!str_contains($h,'>Änderung<')&&substr_count($h,'data-area-mode')===19);
+ check(!str_contains($h,'NOVAFORGE Cloud-Konnektor')&&!str_contains($h,'>Änderung<')&&substr_count($h,'data-area-mode')===20);
 });
