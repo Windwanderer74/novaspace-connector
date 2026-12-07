@@ -337,3 +337,20 @@ path = [
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party source provenance and synthetic PDF fixture.
+[[annotations]]
+path = [
+  "SOURCE_PROVENANCE.json",
+  "tests/fixtures/intake-pages.pdf",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# The helper embeds an SPDX-looking string for its generated output.
+# Treat that string as output content, not the helper's own header.
+[[annotations]]
+path = ["scripts/build-browser-workflow.mjs"]
+precedence = "override"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
