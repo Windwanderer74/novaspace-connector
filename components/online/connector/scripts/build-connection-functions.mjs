@@ -25,10 +25,10 @@ const parents = { sharing: 'files', trash: 'files', boardShares: 'deck', deckTra
 // Human grouping/labels follow accepted Plugin 0.1.26; stored field IDs stay fixed.
 Object.assign(labels, { files: 'Dateien', tables: 'Tabellen', calendarInvitations: 'Einladungen', invitationReplies: 'Teilnahmeantworten', sharing: 'Dateifreigaben verwalten', contactBooks: 'Adressbücher verwalten', deckTrash: 'Deck-Papierkorb verwalten', trash: 'Datei-Papierkorb verwalten' });
 const communication = new Set(['mail', 'talk', 'announcements']);
-const work = new Set(['files', 'deck', 'mindmap', 'tasks', 'contacts', 'notes', 'calendar', 'tables', 'calendarInvitations', 'invitationReplies']);
-const areaIds = ['files', 'deck', 'mindmap', 'notes', 'tables', 'tasks', 'calendar', 'contacts', 'calendarInvitations', 'invitationReplies', 'mail', 'talk', 'announcements', 'sharing', 'calendarManagement', 'boardShares', 'contactBooks', 'deckTrash', 'trash'];
+const work = new Set(['files', 'deck', 'mindmap', 'tasks', 'contacts', 'notes', 'calendar', 'tables', 'calendarInvitations', 'invitationReplies', 'forms']);
+const areaIds = ['files', 'deck', 'mindmap', 'notes', 'tables', 'tasks', 'calendar', 'contacts', 'calendarInvitations', 'invitationReplies', 'mail', 'talk', 'announcements', 'forms', 'sharing', 'calendarManagement', 'boardShares', 'contactBooks', 'deckTrash', 'trash'];
 if (Object.keys(labels).sort().join(',') !== [...areaIds].sort().join(',')) throw new Error('Accepted topic field IDs changed.');
-if (areaIds.length !== 19 || areaIds.some(id => !source.TOPIC_TOOLS[id])) throw new Error('Topic catalogue changed; review explicitly.');
+if (areaIds.length !== 20 || areaIds.some(id => !source.TOPIC_TOOLS[id])) throw new Error('Topic catalogue changed; review explicitly.');
 const areas = areaIds.map(id => ({ id, label: labels[id], app: parents[id] ?? id, category: work.has(id) ? 'Arbeit' : communication.has(id) ? 'Kommunikation' : 'Verwaltung', extension: Object.hasOwn(parents, id) }));
 const tools = source.definitions.filter(t => !['nextcloud_capabilities', 'nextcloud_account'].includes(t.name)).map(t => {
   const app = source.appForTool(t.name);

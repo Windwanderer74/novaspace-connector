@@ -14,12 +14,13 @@ final class ConnectionFunctions {
 		$c = self::catalogue(); $keys = array_keys($p['areas'] ?? []); sort($keys);
 		$expected = array_column($c['areas'], 'id'); sort($expected);
 		if (($p['version'] ?? null) !== 1 || !is_string($p['catalogue'] ?? null) || !preg_match('/^[a-f0-9]{64}$/D', $p['catalogue'])
-			|| $keys !== $expected || !is_array($p['allowedTools'] ?? null) || !array_is_list($p['allowedTools'])
+			|| ($keys !== $expected && $keys !== array_values(array_diff($expected, ['forms']))) || !is_array($p['allowedTools'] ?? null) || !array_is_list($p['allowedTools'])
 			|| count($p['allowedTools']) > 1000) { throw new PlatformDenied('function_policy_invalid'); }
 		foreach ($p['areas'] as $mode) { if (!in_array($mode, ['off', 'read', 'write'], true)) throw new PlatformDenied('function_mode_invalid'); }
 		$names = $p['allowedTools'];
 		foreach ($names as $name) { if (!is_string($name) || !preg_match('/^[a-z][a-z0-9_]{0,127}$/D', $name)) throw new PlatformDenied('function_name_invalid'); }
 		if (count(array_unique($names)) !== count($names)) throw new PlatformDenied('function_name_duplicate');
+		$p['areas']['forms'] ??= 'off';
 		sort($names); ksort($p['areas']);
 		return ['version' => 1, 'catalogue' => $p['catalogue'], 'areas' => $p['areas'], 'allowedTools' => $names];
 	}

@@ -54,10 +54,16 @@ test('Network guard blocks cross-origin destinations and redirects, with explici
  await assert.rejects(f('https://evil.test'));assert.equal(count,0);
  await assert.rejects(f(config().baseUrl+'/index.php/apps/deck/api/v1.0/boards'));assert.equal(count,1);
 });
-test('Bundled artifact starts over real stdio and serves initialize, tools/list and denied writes',async()=>{
+test('Bundled artifact serves Forms through real stdio, while unrelated writes stay denied',async()=>{
  // Mock only fetch in this subprocess; use the actual release bundle and protocol transport.
  await writeFile('.sites-runtime/test/config.json',JSON.stringify({...config(),scopes:api.READ_SCOPES}));
- await writeFile('.sites-runtime/test/mock.cjs',`globalThis.fetch=async()=>new Response('<d:multistatus xmlns:d="DAV:"><d:response><d:href>/remote.php/dav/</d:href><d:propstat><d:prop><d:current-user-principal><d:href>/remote.php/dav/principals/users/Soul/</d:href></d:current-user-principal></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>',{status:207});`);
+ await writeFile('.sites-runtime/test/mock.cjs',`globalThis.fetch=async(url, init)=>{
+  if(new URL(url).pathname==='/ocs/v2.php/apps/forms/api/v3/forms' && init.method==='GET')return Response.json({ocs:{meta:{status:'ok',statuscode:200},data:[{id:8,title:'Forms-Test',permissions:['results']}]}});
+  if(new URL(url).pathname==='/ocs/v2.php/apps/forms/api/v3/forms/8' && init.method==='GET')return Response.json({ocs:{meta:{status:'ok',statuscode:200},data:{id:8,permissions:['results']}}});
+  if(new URL(url).pathname==='/ocs/v2.php/apps/forms/api/v3/forms/8/submissions' && init.method==='GET')return Response.json({ocs:{meta:{status:'ok',statuscode:200},data:{filteredSubmissionsCount:1,questions:[{id:3,formId:8,text:'Frage'}],submissions:[{id:9,formId:8,timestamp:1700000000,answers:[{submissionId:9,questionId:3,text:'Testantwort'}]}]}}});
+  if(init.method!=='PROPFIND')throw Error('Unexpected request');
+  return new Response('<d:multistatus xmlns:d="DAV:"><d:response><d:href>/remote.php/dav/</d:href><d:propstat><d:prop><d:current-user-principal><d:href>/remote.php/dav/principals/users/Soul/</d:href></d:current-user-principal></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>',{status:207});
+ };`);
  const child=spawn(process.execPath,['--require','./.sites-runtime/test/mock.cjs','dist/nextcloud-local.cjs','.sites-runtime/test/config.json'],{env:{...process.env,NC_MCP_URL:config().baseUrl,NC_MCP_USER:'Soul',NC_MCP_APP_PASSWORD:'test-only'}});
  let buf='',err='';const pending=new Map();let timer;
  const done=new Promise((resolve,reject)=>{timer=setTimeout(()=>reject(Error('stdio timeout: '+err)),10000);child.on('error',reject);child.on('exit',code=>{if(code!==0)reject(Error('stdio exited '+code+': '+err))});child.stderr.on('data',d=>err+=d);child.stdout.on('data',d=>{buf+=d;for(let end;(end=buf.indexOf('\n'))>=0;){let line=buf.slice(0,end);buf=buf.slice(end+1);try{const message=JSON.parse(line);pending.get(message.id)?.(message);}catch(e){reject(e)}}});resolve();});
@@ -66,8 +72,11 @@ test('Bundled artifact starts over real stdio and serves initialize, tools/list 
  await done;
  const init=await call(1,'initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'test',version:'1'}});assert.equal(init.result.serverInfo.version,api.VERSION);
  child.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
- const list=await call(2,'tools/list',{});assert.equal(list.result.tools.length,183);
+ const list=await call(2,'tools/list',{});assert.equal(list.result.tools.length,186);
+ assert.deepEqual(list.result.tools.filter(tool=>tool.name.startsWith('forms_')).map(tool=>tool.name),['forms_list','forms_list_submissions','forms_read_submission']);
  const denied=await call(3,'tools/call',{name:'create_card',arguments:{boardId:5,stackId:19,title:'x'}});assert.equal(denied.result.isError,true);
+ const forms=await call(4,'tools/call',{name:'forms_list',arguments:{}});assert.equal(forms.result.structuredContent.forms[0].formId,8);
+ const answer=await call(5,'tools/call',{name:'forms_read_submission',arguments:{type:'owned',formId:8,submissionId:9,offset:0}});assert.equal(answer.result.structuredContent.answers[0].text,'Testantwort');
  }finally{clearTimeout(timer);child.kill();}
 });
 

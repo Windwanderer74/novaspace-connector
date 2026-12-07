@@ -107,6 +107,14 @@
       "write": false
     },
     {
+      "id": "forms",
+      "label": "Formulare",
+      "app": "forms",
+      "category": "Arbeit",
+      "extension": false,
+      "write": false
+    },
+    {
       "id": "sharing",
       "label": "Dateifreigaben verwalten",
       "app": "files",
@@ -1213,6 +1221,30 @@
       "legacy": false
     },
     {
+      "name": "forms_list",
+      "title": "Nextcloud-Formulare auflisten",
+      "readOnly": true,
+      "app": "forms",
+      "area": "forms",
+      "legacy": false
+    },
+    {
+      "name": "forms_list_submissions",
+      "title": "Formular-Eingänge auflisten",
+      "readOnly": true,
+      "app": "forms",
+      "area": "forms",
+      "legacy": false
+    },
+    {
+      "name": "forms_read_submission",
+      "title": "Einen Formular-Eingang lesen",
+      "readOnly": true,
+      "app": "forms",
+      "area": "forms",
+      "legacy": false
+    },
+    {
       "name": "get_board",
       "title": "NOVAFORGE-Board lesen",
       "readOnly": true,
@@ -1829,5 +1861,5 @@
       "legacy": false
     }
   ],
-  "hash": "10e2c5429f7dc0d053e2388b7ea468a9ab8efb1dc78a07acf6338f168cff6cbb"
+  "hash": "8d83141939e033e2dcb1d96911c314cccafdd4e4b723cbd00ea5a429f3d91d38"
 }

@@ -8,10 +8,11 @@ import { nextcloudIdentity } from '../lib/nextcloud-read';
 import { setDeckRuntimeConfig } from '../lib/runtime-config';
 
 export const VERSION = '1.36.0-local.1';
-export const GROUPS = ['deck','files','calendar','tables','mindmap','communication','inventory','notes','tasks','contacts'] as const;
+export const GROUPS = ['deck','files','calendar','tables','mindmap','communication','inventory','notes','tasks','contacts','forms'] as const;
 export const HOSTED_ONLY = new Set(['files_prepare_upload','files_download','files_prepare_pdf_workspace']);
 export const ACCOUNT_BOUND = new Set(['tables_pilot_version','tables_pilot_update','documents_register_status','documents_read_record','documents_find_record','documents_create_record','documents_update_record','tables_write_status','tables_read_structure_version','tables_read_row_version','tables_find_operation','tables_create_table','tables_create_column','tables_update_table','tables_update_column','tables_create_row','tables_update_row','tables_share_soul','inventory_update_item','inventory_action_history','github_connection_status','github_list_repositories','github_read_presentation','github_write_presentation','github_deck_sync_status','github_deck_sync_run']);
 export function toolGroup(name: string) {
+  if (name.startsWith('forms_')) return 'forms';
   if (name.startsWith('tasks_')) return 'tasks';
   if (name.startsWith('contacts_')) return 'contacts';
   if (name.startsWith('notes_')) return 'notes';
@@ -58,6 +59,7 @@ export function localServer(scopes: string[], groups: string[] = [...GROUPS]) {
   server.registerTool = ((name: string, config: any, callback: any) => {
     if ((['mindmap_project_folders','mindmap_project_status','mindmap_create_project','mindmap_resume_project','mindmap_resume_project_card'].includes(name) && (!groups.includes('deck') || !groups.includes('mindmap'))) || HOSTED_ONLY.has(name) || ACCOUNT_BOUND.has(name) || (!['nextcloud_account','nextcloud_capabilities','novaspace_connector_help'].includes(name) && !groups.includes(toolGroup(name)))) return undefined as any;
     const required = config.securitySchemes?.[0]?.scopes ?? [];
+    if (name.startsWith('forms_') && !scopes.includes('forms:read')) return undefined as any;
     const {securitySchemes, _meta, ...metadata} = config;
     const {securitySchemes: discarded, ...otherMeta} = _meta ?? {};
     return originalRegister(name, {...metadata, _meta:{...otherMeta,'novaforge/localScopes':required,'novaforge/group':toolGroup(name)}}, async (args: any, context: any) => {
