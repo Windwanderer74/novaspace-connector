@@ -266,6 +266,7 @@
     "snapshots/jsloader-before-mindmap-workflow.js": "88e48db654c1739179dfa999d52d8a6fc3da226bd628ad3dfd92c998fbc201ba",
     "tests/announcements-read.test.mjs": "04de383c76b94d59f8408202abc00d3e41656c89b1ab59b4ca8dfd9f1c6bc92a",
     "tests/attachments.test.mjs": "be40eceac6adefe9fda0aef214d7bbbd7a9e73d83bbec6d16d97ff51c62fe589",
+    "tests/browser-task-save-feedback.test.mjs": "60f935bacffb6cbb71f7a34b1246182c220d5e9e56d3cbc986f192bc6c77558a",
     "tests/browser-work-step-notes.test.mjs": "41d75d7018aa34377780b4f123598351199e6a66bd87abe03ddb927e82524679",
     "tests/calendar-comfort.test.mjs": "4dd62195c618a1eb3d67e4fe777aaf8a5084cd47ff19e60c8b0799a28a593610",
     "tests/calendar-exchange.test.mjs": "647f66e99e88318fb74dd42d9844d3adb07b645221e411ad134aa4bdaf54d6af",
