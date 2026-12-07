@@ -59,6 +59,7 @@ test('Bundled artifact serves Forms through real stdio, while unrelated writes s
  await writeFile('.sites-runtime/test/config.json',JSON.stringify({...config(),scopes:api.READ_SCOPES}));
  await writeFile('.sites-runtime/test/mock.cjs',`globalThis.fetch=async(url, init)=>{
   if(new URL(url).pathname==='/ocs/v2.php/apps/forms/api/v3/forms' && init.method==='GET')return Response.json({ocs:{meta:{status:'ok',statuscode:200},data:[{id:8,title:'Forms-Test',permissions:['results']}]}});
+  if(new URL(url).pathname==='/ocs/v2.php/apps/forms/api/v3/forms/8' && init.method==='GET')return Response.json({ocs:{meta:{status:'ok',statuscode:200},data:{id:8,permissions:['results']}}});
   if(new URL(url).pathname==='/ocs/v2.php/apps/forms/api/v3/forms/8/submissions' && init.method==='GET')return Response.json({ocs:{meta:{status:'ok',statuscode:200},data:{filteredSubmissionsCount:1,questions:[{id:3,formId:8,text:'Frage'}],submissions:[{id:9,formId:8,timestamp:1700000000,answers:[{submissionId:9,questionId:3,text:'Testantwort'}]}]}}});
   if(init.method!=='PROPFIND')throw Error('Unexpected request');
   return new Response('<d:multistatus xmlns:d="DAV:"><d:response><d:href>/remote.php/dav/</d:href><d:propstat><d:prop><d:current-user-principal><d:href>/remote.php/dav/principals/users/Soul/</d:href></d:current-user-principal></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>',{status:207});

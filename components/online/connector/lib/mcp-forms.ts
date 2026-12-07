@@ -16,7 +16,7 @@ function result(data: Record<string, unknown>) {
 
 export function registerFormsReadTools(server: McpServer) {
   server.registerTool('forms_list', { ...common, title: 'Nextcloud-Formulare auflisten',
-    description: 'Listet eigene oder geteilte Formulare des verbundenen Kontos. Gibt IDs, Titel und das native Ergebnisrecht zurück, noch keine Antworten oder Teilnahmelinks.',
+    description: 'Listet eigene oder geteilte Formulare des verbundenen Kontos. Gibt IDs, Titel und den Hinweis der Übersicht auf Ergebnisse zurück. Dieser kann nur eigene Antworten meinen. Noch keine Antworten oder Teilnahmelinks.',
     inputSchema: z.object({ type: type.default('owned'), offset: offset.default(0), limit }) },
   async (input, context) => requireScope(context, FORMS_READ_SCOPE) ?? result(await listForms(input.type, input.offset, input.limit)));
   server.registerTool('forms_list_submissions', { ...common, title: 'Formular-Eingänge auflisten',

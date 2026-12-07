@@ -2841,9 +2841,10 @@
       "path": "lib/mcp-forms.ts",
       "sourcePath": "components/online/connector/lib/mcp-forms.ts",
       "sourceSha256": null,
-      "publishedSha256": "3d12fdf661a4261ce5062dcb904138845d5a4cf3391d54da410af7f2254a2d34",
+      "publishedSha256": "9c111b03e16f07afc0988e69375c854a7381ea44c5d5e182aa6d130c03e4e675",
       "changes": [
-        "New file in the read-only Forms candidate."
+        "New file in the read-only Forms candidate.",
+        "Native Forms 5.4.5 acceptance follow-up. The result grant is checked on full form details, not inferred from the condensed list."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2851,9 +2852,10 @@
       "path": "lib/nextcloud-forms-read.ts",
       "sourcePath": "components/online/connector/lib/nextcloud-forms-read.ts",
       "sourceSha256": null,
-      "publishedSha256": "8c812f437cf8ac057ce72d9d68ca066e4f2c9e6ee9cf9c7eecfce7b693f4a87e",
+      "publishedSha256": "e22648293790f333968a19b1aa5b72e03efcc5f75a83e8ddb62c79d778b22dfb",
       "changes": [
-        "New file in the read-only Forms candidate."
+        "New file in the read-only Forms candidate.",
+        "Native Forms 5.4.5 acceptance follow-up. The result grant is checked on full form details, not inferred from the condensed list."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2861,9 +2863,10 @@
       "path": "tests/forms-read.test.mjs",
       "sourcePath": "components/online/connector/tests/forms-read.test.mjs",
       "sourceSha256": null,
-      "publishedSha256": "0a00b2c23c3363708b8ad054a56a1efcbe74aae37121d1d608c062ec659309ae",
+      "publishedSha256": "4c138db7fbd1a1f8aaabcc624e092e7777d6d0b21f30ae20796836e2eb33f865",
       "changes": [
-        "New file in the read-only Forms candidate."
+        "New file in the read-only Forms candidate.",
+        "Native Forms 5.4.5 acceptance follow-up. The result grant is checked on full form details, not inferred from the condensed list."
       ],
       "license": "AGPL-3.0-or-later"
     }

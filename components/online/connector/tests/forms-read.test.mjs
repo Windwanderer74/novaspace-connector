@@ -38,6 +38,7 @@ function prepare(...responses) { calls = []; replies = responses; }
 const ocs = data => ({ body: JSON.stringify({ ocs: { meta: { status: 'ok', statuscode: 200 }, data } }) });
 const identity = () => ({ status: 207, body: '<d:multistatus xmlns:d="DAV:"><d:response><d:href>/portal/remote.php/dav/</d:href><d:propstat><d:prop><d:current-user-principal><d:href>/portal/remote.php/dav/principals/users/ChatGPT/</d:href></d:current-user-principal></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>' });
 const form = (permissions = ['results']) => ({ id: 8, title: 'Betriebsanfrage', permissions, hash: 'private-share-token', lockedBy: 'private-owner' });
+const detail = (permissions = ['results']) => ocs(form(permissions));
 const submission = (id = 7, formId = 8, text = 'Anfrage zum Pilotprojekt') => ({ id, formId, timestamp: 1700000000, userId: 'private-person', userDisplayName: 'PRIVATE', answers: [{ id: 15, submissionId: id, questionId: 3, text }] });
 const page = (rows = [submission()]) => ocs({ submissions: rows, questions: [{ id: 3, formId: 8, text: 'Worum geht es?' }], filteredSubmissionsCount: rows.length });
 async function rpc(adapter, method, params, scopes = ['forms:read']) {
@@ -105,20 +106,20 @@ for (const adapter of hasLocalSource ? ['online', 'local'] : ['online']) {
   test(`${adapter}: Forms -> incoming summary -> one matching response`, async () => {
     prepare(identity(), ocs([form()]));
     const listing = await run(adapter, 'forms_list', { type: 'shared' });
-    assert.deepEqual(listing.structuredContent.forms, [{ formId: 8, title: 'Betriebsanfrage', titleTruncated: false, resultsAllowed: true }]);
+    assert.deepEqual(listing.structuredContent.forms, [{ formId: 8, title: 'Betriebsanfrage', titleTruncated: false, resultsIndicated: true }]);
     assert.doesNotMatch(JSON.stringify(listing), /private-share|private-owner/);
     assert.equal(calls[1].url.searchParams.get('type'), 'shared');
-    prepare(identity(), ocs([form()]), page());
+    prepare(identity(), ocs([form()]), detail(), page());
     const summary = await run(adapter, 'forms_list_submissions', locator);
     assert.deepEqual(summary.structuredContent.submissions, [{ submissionId: 7, timestamp: 1700000000, offset: 0, answerCount: 1 }]);
     assert.doesNotMatch(JSON.stringify(summary), /Pilotprojekt|private-person|PRIVATE/);
-    prepare(identity(), ocs([form()]), page());
+    prepare(identity(), ocs([form()]), detail(), page());
     const result = await run(adapter, 'forms_read_submission', { ...locator, submissionId: 7, offset: 0 });
     assert.deepEqual(result.structuredContent.answers, [{ questionId: 3, question: 'Worum geht es?', text: 'Anfrage zum Pilotprojekt', truncated: false }]);
     assert.doesNotMatch(JSON.stringify(result), /PRIVATE|private-person|test-only/);
-    assert.equal(calls[2].url.pathname, '/portal/ocs/v2.php/apps/forms/api/v3/forms/8/submissions');
-    assert.equal(calls[2].url.searchParams.get('limit'), '1');
-    assert.equal(calls[2].options.redirect, 'manual');
+    assert.equal(calls[3].url.pathname, '/portal/ocs/v2.php/apps/forms/api/v3/forms/8/submissions');
+    assert.equal(calls[3].url.searchParams.get('limit'), '1');
+    assert.equal(calls[3].options.redirect, 'manual');
     assert.ok(calls.every(call => ['GET','PROPFIND'].includes(call.options.method)));
   });
 
@@ -129,19 +130,28 @@ for (const adapter of hasLocalSource ? ['online', 'local'] : ['online']) {
       assert.equal(r.isError, true);
       assert.equal(calls.length, 2);
     }
-    prepare(identity(), ocs([form()]), { status: 403, body: 'private-403-content' });
+    prepare(identity(), ocs([form()]), detail(), { status: 403, body: 'private-403-content' });
     const denied = await run(adapter, 'forms_list_submissions', locator);
     assert.equal(denied.isError, true);
     assert.doesNotMatch(JSON.stringify(denied), /private-403/);
   });
 
+  test(`${adapter}: own submission is not an explicit native results grant`, async () => {
+    prepare(identity(), ocs([form(['submit', 'results'])]), detail(['submit']));
+    const denied = await run(adapter, 'forms_read_submission', { ...locator, submissionId: 7, offset: 0 });
+    assert.equal(denied.isError, true);
+    assert.equal(calls.length, 3);
+    assert.equal(calls[2].url.pathname, '/portal/ocs/v2.php/apps/forms/api/v3/forms/8');
+    assert.ok(!calls.some(call => call.url.pathname.endsWith('/submissions')));
+  });
+
   test(`${adapter}: stale offset, wrong form, malformed OCS and redirects do not disclose input`, async () => {
     for (const reply of [page([submission(9)]), page([submission(7, 9)]), { body: 'PRIVATE' }, { status: 302, body: 'PRIVATE', headers: { location: 'https://elsewhere.example.test' } }]) {
-      prepare(identity(), ocs([form()]), reply);
+      prepare(identity(), ocs([form()]), detail(), reply);
       const r = await run(adapter, 'forms_read_submission', { ...locator, submissionId: 7, offset: 0 });
       assert.equal(r.isError, true);
       assert.doesNotMatch(JSON.stringify(r), /PRIVATE|Pilotprojekt/);
-      assert.equal(calls.length, 3);
+      assert.equal(calls.length, 4);
     }
   });
 }

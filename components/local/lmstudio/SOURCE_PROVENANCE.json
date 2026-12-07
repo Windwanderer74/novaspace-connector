@@ -1657,11 +1657,12 @@
       "path": "nextcloud-local-candidate/tests/local.test.mjs",
       "sourcePath": "nextcloud-local-candidate/tests/local.test.mjs",
       "sourceSha256": "d22becef650a0ccb95fb789ccaef0ec9f65e0520a7bffcbab9d0087dad0eed45",
-      "publishedSha256": "ef8c39efaf5a10d106a6921cca683c6f935f40eebee64b19f0bbd5a698820cda",
+      "publishedSha256": "491daa049ebfbc24f649a99a5101910b91073f959924b9e8a0d7f8ea39ad119d",
       "changes": [
         "Reserved host/contact/secondary-account examples replace installation values",
         "Own-code SPDX notice; existing third-party notices retained",
-        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change.",
+        "Native Forms 5.4.5 acceptance follow-up. The result grant is checked on full form details, not inferred from the condensed list."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2194,9 +2195,10 @@
       "path": "nextcloud-local-candidate/TOOL-MANIFEST.json",
       "sourcePath": "components/local/lmstudio/nextcloud-local-candidate/TOOL-MANIFEST.json",
       "sourceSha256": "85a30804b92690bdc85e387e16af43410f699bb7211fb7b8b82b7eb9de70ea35",
-      "publishedSha256": "5929a1fbbbdafaba8ff2dc4acf394e2be79d152d1757935dba60c641a80eeb6e",
+      "publishedSha256": "dbb0c5ceb856715d0d51c63731bad5c7c266a502c1aacf9edcb53c1ffdcdf2f7",
       "changes": [
-        "Updated in the read-only Forms candidate from public base 4809434eff19566d0b3832f72c6a011fb688cc2f."
+        "Updated in the read-only Forms candidate from public base 4809434eff19566d0b3832f72c6a011fb688cc2f.",
+        "Native Forms 5.4.5 acceptance follow-up. The result grant is checked on full form details, not inferred from the condensed list."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2214,9 +2216,10 @@
       "path": "nextcloud-local-candidate/lib/mcp-forms.ts",
       "sourcePath": "components/local/lmstudio/nextcloud-local-candidate/lib/mcp-forms.ts",
       "sourceSha256": null,
-      "publishedSha256": "3d12fdf661a4261ce5062dcb904138845d5a4cf3391d54da410af7f2254a2d34",
+      "publishedSha256": "9c111b03e16f07afc0988e69375c854a7381ea44c5d5e182aa6d130c03e4e675",
       "changes": [
-        "New file in the read-only Forms candidate."
+        "New file in the read-only Forms candidate.",
+        "Native Forms 5.4.5 acceptance follow-up. The result grant is checked on full form details, not inferred from the condensed list."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2224,9 +2227,10 @@
       "path": "nextcloud-local-candidate/lib/nextcloud-forms-read.ts",
       "sourcePath": "components/local/lmstudio/nextcloud-local-candidate/lib/nextcloud-forms-read.ts",
       "sourceSha256": null,
-      "publishedSha256": "8c812f437cf8ac057ce72d9d68ca066e4f2c9e6ee9cf9c7eecfce7b693f4a87e",
+      "publishedSha256": "e22648293790f333968a19b1aa5b72e03efcc5f75a83e8ddb62c79d778b22dfb",
       "changes": [
-        "New file in the read-only Forms candidate."
+        "New file in the read-only Forms candidate.",
+        "Native Forms 5.4.5 acceptance follow-up. The result grant is checked on full form details, not inferred from the condensed list."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2234,9 +2238,10 @@
       "path": "topics-candidate/TOOL-MANIFEST.json",
       "sourcePath": "components/local/lmstudio/topics-candidate/TOOL-MANIFEST.json",
       "sourceSha256": "109cb159c37d9cda24e93e7d80842a7b0ec63baf2c792f541eb068456782539f",
-      "publishedSha256": "e94e078f5f6f96d220d7272ad1dbc8f442d88b4fd585060436f6c57c68f3dfbf",
+      "publishedSha256": "8a23f7607799f915d8876263b255d9cf08734462794ff73740dc93f37e708d60",
       "changes": [
-        "Updated in the read-only Forms candidate from public base 4809434eff19566d0b3832f72c6a011fb688cc2f."
+        "Updated in the read-only Forms candidate from public base 4809434eff19566d0b3832f72c6a011fb688cc2f.",
+        "Native Forms 5.4.5 acceptance follow-up. The result grant is checked on full form details, not inferred from the condensed list."
       ],
       "license": "AGPL-3.0-or-later"
     }

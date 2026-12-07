@@ -6480,7 +6480,7 @@
   {
     "name": "forms_list",
     "title": "Nextcloud-Formulare auflisten",
-    "description": "Listet eigene oder geteilte Formulare des verbundenen Kontos. Gibt IDs, Titel und das native Ergebnisrecht zurück, noch keine Antworten oder Teilnahmelinks.",
+    "description": "Listet eigene oder geteilte Formulare des verbundenen Kontos. Gibt IDs, Titel und den Hinweis der Übersicht auf Ergebnisse zurück. Dieser kann nur eigene Antworten meinen. Noch keine Antworten oder Teilnahmelinks.",
     "inputSchema": {
       "type": "object",
       "$schema": "https://json-schema.org/draft/2020-12/schema",
