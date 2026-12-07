@@ -328,3 +328,12 @@ path = [
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party test report and source archive checksum manifest.
+[[annotations]]
+path = [
+  "TEST_RESULTS.json",
+  "SHA256SUMS.json",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
