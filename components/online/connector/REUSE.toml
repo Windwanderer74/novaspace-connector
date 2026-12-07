@@ -1,0 +1,10 @@
+version = 1
+
+[[annotations]]
+path = [
+  "ops/general-tables-bridge/appinfo/info.xml",
+  "ops/intake-bridge/appinfo/info.xml",
+  "ops/tables-pilot-bridge/appinfo/info.xml",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
