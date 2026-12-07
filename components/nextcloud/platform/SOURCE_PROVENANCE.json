@@ -17,8 +17,10 @@
       "sourcePath": "ops/platform-foundation/nextcloud-app/appinfo/connector-functions.json",
       "publishedPath": "app/appinfo/connector-functions.json",
       "sourceSha256": "33c27312de78289304939832f62a43b8870c51e441fb7dc3321b28f053825de5",
-      "publishedSha256": "33c27312de78289304939832f62a43b8870c51e441fb7dc3321b28f053825de5",
-      "changes": []
+      "publishedSha256": "c066ae30ed8d2867649c1da7aadb3e9791e4866e61fc303cc3819eb1019a3d59",
+      "changes": [
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
+      ]
     },
     {
       "sourcePath": "ops/platform-foundation/nextcloud-app/appinfo/info.xml",
@@ -183,9 +185,10 @@
       "sourcePath": "ops/platform-foundation/nextcloud-app/lib/Service/ConnectionFunctions.php",
       "publishedPath": "app/lib/Service/ConnectionFunctions.php",
       "sourceSha256": "11954ba89a26ff17fa37c941f02c38fa82462665bd8acf40674ac720b474b3de",
-      "publishedSha256": "62623ba23094d413c91d163a9475b3b29caac0adfe3bb130cb1f58edd45361b6",
+      "publishedSha256": "99319d431f36931a4abe4b5e249a154a0c7dd597412a127f009d54adde2a0ac9",
       "changes": [
-        "SPDX comment and/or public help URL only; otherwise byte-equal to installer-confirmed runtime source."
+        "SPDX comment and/or public help URL only; otherwise byte-equal to installer-confirmed runtime source.",
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
       ]
     },
     {
@@ -201,9 +204,10 @@
       "sourcePath": "ops/platform-foundation/nextcloud-app/lib/Service/ConnectionPolicy.php",
       "publishedPath": "app/lib/Service/ConnectionPolicy.php",
       "sourceSha256": "88a8556a252dee931d4437888110bb9cf6706d808ce15ed94ce79db9a91f79a9",
-      "publishedSha256": "ccc39dd6ec85e19d9bdf03a9088d6602850945717611d6a729a336353f34f85a",
+      "publishedSha256": "7211e4a101e30456c33bba1a15503d360837f16938a2fbb805d2fcec4adfb507",
       "changes": [
-        "SPDX comment and/or public help URL only; otherwise byte-equal to installer-confirmed runtime source."
+        "SPDX comment and/or public help URL only; otherwise byte-equal to installer-confirmed runtime source.",
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
       ]
     },
     {
@@ -297,6 +301,24 @@
     {
       "publishedPath": "app/appinfo/trusted-gateway.example.json",
       "publishedSha256": "a6564ef013effcaf7ce784edbb7c1051c3180615dbcca0dd164a8334ebed32ba"
+    },
+    {
+      "publishedPath": "tests/platform-function-cases.php",
+      "sourcePath": "components/nextcloud/platform/tests/platform-function-cases.php",
+      "sourceSha256": "6ef811d96287f59bdc77f680863a6751ecca53feef6077f85eb53e5d080e2e8a",
+      "publishedSha256": "0104ec1ea668abc5e97ef2af71afb72fda584da432d715cb7af9aba90e7ba1a7",
+      "changes": [
+        "Updated in the read-only Forms candidate from public base 4809434eff19566d0b3832f72c6a011fb688cc2f."
+      ]
+    },
+    {
+      "publishedPath": "tests/platform-ui-cases.php",
+      "sourcePath": "components/nextcloud/platform/tests/platform-ui-cases.php",
+      "sourceSha256": "07cab3cb7421853b61c036bf749d12865b5b52842980b6091f00a8add9812b8b",
+      "publishedSha256": "154752b34973397e05d676065397973e5f06db98846dd9d0c31d1ad3db5138ab",
+      "changes": [
+        "Updated in the read-only Forms candidate from public base 4809434eff19566d0b3832f72c6a011fb688cc2f."
+      ]
     }
   ],
   "configurationChange": {
@@ -371,5 +393,11 @@
     "source": "Operator-confirmed source-verified installer with pinned input and payload hashes",
     "directServerAccessByAssistant": false,
     "trustExampleOnly": true
+  },
+  "candidateUpdate": {
+    "feature": "read-only Forms",
+    "publicBaseCommit": "4809434eff19566d0b3832f72c6a011fb688cc2f",
+    "deploymentPerformed": false,
+    "details": "docs/updates/forms-read-pilot.md"
   }
 }

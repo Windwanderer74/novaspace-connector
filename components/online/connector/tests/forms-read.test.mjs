@@ -2,11 +2,13 @@
 import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
 import { build } from 'esbuild';
+import { existsSync } from 'node:fs';
 import { mkdir, readFile } from 'node:fs/promises';
 import { createMcpHandler } from '@modelcontextprotocol/server';
 import { registryConfig, registryResponse, testPrincipal } from './platform-registry-fixture.mjs';
 
 const local = '../../local/lmstudio/nextcloud-local-candidate';
+const hasLocalSource = existsSync(`${local}/src/local.ts`);
 await mkdir('.sites-runtime/test', { recursive: true });
 await build({ stdin: { contents: `
 export {createDeckMcpServer} from './lib/mcp';
@@ -15,14 +17,14 @@ export {normalizeScope} from './lib/oauth';
 export {withGatewayPrincipal} from './lib/platform-registry';
 export {inheritedPolicy,parseConnectionPolicy} from './lib/connection-policy';
 export {CONNECTION_FUNCTIONS} from './lib/connection-functions';
-export {localServer} from '${local}/src/local';
-export {setDeckRuntimeConfig as localConfig} from '${local}/lib/runtime-config';`, resolveDir: process.cwd(), loader: 'ts' },
+${hasLocalSource ? `export {localServer} from '${local}/src/local';
+export {setDeckRuntimeConfig as localConfig} from '${local}/lib/runtime-config';` : ''}`, resolveDir: process.cwd(), loader: 'ts' },
   bundle: true, packages: 'external', platform: 'node', format: 'esm', outfile: '.sites-runtime/test/forms-read.mjs' });
 const api = await import('../.sites-runtime/test/forms-read.mjs');
 const endpoint = 'https://connector.example.test/deck-mcp';
 const config = { NEXTCLOUD_BASE_URL: 'https://cloud.example.test/portal', NEXTCLOUD_LOGIN_NAME: 'service', NEXTCLOUD_APP_PASSWORD: 'test-only', OAUTH_SIGNING_SECRET: 'test-signing-key-not-for-production-12345', CONNECTOR_PUBLIC_ORIGIN: 'https://connector.example.test', CONNECTOR_ALLOWED_EMAIL: 'owner@example.test' };
 api.setDeckRuntimeConfig({ ...config, ...registryConfig });
-api.localConfig(config);
+api.localConfig?.(config);
 const baseFetch = globalThis.fetch;
 let calls, replies;
 globalThis.fetch = async (url, options) => {
@@ -48,8 +50,11 @@ async function rpc(adapter, method, params, scopes = ['forms:read']) {
 const run = async (adapter, name, args = {}, scopes) => (await rpc(adapter, 'tools/call', { name, arguments: args }, scopes)).result;
 const locator = { type: 'shared', formId: 8 };
 
-test('Both source copies stay identical and Forms is not a default OAuth grant', async () => {
+test('Both source copies stay identical when the personal source is in the checkout', { skip: !hasLocalSource }, async () => {
   for (const name of ['mcp-forms.ts', 'nextcloud-forms-read.ts']) assert.equal(await readFile(`lib/${name}`, 'utf8'), await readFile(`${local}/lib/${name}`, 'utf8'));
+});
+
+test('Forms is not a default OAuth grant', () => {
   assert.doesNotMatch(api.normalizeScope(null), /forms:read/);
 });
 
@@ -86,7 +91,7 @@ test('Online function permission is rechecked and withdrawal stops before any Fo
   assert.equal(calls.length, 1);
 });
 
-for (const adapter of ['online','local']) {
+for (const adapter of hasLocalSource ? ['online', 'local'] : ['online']) {
   test(`${adapter}: selected tool catalogue and explicit scope`, async () => {
     prepare();
     const catalogue = (await rpc(adapter, 'tools/list', {})).result.tools.filter(t => t.name.startsWith('forms_'));

@@ -101,9 +101,10 @@
       "path": "app/oauth/authorize/route.ts",
       "sourcePath": "app/oauth/authorize/route.ts",
       "sourceSha256": "c7fa5ac0173bbde8517935b4f049113400fb6a97e61f5622746ba20a09633d8e",
-      "publishedSha256": "16c106341d704929892b1e537d522954037b1a331f0a4b62a33f67bcd09d2b51",
+      "publishedSha256": "5b116f0399fd9c90eb0373b6e7d7bf9b8edf69cb2bcb692c8072740e9d75b4c0",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -515,17 +516,20 @@
       "path": "lib/connection-functions.json",
       "sourcePath": "lib/connection-functions.json",
       "sourceSha256": "33c27312de78289304939832f62a43b8870c51e441fb7dc3321b28f053825de5",
-      "publishedSha256": "33c27312de78289304939832f62a43b8870c51e441fb7dc3321b28f053825de5",
-      "changes": [],
+      "publishedSha256": "c066ae30ed8d2867649c1da7aadb3e9791e4866e61fc303cc3819eb1019a3d59",
+      "changes": [
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
+      ],
       "license": "AGPL-3.0-or-later"
     },
     {
       "path": "lib/connection-functions.ts",
       "sourcePath": "lib/connection-functions.ts",
       "sourceSha256": "5ecab74322edda8c317bc48a0e7bdef5f8ff2ebd94b6c046b0d3d15b1f1c8f9c",
-      "publishedSha256": "4472107ff76a27a11e6c53f53d3e76313b7c75b701bff4d1f6c0ad3b8d7ed646",
+      "publishedSha256": "82be3ecb15fc64eea0408a9c3b19b142481c6791dc0923cb637d4d22e6a62866",
       "changes": [
-        "SPDX identifier; catalogue output path points to the published native component."
+        "SPDX identifier; catalogue output path points to the published native component.",
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -533,9 +537,10 @@
       "path": "lib/connection-policy.ts",
       "sourcePath": "lib/connection-policy.ts",
       "sourceSha256": "334e99a1a04de2a7ae291870ffdaaab5a2245d7f0114aa2584c8823c5853e032",
-      "publishedSha256": "f6b0b27905dd4cfcc42db6212b8c95cf22467471fa7fc9d17acfdd55af8f314b",
+      "publishedSha256": "b7e35e5f444660d4ef4b12939d08a309402b84786aa638ecca8a0f2e77a35c8b",
       "changes": [
-        "SPDX identifier; catalogue output path points to the published native component."
+        "SPDX identifier; catalogue output path points to the published native component.",
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1328,10 +1333,11 @@
       "path": "lib/mcp.ts",
       "sourcePath": "lib/mcp.ts",
       "sourceSha256": "aac67e48868c02b2bb60c5546cdfe6e8ab60677f6c9bc961cf4b9ed34d644f67",
-      "publishedSha256": "fd76110ef0cb8dbcb2f5a06ca467a102f14aaecfc892d178df93e34ae9d57f51",
+      "publishedSha256": "837b33a300bd36b2dbed7e6f5872107711f0df8b6e905a776cd6ab09cac970d7",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Remove two unused import bindings without removing the module import"
+        "Remove two unused import bindings without removing the module import",
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1465,9 +1471,10 @@
       "path": "lib/oauth.ts",
       "sourcePath": "lib/oauth.ts",
       "sourceSha256": "3ab27ceb5bcaffe30b304f0153c5d96d2eba9732aaca0657291d01307384eb87",
-      "publishedSha256": "60d9b7886bcb0d1573fcfe137b903f842e8e96c8bd28347e0536e936f196871d",
+      "publishedSha256": "3184d9bc85327ed0b3251596e10f25bb4e042e00a9fcfc30c1376a5283b5fc6c",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1827,9 +1834,10 @@
       "path": "ops/release-1363/topics/source/config.ts",
       "sourcePath": "ops/release-1363/topics/source/config.ts",
       "sourceSha256": "40dee186b54029942f9b5b4d71c8613b7d43baf6bcd9b468da5f7aafe8fc7437",
-      "publishedSha256": "acea1744b8ba7a037bb4ab026e5037e3ea6a1b07602cab94ac831b08cd28e951",
+      "publishedSha256": "9c6cc6009b2f88da5b594050927292aca1a7b711029132b7acd725ee31420f34",
       "changes": [
-        "SPDX identifier; catalogue output path points to the published native component."
+        "SPDX identifier; catalogue output path points to the published native component.",
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1837,9 +1845,10 @@
       "path": "ops/release-1363/topics/source/selection.ts",
       "sourcePath": "ops/release-1363/topics/source/selection.ts",
       "sourceSha256": "2c2732bda90848cc1f8ba1cd3817f4931e04d879df48cf03d9b80a674d5cf6e2",
-      "publishedSha256": "e9d8d608fd232ba750abf37749ab5c7169f0b7c466db6b213f3dd4779475e188",
+      "publishedSha256": "243b30eb198376fbce00502de6d7a7632728bffd7789146683255be0d9263933",
       "changes": [
-        "SPDX identifier; catalogue output path points to the published native component."
+        "SPDX identifier; catalogue output path points to the published native component.",
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2015,9 +2024,10 @@
       "path": "scripts/build-connection-functions.mjs",
       "sourcePath": "scripts/build-connection-functions.mjs",
       "sourceSha256": "ec89491d8487edc41ef6f61a2fda4d049e036d31f156a81d008f587568f71005",
-      "publishedSha256": "519243d3432f291c897860c0b9eb1241b80f423d3759d40e211132e70127d668",
+      "publishedSha256": "b3d24bee904d07a43acad87cf77f39e866ad1892bc287fbaf8ad19f1582fb029",
       "changes": [
-        "SPDX identifier; catalogue output path points to the published native component."
+        "SPDX identifier; catalogue output path points to the published native component.",
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2555,10 +2565,11 @@
       "path": "tests/nextcloud-read.test.mjs",
       "sourcePath": "tests/nextcloud-read.test.mjs",
       "sourceSha256": "3af7a2c4d6362ad862977bf208274be37ff1dc16b987d049645d6d68782e9e23",
-      "publishedSha256": "37e281cdf8ee6a949428a053248a6d2eddd9986cf737eb84b73e35d41e9193ed",
+      "publishedSha256": "b4d281a582015af92afd3cf1106ccfae687c37740ba955c2b3bb5af2a371575c",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Rename a local test fixture binding so it does not shadow a framework-reserved name"
+        "Rename a local test fixture binding so it does not shadow a framework-reserved name",
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2761,9 +2772,10 @@
       "path": "tests/talk-read.test.mjs",
       "sourcePath": "tests/talk-read.test.mjs",
       "sourceSha256": "234ebed42981578fc3633d1493d10dcf2964d9a84a634a08b8361de2cedbf9e7",
-      "publishedSha256": "d57dbdeb450ab243c8e7400d6a12b6e8de19bd7bd0a77d989d17effb666f3b84",
+      "publishedSha256": "45875b21b226dad8ee6c530bb677608d131b572159caae7a7f8385d68f3ea5ad",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2824,6 +2836,36 @@
         "Own-code SPDX notice; existing third-party notices retained"
       ],
       "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "lib/mcp-forms.ts",
+      "sourcePath": "components/online/connector/lib/mcp-forms.ts",
+      "sourceSha256": null,
+      "publishedSha256": "3d12fdf661a4261ce5062dcb904138845d5a4cf3391d54da410af7f2254a2d34",
+      "changes": [
+        "New file in the read-only Forms candidate."
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "lib/nextcloud-forms-read.ts",
+      "sourcePath": "components/online/connector/lib/nextcloud-forms-read.ts",
+      "sourceSha256": null,
+      "publishedSha256": "8c812f437cf8ac057ce72d9d68ca066e4f2c9e6ee9cf9c7eecfce7b693f4a87e",
+      "changes": [
+        "New file in the read-only Forms candidate."
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "tests/forms-read.test.mjs",
+      "sourcePath": "components/online/connector/tests/forms-read.test.mjs",
+      "sourceSha256": null,
+      "publishedSha256": "0a00b2c23c3363708b8ad054a56a1efcbe74aae37121d1d608c062ec659309ae",
+      "changes": [
+        "New file in the read-only Forms candidate."
+      ],
+      "license": "AGPL-3.0-or-later"
     }
   ],
   "excluded": [
@@ -2831,5 +2873,11 @@
     "Generated binaries, historical private hosting installers and full private Git history"
   ],
   "additionalFilesPolicy": "Own publication/build/docs helpers: AGPL-3.0-or-later; existing third-party notices and dependency locks retained.",
-  "previousPublicCommit": "ab861a8e53c75fe70adac6b9b955311c061102c2"
+  "previousPublicCommit": "ab861a8e53c75fe70adac6b9b955311c061102c2",
+  "candidateUpdate": {
+    "feature": "read-only Forms",
+    "publicBaseCommit": "4809434eff19566d0b3832f72c6a011fb688cc2f",
+    "deploymentPerformed": false,
+    "details": "docs/updates/forms-read-pilot.md"
+  }
 }
