@@ -31,6 +31,14 @@ Für den Einbau brauchst du Zugriff auf den App-Ordner und den Nextcloud-Befehl 
 
 Beide Arbeitswege wurden mit Nextcloud 34.0.2 geprüft. Nach dem Entzug der jeweiligen Freigabe wurde der Zugriff auch in der laufenden MCP-Sitzung gesperrt.
 
+## NovaSpace Online Connector · öffentlicher Quellcode
+
+[![OpenSSF Best Practices – Passing für den NovaSpace Online Connector](https://www.bestpractices.dev/projects/17537/badge)](https://www.bestpractices.dev/en/projects/17537/passing)
+
+Der öffentliche **NovaSpace Online Connector** hat im OpenSSF-Best-Practices-Profil #17537 **100 % auf der Stufe Passing** erreicht. Das Abzeichen gilt für den Online Connector, nicht für das gesamte Repository oder den separaten MCP-Starter.
+
+[Quellcode und Bauanleitung](components/online/connector/README.md) · [English quick start](docs/online-connector-quick-start.en.md) · [Downloads & Quellcode auf NovaSpace](https://novaspace.info/index.php/apps/novaspace_site/downloads)
+
 ## Vorabdownload 0.6.1 · Neuinstallation abgenommen
 
 Auf einer frisch eingerichteten Nextcloud 34.0.2 wurden AppAPI, HaRP, automatische OCR, Ordnersuche und der Entzug der Lesefreigabe geprüft. Das dabei verwendete App-Archiv 0.6.1 ist als Vorabdownload verfügbar. Das veröffentlichte Suchdienst-Image `0.1.0-rc.1` für Linux/AMD64 ist ohne Anmeldung abrufbar. [Einbauanleitung](docs/rag-einbau-0.6.1.md) · [Einbaupaket](downloads/novaspace-rag-einbau-0.6.1.zip). [App-Archiv herunterladen](downloads/novaspace-platform-app-0.6.1.tar.gz) · [Prüfsummen](downloads/SHA256SUMS.txt) · [Abnahmebericht](docs/updates/neuinstallation-0.6.1-2026-11-30.md)
