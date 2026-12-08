@@ -13,8 +13,8 @@ import tempfile
 
 VERSION = '1.36.0-local.1'
 ENTRY = 'nextcloud-pilot-next2'
-ALL_SCOPES = ['deck:write','calendar:write','files:write','files:organize','files:pdfread','files:download','tables:read','tables:write','inventory:write','files:share','deck:share','deck:trash','calendar:schedule','calendar:organize','calendar:manage','calendar:share','files:trash','notes:write','tasks:write','contacts:write','contacts:share','contacts:manage']
-GROUPS = ['deck','files','calendar','tables','mindmap','communication','inventory','notes','tasks','contacts']
+ALL_SCOPES = ['deck:write','calendar:write','files:write','files:organize','files:pdfread','files:download','tables:read','tables:write','inventory:write','files:share','deck:share','deck:trash','calendar:schedule','calendar:organize','calendar:manage','calendar:share','files:trash','notes:write','tasks:write','contacts:write','contacts:share','contacts:manage','bookmarks:read']
+GROUPS = ['deck','files','calendar','tables','mindmap','communication','inventory','notes','tasks','contacts','bookmarks']
 READ_SCOPES = ['deck:read','calendar:read','files:read','nextcloud:read','talk:read','mail:read','announcements:read','inventory:read','notes:read','tasks:read','contacts:read']
 
 def is_windows():

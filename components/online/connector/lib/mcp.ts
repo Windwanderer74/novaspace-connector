@@ -30,6 +30,7 @@ import { registerNextcloudReadTools } from "./mcp-nextcloud";
 import { registerCalendarTools } from "./mcp-calendar";
 import { registerAnnouncementsReadTools } from "./mcp-announcements";
 import { registerFormsReadTools } from "./mcp-forms";
+import { registerBookmarksReadTools } from "./mcp-bookmarks";
 import { registerMailReadTools } from "./mcp-mail";
 import { registerTalkReadTools } from "./mcp-talk";
 import { readMcpCatalog } from './mcp-catalog';
@@ -305,6 +306,7 @@ export function createDeckMcpServer() {
   registerTalkReadTools(server, () => readMcpCatalog(createDeckMcpServer));
   registerMailReadTools(server);
   registerFormsReadTools(server);
+  registerBookmarksReadTools(server);
   registerAnnouncementsReadTools(server);
   registerCalendarTools(server);
   registerFilesWriteTools(server);

@@ -168,10 +168,11 @@
       "path": "nextcloud-local-candidate/install.py",
       "sourcePath": "nextcloud-local-candidate/install.py",
       "sourceSha256": "ba22285ea1858ca9ccd1d5e8859fcfce2663dfdd03c127ffc637fc4aad43b787",
-      "publishedSha256": "a5a30692d9c329f14cfc01d6e61b29935a45275339b5bbeb561a8c77f3ec62b6",
+      "publishedSha256": "792ede5c919b152bc613512e13ac7c5414ca25bc0d47b9bf79d6dca97a5e8488",
       "changes": [
         "Reserved host/contact/secondary-account examples replace installation values",
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -349,10 +350,11 @@
       "path": "nextcloud-local-candidate/lib/connection-policy.ts",
       "sourcePath": "nextcloud-local-candidate/lib/connection-policy.ts",
       "sourceSha256": "708db1fb7c0cadc214892009bee30860f0f38f6fdaf4eedf8594091c1e71a5d4",
-      "publishedSha256": "6b77cce3a911ba637efc920a92c26834d81dede84d815020cca8bbc3245324fc",
+      "publishedSha256": "95f9d02003d28c050afe7ba4ae47b444fe17b8f78378951fd323dc455e3e1399",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1101,10 +1103,11 @@
       "path": "nextcloud-local-candidate/lib/mcp.ts",
       "sourcePath": "nextcloud-local-candidate/lib/mcp.ts",
       "sourceSha256": "420acd7381771618aa0d6eaf75d288ed67b99d7c54a1c72c9176eb4cef99ef3a",
-      "publishedSha256": "89a7f881ec6e7404a5871c3ac57b7046f5a082c00a45ecd4e256a4bfe51ebc87",
+      "publishedSha256": "de84aecdbea75e4e3df2c89cfcbd1e562387237f4af708bf74d534d776922d5a",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1233,10 +1236,11 @@
       "path": "nextcloud-local-candidate/lib/oauth.ts",
       "sourcePath": "nextcloud-local-candidate/lib/oauth.ts",
       "sourceSha256": "3ab27ceb5bcaffe30b304f0153c5d96d2eba9732aaca0657291d01307384eb87",
-      "publishedSha256": "3184d9bc85327ed0b3251596e10f25bb4e042e00a9fcfc30c1376a5283b5fc6c",
+      "publishedSha256": "b52ea1efeefc90b7b02dfa0768a3cd4f8f455fbd202d1a73494a68d85c7c3ded",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1465,11 +1469,12 @@
       "path": "nextcloud-local-candidate/src/local.ts",
       "sourcePath": "nextcloud-local-candidate/src/local.ts",
       "sourceSha256": "2536fb697d715ebea40614c228b1bf8de13ba75754d14fc67fac58a24e2163f6",
-      "publishedSha256": "4e85d0cab24b77644ff8a12011f8a26040520311541de060d81bb1ff6319711d",
+      "publishedSha256": "2adcd903aec373d518baa6d21ac6e53575123780b8722f4c659ff9d18134752b",
       "changes": [
         "Reserved host/contact/secondary-account examples replace installation values",
         "Own-code SPDX notice; existing third-party notices retained",
-        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1657,12 +1662,13 @@
       "path": "nextcloud-local-candidate/tests/local.test.mjs",
       "sourcePath": "nextcloud-local-candidate/tests/local.test.mjs",
       "sourceSha256": "d22becef650a0ccb95fb789ccaef0ec9f65e0520a7bffcbab9d0087dad0eed45",
-      "publishedSha256": "491daa049ebfbc24f649a99a5101910b91073f959924b9e8a0d7f8ea39ad119d",
+      "publishedSha256": "de9b1f1c65bd04a005f96be582f172fe0874b1ea1fcb4ceb8c3bd3b006b11268",
       "changes": [
         "Reserved host/contact/secondary-account examples replace installation values",
         "Own-code SPDX notice; existing third-party notices retained",
         "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change.",
-        "Native Forms 5.4.5 acceptance follow-up. The result grant is checked on full form details, not inferred from the condensed list."
+        "Native Forms 5.4.5 acceptance follow-up. The result grant is checked on full form details, not inferred from the condensed list.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1936,10 +1942,11 @@
       "path": "topics-candidate/source/config.ts",
       "sourcePath": "topics-0.1.19/source/config.ts",
       "sourceSha256": "40dee186b54029942f9b5b4d71c8613b7d43baf6bcd9b468da5f7aafe8fc7437",
-      "publishedSha256": "9c6cc6009b2f88da5b594050927292aca1a7b711029132b7acd725ee31420f34",
+      "publishedSha256": "e3dd7c687f05a818c6c401ae5b6df78a9b054f70a49d44948dcecd15e700202f",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1976,10 +1983,11 @@
       "path": "topics-candidate/source/selection.ts",
       "sourcePath": "topics-0.1.19/source/selection.ts",
       "sourceSha256": "2c2732bda90848cc1f8ba1cd3817f4931e04d879df48cf03d9b80a674d5cf6e2",
-      "publishedSha256": "243b30eb198376fbce00502de6d7a7632728bffd7789146683255be0d9263933",
+      "publishedSha256": "d9a09821c1b7ff1ef565ceb020ebe76788a0dbeedb058c6d632a7d679dbab420",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2143,10 +2151,11 @@
       "path": "topics-candidate/tests/selection.test.cjs",
       "sourcePath": "topics-0.1.19/tests/selection.test.cjs",
       "sourceSha256": "4873e76a3944212dcbb03e45473d2dd4d739e845ee78e3ab32cb8164ac24fe62",
-      "publishedSha256": "e8620dbea0c4c545ebcc49d26d065871173a2406a38d3d684322340ecde53209",
+      "publishedSha256": "b74f33b6ceab5bb3e03b2fd7727d6bbeafb312e08fae913df45ed83308dfa790",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2195,10 +2204,11 @@
       "path": "nextcloud-local-candidate/TOOL-MANIFEST.json",
       "sourcePath": "components/local/lmstudio/nextcloud-local-candidate/TOOL-MANIFEST.json",
       "sourceSha256": "85a30804b92690bdc85e387e16af43410f699bb7211fb7b8b82b7eb9de70ea35",
-      "publishedSha256": "dbb0c5ceb856715d0d51c63731bad5c7c266a502c1aacf9edcb53c1ffdcdf2f7",
+      "publishedSha256": "455916ff51e84c9969d9b0fe8318996cf60ea8cd9b9be449a8a407ee12629b21",
       "changes": [
         "Updated in the read-only Forms candidate from public base 4809434eff19566d0b3832f72c6a011fb688cc2f.",
-        "Native Forms 5.4.5 acceptance follow-up. The result grant is checked on full form details, not inferred from the condensed list."
+        "Native Forms 5.4.5 acceptance follow-up. The result grant is checked on full form details, not inferred from the condensed list.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2206,9 +2216,10 @@
       "path": "nextcloud-local-candidate/catalogue.mjs",
       "sourcePath": "components/local/lmstudio/nextcloud-local-candidate/catalogue.mjs",
       "sourceSha256": "541e822ca0b8c9fe5683bb875f384273a988be920be2f78f4e1f2a151840d62d",
-      "publishedSha256": "2fb9c36e229c5ac0c48f9b594b9969c59cf852bcc7ec60cf8e8080aa966982a3",
+      "publishedSha256": "64e99443697cfa302b95f7c691e4c08fdfb9236ac64ef7bc2652ed5a421a8f88",
       "changes": [
-        "Updated in the read-only Forms candidate from public base 4809434eff19566d0b3832f72c6a011fb688cc2f."
+        "Updated in the read-only Forms candidate from public base 4809434eff19566d0b3832f72c6a011fb688cc2f.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2238,12 +2249,33 @@
       "path": "topics-candidate/TOOL-MANIFEST.json",
       "sourcePath": "components/local/lmstudio/topics-candidate/TOOL-MANIFEST.json",
       "sourceSha256": "109cb159c37d9cda24e93e7d80842a7b0ec63baf2c792f541eb068456782539f",
-      "publishedSha256": "8a23f7607799f915d8876263b255d9cf08734462794ff73740dc93f37e708d60",
+      "publishedSha256": "61ec4aaacd9484476883d603ad2b237a4c59c9db2c9337f94dacb07b29d581c5",
       "changes": [
         "Updated in the read-only Forms candidate from public base 4809434eff19566d0b3832f72c6a011fb688cc2f.",
-        "Native Forms 5.4.5 acceptance follow-up. The result grant is checked on full form details, not inferred from the condensed list."
+        "Native Forms 5.4.5 acceptance follow-up. The result grant is checked on full form details, not inferred from the condensed list.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ],
       "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "nextcloud-local-candidate/lib/mcp-bookmarks.ts",
+      "sourcePath": null,
+      "sourceSha256": null,
+      "changes": [
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
+      ],
+      "license": "AGPL-3.0-or-later",
+      "publishedSha256": "dfb73bf6d402c19a35e97ee3c6f7f1f7104dd8a7d547ecfee18ae23ade626c72"
+    },
+    {
+      "path": "nextcloud-local-candidate/lib/nextcloud-bookmarks-read.ts",
+      "sourcePath": null,
+      "sourceSha256": null,
+      "changes": [
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
+      ],
+      "license": "AGPL-3.0-or-later",
+      "publishedSha256": "fe06b332ffcac9edc88812ebbbdef2b23c949b3f2a5651383c4038658773f1fa"
     }
   ],
   "excluded": [
@@ -2265,5 +2297,11 @@
     "publicBaseCommit": "4809434eff19566d0b3832f72c6a011fb688cc2f",
     "deploymentPerformed": false,
     "details": "docs/updates/forms-read-pilot.md"
+  },
+  "bookmarksCandidateUpdate": {
+    "feature": "read-only Bookmarks",
+    "publicBaseCommit": "cd262673e7cb7738d563554abb7fa92b9a56f6c8",
+    "deploymentPerformed": false,
+    "details": "docs/updates/bookmarks-read-pilot.md"
   }
 }

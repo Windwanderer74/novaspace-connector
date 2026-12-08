@@ -17,6 +17,18 @@ rt('Forms remains off in historical policies and never gains an individual choic
 	$current = Functions::normalize($old);
 	check($current['areas']['forms'] === 'off' && $current['allowedTools'] === $old['allowedTools']);
 });
+rt('Existing Forms settings survive while Bookmarks still requires a separate opt-in', function () {
+	$apps = Policy::defaults()['apps']; check($apps['bookmarks'] === 'off');
+	$apps['forms'] = 'read';
+	$before = Functions::inherited($apps);
+	unset($apps['bookmarks'], $before['areas']['bookmarks']);
+	$before['allowedTools'] = array_values(array_diff($before['allowedTools'], ['bookmarks_search']));
+	$after = Functions::normalize($before);
+	check(Policy::modes($apps)['bookmarks'] === 'off' && Policy::modes($apps)['forms'] === 'read');
+	check($after['areas']['bookmarks'] === 'off' && $after['areas']['forms'] === 'read');
+	check(!in_array('bookmarks_search', $after['allowedTools'], true));
+	registryDenied(fn() => Policy::modes($apps + ['bookmarks' => 'write']), 'permission_mode_invalid');
+});
 function selection(array $apps, array $excluded = []): array {
 	$p = Functions::inherited($apps);
 	$p['allowedTools'] = array_values(array_diff($p['allowedTools'], $excluded));
@@ -75,12 +87,12 @@ rt('Real owner controller saves exact unchecked intent without regranting missin
 	$p = $f->store->policy($c['connectionId']);
 	foreach ($cat['tools'] as $t) if (!$t['legacy']) check(!in_array($t['name'], $p['functions']['allowedTools'], true));
 });
-rt('Rendered page groups accepted twenty areas and displays exclusions without exposing legacy inventory', function($f) {
+rt('Rendered page groups accepted twenty-one areas and displays exclusions without exposing legacy inventory', function($f) {
 	$c = $f->store->approve('Owner', $f->client, Store::id(), '<Name>')['connection']; $apps = Policy::defaults()['apps'];
 	$f->store->saveAccess('Owner', $c['connectionId'], 1, Store::id(), true, $apps, selection($apps, ['update_card']));
 	$_ = webController($f)->index()->params + ['requesttoken' => '<csrf>'];
 	ob_start(); include __DIR__ . '/../app/templates/connections.php'; $html = ob_get_clean();
-	check(substr_count($html, 'data-area-mode') === 20 && substr_count($html, 'class="ns-category"') === 3);
+	check(substr_count($html, 'data-area-mode') === 21 && substr_count($html, 'class="ns-category"') === 3);
 	foreach (['Arbeit', 'Kommunikation', 'Verwaltung', 'Individuell eingeschränkt', 'Einzelne Funktionen', 'Lesen und Schreiben'] as $label) check(str_contains($html, $label));
 	preg_match('/<input[^>]*value="update_card"[^>]*>/', $html, $m); check(isset($m[0]) && !str_contains($m[0], 'checked'));
 	check(!str_contains($html, 'value="inventory_') && str_contains($html, 'name="apps[inventory]"') && !str_contains($html, '<Name>'));

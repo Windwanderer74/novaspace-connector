@@ -115,6 +115,14 @@
       "write": false
     },
     {
+      "id": "bookmarks",
+      "label": "Lesezeichen",
+      "app": "bookmarks",
+      "category": "Arbeit",
+      "extension": false,
+      "write": false
+    },
+    {
       "id": "sharing",
       "label": "Dateifreigaben verwalten",
       "app": "files",
@@ -186,6 +194,14 @@
       "readOnly": true,
       "app": "announcements",
       "area": "announcements",
+      "legacy": false
+    },
+    {
+      "name": "bookmarks_search",
+      "title": "Nextcloud-Lesezeichen suchen",
+      "readOnly": true,
+      "app": "bookmarks",
+      "area": "bookmarks",
       "legacy": false
     },
     {
@@ -1861,5 +1877,5 @@
       "legacy": false
     }
   ],
-  "hash": "8d83141939e033e2dcb1d96911c314cccafdd4e4b723cbd00ea5a429f3d91d38"
+  "hash": "67172822ebfb4886eb31ef8dba8574edf5f6d5cc8c488a381bf627c79bad3091"
 }
