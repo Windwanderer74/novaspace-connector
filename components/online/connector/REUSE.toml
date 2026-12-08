@@ -392,3 +392,42 @@ SPDX-FileCopyrightText = "2025 Vercel, Inc."
 [[annotations]]
 path = ["snapshots/jsloader-before-mindmap-workflow.js"]
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# Mechanical project metadata. This does not license dependencies referenced by the lock file.
+[[annotations]]
+path = [
+  ".wrangler/deploy/config.json",
+  "package-lock.json",
+]
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "NONE"
+
+# Empty migration journal: retain the existing license from SOURCE_PROVENANCE.json.
+[[annotations]]
+path = ["drizzle/meta/_journal.json"]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "NONE"
+
+# Original upstream MIT notices retain their embedded copyright statements.
+[[annotations]]
+path = [
+  "THIRD_PARTY_LICENSES/is-svg/license",
+  "THIRD_PARTY_LICENSES/next/license.md",
+]
+SPDX-License-Identifier = "MIT"
+
+# Generated upstream notice heading from @nextcloud/event-bus 3.3.3.
+# Use the package-declared license; the file itself names no copyright holder.
+[[annotations]]
+path = ["THIRD_PARTY_LICENSES/_nextcloud_event-bus/dist/vendor.LICENSE.txt"]
+SPDX-License-Identifier = "GPL-3.0-or-later"
+SPDX-FileCopyrightText = "NOASSERTION"
+
+# Unmodified ChatGPT Sites starter files; its original MIT notice is shipped with the source archive.
+[[annotations]]
+path = [
+  ".openai/hosting.json",
+  "public/favicon.svg",
+]
+SPDX-License-Identifier = "MIT"
+SPDX-FileCopyrightText = "2026 OpenAI"
