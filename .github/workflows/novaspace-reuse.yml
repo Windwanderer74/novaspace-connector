@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: Arne Dammann <https://novaspace.info/>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: NovaSpace REUSE
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reuse:
+    name: REUSE compliance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install REUSE
+        run: |
+          python3 -m venv "$RUNNER_TEMP/reuse-venv"
+          "$RUNNER_TEMP/reuse-venv/bin/python" -m pip install --disable-pip-version-check --no-input "reuse==6.3.0"
+
+      - name: Check license and copyright metadata
+        run: "$RUNNER_TEMP/reuse-venv/bin/reuse lint"
