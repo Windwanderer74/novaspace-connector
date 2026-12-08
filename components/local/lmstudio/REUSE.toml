@@ -196,3 +196,48 @@ path = [
   "update_connector.py",
 ]
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party documentation, reports, metadata, and the published test fixture.
+[[annotations]]
+path = [
+  ".gitignore",
+  "BUILD.md",
+  "DEPENDENCIES.json",
+  "README.md",
+  "SHA256SUMS.json",
+  "SOURCE_PROVENANCE.json",
+  "TEST_RESULTS.json",
+  "THIRD_PARTY_NOTICES.md",
+  "config/local.example.json",
+  "nextcloud-local-candidate/TOOL-MANIFEST.json",
+  "nextcloud-local-candidate/fixtures/Lesetest.pdf",
+  "nextcloud-local-candidate/package.json",
+  "package.json",
+  "topics-candidate/README.md",
+  "topics-candidate/TOOL-MANIFEST.json",
+  "topics-candidate/manifest.json",
+  "topics-candidate/package.json",
+  "topics-candidate/src/index.ts",
+  "topics-candidate/tsconfig.json",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party helpers. The existing SPDX license headers remain authoritative.
+[[annotations]]
+path = [
+  "nextcloud-local-candidate/catalogue.mjs",
+  "tools/dependencies.py",
+  "tools/package.py",
+]
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# Generated lockfiles retain the project license declared by their root package.
+# This declaration does not relicense any dependency they reference.
+[[annotations]]
+path = [
+  "nextcloud-local-candidate/package-lock.json",
+  "topics-candidate/package-lock.json",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "NONE"
