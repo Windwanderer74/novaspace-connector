@@ -50,6 +50,10 @@ In einer separaten **Nextcloud 34.0.2** wurde ein neu hochgeladener PDF-Scan aut
 
 [Prüfbericht zur damaligen lokalen Abnahme](docs/updates/rag-lokale-testcloud-2026-11-30.md)
 
+## Prompteditor 0.1.7 · Drei neue Aufgabenprofile
+
+Der Web-Prompteditor bietet jetzt Vorlagen für Formulare, Lesezeichen und Mail-Entwürfe. Er erzeugt Systemanweisungen und schaltet keine Connectorrechte frei. [Änderungen und veröffentlichte Profile](docs/updates/prompteditor-0.1.7/README.md).
+
 ## Fortschritt 25. November 2026 · Projekt-Lesepilot mit erzeugtem Prompt abgeschlossen
 
 Der **Prompt-Assistent** bietet vier Aufgabenbereiche, eine Vorschau der Arbeitsanweisung und die Übernahme in den eigenen KI-Client. Einbau, persönliche Vorschau sowie Kopieren und Einfügen sind bestätigt.
