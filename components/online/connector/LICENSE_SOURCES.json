@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "notices": [
+    {
+      "name": "Nextcloud Event Bus",
+      "lockPath": "node_modules/@nextcloud/event-bus",
+      "version": "3.3.3",
+      "path": "THIRD_PARTY_LICENSES/_nextcloud_event-bus/GPL-3.0-or-later.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "source": "https://github.com/nextcloud/nextcloud-event-bus/blob/4dfdb6fd5a84a33a071ff1220cb4a35a581602f2/LICENSES/GPL-3.0-or-later.txt",
+      "description": "Vollständiger GPL-Text aus dem Commit des veröffentlichten npm-Pakets. Die kurze originale vendor.LICENSE.txt und die eingebetteten Copyright-Vermerke bleiben erhalten."
+    },
+    {
+      "name": "In DOMPurify eingebetteter Regenerator-Helfer",
+      "lockPath": "node_modules/dompurify",
+      "version": "3.5.1",
+      "path": "THIRD_PARTY_LICENSES/babel-helpers/LICENSE",
+      "sha256": "4be9d87b56a306293223b490c0d0b245e9e94f39884147bf051a6c7b825aeb30",
+      "source": "https://github.com/cure53/DOMPurify/blob/64db587148c15e3c7be227f360e0c6d2f139e536/package-lock.json",
+      "description": "Der eingebettete MIT-Vermerk nennt Facebook und Babel Helpers. Der beigefügte Originaltext stammt aus dem unveränderten npm-Paket @babel/helpers 7.29.16, das im Lockfile des DOMPurify-Quellstands mit Integritätswert verzeichnet ist. Dies ist kein separat installierter Connector-Bestandteil."
+    },
+    {
+      "name": "Next.js-Vorlagengrafiken",
+      "path": "THIRD_PARTY_LICENSES/next/license.md",
+      "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224",
+      "source": "https://github.com/vercel/next.js/blob/v16.2.6/license.md",
+      "description": "public/file.svg, public/globe.svg und public/window.svg stammen aus der Next.js-Vorlage und behalten den Vercel-MIT-Vermerk."
+    },
+    {
+      "name": "ChatGPT Sites-Vorlagendateien",
+      "path": "THIRD_PARTY_LICENSES/openai-sites/LICENSE",
+      "sha256": "7de1e115d165f176e68f962acdb809b5ab8d8ae78d3981e0701392b2ac50c713",
+      "source": "https://github.com/openai/sites/blob/7eb9d4b9cf93ad7e64aebc8a5ca70e29ec2cfb94/LICENSE",
+      "description": "public/favicon.svg und .openai/hosting.json behalten den OpenAI-MIT-Vermerk. Der bereits vorhandene Originaltext bleibt im Quellpaket."
+    }
+  ]
+}

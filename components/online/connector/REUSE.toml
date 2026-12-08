@@ -372,6 +372,7 @@ SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
 [[annotations]]
 path = [
   "DEPENDENCIES.json",
+  "LICENSE_SOURCES.json",
   "THIRD_PARTY_NOTICES.md",
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later"
@@ -422,6 +423,17 @@ SPDX-License-Identifier = "MIT"
 path = ["THIRD_PARTY_LICENSES/_nextcloud_event-bus/dist/vendor.LICENSE.txt"]
 SPDX-License-Identifier = "GPL-3.0-or-later"
 SPDX-FileCopyrightText = "NOASSERTION"
+
+# Verbatim upstream GPL license document, not a software source file.
+[[annotations]]
+path = ["THIRD_PARTY_LICENSES/_nextcloud_event-bus/GPL-3.0-or-later.txt"]
+SPDX-License-Identifier = "LicenseRef-FSF-Verbatim-License-Document"
+SPDX-FileCopyrightText = "2007 Free Software Foundation, Inc. <https://fsf.org/>"
+
+# Unmodified MIT license text from @babel/helpers, including its regenerator notice.
+[[annotations]]
+path = ["THIRD_PARTY_LICENSES/babel-helpers/LICENSE"]
+SPDX-License-Identifier = "MIT"
 
 # Unmodified ChatGPT Sites starter files; its original MIT notice is shipped with the source archive.
 [[annotations]]
