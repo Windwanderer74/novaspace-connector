@@ -376,3 +376,14 @@ path = [
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# SVGs from the Next.js create-next-app template (v16.2.6).
+# The packaged upstream notice remains in THIRD_PARTY_LICENSES/next/license.md.
+[[annotations]]
+path = [
+  "public/file.svg",
+  "public/globe.svg",
+  "public/window.svg",
+]
+SPDX-License-Identifier = "MIT"
+SPDX-FileCopyrightText = "2025 Vercel, Inc."
