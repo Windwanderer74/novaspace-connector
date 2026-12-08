@@ -91,6 +91,14 @@
       "write": false
     },
     {
+      "id": "mailDrafts",
+      "label": "Mail-Entwürfe",
+      "app": "mailDrafts",
+      "category": "Kommunikation",
+      "extension": false,
+      "write": true
+    },
+    {
       "id": "talk",
       "label": "Talk",
       "app": "talk",
@@ -103,6 +111,22 @@
       "label": "Mitteilungen",
       "app": "announcements",
       "category": "Kommunikation",
+      "extension": false,
+      "write": false
+    },
+    {
+      "id": "forms",
+      "label": "Formulare",
+      "app": "forms",
+      "category": "Arbeit",
+      "extension": false,
+      "write": false
+    },
+    {
+      "id": "bookmarks",
+      "label": "Lesezeichen",
+      "app": "bookmarks",
+      "category": "Arbeit",
       "extension": false,
       "write": false
     },
@@ -179,6 +203,15 @@
       "app": "announcements",
       "area": "announcements",
       "legacy": false
+    },
+    {
+      "name": "bookmarks_search",
+      "title": "Nextcloud-Lesezeichen suchen",
+      "readOnly": true,
+      "app": "bookmarks",
+      "area": "bookmarks",
+      "legacy": false,
+      "defaultAllowed": false
     },
     {
       "name": "calendar_apply_file_link",
@@ -1213,6 +1246,33 @@
       "legacy": false
     },
     {
+      "name": "forms_list",
+      "title": "Nextcloud-Formulare auflisten",
+      "readOnly": true,
+      "app": "forms",
+      "area": "forms",
+      "legacy": false,
+      "defaultAllowed": false
+    },
+    {
+      "name": "forms_list_submissions",
+      "title": "Formular-Eingänge auflisten",
+      "readOnly": true,
+      "app": "forms",
+      "area": "forms",
+      "legacy": false,
+      "defaultAllowed": false
+    },
+    {
+      "name": "forms_read_submission",
+      "title": "Einen Formular-Eingang lesen",
+      "readOnly": true,
+      "app": "forms",
+      "area": "forms",
+      "legacy": false,
+      "defaultAllowed": false
+    },
+    {
       "name": "get_board",
       "title": "NOVAFORGE-Board lesen",
       "readOnly": true,
@@ -1339,6 +1399,15 @@
       "app": "deck",
       "area": "deck",
       "legacy": false
+    },
+    {
+      "name": "mail_create_draft",
+      "title": "Nextcloud-Mailentwurf speichern",
+      "readOnly": false,
+      "app": "mailDrafts",
+      "area": "mailDrafts",
+      "legacy": false,
+      "defaultAllowed": false
     },
     {
       "name": "mail_list_accounts",
@@ -1829,5 +1898,5 @@
       "legacy": false
     }
   ],
-  "hash": "10e2c5429f7dc0d053e2388b7ea468a9ab8efb1dc78a07acf6338f168cff6cbb"
+  "hash": "9a177b2468e577f8db1ae75437c854037e5d525f9025c18356c7fe08bb504698"
 }

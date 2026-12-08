@@ -113,9 +113,10 @@
       "path": "app/oauth/authorize/route.ts",
       "sourcePath": "app/oauth/authorize/route.ts",
       "sourceSha256": "c7fa5ac0173bbde8517935b4f049113400fb6a97e61f5622746ba20a09633d8e",
-      "publishedSha256": "16c106341d704929892b1e537d522954037b1a331f0a4b62a33f67bcd09d2b51",
+      "publishedSha256": "9da76baae9ea0c91a9ad1974f7ebabd02ee441d82f87566630fbc2808b51a0fd",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -527,17 +528,21 @@
       "path": "lib/connection-functions.json",
       "sourcePath": "lib/connection-functions.json",
       "sourceSha256": "33c27312de78289304939832f62a43b8870c51e441fb7dc3321b28f053825de5",
-      "publishedSha256": "33c27312de78289304939832f62a43b8870c51e441fb7dc3321b28f053825de5",
-      "changes": [],
+      "publishedSha256": "5c462385884b4d13a10eff5e2e825cf574daba3c5b2beb04a7c50af4d01ed26a",
+      "changes": [
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
+      ],
       "license": "AGPL-3.0-or-later"
     },
     {
       "path": "lib/connection-functions.ts",
       "sourcePath": "lib/connection-functions.ts",
       "sourceSha256": "5ecab74322edda8c317bc48a0e7bdef5f8ff2ebd94b6c046b0d3d15b1f1c8f9c",
-      "publishedSha256": "4472107ff76a27a11e6c53f53d3e76313b7c75b701bff4d1f6c0ad3b8d7ed646",
+      "publishedSha256": "461fce81941635f30d7b4200d02259b291c7e131b116b364217e6b83a670df9d",
       "changes": [
-        "SPDX identifier; catalogue output path points to the published native component."
+        "SPDX identifier; catalogue output path points to the published native component.",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate.",
+        "Return an explicit function denial for a draft without an individual policy."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -545,9 +550,10 @@
       "path": "lib/connection-policy.ts",
       "sourcePath": "lib/connection-policy.ts",
       "sourceSha256": "334e99a1a04de2a7ae291870ffdaaab5a2245d7f0114aa2584c8823c5853e032",
-      "publishedSha256": "f6b0b27905dd4cfcc42db6212b8c95cf22467471fa7fc9d17acfdd55af8f314b",
+      "publishedSha256": "1632de51a0573ac03a254d0cfaeb4fe467834c96e8549f75b0b978bfa7ae3c85",
       "changes": [
-        "SPDX identifier; catalogue output path points to the published native component."
+        "SPDX identifier; catalogue output path points to the published native component.",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1216,9 +1222,11 @@
       "path": "lib/mcp-mail.ts",
       "sourcePath": "lib/mcp-mail.ts",
       "sourceSha256": "45448f0e3eeba593c459c86b752cfdfbbac989e94a4f04c63497f9119724d5cd",
-      "publishedSha256": "b3fcd610223f6431ffdfe111bf5409ed7fbed927dc534bd40b6444111fe33ebc",
+      "publishedSha256": "80988b4fc24a294ede7033a71770a0c01dcd13681c03e7dc2f4643f2a4127fe5",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate.",
+        "Describe the configured Drafts mailbox instead of the IMAP role."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1340,10 +1348,11 @@
       "path": "lib/mcp.ts",
       "sourcePath": "lib/mcp.ts",
       "sourceSha256": "aac67e48868c02b2bb60c5546cdfe6e8ab60677f6c9bc961cf4b9ed34d644f67",
-      "publishedSha256": "fd76110ef0cb8dbcb2f5a06ca467a102f14aaecfc892d178df93e34ae9d57f51",
+      "publishedSha256": "2e9230bb5b9e731ddf68e0d65737798ad515f547aa0aabee9949290a68fcfd9f",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Remove two unused import bindings without removing the module import"
+        "Remove two unused import bindings without removing the module import",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1412,9 +1421,11 @@
       "path": "lib/nextcloud-mail-read.ts",
       "sourcePath": "lib/nextcloud-mail-read.ts",
       "sourceSha256": "58264b95f54299f940948d7ed69e25f0762c04f10884b4b765509be7506a9e3b",
-      "publishedSha256": "8cd545f9761f7d77847df3355052c126a3795d35421cf4113dc1268db8fd0f92",
+      "publishedSha256": "f97b232c0773321ff8906ad2a88bc1173c3cd68ed1ceb90f91c7f75e1a8edb88",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate.",
+        "Use the configured native Drafts mailbox and recheck it before the account-level write."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1433,10 +1444,11 @@
       "path": "lib/nextcloud-talk-read.ts",
       "sourcePath": "lib/nextcloud-talk-read.ts",
       "sourceSha256": "b9d4aa8ab7dc966831162f10ea5c9a824c500b16c6923f2eb24eeb063529f7ce",
-      "publishedSha256": "d88770f5a3a001521de421b89e9adc59c7c151ca94ef8503a6a7f62cb91a98c5",
+      "publishedSha256": "cc65f9d11aa396a1d8d126679e4fd6930a7b6271b07109db76804b076eb8e84b",
       "changes": [
         "Reserved host/contact/secondary-account examples replace installation values",
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1477,9 +1489,10 @@
       "path": "lib/oauth.ts",
       "sourcePath": "lib/oauth.ts",
       "sourceSha256": "3ab27ceb5bcaffe30b304f0153c5d96d2eba9732aaca0657291d01307384eb87",
-      "publishedSha256": "60d9b7886bcb0d1573fcfe137b903f842e8e96c8bd28347e0536e936f196871d",
+      "publishedSha256": "574619b28878ccc33ff06b6568ee10434d663faa33e703b7b9ee3bb1b2907d78",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1839,9 +1852,10 @@
       "path": "ops/release-1363/topics/source/config.ts",
       "sourcePath": "ops/release-1363/topics/source/config.ts",
       "sourceSha256": "40dee186b54029942f9b5b4d71c8613b7d43baf6bcd9b468da5f7aafe8fc7437",
-      "publishedSha256": "acea1744b8ba7a037bb4ab026e5037e3ea6a1b07602cab94ac831b08cd28e951",
+      "publishedSha256": "0d46955db372ae41ecde4d229eee0a078c8c0c2bdba6c6dc2ba1c4810e5e76fc",
       "changes": [
-        "SPDX identifier; catalogue output path points to the published native component."
+        "SPDX identifier; catalogue output path points to the published native component.",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1849,9 +1863,10 @@
       "path": "ops/release-1363/topics/source/selection.ts",
       "sourcePath": "ops/release-1363/topics/source/selection.ts",
       "sourceSha256": "2c2732bda90848cc1f8ba1cd3817f4931e04d879df48cf03d9b80a674d5cf6e2",
-      "publishedSha256": "e9d8d608fd232ba750abf37749ab5c7169f0b7c466db6b213f3dd4779475e188",
+      "publishedSha256": "15395f701615fd0ffcb61253a16e7a49670418f875b31e3ab8f977d4a0875c61",
       "changes": [
-        "SPDX identifier; catalogue output path points to the published native component."
+        "SPDX identifier; catalogue output path points to the published native component.",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2043,9 +2058,10 @@
       "path": "scripts/build-connection-functions.mjs",
       "sourcePath": "scripts/build-connection-functions.mjs",
       "sourceSha256": "ec89491d8487edc41ef6f61a2fda4d049e036d31f156a81d008f587568f71005",
-      "publishedSha256": "519243d3432f291c897860c0b9eb1241b80f423d3759d40e211132e70127d668",
+      "publishedSha256": "928425d7ee58131987a88ab55b4e42342ef4bee534401389e7cf18b90bb958a8",
       "changes": [
-        "SPDX identifier; catalogue output path points to the published native component."
+        "SPDX identifier; catalogue output path points to the published native component.",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2301,9 +2317,10 @@
       "path": "tests/contact-context.test.mjs",
       "sourcePath": "tests/contact-context.test.mjs",
       "sourceSha256": "3396e899778f66ad5f6998500f5825b84e74ef404eebbe8babb9b4cfc20bb1a5",
-      "publishedSha256": "72bdd85b6eff3643cd48c035822aa004dc179d620fb067aead90e2d36dc855c2",
+      "publishedSha256": "cffe96be2a3122af58c137c7b428685ddf87a136f6999ef5e822ce97b7a26b6a",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2583,10 +2600,11 @@
       "path": "tests/nextcloud-read.test.mjs",
       "sourcePath": "tests/nextcloud-read.test.mjs",
       "sourceSha256": "3af7a2c4d6362ad862977bf208274be37ff1dc16b987d049645d6d68782e9e23",
-      "publishedSha256": "37e281cdf8ee6a949428a053248a6d2eddd9986cf737eb84b73e35d41e9193ed",
+      "publishedSha256": "2d9f954fdbe85ad0d2fb3883855cf0ff251023b8a5be2048502e24740f2d9eff",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Rename a local test fixture binding so it does not shadow a framework-reserved name"
+        "Rename a local test fixture binding so it does not shadow a framework-reserved name",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2789,9 +2807,10 @@
       "path": "tests/talk-read.test.mjs",
       "sourcePath": "tests/talk-read.test.mjs",
       "sourceSha256": "234ebed42981578fc3633d1493d10dcf2964d9a84a634a08b8361de2cedbf9e7",
-      "publishedSha256": "d57dbdeb450ab243c8e7400d6a12b6e8de19bd7bd0a77d989d17effb666f3b84",
+      "publishedSha256": "fc52ca107c18f3af53c1ab9474593daea0bac8be0e07860e8a7c005031bebd78",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2852,6 +2871,88 @@
         "Own-code SPDX notice; existing third-party notices retained"
       ],
       "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "lib/mcp-bookmarks.ts",
+      "sourcePath": "lib/mcp-bookmarks.ts",
+      "sourceSha256": "27a5b149a456004f93eba356b0af376fba3e91318eaf15f17bb77765c8e2a2d6",
+      "publishedSha256": "27a5b149a456004f93eba356b0af376fba3e91318eaf15f17bb77765c8e2a2d6",
+      "changes": [
+        "First-party public candidate file in its published form; see wave2CandidateUpdate for source integration references."
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "lib/mcp-forms.ts",
+      "sourcePath": "lib/mcp-forms.ts",
+      "sourceSha256": "f605e5347938f38d87c4a6e2a44e588720d28b0a7ab4825a492cc379cd9a04c2",
+      "publishedSha256": "f605e5347938f38d87c4a6e2a44e588720d28b0a7ab4825a492cc379cd9a04c2",
+      "changes": [
+        "First-party public candidate file in its published form; see wave2CandidateUpdate for source integration references."
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "lib/nextcloud-bookmarks-read.ts",
+      "sourcePath": "lib/nextcloud-bookmarks-read.ts",
+      "sourceSha256": "8793c59bf6e7555dab9c455390985965b50dbb0b73d324d189fcde76253713e2",
+      "publishedSha256": "8793c59bf6e7555dab9c455390985965b50dbb0b73d324d189fcde76253713e2",
+      "changes": [
+        "First-party public candidate file in its published form; see wave2CandidateUpdate for source integration references."
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "lib/nextcloud-forms-read.ts",
+      "sourcePath": "lib/nextcloud-forms-read.ts",
+      "sourceSha256": "2c24138a5f11779abfc80d28d9ed9c5d9ca6404bc581a6a015a31814a8fcaef4",
+      "publishedSha256": "2c24138a5f11779abfc80d28d9ed9c5d9ca6404bc581a6a015a31814a8fcaef4",
+      "changes": [
+        "First-party public candidate file in its published form; see wave2CandidateUpdate for source integration references."
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "lib/nextcloud-mail-draft.ts",
+      "sourcePath": "lib/nextcloud-mail-draft.ts",
+      "sourceSha256": "cc19a92bad39fe48d6005991ecd0e2c72496c575741a4ed8e23952e2c806734f",
+      "publishedSha256": "9cdc889fe299d46e22b3c4e2189a7664fda95701b76c0444ee251f07aec9ec40",
+      "changes": [
+        "First-party public candidate file in its published form; see wave2CandidateUpdate for source integration references.",
+        "Confirm the entire returned plain text and current draft flag without retrying an unconfirmed save."
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "tests/bookmarks-read.test.mjs",
+      "sourcePath": "tests/bookmarks-read.test.mjs",
+      "sourceSha256": "fb2a3ecc45bdb10904bb4fc20e120abceb788f817790c4b137a7f8e7852025da",
+      "publishedSha256": "fb2a3ecc45bdb10904bb4fc20e120abceb788f817790c4b137a7f8e7852025da",
+      "changes": [
+        "First-party public candidate file in its published form; see wave2CandidateUpdate for source integration references."
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "tests/forms-read.test.mjs",
+      "sourcePath": "tests/forms-read.test.mjs",
+      "sourceSha256": "0b117896ab6635c71b3c84458e392219573cec82d46c6307175fe8350e179852",
+      "publishedSha256": "0b117896ab6635c71b3c84458e392219573cec82d46c6307175fe8350e179852",
+      "changes": [
+        "First-party public candidate file in its published form; see wave2CandidateUpdate for source integration references."
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "tests/mail-drafts.test.mjs",
+      "sourcePath": "tests/mail-drafts.test.mjs",
+      "sourceSha256": "17c91d825ea1cb600943a073c2f16451ac40aefed2d1870fbbda9f2b5f36b8f8",
+      "publishedSha256": "9904ca4f6bf3aa9765297164967fb3aa4a9ef54ac532b46f119b83d3f0557fef",
+      "changes": [
+        "First-party public candidate file in its published form; see wave2CandidateUpdate for source integration references.",
+        "Cover configured mailbox selection, complete read-back, and legacy tool-policy denial."
+      ],
+      "license": "AGPL-3.0-or-later"
     }
   ],
   "excluded": [
@@ -2859,5 +2960,49 @@
     "Generated binaries, historical private hosting installers and full private Git history"
   ],
   "additionalFilesPolicy": "Own publication/build/docs helpers: AGPL-3.0-or-later; existing third-party notices and dependency locks retained.",
-  "previousPublicCommit": "ab861a8e53c75fe70adac6b9b955311c061102c2"
+  "previousPublicCommit": "ab861a8e53c75fe70adac6b9b955311c061102c2",
+  "wave2CandidateUpdate": {
+    "date": "2026-12-08",
+    "publicBaseCommit": "b75ae313121d58591c3c33b52557ca4c4648f3ac",
+    "formsPublicSource": "https://github.com/Windwanderer74/novaspace-connector/pull/50",
+    "bookmarksPublicSource": "https://github.com/Windwanderer74/novaspace-connector/pull/62",
+    "liveEvidence": "docs/updates/wave2-live-evidence.md",
+    "candidateInstalledByPublication": false,
+    "publishedPaths": [
+      "app/oauth/authorize/route.ts",
+      "lib/connection-functions.json",
+      "lib/connection-functions.ts",
+      "lib/connection-policy.ts",
+      "lib/mcp-bookmarks.ts",
+      "lib/mcp-forms.ts",
+      "lib/mcp-mail.ts",
+      "lib/mcp.ts",
+      "lib/nextcloud-bookmarks-read.ts",
+      "lib/nextcloud-forms-read.ts",
+      "lib/nextcloud-mail-draft.ts",
+      "lib/nextcloud-mail-read.ts",
+      "lib/nextcloud-talk-read.ts",
+      "lib/oauth.ts",
+      "ops/release-1363/topics/source/config.ts",
+      "ops/release-1363/topics/source/selection.ts",
+      "scripts/build-connection-functions.mjs",
+      "tests/bookmarks-read.test.mjs",
+      "tests/contact-context.test.mjs",
+      "tests/forms-read.test.mjs",
+      "tests/mail-drafts.test.mjs",
+      "tests/nextcloud-read.test.mjs",
+      "tests/talk-read.test.mjs"
+    ],
+    "reviewCorrections": {
+      "date": "2026-12-08",
+      "pullRequest": 68,
+      "publishedPaths": [
+        "lib/connection-functions.ts",
+        "lib/mcp-mail.ts",
+        "lib/nextcloud-mail-draft.ts",
+        "lib/nextcloud-mail-read.ts",
+        "tests/mail-drafts.test.mjs"
+      ]
+    }
+  }
 }

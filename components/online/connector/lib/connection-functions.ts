@@ -16,18 +16,18 @@ export function parseFunctionPolicy(value: unknown): FunctionPolicy {
   if (!p || typeof p !== 'object' || Array.isArray(p) || p.version !== 1
     || typeof p.catalogue !== 'string' || !/^[a-f0-9]{64}$/.test(p.catalogue)
     || !p.areas || typeof p.areas !== 'object' || Array.isArray(p.areas)
-    || Object.keys(p.areas).sort().join(',') !== areaIds.join(',')
+    || ![areaIds, areaIds.filter(id=>id !== 'forms'), areaIds.filter(id=>id !== 'bookmarks'), areaIds.filter(id=>id !== 'forms' && id !== 'bookmarks')].flatMap(ids=>[ids,ids.filter(id=>id !== 'mailDrafts')]).some(ids=>Object.keys(p.areas).sort().join(',') === ids.join(','))
     || Object.values(p.areas).some(v => !['off', 'read', 'write'].includes(v))
     || !Array.isArray(p.allowedTools) || p.allowedTools.length > 1000
     || p.allowedTools.some(n => typeof n !== 'string' || !/^[a-z][a-z0-9_]{0,127}$/.test(n))
     || new Set(p.allowedTools).size !== p.allowedTools.length) throw new Error('Einzelfreigaben nicht bestätigt.');
-  return { version: 1, catalogue: p.catalogue, areas: { ...p.areas }, allowedTools: [...p.allowedTools].sort() };
+  return { version: 1, catalogue: p.catalogue, areas: { forms: 'off', bookmarks: 'off', mailDrafts: 'off', ...p.areas }, allowedTools: [...p.allowedTools].sort() };
 }
 export function functionPolicyDenial(policy: FunctionPolicy | undefined, name: string) {
-  if (!policy) return undefined; // Existing v1 policy retains its effective ceiling.
+  if (!policy && name !== 'mail_create_draft') return undefined; // Other existing v1 tools retain their effective ceiling.
   const tool = tools.get(name);
-  const mode = tool?.legacy ? 'write' : tool ? policy.areas[tool.area] : 'off';
-  const code = !tool || !policy.allowedTools.includes(name) ? 'function_access_disabled'
+  const mode = tool?.legacy ? 'write' : tool && policy ? policy.areas[tool.area] : 'off';
+  const code = !policy || !tool || !policy.allowedTools.includes(name) ? 'function_access_disabled'
     : mode === 'off' ? 'function_area_disabled' : !tool.readOnly && mode !== 'write' ? 'function_write_disabled' : undefined;
   if (!code) return undefined;
   const data = { outcome: code, tool: name, area: tool?.area ?? null,

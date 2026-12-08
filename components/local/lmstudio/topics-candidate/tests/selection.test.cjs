@@ -15,8 +15,8 @@ function controller(selection,open){
  return {abort,ctl:{abortSignal:abort.signal,getPluginConfig:()=>({get:key=>key==='extraTools'?selection.extraTools??[]:key==='excludedTools'?selection.excludedTools??[]:selection.topics.includes(key)}),client:{plugins:{pluginTools:open}}}};
 }
 
-test('Catalogue has exactly 179 known tools; every tool is selectable',()=>{
- assert.equal(catalogue.length,179);assert.deepEqual(new Set(catalogue.map(t=>t.name)),api.KNOWN_TOOLS);
+test('Catalogue has exactly 183 known tools; every tool is selectable',()=>{
+ assert.equal(catalogue.length,183);assert.deepEqual(new Set(catalogue.map(t=>t.name)),api.KNOWN_TOOLS);
  assert.deepEqual(new Set(names({topics:[...api.MAIN_TOPICS,...api.EXTENSIONS]})),api.KNOWN_TOOLS);
 });
 test('Real SDK configuration reads per-chat switches and defaults; main registers both hooks',async()=>{
@@ -38,12 +38,12 @@ test('LM Studio SDK host accepts configuration from the shipped module; no secon
  host.port.callRpc=async(name,payload)=>{sent.push({name,payload})};
  await host.setConfigSchematics(api.configSchematics);
  assert.equal(sent.length,1);assert.equal(sent[0].name,'setConfigSchematics');
- assert.equal(sent[0].payload.schematics.fields.length,21);
+ assert.equal(sent[0].payload.schematics.fields.length,23);
  assert.ok(!sent[0].payload.schematics.fields.some(f=>f.key==='inventory'));
  assert.equal(sent[0].payload.schematics.fields[0].typeParams.displayName,'Datei');
 });
-test('All 524288 topic combinations have a deduplicated union; source objects survive unchanged',()=>{
- const topics=[...api.MAIN_TOPICS,...api.EXTENSIONS];
+test('All 524288 pre-existing topic combinations have a deduplicated union; source objects survive unchanged',()=>{
+ const topics=[...api.MAIN_TOPICS,...api.EXTENSIONS].filter(t=>t!=='forms'&&t!=='bookmarks');
  for(let mask=0;mask<524288;mask++){
   const selected=topics.filter((_,i)=>mask&(1<<i));
   const expected=new Set(api.BASE_TOOLS);
@@ -55,6 +55,21 @@ test('All 524288 topic combinations have a deduplicated union; source objects su
   assert.deepEqual(new Set(got.map(t=>t.name)),expected);assert.equal(got.length,expected.size);
   assert.ok(got.every(t=>remote.includes(t)));
  }
+});
+test('Forms adds exactly three read tools and stays off in the default chat',()=>{
+ const forms=['forms_list','forms_list_submissions','forms_read_submission'];
+ const prior=[...api.MAIN_TOPICS,...api.EXTENSIONS].filter(t=>t!=='forms');
+ assert.ok(names({topics:prior}).every(n=>!forms.includes(n)));
+ assert.deepEqual(names({topics:['forms']}).filter(n=>!api.BASE_TOOLS.includes(n)).sort(),forms);
+ const enabled=new Set(names({topics:[...prior,'forms']}));
+ assert.deepEqual([...enabled].filter(n=>!new Set(names({topics:prior})).has(n)).sort(),forms);
+ assert.deepEqual(names({topics:['forms'],excludedTools:['forms_read_submission']}).filter(n=>n.startsWith('forms_')).sort(),forms.slice(0,2));
+});
+test('Bookmarks is an opt-in topic with exactly one searchable tool and honors explicit exclusion',()=>{
+ const prior=[...api.MAIN_TOPICS,...api.EXTENSIONS].filter(t=>t!=='bookmarks');
+ assert.ok(!names({topics:prior}).includes('bookmarks_search'));
+ assert.deepEqual(names({topics:['bookmarks']}).filter(n=>!api.BASE_TOOLS.includes(n)),['bookmarks_search']);
+ assert.ok(!names({topics:['bookmarks'],excludedTools:['bookmarks_search']}).includes('bookmarks_search'));
 });
 test('Calendar and mail do not pull in files, unrelated communications or Deck',()=>{
  assert.equal(names({topics:['calendar']}).length,37);

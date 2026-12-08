@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 export const MAIN_TOPICS = ['files', 'deck', 'mindmap', 'calendar', 'mail', 'notes', 'tasks', 'contacts'] as const;
-export const EXTENSIONS = ['tables', 'talk', 'announcements', 'sharing', 'trash', 'boardShares', 'invitationReplies', 'calendarInvitations', 'calendarManagement', 'contactBooks', 'deckTrash'] as const;
+export const EXTENSIONS = ['tables', 'talk', 'announcements', 'forms', 'bookmarks', 'mailDrafts', 'sharing', 'trash', 'boardShares', 'invitationReplies', 'calendarInvitations', 'calendarManagement', 'contactBooks', 'deckTrash'] as const;
 export type Topic = typeof MAIN_TOPICS[number] | typeof EXTENSIONS[number];
 export const SOURCE_PLUGIN = 'mcp/nextcloud-pilot-next2';
 export const BASE_TOOLS = ['nextcloud_account', 'nextcloud_capabilities', 'novaspace_connector_help'];
@@ -28,10 +28,13 @@ export const TOPIC_TOOLS: Record<Topic, readonly string[]> = {
     'mindmap_link_file','mindmap_add_source_capsule'],
   calendar: ['calendar_read_management','calendar_read_trash','calendar_read_links','calendar_prepare_file_link','calendar_apply_file_link','calendar_prepare_meeting','calendar_prepare_series_edit','calendar_edit_series','calendar_search_events','calendar_prepare_copy','calendar_copy_event','calendar_read_occurrence','calendar_update_occurrence','calendar_reset_occurrence','calendar_read_scheduling','calendar_read_invitation','calendar_read_settings','calendar_create_calendar','calendar_update_calendar','calendar_free_busy','calendar_find_slots','calendar_read_series','calendar_create_series','calendar_update_series','calendar_exclude_occurrence','calendar_export_ics','calendar_prepare_ics_import','calendar_import_ics','calendar_list','calendar_read_period','calendar_read_event',
     'calendar_create_event','calendar_update_event','calendar_delete_event'],
+  mailDrafts: ['mail_create_draft'],
   mail: ['mail_list_accounts','mail_list_folders','mail_list_messages','mail_read_message'],
   tables: ['tables_status','tables_list','tables_read','tables_list_rows',
     'tables_read_row','tables_search_rows'],
   talk: ['talk_list_rooms','talk_read_messages'],
+  forms: ['forms_list','forms_list_submissions','forms_read_submission'],
+  bookmarks: ['bookmarks_search'],
   announcements: ['announcements_status','announcements_list','announcements_read'],
 };
 export const MINDMAP_FILES = ['files_list','files_stat','files_read_text',
