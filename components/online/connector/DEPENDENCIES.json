@@ -1,8 +1,11 @@
 {
-  "schemaVersion": 1,
-  "date": "2026-10-23",
-  "scope": "Lock inventory is not a shipped-module claim. Browser inputs were observed in the actual esbuild metafile. Direct dependencies/build tools are recorded separately; Worker tree-shaking is not exhaustively classified.",
+  "schemaVersion": 2,
+  "packageVersion": "1.37.6-rc.1",
+  "scope": "The lock inventory is not a shipped-module claim. Browser byte counts apply to the generated esbuild block only, not the prepended first-party snapshot. Nested prebundled content is documented separately; a Worker build is outside the scope of this inventory.",
   "packageLockSha256": "3b02a0d852399d6f532e9a4ec8d9d8a1655172ce2649a02ca7d76726d1a79ebd",
+  "browserBundleSha256": "9e0d890082d33bce4972bf2688050c26ffc665a7277c318a9b1cfbd7cf142f2e",
+  "browserMetafileSha256": "63926af82b023a534034d652603dc02ebd56269b823cfdd674d096a0a5d5150c",
+  "licenseSourcesSha256": "29d3789ce0ba6ac9c6dd4011e4d45b7b6c7c1874319cd488dd32674dec9cf197",
   "lockedPackages": [
     {
       "path": "node_modules/@alloc/quick-lru",
@@ -6756,6 +6759,30 @@
           "path": "THIRD_PARTY_LICENSES/_file-type_xml/LICENSE.txt",
           "sha256": "d55209d49c97d162829baf379dfcf841e47c98528d2d50baeb922ac2983a1e47"
         }
+      ],
+      "browserBytesInOutput": 0,
+      "browserInputFiles": [
+        "node_modules/@file-type/xml/lib/index.js"
+      ]
+    },
+    {
+      "package": "@modelcontextprotocol/core",
+      "version": "2.4.0",
+      "license": "Apache-2.0",
+      "lockPath": "node_modules/@modelcontextprotocol/core",
+      "roles": [
+        "transitive SDK dependency"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/modelcontextprotocol/typescript-sdk.git"
+      },
+      "sourceTarball": "https://registry.npmjs.org/@modelcontextprotocol/core/-/core-2.4.0.tgz",
+      "licenseFiles": [
+        {
+          "path": "THIRD_PARTY_LICENSES/_modelcontextprotocol_server/LICENSE",
+          "sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a"
+        }
       ]
     },
     {
@@ -6796,6 +6823,10 @@
           "path": "THIRD_PARTY_LICENSES/_nextcloud_auth/LICENSE",
           "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
         }
+      ],
+      "browserBytesInOutput": 703,
+      "browserInputFiles": [
+        "node_modules/@nextcloud/auth/dist/index.mjs"
       ]
     },
     {
@@ -6816,6 +6847,12 @@
           "path": "THIRD_PARTY_LICENSES/_nextcloud_browser-storage/LICENSE",
           "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
         }
+      ],
+      "browserBytesInOutput": 884,
+      "browserInputFiles": [
+        "node_modules/@nextcloud/browser-storage/dist/ScopedStorage.js",
+        "node_modules/@nextcloud/browser-storage/dist/StorageBuilder.js",
+        "node_modules/@nextcloud/browser-storage/dist/index.js"
       ]
     },
     {
@@ -6836,6 +6873,10 @@
           "path": "THIRD_PARTY_LICENSES/_nextcloud_capabilities/LICENSE",
           "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
         }
+      ],
+      "browserBytesInOutput": 0,
+      "browserInputFiles": [
+        "node_modules/@nextcloud/capabilities/dist/index.mjs"
       ]
     },
     {
@@ -6855,7 +6896,15 @@
         {
           "path": "THIRD_PARTY_LICENSES/_nextcloud_event-bus/dist/vendor.LICENSE.txt",
           "sha256": "1643ffc619cffaef51ae43391a68f57da30bbde98efb1d41585c00733ab4153c"
+        },
+        {
+          "path": "THIRD_PARTY_LICENSES/_nextcloud_event-bus/GPL-3.0-or-later.txt",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
         }
+      ],
+      "browserBytesInOutput": 1381,
+      "browserInputFiles": [
+        "node_modules/@nextcloud/event-bus/dist/index.mjs"
       ]
     },
     {
@@ -6876,6 +6925,18 @@
           "path": "THIRD_PARTY_LICENSES/_nextcloud_event-bus_node_modules_semver/LICENSE",
           "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
         }
+      ],
+      "browserBytesInOutput": 9168,
+      "browserInputFiles": [
+        "node_modules/@nextcloud/event-bus/node_modules/semver/classes/semver.js",
+        "node_modules/@nextcloud/event-bus/node_modules/semver/functions/major.js",
+        "node_modules/@nextcloud/event-bus/node_modules/semver/functions/parse.js",
+        "node_modules/@nextcloud/event-bus/node_modules/semver/functions/valid.js",
+        "node_modules/@nextcloud/event-bus/node_modules/semver/internal/constants.js",
+        "node_modules/@nextcloud/event-bus/node_modules/semver/internal/debug.js",
+        "node_modules/@nextcloud/event-bus/node_modules/semver/internal/identifiers.js",
+        "node_modules/@nextcloud/event-bus/node_modules/semver/internal/parse-options.js",
+        "node_modules/@nextcloud/event-bus/node_modules/semver/internal/re.js"
       ]
     },
     {
@@ -6897,6 +6958,12 @@
           "path": "THIRD_PARTY_LICENSES/_nextcloud_files/LICENSE",
           "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
         }
+      ],
+      "browserBytesInOutput": 2498,
+      "browserInputFiles": [
+        "node_modules/@nextcloud/files/dist/chunks/fileSize.mjs",
+        "node_modules/@nextcloud/files/dist/chunks/logger.mjs",
+        "node_modules/@nextcloud/files/dist/index.mjs"
       ]
     },
     {
@@ -6917,6 +6984,10 @@
           "path": "THIRD_PARTY_LICENSES/_nextcloud_initial-state/LICENSE",
           "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
         }
+      ],
+      "browserBytesInOutput": 0,
+      "browserInputFiles": [
+        "node_modules/@nextcloud/initial-state/dist/index.js"
       ]
     },
     {
@@ -6937,6 +7008,11 @@
           "path": "THIRD_PARTY_LICENSES/_nextcloud_l10n/LICENSE",
           "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
         }
+      ],
+      "browserBytesInOutput": 397,
+      "browserInputFiles": [
+        "node_modules/@nextcloud/l10n/dist/chunks/translation-DoG5ZELJ.mjs",
+        "node_modules/@nextcloud/l10n/dist/index.mjs"
       ]
     },
     {
@@ -6957,6 +7033,10 @@
           "path": "THIRD_PARTY_LICENSES/_nextcloud_logger/LICENSE",
           "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
         }
+      ],
+      "browserBytesInOutput": 1978,
+      "browserInputFiles": [
+        "node_modules/@nextcloud/logger/dist/index.mjs"
       ]
     },
     {
@@ -6977,6 +7057,10 @@
           "path": "THIRD_PARTY_LICENSES/_nextcloud_paths/LICENSE",
           "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
         }
+      ],
+      "browserBytesInOutput": 0,
+      "browserInputFiles": [
+        "node_modules/@nextcloud/paths/dist/index.mjs"
       ]
     },
     {
@@ -6997,6 +7081,10 @@
           "path": "THIRD_PARTY_LICENSES/_nextcloud_router/LICENSE",
           "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
         }
+      ],
+      "browserBytesInOutput": 0,
+      "browserInputFiles": [
+        "node_modules/@nextcloud/router/dist/index.mjs"
       ]
     },
     {
@@ -7141,7 +7229,15 @@
         {
           "path": "THIRD_PARTY_LICENSES/dompurify/LICENSE-MPL",
           "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+        },
+        {
+          "path": "THIRD_PARTY_LICENSES/babel-helpers/LICENSE",
+          "sha256": "4be9d87b56a306293223b490c0d0b245e9e94f39884147bf051a6c7b825aeb30"
         }
+      ],
+      "browserBytesInOutput": 32511,
+      "browserInputFiles": [
+        "node_modules/dompurify/dist/purify.es.mjs"
       ]
     },
     {
@@ -7189,6 +7285,10 @@
           "path": "THIRD_PARTY_LICENSES/escape-html/LICENSE",
           "sha256": "255aa557a1f55224ce522f311629c0bf20854740a67955cefd798fbd1d3d1ded"
         }
+      ],
+      "browserBytesInOutput": 404,
+      "browserInputFiles": [
+        "node_modules/escape-html/index.js"
       ]
     },
     {
@@ -7278,6 +7378,10 @@
           "path": "THIRD_PARTY_LICENSES/is-svg/license",
           "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
         }
+      ],
+      "browserBytesInOutput": 0,
+      "browserInputFiles": [
+        "node_modules/is-svg/index.js"
       ]
     },
     {
@@ -7381,6 +7485,10 @@
           "path": "THIRD_PARTY_LICENSES/sax/LICENSE.md",
           "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
         }
+      ],
+      "browserBytesInOutput": 0,
+      "browserInputFiles": [
+        "node_modules/sax/lib/sax.js"
       ]
     },
     {
@@ -7442,6 +7550,10 @@
           "path": "THIRD_PARTY_LICENSES/typescript-event-target/LICENSE",
           "sha256": "9be8782b40831608b6d6f41095cc710da855ae09a2cbb63d312b6c29fda9d119"
         }
+      ],
+      "browserBytesInOutput": 89,
+      "browserInputFiles": [
+        "node_modules/typescript-event-target/dist/index.mjs"
       ]
     },
     {
@@ -7544,6 +7656,5 @@
     "lib/source-capsule-core.ts",
     "lib/text-file-limits.ts",
     "lib/work-step-core.ts"
-  ],
-  "browserMetafileSha256": "63926af82b023a534034d652603dc02ebd56269b823cfdd674d096a0a5d5150c"
+  ]
 }

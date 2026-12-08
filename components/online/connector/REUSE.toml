@@ -372,6 +372,7 @@ SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
 [[annotations]]
 path = [
   "DEPENDENCIES.json",
+  "LICENSE_SOURCES.json",
   "THIRD_PARTY_NOTICES.md",
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later"
@@ -423,6 +424,17 @@ path = ["THIRD_PARTY_LICENSES/_nextcloud_event-bus/dist/vendor.LICENSE.txt"]
 SPDX-License-Identifier = "GPL-3.0-or-later"
 SPDX-FileCopyrightText = "NOASSERTION"
 
+# Verbatim upstream GPL license document, not a software source file.
+[[annotations]]
+path = ["THIRD_PARTY_LICENSES/_nextcloud_event-bus/GPL-3.0-or-later.txt"]
+SPDX-License-Identifier = "LicenseRef-FSF-Verbatim-License-Document"
+SPDX-FileCopyrightText = "2007 Free Software Foundation, Inc. <https://fsf.org/>"
+
+# Unmodified MIT license text from @babel/helpers, including its regenerator notice.
+[[annotations]]
+path = ["THIRD_PARTY_LICENSES/babel-helpers/LICENSE"]
+SPDX-License-Identifier = "MIT"
+
 # Unmodified ChatGPT Sites starter files; its original MIT notice is shipped with the source archive.
 [[annotations]]
 path = [
@@ -431,3 +443,25 @@ path = [
 ]
 SPDX-License-Identifier = "MIT"
 SPDX-FileCopyrightText = "2026 OpenAI"
+
+# Generated browser bundle: its first line adds prose to an SPDX tag.
+# Keep the applicable declarations and all embedded attribution; the bundle is unchanged.
+# MIT and the DOMPurify alternative are explicit in the bundle notices.
+# See THIRD_PARTY_NOTICES.md for the separate build-input inventory.
+[[annotations]]
+path = ["browser/jsloader-mindmap-v1.js"]
+precedence = "override"
+SPDX-License-Identifier = "AGPL-3.0-or-later AND GPL-3.0-or-later AND MIT AND (Apache-2.0 OR MPL-2.0)"
+SPDX-FileCopyrightText = [
+  "2012-2013 TJ Holowaychuk",
+  "2014-present Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE",
+  "2015 Andreas Lubbe",
+  "2015 Tiancheng \"Timothy\" Gu",
+  "2019 Nextcloud GmbH and Nextcloud contributors",
+  "2022 Nextcloud GmbH and Nextcloud contributors",
+  "2023 Nextcloud GmbH and Nextcloud contributors",
+  "2024 Nextcloud GmbH and Nextcloud contributors",
+  "2025 Nextcloud GmbH and Nextcloud contributors",
+  "Arne Dammann <https://novaspace.info/>",
+  "Cure53 and other contributors",
+]

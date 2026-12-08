@@ -1,0 +1,51 @@
+version = 1
+
+# Archive-level inventory of the different rights and licenses present together.
+# The original notices and file headers inside each unchanged archive remain authoritative.
+# An archive annotation does not apply every listed license to every member.
+
+# Generated digest files: not a license declaration for the referenced archive.
+[[annotations]]
+path = [
+  "SHA256SUMS.txt",
+  "novaspace-mcp-starter-1.38.0-rc.1.zip.sha256",
+  "novaspace-mcp-starter-1.38.0-rc.3.zip.sha256",
+]
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "NONE"
+
+# Own app and installation material plus the included FSF license document.
+[[annotations]]
+path = [
+  "novaspace-platform-app-0.5.0.tar.gz",
+  "novaspace-platform-app-0.6.0.tar.gz",
+  "novaspace-rag-einbau-0.6.1.zip",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later AND LicenseRef-FSF-Verbatim-License-Document"
+SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free Software Foundation, Inc. <http://fsf.org/>"]
+
+# Version 0.6.1 also contains JavaScript with Nextcloud GPL headers.
+[[annotations]]
+path = [
+  "novaspace-platform-app-0.6.1.tar.gz",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later AND GPL-3.0-or-later AND LicenseRef-FSF-Verbatim-License-Document"
+SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free Software Foundation, Inc. <http://fsf.org/>", "2019 Nextcloud GmbH and Nextcloud contributors"]
+
+# Source archives include the separately licensed Nextcloud test fixtures.
+[[annotations]]
+path = [
+  "novaspace-platform-source-0.5.0.tar.gz",
+  "novaspace-platform-source-0.6.0.tar.gz",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later AND AGPL-3.0-only AND LicenseRef-FSF-Verbatim-License-Document"
+SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free Software Foundation, Inc. <http://fsf.org/>", "2022 Nextcloud GmbH and Nextcloud contributors", "2023 Nextcloud GmbH and Nextcloud contributors"]
+
+# Starter bundles carry separate package notices and GPL files inside the nested Nextcloud app.
+[[annotations]]
+path = [
+  "novaspace-mcp-starter-1.38.0-rc.1.zip",
+  "novaspace-mcp-starter-1.38.0-rc.3.zip",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later AND GPL-3.0-or-later AND MIT AND BSD-3-Clause AND LicenseRef-MCP-Transition AND LicenseRef-FSF-Verbatim-License-Document"
+SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free Software Foundation, Inc. <http://fsf.org/>", "2019 Nextcloud GmbH and Nextcloud contributors", "2024-2025 Model Context Protocol a Series of LF Projects, LLC.", "2026 Natural Intelligence", "2021 Natural Intelligence", "2020 Evan Wallace", "2017 Amit Kumar Gupta", "2014 Glayzzle", "2025 Colin McDonnell", "2015 Douglas Christopher Wilson"]

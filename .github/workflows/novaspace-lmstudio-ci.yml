@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: Arne Dammann <https://novaspace.info/>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: NovaSpace LM Studio CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'components/local/lmstudio/**'
+      - '.github/workflows/novaspace-lmstudio-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'components/local/lmstudio/**'
+      - '.github/workflows/novaspace-lmstudio-ci.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test the public LM Studio sources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: components/local/lmstudio
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: |
+          npm ci --prefix nextcloud-local-candidate --ignore-scripts --no-audit --no-fund
+          npm ci --prefix topics-candidate --ignore-scripts --no-audit --no-fund
+      - name: Build the core and Topics plugin
+        run: npm run build
+      - name: Check Topics TypeScript
+        run: topics-candidate/node_modules/.bin/tsc --noEmit --project topics-candidate/tsconfig.json
+      - name: Run core and Topics tests, including the stdio fixtures
+        run: npm test
+      - name: Run isolated Python tests
+        run: |
+          python3 -m unittest discover -s nextcloud-local-candidate/tests
+          python3 -m unittest discover -s topics-candidate/tests
+          python3 -m unittest discover -s tests
+      - name: Verify the source archive and reproduce it byte for byte
+        run: |
+          ns_package_dir=$(mktemp -d "$RUNNER_TEMP/ns-lmstudio-source.XXXXXXXX")
+          trap 'rm -rf -- "$ns_package_dir"' EXIT
+          python3 tools/package.py --output "$ns_package_dir/first.tar.gz"
+          python3 tools/package.py --output "$ns_package_dir/second.tar.gz"
+          cmp "$ns_package_dir/first.tar.gz" "$ns_package_dir/second.tar.gz"
