@@ -1983,7 +1983,11 @@
       "sourceSha256": "1e0ae4d1a1ddfa36752988647b731e4abf150c414d069ec83c96fb0aaeff0307",
       "publishedSha256": "1e0ae4d1a1ddfa36752988647b731e4abf150c414d069ec83c96fb0aaeff0307",
       "changes": [],
-      "license": "AGPL-3.0-or-later"
+      "license": "MIT",
+      "licenseSource": "https://github.com/vercel/next.js/blob/v16.2.6/license.md",
+      "upstream": "https://github.com/vercel/next.js/blob/v16.2.6/packages/create-next-app/templates/app/ts/public/file.svg",
+      "upstreamGitBlob": "004145cddf3f9db91b57b9cb596683c8eb420862",
+      "upstreamComparison": "identical SVG content; repository adds one trailing LF"
     },
     {
       "path": "public/globe.svg",
@@ -1991,7 +1995,11 @@
       "sourceSha256": "d051a8c47936990a9085693d307bb7cea1bc1b6d7ed956bcbaacf674f4ec96b9",
       "publishedSha256": "d051a8c47936990a9085693d307bb7cea1bc1b6d7ed956bcbaacf674f4ec96b9",
       "changes": [],
-      "license": "AGPL-3.0-or-later"
+      "license": "MIT",
+      "licenseSource": "https://github.com/vercel/next.js/blob/v16.2.6/license.md",
+      "upstream": "https://github.com/vercel/next.js/blob/v16.2.6/packages/create-next-app/templates/app/ts/public/globe.svg",
+      "upstreamGitBlob": "567f17b0d7c7fb662c16d4357dd74830caf2dccb",
+      "upstreamComparison": "identical SVG content; repository adds one trailing LF"
     },
     {
       "path": "public/window.svg",
@@ -1999,7 +2007,11 @@
       "sourceSha256": "decf1cf7bb22b5c99c4857cfcd5718ce5465c4454166317589c83fc73df74b66",
       "publishedSha256": "decf1cf7bb22b5c99c4857cfcd5718ce5465c4454166317589c83fc73df74b66",
       "changes": [],
-      "license": "AGPL-3.0-or-later"
+      "license": "MIT",
+      "licenseSource": "https://github.com/vercel/next.js/blob/v16.2.6/license.md",
+      "upstream": "https://github.com/vercel/next.js/blob/v16.2.6/packages/create-next-app/templates/app/ts/public/window.svg",
+      "upstreamGitBlob": "b2b2a44f6ebc70c450043c05a002e7a93ba5d651",
+      "upstreamComparison": "identical SVG content; repository adds one trailing LF"
     },
     {
       "path": "scripts/assemble-pdf-chunk.py",
