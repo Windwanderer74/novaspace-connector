@@ -1,0 +1,90 @@
+version = 1
+
+# First-party project documentation, configuration, and GitHub workflow definitions.
+[[annotations]]
+path = [
+  ".github/workflows/novaspace-online-ci.yml",
+  ".github/workflows/novaspace-online-static.yml",
+  ".github/workflows/novaspace-public-credential-audit.yml",
+  ".gitignore",
+  "CHANGELOG.md",
+  "CONTRIBUTING.md",
+  "README.md",
+  "ROADMAP.md",
+  "SECURITY.md",
+  "docs/LEGACY_STARTUP_SOURCE.json",
+  "docs/LEGACY_STARTUP_SOURCE.md",
+  "docs/PUBLICATION_1_35.json",
+  "docs/PUBLICATION_1_35_1.json",
+  "docs/PUBLICATION_1_36_0.json",
+  "docs/PUBLICATION_PLATFORM_0_5_0.json",
+  "docs/PUBLICATION_TOPICS_0_1_19.json",
+  "docs/SOURCE_STATUS.md",
+  "docs/mcp-starter-1.38.0-rc.1.md",
+  "docs/mcp-starter-1.38.0-rc.3.md",
+  "docs/notes-and-files.md",
+  "docs/novaspace-stufe-1-installationsanleitung.md",
+  "docs/online-connector-interface.md",
+  "docs/online-connector-quick-start.en.md",
+  "docs/online-connector-static-analysis.md",
+  "docs/public-credential-audit.md",
+  "docs/rag-einbau-0.6.1.md",
+  "docs/updates/0.1.19.md",
+  "docs/updates/0.1.26.md",
+  "docs/updates/1.32.0.md",
+  "docs/updates/1.35.0.md",
+  "docs/updates/1.35.1.md",
+  "docs/updates/1.36.0.md",
+  "docs/updates/mcp-starter-1.38.0-rc.1.md",
+  "docs/updates/neuinstallation-0.6.1-2026-11-30.md",
+  "docs/updates/platform-0.5.0.md",
+  "docs/updates/platform-0.6.0.md",
+  "docs/updates/prompt-assistent-2026-11-25.md",
+  "docs/updates/rag-chatgpt-2026-11-12.md",
+  "docs/updates/rag-kontoindizes-2026-11-20.md",
+  "docs/updates/rag-lokale-testcloud-2026-11-30.md",
+  "docs/updates/rag-ordnerbetrieb-2026-11-11.md",
+  "docs/updates/rag-pilot-2026-11-08.md",
+  "docs/updates/rag-suchqualitaet-2026-11-13.md",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# Own release and maintenance tools; keep the existing source license headers.
+[[annotations]]
+path = [
+  "tools/finalize-source-135.py",
+  "tools/finalize-source-1351.py",
+  "tools/package-mcp-pilot18-license.py",
+  "tools/prepare-source-1351.py",
+  "tools/scan-online-connector.py",
+]
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# These generators embed SPDX strings in templates. Use their verified outer headers.
+[[annotations]]
+path = [
+  "tools/prepare-source-135.py",
+  "tools/prepare-source-1360.py",
+]
+precedence = "override"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# The upstream credit quoted in prose does not describe the authorship of this document.
+[[annotations]]
+path = [
+  "LICENSING.md",
+]
+precedence = "override"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# The NovaSpace introduction is AGPL; the included FSF license document is a verbatim copy.
+[[annotations]]
+path = [
+  "OnlineConnector-LICENSE.md",
+]
+precedence = "override"
+SPDX-License-Identifier = "AGPL-3.0-or-later AND LicenseRef-FSF-Verbatim-License-Document"
+SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free Software Foundation, Inc. <http://fsf.org/>"]
