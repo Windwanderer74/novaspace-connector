@@ -10,6 +10,18 @@
   "privateEvidenceIdsPublished": false,
   "files": [
     {
+      "path": ".openai/hosting.json",
+      "sourcePath": ".openai/hosting.json",
+      "sourceSha256": "d532abb65cf9ae20634b464d954cb4a08a0de9f3cd3cdf7f9c3ec8948826d947",
+      "publishedSha256": "d532abb65cf9ae20634b464d954cb4a08a0de9f3cd3cdf7f9c3ec8948826d947",
+      "changes": [],
+      "license": "MIT",
+      "licenseSource": "https://github.com/openai/sites/blob/7eb9d4b9cf93ad7e64aebc8a5ca70e29ec2cfb94/packages/create-sites/LICENSE",
+      "upstream": "https://github.com/openai/sites/blob/7eb9d4b9cf93ad7e64aebc8a5ca70e29ec2cfb94/packages/create-sites/templates/vinext/.openai/hosting.json",
+      "upstreamGitBlob": "47c28cb400bdab23565c9a36f833a675266221b3",
+      "upstreamComparison": "byte-identical"
+    },
+    {
       "path": ".npmrc",
       "sourcePath": ".npmrc",
       "sourceSha256": "494e64a8818b6158e89321250500ad5ad018e33ad5cfea06a1cacd2cf4da75fa",
@@ -1975,7 +1987,11 @@
       "sourceSha256": "e6d2e59b7b5bbb0342e0fb496dfc262decbfe4426bbb7b047aec8d467d1dc6f7",
       "publishedSha256": "e6d2e59b7b5bbb0342e0fb496dfc262decbfe4426bbb7b047aec8d467d1dc6f7",
       "changes": [],
-      "license": "AGPL-3.0-or-later"
+      "license": "MIT",
+      "licenseSource": "https://github.com/openai/sites/blob/7eb9d4b9cf93ad7e64aebc8a5ca70e29ec2cfb94/packages/create-sites/LICENSE",
+      "upstream": "https://github.com/openai/sites/blob/7eb9d4b9cf93ad7e64aebc8a5ca70e29ec2cfb94/packages/create-sites/templates/vinext/public/favicon.svg",
+      "upstreamGitBlob": "ca747cb66b233fedec5ff0c84f97bb4631c05dbf",
+      "upstreamComparison": "byte-identical"
     },
     {
       "path": "public/file.svg",
