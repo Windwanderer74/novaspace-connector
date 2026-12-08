@@ -17,9 +17,10 @@
       "sourcePath": "ops/platform-foundation/nextcloud-app/appinfo/connector-functions.json",
       "publishedPath": "app/appinfo/connector-functions.json",
       "sourceSha256": "33c27312de78289304939832f62a43b8870c51e441fb7dc3321b28f053825de5",
-      "publishedSha256": "c066ae30ed8d2867649c1da7aadb3e9791e4866e61fc303cc3819eb1019a3d59",
+      "publishedSha256": "365ef365275cbc5ddf7d9103c2bb9b37ef17a2981348614dc5c0a3db3e53d2ff",
       "changes": [
-        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ]
     },
     {
@@ -185,10 +186,11 @@
       "sourcePath": "ops/platform-foundation/nextcloud-app/lib/Service/ConnectionFunctions.php",
       "publishedPath": "app/lib/Service/ConnectionFunctions.php",
       "sourceSha256": "11954ba89a26ff17fa37c941f02c38fa82462665bd8acf40674ac720b474b3de",
-      "publishedSha256": "99319d431f36931a4abe4b5e249a154a0c7dd597412a127f009d54adde2a0ac9",
+      "publishedSha256": "ccfe67afe964f841572695b705ce15b6565aaf8dd9ee54ce33b2d4d63b60cc8b",
       "changes": [
         "SPDX comment and/or public help URL only; otherwise byte-equal to installer-confirmed runtime source.",
-        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ]
     },
     {
@@ -204,10 +206,11 @@
       "sourcePath": "ops/platform-foundation/nextcloud-app/lib/Service/ConnectionPolicy.php",
       "publishedPath": "app/lib/Service/ConnectionPolicy.php",
       "sourceSha256": "88a8556a252dee931d4437888110bb9cf6706d808ce15ed94ce79db9a91f79a9",
-      "publishedSha256": "7211e4a101e30456c33bba1a15503d360837f16938a2fbb805d2fcec4adfb507",
+      "publishedSha256": "3ce713f43f15303c3eed0a6485368bdfa3a35fb766f61dc7d43cc8d0a53202b6",
       "changes": [
         "SPDX comment and/or public help URL only; otherwise byte-equal to installer-confirmed runtime source.",
-        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change."
+        "Changed in the read-only Forms candidate against public base 4809434eff19566d0b3832f72c6a011fb688cc2f; not a deployed-source match for this change.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ]
     },
     {
@@ -306,18 +309,20 @@
       "publishedPath": "tests/platform-function-cases.php",
       "sourcePath": "components/nextcloud/platform/tests/platform-function-cases.php",
       "sourceSha256": "6ef811d96287f59bdc77f680863a6751ecca53feef6077f85eb53e5d080e2e8a",
-      "publishedSha256": "0104ec1ea668abc5e97ef2af71afb72fda584da432d715cb7af9aba90e7ba1a7",
+      "publishedSha256": "3dd34d89263c79d3bdacae74deccc8bba1aca608ff87a82cd0c40a6b3b3bf2cf",
       "changes": [
-        "Updated in the read-only Forms candidate from public base 4809434eff19566d0b3832f72c6a011fb688cc2f."
+        "Updated in the read-only Forms candidate from public base 4809434eff19566d0b3832f72c6a011fb688cc2f.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ]
     },
     {
       "publishedPath": "tests/platform-ui-cases.php",
       "sourcePath": "components/nextcloud/platform/tests/platform-ui-cases.php",
       "sourceSha256": "07cab3cb7421853b61c036bf749d12865b5b52842980b6091f00a8add9812b8b",
-      "publishedSha256": "154752b34973397e05d676065397973e5f06db98846dd9d0c31d1ad3db5138ab",
+      "publishedSha256": "2432ca288e9758a8abd1bb6e69610df62fc66325ff8733d02c6b1529395726ab",
       "changes": [
-        "Updated in the read-only Forms candidate from public base 4809434eff19566d0b3832f72c6a011fb688cc2f."
+        "Updated in the read-only Forms candidate from public base 4809434eff19566d0b3832f72c6a011fb688cc2f.",
+        "Updated or added for the read-only Bookmarks candidate; not claimed as deployed source."
       ]
     }
   ],
@@ -399,5 +404,11 @@
     "publicBaseCommit": "4809434eff19566d0b3832f72c6a011fb688cc2f",
     "deploymentPerformed": false,
     "details": "docs/updates/forms-read-pilot.md"
+  },
+  "bookmarksCandidateUpdate": {
+    "feature": "read-only Bookmarks",
+    "publicBaseCommit": "cd262673e7cb7738d563554abb7fa92b9a56f6c8",
+    "deploymentPerformed": false,
+    "details": "docs/updates/bookmarks-read-pilot.md"
   }
 }

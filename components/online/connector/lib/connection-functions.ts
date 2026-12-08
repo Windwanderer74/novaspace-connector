@@ -16,12 +16,12 @@ export function parseFunctionPolicy(value: unknown): FunctionPolicy {
   if (!p || typeof p !== 'object' || Array.isArray(p) || p.version !== 1
     || typeof p.catalogue !== 'string' || !/^[a-f0-9]{64}$/.test(p.catalogue)
     || !p.areas || typeof p.areas !== 'object' || Array.isArray(p.areas)
-    || ![areaIds, areaIds.filter(id=>id !== 'forms')].some(ids=>Object.keys(p.areas).sort().join(',') === ids.join(','))
+    || ![areaIds, areaIds.filter(id=>id !== 'forms'), areaIds.filter(id=>id !== 'bookmarks'), areaIds.filter(id=>id !== 'forms' && id !== 'bookmarks')].some(ids=>Object.keys(p.areas).sort().join(',') === ids.join(','))
     || Object.values(p.areas).some(v => !['off', 'read', 'write'].includes(v))
     || !Array.isArray(p.allowedTools) || p.allowedTools.length > 1000
     || p.allowedTools.some(n => typeof n !== 'string' || !/^[a-z][a-z0-9_]{0,127}$/.test(n))
     || new Set(p.allowedTools).size !== p.allowedTools.length) throw new Error('Einzelfreigaben nicht bestätigt.');
-  return { version: 1, catalogue: p.catalogue, areas: { forms: 'off', ...p.areas }, allowedTools: [...p.allowedTools].sort() };
+  return { version: 1, catalogue: p.catalogue, areas: { forms: 'off', bookmarks: 'off', ...p.areas }, allowedTools: [...p.allowedTools].sort() };
 }
 export function functionPolicyDenial(policy: FunctionPolicy | undefined, name: string) {
   if (!policy) return undefined; // Existing v1 policy retains its effective ceiling.

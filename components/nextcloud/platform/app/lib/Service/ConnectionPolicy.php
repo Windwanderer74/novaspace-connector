@@ -14,6 +14,7 @@ final class ConnectionPolicy {
 		'mindmap' => ['label' => 'Mindmap', 'write' => true, 'changes' => 'Mindmaps und Knoten ergänzen, bearbeiten und verknüpfen; benötigt auch Dateirechte'],
 		'tables' => ['label' => 'Tabellen', 'write' => true, 'changes' => 'Unterstützte Tabellen, Spalten und Datensätze anlegen und bearbeiten'],
 		'forms' => ['label' => 'Formulare', 'write' => false, 'changes' => 'Formulare und berechtigte Eingänge lesen; keine Änderung'],
+		'bookmarks' => ['label' => 'Lesezeichen', 'write' => false, 'changes' => 'Berechtigte Lesezeichen suchen; keine Änderung und kein Öffnen der Zielseiten'],
 		'mail' => ['label' => 'Mail', 'write' => false, 'changes' => 'Nur Lesen; kein Versand und keine Entwürfe'],
 		'talk' => ['label' => 'Talk', 'write' => false, 'changes' => 'Nur Räume und Nachrichten lesen; kein Versand'],
 		'announcements' => ['label' => 'Mitteilungen', 'write' => false, 'changes' => 'Nur Lesen; keine Veröffentlichung'],
@@ -21,7 +22,7 @@ final class ConnectionPolicy {
 	];
 	public static function defaults(): array {
 		return ['version' => 1, 'configured' => false, 'enabled' => true,
-			'apps' => array_replace(array_map(fn($a) => $a['write'] ? 'write' : 'read', self::APPS), ['notes' => 'off', 'tasks' => 'off', 'contacts' => 'off', 'forms' => 'off'])];
+			'apps' => array_replace(array_map(fn($a) => $a['write'] ? 'write' : 'read', self::APPS), ['notes' => 'off', 'tasks' => 'off', 'contacts' => 'off', 'forms' => 'off', 'bookmarks' => 'off'])];
 	}
 	public static function modes(array $apps): array {
 		$keys = array_keys($apps); sort($keys);
@@ -33,9 +34,11 @@ final class ConnectionPolicy {
 			sort($set);
 			$compatible[] = $set;
 			$compatible[] = array_values(array_diff($set, ['forms']));
+			$compatible[] = array_values(array_diff($set, ['bookmarks']));
+			$compatible[] = array_values(array_diff($set, ['forms', 'bookmarks']));
 		}
 		if (!in_array($keys, $compatible, true)) { throw new PlatformDenied('permission_apps_invalid'); }
-		foreach (['notes', 'tasks', 'contacts', 'forms'] as $newApp) { if (!array_key_exists($newApp, $apps)) { $apps[$newApp] = 'off'; } }
+		foreach (['notes', 'tasks', 'contacts', 'forms', 'bookmarks'] as $newApp) { if (!array_key_exists($newApp, $apps)) { $apps[$newApp] = 'off'; } }
 		$out = [];
 		foreach (self::APPS as $key => $info) {
 			$mode = $apps[$key];
