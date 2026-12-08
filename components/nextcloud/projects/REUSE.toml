@@ -46,3 +46,12 @@ path = [
   "update-0.2.9/lib/Service/ProjectCreationService.php",
 ]
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party tests and packaging helpers verified by Git history and package hashes.
+# Existing file headers remain the license declarations.
+[[annotations]]
+path = [
+  "tests/run-protocols.php",
+  "tools/package.py",
+]
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
