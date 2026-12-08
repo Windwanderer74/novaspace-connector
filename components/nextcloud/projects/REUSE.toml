@@ -1,0 +1,48 @@
+version = 1
+
+# Exact first-party paths verified against SOURCE_PROVENANCE.json and SHA256SUMS.json.
+# Existing AGPL-3.0-or-later file headers remain the license declarations.
+[[annotations]]
+path = [
+  "app/appinfo/routes.php",
+  "app/css/pilot.css",
+  "app/css/projects.css",
+  "app/js/pilot.js",
+  "app/js/projects.js",
+  "app/lib/AppInfo/Application.php",
+  "app/lib/Controller/CreationController.php",
+  "app/lib/Controller/OverviewController.php",
+  "app/lib/Controller/ProjectController.php",
+  "app/lib/Listener/AssetsListener.php",
+  "app/lib/Listener/CardCreatedListener.php",
+  "app/lib/Listener/ProjectMenuListener.php",
+  "app/lib/Service/CapsuleCore.php",
+  "app/lib/Service/CapsuleService.php",
+  "app/lib/Service/DeckCardUpdate.php",
+  "app/lib/Service/MapWriteGuard.php",
+  "app/lib/Service/ProjectCreation.php",
+  "app/lib/Service/ProjectCreationService.php",
+  "app/lib/Service/ProjectFolders.php",
+  "app/lib/Service/ProjectOverviewService.php",
+  "app/templates/projects.php",
+  "tests/core.php",
+  "tests/deck-update.php",
+  "tests/map-write-guard.php",
+  "tests/project-connector-entry.php",
+  "tests/project-connector-entry.test.mjs",
+  "tests/project-create.php",
+  "tests/project-framework.php",
+  "tests/project-ready-workplan-service.php",
+  "tests/project-ready-workplan.php",
+  "tests/project-storage.php",
+  "tests/project-theme.php",
+  "update-0.1.2/lib/Service/MapWriteGuard.php",
+  "update-0.2.12/appinfo/routes.php",
+  "update-0.2.12/lib/Controller/CreationController.php",
+  "update-0.2.12/lib/Service/ProjectCreationService.php",
+  "update-0.2.8/appinfo/routes.php",
+  "update-0.2.8/lib/Service/ProjectFolders.php",
+  "update-0.2.9/lib/Service/ProjectCreation.php",
+  "update-0.2.9/lib/Service/ProjectCreationService.php",
+]
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"

@@ -1,0 +1,33 @@
+version = 1
+
+# Exact first-party paths verified against SOURCE_PROVENANCE.json and SHA256SUMS.json.
+# Existing AGPL-3.0-or-later file headers remain the license declarations.
+[[annotations]]
+path = [
+  "app/appinfo/routes.php",
+  "app/lib/Controller/ConnectionsController.php",
+  "app/lib/Controller/ContextController.php",
+  "app/lib/Controller/GithubBridgeController.php",
+  "app/lib/Controller/InventoryApiController.php",
+  "app/lib/Controller/InventoryController.php",
+  "app/lib/Controller/RegistryController.php",
+  "app/lib/Migration/Version000200Date20261018030000.php",
+  "app/lib/Migration/Version000300Date20261018060000.php",
+  "app/lib/Migration/Version000400Date20261018180000.php",
+  "app/lib/Migration/Version000500Date20261031190000.php",
+  "app/lib/Native/NativeAccessResolver.php",
+  "app/lib/Service/ConnectionFunctions.php",
+  "app/lib/Service/ConnectionLabels.php",
+  "app/lib/Service/ConnectionPolicy.php",
+  "app/lib/Service/ConnectionService.php",
+  "app/lib/Service/ConnectionStore.php",
+  "app/lib/Service/GatewayVerifier.php",
+  "app/lib/Service/GithubBridgeCore.php",
+  "app/lib/Service/GithubBridgeService.php",
+  "app/lib/Service/GithubSyncProjectAdapter.php",
+  "app/lib/Service/InventoryDelegation.php",
+  "app/lib/Service/InventoryRepository.php",
+  "app/templates/connections.php",
+  "app/templates/inventory.php",
+]
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
