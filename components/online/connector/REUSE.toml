@@ -387,3 +387,8 @@ path = [
 ]
 SPDX-License-Identifier = "MIT"
 SPDX-FileCopyrightText = "2025 Vercel, Inc."
+
+# Historical first-party browser source. Its existing SPDX license header is authoritative.
+[[annotations]]
+path = ["snapshots/jsloader-before-mindmap-workflow.js"]
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
