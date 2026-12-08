@@ -15,8 +15,8 @@ function controller(selection,open){
  return {abort,ctl:{abortSignal:abort.signal,getPluginConfig:()=>({get:key=>key==='extraTools'?selection.extraTools??[]:key==='excludedTools'?selection.excludedTools??[]:selection.topics.includes(key)}),client:{plugins:{pluginTools:open}}}};
 }
 
-test('Catalogue has exactly 183 known tools; every tool is selectable',()=>{
- assert.equal(catalogue.length,183);assert.deepEqual(new Set(catalogue.map(t=>t.name)),api.KNOWN_TOOLS);
+test('Catalogue has exactly 184 known tools; every tool is selectable',()=>{
+ assert.equal(catalogue.length,184);assert.deepEqual(new Set(catalogue.map(t=>t.name)),api.KNOWN_TOOLS);
  assert.deepEqual(new Set(names({topics:[...api.MAIN_TOPICS,...api.EXTENSIONS]})),api.KNOWN_TOOLS);
 });
 test('Real SDK configuration reads per-chat switches and defaults; main registers both hooks',async()=>{
@@ -38,12 +38,12 @@ test('LM Studio SDK host accepts configuration from the shipped module; no secon
  host.port.callRpc=async(name,payload)=>{sent.push({name,payload})};
  await host.setConfigSchematics(api.configSchematics);
  assert.equal(sent.length,1);assert.equal(sent[0].name,'setConfigSchematics');
- assert.equal(sent[0].payload.schematics.fields.length,23);
+ assert.equal(sent[0].payload.schematics.fields.length,24);
  assert.ok(!sent[0].payload.schematics.fields.some(f=>f.key==='inventory'));
  assert.equal(sent[0].payload.schematics.fields[0].typeParams.displayName,'Datei');
 });
 test('All 524288 pre-existing topic combinations have a deduplicated union; source objects survive unchanged',()=>{
- const topics=[...api.MAIN_TOPICS,...api.EXTENSIONS].filter(t=>t!=='forms'&&t!=='bookmarks');
+ const topics=[...api.MAIN_TOPICS,...api.EXTENSIONS].filter(t=>!['forms','bookmarks','mailDrafts'].includes(t));
  for(let mask=0;mask<524288;mask++){
   const selected=topics.filter((_,i)=>mask&(1<<i));
   const expected=new Set(api.BASE_TOOLS);
@@ -70,6 +70,17 @@ test('Bookmarks is an opt-in topic with exactly one searchable tool and honors e
  assert.ok(!names({topics:prior}).includes('bookmarks_search'));
  assert.deepEqual(names({topics:['bookmarks']}).filter(n=>!api.BASE_TOOLS.includes(n)),['bookmarks_search']);
  assert.ok(!names({topics:['bookmarks'],excludedTools:['bookmarks_search']}).includes('bookmarks_search'));
+});
+test('Mail drafts require their own topic, include readback tools and honor exclusion',()=>{
+ const draft='mail_create_draft';
+ const main={topics:['mail'],extraTools:[draft]};
+ assert.ok(!names(main).includes(draft));
+ const chosen=names({topics:['mailDrafts']});
+ assert.ok(chosen.includes(draft));
+ assert.deepEqual(chosen.filter(n=>n!==draft),names({topics:['mail']}));
+ assert.ok(!names({topics:['mailDrafts'],excludedTools:[draft]}).includes(draft));
+ const defaults=api.configSchematics.parse({fields:[]});
+ assert.equal(defaults.get('mailDrafts'),false);
 });
 test('Calendar and mail do not pull in files, unrelated communications or Deck',()=>{
  assert.equal(names({topics:['calendar']}).length,37);

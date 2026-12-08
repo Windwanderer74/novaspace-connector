@@ -168,11 +168,12 @@
       "path": "nextcloud-local-candidate/install.py",
       "sourcePath": "nextcloud-local-candidate/install.py",
       "sourceSha256": "ba22285ea1858ca9ccd1d5e8859fcfce2663dfdd03c127ffc637fc4aad43b787",
-      "publishedSha256": "792ede5c919b152bc613512e13ac7c5414ca25bc0d47b9bf79d6dca97a5e8488",
+      "publishedSha256": "ff2cd8d27265a844a56bb3d0c3d433adca1ed50e2d4966e74773bae745953e94",
       "changes": [
         "Reserved host/contact/secondary-account examples replace installation values",
         "Own-code SPDX notice; existing third-party notices retained",
-        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate.",
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -981,9 +982,10 @@
       "path": "nextcloud-local-candidate/lib/mcp-mail.ts",
       "sourcePath": "nextcloud-local-candidate/lib/mcp-mail.ts",
       "sourceSha256": "45448f0e3eeba593c459c86b752cfdfbbac989e94a4f04c63497f9119724d5cd",
-      "publishedSha256": "b3fcd610223f6431ffdfe111bf5409ed7fbed927dc534bd40b6444111fe33ebc",
+      "publishedSha256": "80988b4fc24a294ede7033a71770a0c01dcd13681c03e7dc2f4643f2a4127fe5",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1173,9 +1175,10 @@
       "path": "nextcloud-local-candidate/lib/nextcloud-mail-read.ts",
       "sourcePath": "nextcloud-local-candidate/lib/nextcloud-mail-read.ts",
       "sourceSha256": "58264b95f54299f940948d7ed69e25f0762c04f10884b4b765509be7506a9e3b",
-      "publishedSha256": "8cd545f9761f7d77847df3355052c126a3795d35421cf4113dc1268db8fd0f92",
+      "publishedSha256": "f97b232c0773321ff8906ad2a88bc1173c3cd68ed1ceb90f91c7f75e1a8edb88",
       "changes": [
-        "Own-code SPDX notice; existing third-party notices retained"
+        "Own-code SPDX notice; existing third-party notices retained",
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1234,10 +1237,11 @@
       "path": "nextcloud-local-candidate/lib/oauth.ts",
       "sourcePath": "nextcloud-local-candidate/lib/oauth.ts",
       "sourceSha256": "3ab27ceb5bcaffe30b304f0153c5d96d2eba9732aaca0657291d01307384eb87",
-      "publishedSha256": "b52ea1efeefc90b7b02dfa0768a3cd4f8f455fbd202d1a73494a68d85c7c3ded",
+      "publishedSha256": "574619b28878ccc33ff06b6568ee10434d663faa33e703b7b9ee3bb1b2907d78",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate.",
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1466,11 +1470,12 @@
       "path": "nextcloud-local-candidate/src/local.ts",
       "sourcePath": "nextcloud-local-candidate/src/local.ts",
       "sourceSha256": "2536fb697d715ebea40614c228b1bf8de13ba75754d14fc67fac58a24e2163f6",
-      "publishedSha256": "2adcd903aec373d518baa6d21ac6e53575123780b8722f4c659ff9d18134752b",
+      "publishedSha256": "9eecf11d1f03108892913892430a3fdbd565520dd3bb906759d5feb067dbedc6",
       "changes": [
         "Reserved host/contact/secondary-account examples replace installation values",
         "Own-code SPDX notice; existing third-party notices retained",
-        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate.",
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1658,11 +1663,12 @@
       "path": "nextcloud-local-candidate/tests/local.test.mjs",
       "sourcePath": "nextcloud-local-candidate/tests/local.test.mjs",
       "sourceSha256": "d22becef650a0ccb95fb789ccaef0ec9f65e0520a7bffcbab9d0087dad0eed45",
-      "publishedSha256": "de9b1f1c65bd04a005f96be582f172fe0874b1ea1fcb4ceb8c3bd3b006b11268",
+      "publishedSha256": "fb225546cdde0f3a75e984228b86bad877d80397dbbd8113e43cfedf410eadc0",
       "changes": [
         "Reserved host/contact/secondary-account examples replace installation values",
         "Own-code SPDX notice; existing third-party notices retained",
-        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate.",
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1936,10 +1942,11 @@
       "path": "topics-candidate/source/config.ts",
       "sourcePath": "topics-0.1.19/source/config.ts",
       "sourceSha256": "40dee186b54029942f9b5b4d71c8613b7d43baf6bcd9b468da5f7aafe8fc7437",
-      "publishedSha256": "e3dd7c687f05a818c6c401ae5b6df78a9b054f70a49d44948dcecd15e700202f",
+      "publishedSha256": "c1db48e4cb844049565c09519c6535c1d7c3d8a690c1da03420a4365728cbbf5",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate.",
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1976,10 +1983,11 @@
       "path": "topics-candidate/source/selection.ts",
       "sourcePath": "topics-0.1.19/source/selection.ts",
       "sourceSha256": "2c2732bda90848cc1f8ba1cd3817f4931e04d879df48cf03d9b80a674d5cf6e2",
-      "publishedSha256": "d9a09821c1b7ff1ef565ceb020ebe76788a0dbeedb058c6d632a7d679dbab420",
+      "publishedSha256": "2588698477d2e9b06a53adea55eb2e7e77896e7a5ad5bbdb7891c845edc1aa31",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate.",
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2143,10 +2151,11 @@
       "path": "topics-candidate/tests/selection.test.cjs",
       "sourcePath": "topics-0.1.19/tests/selection.test.cjs",
       "sourceSha256": "4873e76a3944212dcbb03e45473d2dd4d739e845ee78e3ab32cb8164ac24fe62",
-      "publishedSha256": "b74f33b6ceab5bb3e03b2fd7727d6bbeafb312e08fae913df45ed83308dfa790",
+      "publishedSha256": "c2ffd1306452c3fe25f62e5cfadc3aae17350cd7107062276c069f369a8dd513",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate.",
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2195,9 +2204,10 @@
       "path": "nextcloud-local-candidate/TOOL-MANIFEST.json",
       "sourcePath": "nextcloud-local-candidate/TOOL-MANIFEST.json",
       "sourceSha256": "85a30804b92690bdc85e387e16af43410f699bb7211fb7b8b82b7eb9de70ea35",
-      "publishedSha256": "455916ff51e84c9969d9b0fe8318996cf60ea8cd9b9be449a8a407ee12629b21",
+      "publishedSha256": "1f0464c936d43c3dbc39e057e06f8ce4b2a8da036c479a43ec6edeab0f171611",
       "changes": [
-        "Derived from the file at the public base commit in wave2CandidateUpdate."
+        "Derived from the file at the public base commit in wave2CandidateUpdate.",
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2205,9 +2215,10 @@
       "path": "nextcloud-local-candidate/catalogue.mjs",
       "sourcePath": "nextcloud-local-candidate/catalogue.mjs",
       "sourceSha256": "541e822ca0b8c9fe5683bb875f384273a988be920be2f78f4e1f2a151840d62d",
-      "publishedSha256": "64e99443697cfa302b95f7c691e4c08fdfb9236ac64ef7bc2652ed5a421a8f88",
+      "publishedSha256": "8f1e080ce9030e8b7b3daa904d43223fd9ba9f956747b9b4fe1439a5865372ce",
       "changes": [
-        "Derived from the file at the public base commit in wave2CandidateUpdate."
+        "Derived from the file at the public base commit in wave2CandidateUpdate.",
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2255,9 +2266,50 @@
       "path": "topics-candidate/TOOL-MANIFEST.json",
       "sourcePath": "topics-candidate/TOOL-MANIFEST.json",
       "sourceSha256": "109cb159c37d9cda24e93e7d80842a7b0ec63baf2c792f541eb068456782539f",
-      "publishedSha256": "61ec4aaacd9484476883d603ad2b237a4c59c9db2c9337f94dacb07b29d581c5",
+      "publishedSha256": "34ea6f709abd5e601c496fc6e420f9069d22c6b1d93a5e94f918111a75c9ece7",
       "changes": [
-        "Derived from the file at the public base commit in wave2CandidateUpdate."
+        "Derived from the file at the public base commit in wave2CandidateUpdate.",
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "BUILD.md",
+      "sourcePath": "BUILD.md",
+      "sourceSha256": "6fbf8f9053e9968732328cd88de849428ff3076305de236860f887a90b37039f",
+      "publishedSha256": "419fc29a93688a2475ad732c53686a6be79cf27c62e9ab39a07a1b8e6c311eac",
+      "changes": [
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "README.md",
+      "sourcePath": "README.md",
+      "sourceSha256": "3632b2a9fd340c69354d0c775057ff94ebbaadd13c698dc1b7e892a90eb21d36",
+      "publishedSha256": "d55893129918be12d4d553952218dcd46558aae4639134187605451479483972",
+      "changes": [
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "nextcloud-local-candidate/lib/nextcloud-mail-draft.ts",
+      "sourcePath": "components/online/connector/lib/nextcloud-mail-draft.ts",
+      "sourceSha256": "9cdc889fe299d46e22b3c4e2189a7664fda95701b76c0444ee251f07aec9ec40",
+      "publishedSha256": "9cdc889fe299d46e22b3c4e2189a7664fda95701b76c0444ee251f07aec9ec40",
+      "changes": [
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "topics-candidate/tests/mail-draft-local.test.cjs",
+      "sourcePath": "topics-candidate/tests/mail-draft-local.test.cjs",
+      "sourceSha256": "a5e22ef6da31fe50085621ba728cb1ce3b78a4da9718fd032989caaef320d968",
+      "publishedSha256": "a5e22ef6da31fe50085621ba728cb1ce3b78a4da9718fd032989caaef320d968",
+      "changes": [
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
       ],
       "license": "AGPL-3.0-or-later"
     }
@@ -2301,5 +2353,31 @@
       "topics-candidate/source/selection.ts",
       "topics-candidate/tests/selection.test.cjs"
     ]
+  },
+  "lmStudioWave2Parity": {
+    "date": "2026-12-08",
+    "publicBaseCommit": "f1a469f1686c92a18fe4461543919a5bb9acdba4",
+    "sharedMailReference": "https://github.com/Windwanderer74/novaspace-connector/pull/68",
+    "sharedMailSourceCommit": "131b182be5dcf9c74a047037a82d40897cd296c9",
+    "publishedPaths": [
+      "BUILD.md",
+      "README.md",
+      "nextcloud-local-candidate/TOOL-MANIFEST.json",
+      "nextcloud-local-candidate/catalogue.mjs",
+      "nextcloud-local-candidate/install.py",
+      "nextcloud-local-candidate/lib/mcp-mail.ts",
+      "nextcloud-local-candidate/lib/nextcloud-mail-draft.ts",
+      "nextcloud-local-candidate/lib/nextcloud-mail-read.ts",
+      "nextcloud-local-candidate/lib/oauth.ts",
+      "nextcloud-local-candidate/src/local.ts",
+      "nextcloud-local-candidate/tests/local.test.mjs",
+      "topics-candidate/TOOL-MANIFEST.json",
+      "topics-candidate/source/config.ts",
+      "topics-candidate/source/selection.ts",
+      "topics-candidate/tests/mail-draft-local.test.cjs",
+      "topics-candidate/tests/selection.test.cjs"
+    ],
+    "productionDeploymentPerformed": false,
+    "windowsInstallationVerified": false
   }
 }
