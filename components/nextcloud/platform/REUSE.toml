@@ -31,3 +31,31 @@ path = [
   "app/templates/inventory.php",
 ]
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party tests and packaging helpers verified by Git history and package hashes.
+# Existing file headers remain the license declarations.
+[[annotations]]
+path = [
+  "integration/prepare-lab.py",
+  "integration/run.py",
+  "tests/fixtures/gateway-before-scope.php",
+  "tests/gateway-scope-boundary.mjs",
+  "tests/github-bridge-core.php",
+  "tests/github-bridge-results.php",
+  "tests/github-bridge-signature.php",
+  "tests/platform-access-cases.php",
+  "tests/platform-access-native.php",
+  "tests/platform-function-cases.php",
+  "tests/platform-functions-native.php",
+  "tests/platform-inventory-native.php",
+  "tests/platform-native-access.php",
+  "tests/platform-native-controller.php",
+  "tests/platform-registry-native.php",
+  "tests/platform-ui-autosave.mjs",
+  "tests/platform-ui-cases.php",
+  "tests/platform-ui-native.php",
+  "tests/publication-boundaries.php",
+  "tests/run.mjs",
+  "tools/package.py",
+]
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
