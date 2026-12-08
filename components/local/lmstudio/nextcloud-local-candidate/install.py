@@ -13,8 +13,9 @@ import tempfile
 
 VERSION = '1.36.0-local.1'
 ENTRY = 'nextcloud-pilot-next2'
-ALL_SCOPES = ['deck:write','calendar:write','files:write','files:organize','files:pdfread','files:download','tables:read','tables:write','inventory:write','files:share','deck:share','deck:trash','calendar:schedule','calendar:organize','calendar:manage','calendar:share','files:trash','notes:write','tasks:write','contacts:write','contacts:share','contacts:manage','bookmarks:read']
-GROUPS = ['deck','files','calendar','tables','mindmap','communication','inventory','notes','tasks','contacts','bookmarks']
+ALL_SCOPES = ['deck:write','calendar:write','files:write','files:organize','files:pdfread','files:download','tables:read','tables:write','inventory:write','files:share','deck:share','deck:trash','calendar:schedule','calendar:organize','calendar:manage','calendar:share','files:trash','notes:write','tasks:write','contacts:write','contacts:share','contacts:manage','forms:read','bookmarks:read','mail:draft']
+DEFAULT_GROUPS = ['deck','files','calendar','tables','mindmap','communication','inventory','notes','tasks','contacts','bookmarks']
+GROUPS = [*DEFAULT_GROUPS, 'forms', 'mailDrafts']
 READ_SCOPES = ['deck:read','calendar:read','files:read','nextcloud:read','talk:read','mail:read','announcements:read','inventory:read','notes:read','tasks:read','contacts:read']
 
 def is_windows():
@@ -131,7 +132,7 @@ def main():
     previous_script = next(Path(p) for p in old['args'] if isinstance(p,str) and p.endswith('start_local.py'))
     predecessor_version = json.loads((previous_script.parent / 'installation.json').read_text(encoding='utf-8'))['version']
     scopes = upgraded_scopes(previous['scopes'], args.enable_scope, predecessor_version)
-    groups = args.groups if args.groups is not None else previous.get('groups', GROUPS)
+    groups = args.groups if args.groups is not None else previous.get('groups', DEFAULT_GROUPS)
     if any(s.startswith('inventory:') for s in args.enable_scope) and args.groups is None:
         groups = list(dict.fromkeys(groups + ['inventory']))
     if args.check:

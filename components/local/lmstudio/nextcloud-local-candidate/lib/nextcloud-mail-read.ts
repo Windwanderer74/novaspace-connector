@@ -48,13 +48,13 @@ async function accounts() {
   if (!Array.isArray(data)) throw new Error("Mail lieferte keine Kontenliste.");
   const rows = data.map(x => {
     if (!object(x) || !validId(x.accountId) || typeof x.name !== "string" || typeof x.emailAddress !== "string") throw new Error("Ungültiges Mailkonto.");
-    return { accountId: x.accountId, name: x.name, emailAddress: x.emailAddress, isDelegated: x.isDelegated === true };
+    return { accountId: x.accountId, name: x.name, emailAddress: x.emailAddress, isDelegated: x.isDelegated === true,
+      draftsMailboxId: validId(x.draftsMailboxId) ? x.draftsMailboxId : null };
   });
   if (new Set(rows.map(x => x.accountId)).size !== rows.length) throw new Error("Mehrdeutige Mailkontenkennungen.");
   return rows;
 }
-async function folders(accountId: number) {
-  if (!(await accounts()).some(x => x.accountId === accountId)) throw new Error("Gewähltes Mailkonto ist nicht in der sichtbaren Kontenliste.");
+async function accountFolders(accountId: number) {
   const { data } = await get("/index.php/apps/mail/api/mailboxes", { accountId: String(accountId), forceSync: "false" });
   if (!object(data) || data.id !== accountId || !Array.isArray(data.mailboxes)) throw new Error("Ungültige Mailordnerantwort oder falsches Konto.");
   const rows = data.mailboxes.map(x => {
@@ -66,6 +66,10 @@ async function folders(accountId: number) {
   });
   if (new Set(rows.map(x => x.mailboxId)).size !== rows.length) throw new Error("Mehrdeutige Mailordnerkennungen.");
   return rows;
+}
+async function folders(accountId: number) {
+  if (!(await accounts()).some(x => x.accountId === accountId)) throw new Error("Gewähltes Mailkonto ist nicht in der sichtbaren Kontenliste.");
+  return accountFolders(accountId);
 }
 async function context(accountId: number, mailboxId: number) {
   const uid = (await nextcloudIdentity()).uid;
@@ -111,10 +115,45 @@ export async function listMailMessages(accountId: number, mailboxId: number, lim
   return { ...ctx, accountId, messages, nextCursor,
     paginationNote: "Zeitcursor (Sekunden), keine Nachrichten-ID. Reihenfolge folgt der Nextcloud-Mail-Einstellung. Gleichzeitige Nachrichten an der Seitengrenze können übersprungen werden; keine vollständige Archivsuche. Bei Änderung der Sortierung neu beginnen.", note: NOTE };
 }
-export async function readMailMessage(accountId: number, mailboxId: number, messageId: number, maxChars: number) {
+export async function verifyMailDraftTarget(accountId: number, mailboxId: number, expectedAddress: string) {
+  const owner = (await nextcloudIdentity()).uid;
+  const checkAccount = async () => {
+    const target = (await accounts()).find(row => row.accountId === accountId && row.emailAddress.toLowerCase() === expectedAddress.toLowerCase());
+    if (!target) throw new Error("Gewähltes Mailkonto passt nicht zur ausdrücklich angegebenen Adresse.");
+    // The native draft POST uses this account setting, not the mailbox's IMAP specialUse attribute.
+    if (target.draftsMailboxId !== mailboxId) throw new Error("Der konfigurierte Entwurfsordner stimmt nicht mit der Auswahl überein.");
+  };
+  await checkAccount();
+  if (!(await accountFolders(accountId)).some(row => row.mailboxId === mailboxId && row.selectable)) {
+    throw new Error("Der konfigurierte Entwurfsordner ist nicht sichtbar oder nicht auswählbar.");
+  }
+  await checkAccount(); // Recheck the account setting after the potentially cache-updating folder read.
+  return { account: owner, mailboxId };
+}
+type DraftReadGuard = { subject: string; expectedAccount: string; to: string[] };
+function draftRecipientsMatch(raw: unknown, expected: readonly string[]): boolean {
+  // Ordinary reads tolerate missing fields. A verified draft must not treat
+  // missing or malformed recipient data as proof that the list is empty.
+  if (!object(raw) || !Array.isArray(raw.to) || raw.to.length !== expected.length
+    || !Array.isArray(raw.cc) || raw.cc.length !== 0
+    || !Array.isArray(raw.bcc) || raw.bcc.length !== 0) return false;
+  const actual: string[] = [];
+  for (const address of raw.to) {
+    if (!object(address) || typeof address.email !== "string" || !address.email) return false;
+    actual.push(address.email.toLowerCase());
+  }
+  const wanted = expected.map(email => email.toLowerCase()).sort();
+  return actual.sort().every((email, index) => email === wanted[index]);
+}
+export async function readMailMessage(accountId: number, mailboxId: number, messageId: number, maxChars: number, draft?: DraftReadGuard) {
   const ctx = await context(accountId, mailboxId);
-  const before = envelope((await get(`/index.php/apps/mail/api/messages/${messageId}`)).data, mailboxId);
+  const raw = (await get(`/index.php/apps/mail/api/messages/${messageId}`)).data;
+  const before = envelope(raw, mailboxId);
   if (before.messageId !== messageId) throw new Error("Mail lieferte eine andere Nachrichtenkennung.");
+  if (draft) {
+    if (ctx.account !== draft.expectedAccount || before.flags.draft !== true || before.subject !== draft.subject
+      || !draftRecipientsMatch(raw, draft.to)) throw new Error("Der neue Entwurf passt nicht zur Zielauswahl.");
+  }
   const { data, partial } = await get(`/ocs/v2.php/apps/mail/message/${messageId}`, {}, true);
   if (!object(data) || data.id !== messageId || data.uid !== before.uid
     || (before.internetMessageId !== null && data.messageId !== before.internetMessageId)

@@ -59,3 +59,17 @@ Installerprüfungen und die TypeScript-Prüfung der Themenauswahl sind erfolgrei
 Die früheren 176 Kernprüfungen wurden unverändert übernommen und nicht erneut als
 aktuelle Fachprüfung gezählt. Die tatsächlich übermittelte Windows-Installation
 und der persönliche Modelltest stehen getrennt in TEST_RESULTS.json.
+
+
+## Ausbaublock 2 · Stdio-Funktionsprobe
+
+`npm run build` baut Kern und Themenauswahl mit den unveränderten
+Abhängigkeiten. Der generierte Werkzeugkatalog beschreibt auch die separat
+freizugebende Mail-Funktion. Ein normaler Sitzungsstart übernimmt weder den
+neuen Scope noch den neuen Bereich automatisch.
+
+`npm test` startet unter anderem den fertig gebauten persönlichen MCP über
+stdio, bindet ihn an das geprüfte Testkonto und testet Forms, Bookmarks und
+Mail-Entwürfe durch dieselbe Themenauswahl wie bei LM Studio. Die native
+Cloud wird dabei simuliert. Installationsprüfung auf Windows, konkrete
+Kontofreigaben und der Durchlauf in LM Studio sind davon getrennt.

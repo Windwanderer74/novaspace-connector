@@ -6305,7 +6305,7 @@
   {
     "name": "mail_list_accounts",
     "title": "Nextcloud-Mailkonten lesen",
-    "description": "Liest vorhandene eigene/delegierte Mailkonten des verbundenen Nextcloud-Kontos, ohne Zugangsdaten oder Serverkonfiguration. Kein Anlegen. Bei nextOffset weitere Seite lesen. Benötigt mail:read einschließlich Kontoprüfung.",
+    "description": "Liest vorhandene eigene/delegierte Mailkonten und die Kennung ihres konfigurierten Entwurfsordners, ohne Zugangsdaten oder Serverkonfiguration. Kein Anlegen. Bei nextOffset weitere Seite lesen. Benötigt mail:read einschließlich Kontoprüfung.",
     "inputSchema": {
       "type": "object",
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6475,6 +6475,71 @@
         "mail:read"
       ],
       "novaforge/group": "communication"
+    }
+  },
+  {
+    "name": "mail_create_draft",
+    "title": "Nextcloud-Mailentwurf speichern",
+    "description": "Speichert nach Auftrag genau einen neuen Klartextentwurf im ausdrücklich gewählten Konto und liest den Entwurf dort zurück. Die gewählte Ordner-ID muss der in mail_list_accounts gemeldeten draftsMailboxId entsprechen. Empfänger dürfen leer sein. Kein Versand, keine Zeitplanung, kein Anhang, keine Änderung bestehender Mails. Bei unklarem Speicherausgang zuerst prüfen, nicht erneut anlegen.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "accountId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "mailboxId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "expectedAddress": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "to": {
+          "default": [],
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 254
+          }
+        }
+      },
+      "required": [
+        "accountId",
+        "mailboxId",
+        "expectedAddress",
+        "subject",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "novaforge/localScopes": [
+        "mail:read",
+        "mail:draft"
+      ],
+      "novaforge/group": "mailDrafts"
     }
   },
   {

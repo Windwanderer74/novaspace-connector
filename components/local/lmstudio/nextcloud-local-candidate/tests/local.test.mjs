@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {test,after} from 'node:test';
 import {build} from 'esbuild';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {spawn} from 'node:child_process';
 import {createMcpHandler} from '@modelcontextprotocol/server';
 await mkdir('.sites-runtime/test',{recursive:true});
@@ -16,14 +16,20 @@ async function rpc(factory,method,params){
  const r=await h.fetch(new Request('https://test.invalid/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json,text/event-stream','mcp-protocol-version':'2025-06-18'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})}));
  const body=await r.text();const envelope=r.headers.get('content-type')?.includes('text/event-stream')?body.split('\n').filter(s=>s.startsWith('data:')).map(s=>JSON.parse(s.slice(5))).find(s=>s.id===1):JSON.parse(body);return envelope.result;
 }
-test('Shared 1.36.0 tools retain exact schemas; hosted transfer routes excluded',async()=>{
+test('Shared tools retain exact schemas, without default draft access or hosted transfer routes',async()=>{
  const ref=await rpc(()=>api.createDeckMcpServer(),'tools/list',{});
- const local=await rpc(()=>api.localServer([...api.ALL_SCOPES]),'tools/list',{});
+ const defaults=await rpc(()=>api.localServer([...api.ALL_SCOPES]),'tools/list',{});
+ const local=await rpc(()=>api.localServer([...api.ALL_SCOPES],[...api.GROUPS]),'tools/list',{});
  assert.equal(local.tools.length,ref.tools.length-api.HOSTED_ONLY.size-api.ACCOUNT_BOUND.size+1);
+ assert.deepEqual(defaults.tools,local.tools.filter(t=>t.name!=='mail_create_draft'));
+ assert.ok(!config().groups.includes('mailDrafts'));
+ const draft=local.tools.find(t=>t.name==='mail_create_draft');
+ assert.deepEqual(draft._meta['novaforge/localScopes'],['mail:read','mail:draft']);
+ assert.equal(draft._meta['novaforge/group'],'mailDrafts');
  const core=t=>({name:t.name,description:t.description,inputSchema:t.inputSchema,annotations:t.annotations});
  assert.deepEqual(local.tools.filter(t=>t.name!=='novaspace_connector_help').map(core),ref.tools.filter(t=>!api.HOSTED_ONLY.has(t.name)&&!api.ACCOUNT_BOUND.has(t.name)).map(core));
  for(const t of local.tools){assert.equal(t._meta?.securitySchemes,undefined);assert.ok(t._meta['novaforge/localScopes'].length);}
- await writeFile('TOOL-MANIFEST.json',JSON.stringify(local.tools,null,2));
+ assert.deepEqual(JSON.parse(await readFile('TOOL-MANIFEST.json','utf8')),local.tools);
 });
 test('Local configuration rejects foreign hosts, missing identities and unknown scopes',()=>{
  for(const patch of [{baseUrl:'https://evil.test'},{expectedUser:''},{scopes:['*']},{scopes:[]}]) assert.throws(()=>api.validateConfig({...config(),...patch}));

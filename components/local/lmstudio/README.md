@@ -34,3 +34,27 @@ Map-/Quellenbelege binden die Schreibanfrage, ohne Pfade, IDs und ETags erneut
 vom Modell abzuschreiben. Native Rechte- und Versionsprüfungen bleiben erhalten.
 Die tatsächliche Quellenbindungsprobe mit Gemma war erfolgreich; die gesamte
 Modell-/Bedienungsabnahme bleibt offen. [Änderungen und Testergebnis](../../../docs/updates/0.1.19.md).
+
+
+## Ausbaublock 2 · Mail-Entwürfe im persönlichen Anschluss
+
+Die neue Quellfassung übernimmt die in #68 geprüfte Entwurfslogik des
+Online-Connectors. Forms und Bookmarks bleiben beim bisherigen lesenden Umfang.
+Der persönliche Connector nutzt eigene native Nextcloud-Rechte und lokale
+Freigaben. Die Schalter der ChatGPT-Verbindung geben hier keine Rechte frei.
+
+Für die ausdrücklich gewünschte Entwurfsfunktion müssen in der persönlichen
+Konfiguration die Scopes `mail:read` und `mail:draft` sowie die Bereiche
+`communication` und `mailDrafts` vorhanden sein. In LM Studio muss außerdem
+das Thema **Mail-Entwürfe** für den Chat gewählt werden. Ohne diese Kombination
+ist das Werkzeug nicht verfügbar. Alte Konfigurationen bleiben unverändert.
+
+Der Entwurfsordner wird anhand der nativen `draftsMailboxId` verifiziert.
+Der Connector speichert genau einen neuen Entwurf und prüft das Entwurfsflag
+und den vollständigen Text. Kein Versand, keine Terminierung, keine Anhänge.
+Bei unklarem Speicherausgang den Vorgang nachlesen, nicht erneut speichern.
+
+Diese Quellfassung wurde mit einem tatsächlichen lokalen MCP-Kindprozess und
+synthetischen Nextcloud-Antworten geprüft. Sie ist kein installierbares
+Windows-Update und belegt noch keine Abnahme am vorhandenen LM-Studio-Anschluss.
+Die historischen Installer und ihre Versionsbindungen bleiben gesperrt.
