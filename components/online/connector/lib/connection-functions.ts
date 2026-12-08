@@ -26,8 +26,8 @@ export function parseFunctionPolicy(value: unknown): FunctionPolicy {
 export function functionPolicyDenial(policy: FunctionPolicy | undefined, name: string) {
   if (!policy && name !== 'mail_create_draft') return undefined; // Other existing v1 tools retain their effective ceiling.
   const tool = tools.get(name);
-  const mode = tool?.legacy ? 'write' : tool ? policy.areas[tool.area] : 'off';
-  const code = !tool || !policy.allowedTools.includes(name) ? 'function_access_disabled'
+  const mode = tool?.legacy ? 'write' : tool && policy ? policy.areas[tool.area] : 'off';
+  const code = !policy || !tool || !policy.allowedTools.includes(name) ? 'function_access_disabled'
     : mode === 'off' ? 'function_area_disabled' : !tool.readOnly && mode !== 'write' ? 'function_write_disabled' : undefined;
   if (!code) return undefined;
   const data = { outcome: code, tool: name, area: tool?.area ?? null,

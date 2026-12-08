@@ -12,7 +12,7 @@ function result(data: object) { return { content: [{ type: "text" as const, text
 export function registerMailReadTools(server: McpServer) {
   server.registerTool("mail_list_accounts", {
     ...scopeMetadata(MAIL_READ_SCOPE), title: "Nextcloud-Mailkonten lesen",
-    description: "Liest vorhandene eigene/delegierte Mailkonten des verbundenen Nextcloud-Kontos, ohne Zugangsdaten oder Serverkonfiguration. Kein Anlegen. Bei nextOffset weitere Seite lesen. Benötigt mail:read einschließlich Kontoprüfung.",
+    description: "Liest vorhandene eigene/delegierte Mailkonten und die Kennung ihres konfigurierten Entwurfsordners, ohne Zugangsdaten oder Serverkonfiguration. Kein Anlegen. Bei nextOffset weitere Seite lesen. Benötigt mail:read einschließlich Kontoprüfung.",
     inputSchema: z.object(paging), annotations,
   }, async ({ offset, limit }, context) => { const e = requireScope(context, MAIL_READ_SCOPE); return e ?? result(await listMailAccounts(offset, limit)); });
   server.registerTool("mail_list_folders", {
@@ -32,7 +32,7 @@ export function registerMailReadTools(server: McpServer) {
   }, async ({ accountId, mailboxId, messageId, maxChars }, context) => { const e = requireScope(context, MAIL_READ_SCOPE); return e ?? result(await readMailMessage(accountId, mailboxId, messageId, maxChars)); });
   server.registerTool("mail_create_draft", {
     ...scopeMetadata(MAIL_READ_SCOPE, MAIL_DRAFT_SCOPE), title: "Nextcloud-Mailentwurf speichern",
-    description: "Speichert nach Auftrag genau einen neuen Klartextentwurf im ausdrücklich gewählten Konto und liest den Entwurf dort zurück. E-Mail-Adresse und Entwurfsordner vorab wählen. Empfänger dürfen leer sein. Kein Versand, keine Zeitplanung, kein Anhang, keine Änderung bestehender Mails. Bei unklarem Speicherausgang zuerst prüfen, nicht erneut anlegen.",
+    description: "Speichert nach Auftrag genau einen neuen Klartextentwurf im ausdrücklich gewählten Konto und liest den Entwurf dort zurück. Die gewählte Ordner-ID muss der in mail_list_accounts gemeldeten draftsMailboxId entsprechen. Empfänger dürfen leer sein. Kein Versand, keine Zeitplanung, kein Anhang, keine Änderung bestehender Mails. Bei unklarem Speicherausgang zuerst prüfen, nicht erneut anlegen.",
     inputSchema: z.object({ accountId: id, mailboxId: id,
       expectedAddress: z.string().max(254).refine(isDraftAddress),
       subject: z.string().trim().min(1).max(160), text: z.string().min(1).max(8000),

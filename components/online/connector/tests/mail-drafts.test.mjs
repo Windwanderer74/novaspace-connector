@@ -25,9 +25,9 @@ async function call(name,args={},scopes=['mail:read']){
 const json=data=>({body:JSON.stringify(data)});
 const input={accountId:2,mailboxId:14,expectedAddress:'pilot@example.test',subject:'NovaSpace draft probe',text:'Draft probe only.'};
 const scopes=['mail:read','mail:draft'];
-const account=[{accountId:2,name:'Pilot',emailAddress:'pilot@example.test',isDelegated:true}];
+const account=[{accountId:2,name:'Pilot',emailAddress:'pilot@example.test',isDelegated:true,draftsMailboxId:14}];
 const mailbox={databaseId:14,accountId:2,name:'Drafts',specialUse:['\\Drafts'],attributes:[]};
-const atDrafts=[identity(),json(account),json(account),json({id:2,mailboxes:[mailbox]})];
+const atDrafts=[identity(),json(account),json({id:2,mailboxes:[mailbox]}),json(account)];
 const header={databaseId:41,uid:51,mailboxId:14,subject:input.subject,dateInt:1700000000,flags:{draft:true,seen:false},messageId:'<dummy@test.invalid>',to:[],cc:[]};
 const mailBody={id:41,uid:51,messageId:header.messageId,flags:{draft:true,seen:false},body:'<p>Draft probe only.</p>',attachments:[]};
 const readBack=[identity(),json(account),json({id:2,mailboxes:[mailbox]}),json(header),ocs(mailBody)];
@@ -70,6 +70,38 @@ test('Wrong mailbox or account stops before POST',async()=>{
  assert.equal((await call('mail_create_draft',{...input,mailboxId:15},scopes)).isError,true);
  assert.equal(mutations().length,0);
 });
+test('Configured and visible draft mailbox wins over the IMAP role, and is rechecked before POST', async () => {
+ const other={...mailbox,databaseId:15,name:'Custom Drafts',specialUse:[]};
+ const atFolders=json({id:2,mailboxes:[mailbox,other]});
+ const configured=[{...account[0],draftsMailboxId:15}];
+ for(const before of [[identity(), json(configured)], [identity(), json([{...account[0], draftsMailboxId:null}])],
+  [identity(), json(account), atFolders, json(configured)]]) {
+  reset(before);
+  assert.equal((await call('mail_create_draft',input,scopes)).isError,true);
+  assert.equal(requests.length,before.length);
+  assert.equal(mutations().length,0);
+ }
+ reset([identity(),json(configured)]);
+ const listed=await call('mail_list_accounts',{},['mail:read']);
+ assert.equal(listed.structuredContent.accounts[0].draftsMailboxId,15);
+ reset([identity(),json(configured),atFolders,json(configured),json({id:41}),identity(),json(configured),atFolders,json({...header,mailboxId:15}),ocs(mailBody)]);
+ assert.equal((await call('mail_create_draft',{...input,mailboxId:15},scopes)).structuredContent.outcome,'verified');
+ assert.equal(mutations().length,1);
+});
+test('Read-back confirms the whole displayed text and the current draft flag or returns unknown without retry', async () => {
+ for(const readBody of [{...mailBody,body:'<p>Wrong text.</p>'},{...mailBody,body:'<p>Draft probe only. Extra text.</p>'},
+  {...mailBody,body:'<a href="Draft probe only.">Different text</a>'},{...mailBody,flags:{draft:false,seen:false}}]) {
+  reset([...atDrafts,json({id:41}),...readBack.slice(0,-1),ocs(readBody)]);
+  const {structuredContent:r}=await call('mail_create_draft',input,scopes);
+  assert.equal(r.outcome,'unknown');assert.equal(r.messageId,41);assert.equal(r.retryAutomatically,false);
+  assert.equal(mutations().length,1);
+ }
+ const text='Grüße & <Notiz>\r\nhttps://example.test/a?x=1&y=2';
+ const rendered='<p>Grüße &amp; &lt;Notiz&gt;<br />\n<a href="https://example.test/a?x=1&amp;y=2">https://example.test/a?x=1&amp;y=2</a></p>';
+ reset([...atDrafts,json({id:41}),...readBack.slice(0,-1),ocs({...mailBody,body:rendered})]);
+ assert.equal((await call('mail_create_draft',{...input,text},scopes)).structuredContent.outcome,'verified');
+ assert.equal(mutations().length,1);
+});
 test('Ambiguous save or wrong post-save metadata never sends a second POST or reads other mail content',async()=>{
  for(const bad of [{status:302,body:'redirect'},{status:500,body:'access log'},{body:'not JSON'},json({id:0})]){
   reset([...atDrafts,bad]);const r=await call('mail_create_draft',input,scopes);
@@ -96,6 +128,13 @@ test('Old policies preserve Mail reading but cannot grant writing a draft; revok
   return json(response);
  };
  const invoke=()=>api.withGatewayPrincipal(principal,()=>call('mail_create_draft',input,scopes));
+ const legacy=await registryResponse('active').json();
+ legacy.ocs.data.connection.accessPolicy={...p,apps:app}; // App allowed, no explicit tool snapshot.
+ reset([json(legacy)]);
+ assert.equal((await invoke()).structuredContent.outcome,'function_access_disabled');assert.equal(requests.length,1);
+ reset([json(legacy),identity(),json(account)]);
+ const oldRead=await api.withGatewayPrincipal(principal,()=>call('mail_list_accounts',{},scopes));
+ assert.equal(oldRead.structuredContent.accounts[0].accountId,2);assert.equal(mutations().length,0);
  reset([await option(app,[])]);
  assert.equal((await invoke()).structuredContent.outcome,'function_access_disabled');assert.equal(requests.length,1);
  reset([await option({...app,mailDrafts:'off'},['mail_create_draft'])]);

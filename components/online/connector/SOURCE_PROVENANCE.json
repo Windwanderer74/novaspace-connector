@@ -538,10 +538,11 @@
       "path": "lib/connection-functions.ts",
       "sourcePath": "lib/connection-functions.ts",
       "sourceSha256": "5ecab74322edda8c317bc48a0e7bdef5f8ff2ebd94b6c046b0d3d15b1f1c8f9c",
-      "publishedSha256": "30d3b255a68773b44a8338884a36b3bed928d6af45019930152ad7f471d52fd5",
+      "publishedSha256": "461fce81941635f30d7b4200d02259b291c7e131b116b364217e6b83a670df9d",
       "changes": [
         "SPDX identifier; catalogue output path points to the published native component.",
-        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate.",
+        "Return an explicit function denial for a draft without an individual policy."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1221,10 +1222,11 @@
       "path": "lib/mcp-mail.ts",
       "sourcePath": "lib/mcp-mail.ts",
       "sourceSha256": "45448f0e3eeba593c459c86b752cfdfbbac989e94a4f04c63497f9119724d5cd",
-      "publishedSha256": "dbafaf5dbb86ac8a8c107e71abcffa8d2902724721f56ae1fd9762595c936a0d",
+      "publishedSha256": "80988b4fc24a294ede7033a71770a0c01dcd13681c03e7dc2f4643f2a4127fe5",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate.",
+        "Describe the configured Drafts mailbox instead of the IMAP role."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -1419,10 +1421,11 @@
       "path": "lib/nextcloud-mail-read.ts",
       "sourcePath": "lib/nextcloud-mail-read.ts",
       "sourceSha256": "58264b95f54299f940948d7ed69e25f0762c04f10884b4b765509be7506a9e3b",
-      "publishedSha256": "df61281888f2b20c2647c873a669935595ccef3fb213f2dba1c3d93d51057770",
+      "publishedSha256": "f97b232c0773321ff8906ad2a88bc1173c3cd68ed1ceb90f91c7f75e1a8edb88",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate.",
+        "Use the configured native Drafts mailbox and recheck it before the account-level write."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2913,9 +2916,10 @@
       "path": "lib/nextcloud-mail-draft.ts",
       "sourcePath": "lib/nextcloud-mail-draft.ts",
       "sourceSha256": "cc19a92bad39fe48d6005991ecd0e2c72496c575741a4ed8e23952e2c806734f",
-      "publishedSha256": "cc19a92bad39fe48d6005991ecd0e2c72496c575741a4ed8e23952e2c806734f",
+      "publishedSha256": "9cdc889fe299d46e22b3c4e2189a7664fda95701b76c0444ee251f07aec9ec40",
       "changes": [
-        "First-party public candidate file in its published form; see wave2CandidateUpdate for source integration references."
+        "First-party public candidate file in its published form; see wave2CandidateUpdate for source integration references.",
+        "Confirm the entire returned plain text and current draft flag without retrying an unconfirmed save."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2943,9 +2947,10 @@
       "path": "tests/mail-drafts.test.mjs",
       "sourcePath": "tests/mail-drafts.test.mjs",
       "sourceSha256": "17c91d825ea1cb600943a073c2f16451ac40aefed2d1870fbbda9f2b5f36b8f8",
-      "publishedSha256": "17c91d825ea1cb600943a073c2f16451ac40aefed2d1870fbbda9f2b5f36b8f8",
+      "publishedSha256": "9904ca4f6bf3aa9765297164967fb3aa4a9ef54ac532b46f119b83d3f0557fef",
       "changes": [
-        "First-party public candidate file in its published form; see wave2CandidateUpdate for source integration references."
+        "First-party public candidate file in its published form; see wave2CandidateUpdate for source integration references.",
+        "Cover configured mailbox selection, complete read-back, and legacy tool-policy denial."
       ],
       "license": "AGPL-3.0-or-later"
     }
@@ -2987,6 +2992,17 @@
       "tests/mail-drafts.test.mjs",
       "tests/nextcloud-read.test.mjs",
       "tests/talk-read.test.mjs"
-    ]
+    ],
+    "reviewCorrections": {
+      "date": "2026-12-08",
+      "pullRequest": 68,
+      "publishedPaths": [
+        "lib/connection-functions.ts",
+        "lib/mcp-mail.ts",
+        "lib/nextcloud-mail-draft.ts",
+        "lib/nextcloud-mail-read.ts",
+        "tests/mail-drafts.test.mjs"
+      ]
+    }
   }
 }

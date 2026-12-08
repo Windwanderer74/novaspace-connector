@@ -48,13 +48,13 @@ async function accounts() {
   if (!Array.isArray(data)) throw new Error("Mail lieferte keine Kontenliste.");
   const rows = data.map(x => {
     if (!object(x) || !validId(x.accountId) || typeof x.name !== "string" || typeof x.emailAddress !== "string") throw new Error("Ungültiges Mailkonto.");
-    return { accountId: x.accountId, name: x.name, emailAddress: x.emailAddress, isDelegated: x.isDelegated === true };
+    return { accountId: x.accountId, name: x.name, emailAddress: x.emailAddress, isDelegated: x.isDelegated === true,
+      draftsMailboxId: validId(x.draftsMailboxId) ? x.draftsMailboxId : null };
   });
   if (new Set(rows.map(x => x.accountId)).size !== rows.length) throw new Error("Mehrdeutige Mailkontenkennungen.");
   return rows;
 }
-async function folders(accountId: number) {
-  if (!(await accounts()).some(x => x.accountId === accountId)) throw new Error("Gewähltes Mailkonto ist nicht in der sichtbaren Kontenliste.");
+async function accountFolders(accountId: number) {
   const { data } = await get("/index.php/apps/mail/api/mailboxes", { accountId: String(accountId), forceSync: "false" });
   if (!object(data) || data.id !== accountId || !Array.isArray(data.mailboxes)) throw new Error("Ungültige Mailordnerantwort oder falsches Konto.");
   const rows = data.mailboxes.map(x => {
@@ -66,6 +66,10 @@ async function folders(accountId: number) {
   });
   if (new Set(rows.map(x => x.mailboxId)).size !== rows.length) throw new Error("Mehrdeutige Mailordnerkennungen.");
   return rows;
+}
+async function folders(accountId: number) {
+  if (!(await accounts()).some(x => x.accountId === accountId)) throw new Error("Gewähltes Mailkonto ist nicht in der sichtbaren Kontenliste.");
+  return accountFolders(accountId);
 }
 async function context(accountId: number, mailboxId: number) {
   const uid = (await nextcloudIdentity()).uid;
@@ -113,10 +117,17 @@ export async function listMailMessages(accountId: number, mailboxId: number, lim
 }
 export async function verifyMailDraftTarget(accountId: number, mailboxId: number, expectedAddress: string) {
   const owner = (await nextcloudIdentity()).uid;
-  const target = (await accounts()).find(row => row.accountId === accountId && row.emailAddress.toLowerCase() === expectedAddress.toLowerCase());
-  if (!target) throw new Error("Gewähltes Mailkonto passt nicht zur ausdrücklich angegebenen Adresse.");
-  const drafts = (await folders(accountId)).filter(row => row.selectable && row.specialUse.some(v => /^\\?drafts$/i.test(v)));
-  if (drafts.length !== 1 || drafts[0].mailboxId !== mailboxId) throw new Error("Eindeutiger nativer Entwurfsordner nicht bestätigt.");
+  const checkAccount = async () => {
+    const target = (await accounts()).find(row => row.accountId === accountId && row.emailAddress.toLowerCase() === expectedAddress.toLowerCase());
+    if (!target) throw new Error("Gewähltes Mailkonto passt nicht zur ausdrücklich angegebenen Adresse.");
+    // The native draft POST uses this account setting, not the mailbox's IMAP specialUse attribute.
+    if (target.draftsMailboxId !== mailboxId) throw new Error("Der konfigurierte Entwurfsordner stimmt nicht mit der Auswahl überein.");
+  };
+  await checkAccount();
+  if (!(await accountFolders(accountId)).some(row => row.mailboxId === mailboxId && row.selectable)) {
+    throw new Error("Der konfigurierte Entwurfsordner ist nicht sichtbar oder nicht auswählbar.");
+  }
+  await checkAccount(); // Recheck the account setting after the potentially cache-updating folder read.
   return { account: owner, mailboxId };
 }
 type DraftReadGuard = { subject: string; expectedAccount: string; to: string[] };

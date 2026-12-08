@@ -15,6 +15,25 @@ export function isDraftAddress(value: string): boolean {
 const validId = (id: unknown): id is number => typeof id === 'number' && Number.isSafeInteger(id) && id > 0;
 const note = 'Nur neuer Entwurf. Kein Versand, keine Terminierung, keine Änderung bestehender Mails. Ein unklarer Speicherausgang darf nicht automatisch erneut angelegt werden.';
 
+function submittedTextMatches(body: string, submitted: string): boolean {
+  const lf = (value: string) => value.replace(/\r\n?/g, '\n');
+  const formatted = lf(body);
+  // Mail renders plain text with escaped entities and link markup. Only compare text, never an attribute or a substring.
+  const wrapped = formatted.endsWith('\n') ? formatted.slice(0, -1) : formatted;
+  const paragraph = wrapped.startsWith('<p>') && wrapped.endsWith('</p>') ? wrapped.slice(3, -4) : formatted;
+  const text = paragraph.replace(/<br ?\/?>\n?/gi, '\n').replace(/<a\b[^<>]*>|<\/a>/gi, '');
+  if (/[<>]/.test(text)) return false; // Unknown markup is not confirmation.
+  const entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+  const decoded = text.replace(/&(amp|lt|gt|quot|apos|nbsp|#[0-9]{1,7}|#x[0-9a-f]{1,6});/gi, (original, entity: string) => {
+    const name = entity.toLowerCase();
+    if (!name.startsWith('#')) return entities[name];
+    const code = name.startsWith('#x') ? Number.parseInt(name.slice(2), 16) : Number(name.slice(1));
+    return code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : original;
+  });
+  const expected = lf(submitted);
+  return decoded === expected || decoded === expected + '\n'; // Allow the MIME trailing line break.
+}
+
 export async function createMailDraft(input: Input) {
   const { accountId, mailboxId, expectedAddress, subject, text, to } = input;
   if (!validId(accountId) || !validId(mailboxId) || !isDraftAddress(expectedAddress)
@@ -49,10 +68,10 @@ export async function createMailDraft(input: Input) {
     if (!saved || typeof saved !== 'object' || !('id' in saved) || !validId(saved.id)) throw new Error('Native Entwurfskennung fehlt.');
     messageId = saved.id;
     const back = await readMailMessage(accountId, mailboxId, messageId, 64000, { subject, expectedAccount: target.account, to });
-    if (back.partial || back.body === null || back.truncated) throw new Error('Entwurfstext nicht vollständig zurückgelesen.');
-    const comparable = (v: string) => v.replace(/\r\n/g, '\n');
+    if (back.partial || back.body === null || back.truncated || back.message.flags.draft !== true
+      || !submittedTextMatches(back.body, text)) throw new Error('Entwurfsstatus oder vollständiger Text nicht bestätigt.');
     return { outcome: 'verified', account: target.account, accountId, mailboxId, messageId, subject, recipientCount: to.length,
-      draftFlag: true, bodyReadBack: true, submittedTextFound: comparable(back.body).includes(comparable(text)),
+      draftFlag: true, bodyReadBack: true, submittedTextFound: true,
       sent: false, note };
   } catch {
     return { outcome: 'unknown', accountId, mailboxId, messageId, retryAutomatically: false, note };
