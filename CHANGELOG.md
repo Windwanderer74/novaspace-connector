@@ -35,7 +35,18 @@ Für größere Produktionsveröffentlichungen zusätzlich die
 [statische Prüfung des konkreten Kandidaten](docs/online-connector-static-analysis.md)
 vor der Freigabe durchführen.
 
-## 1.37.6-rc.1 – öffentlicher Quellkandidat, nicht veröffentlicht
+## 1.37.6-rc.2 – Quellkandidat, nicht veröffentlicht
+
+- Lizenzinventar und Beilagen aus [PR #77](https://github.com/Windwanderer74/novaspace-connector/pull/77)
+  für das Quellarchiv aufbereitet. Inventar und Prüfsummen beziehen sich auf das
+  gesperrte Paket dieser Version und das tatsächlich beigefügte Browser-Bündel.
+- Die bereits auf `main` vorgenommenen Aktualisierungen von fast-xml-parser,
+  webdav und minimatch übernommen. Keine neuen Connector-Funktionen gegenüber
+  `rc.1`. Das Browser-Bündel und der gemeinsame Freigabekatalog bleiben bytegleich.
+- Separater Wartungskandidat auf dem Quellstand von `rc.1`. Kein Deployment
+  und keine Änderung am bisherigen Release oder seinen Dateien.
+
+## 1.37.6-rc.1 – öffentliche Quellvorabversion vom 7. Dezember 2026
 
 - Aktualisierte Abhängigkeiten und ein neu erzeugtes Browser-Bündel übernehmen
   die geprüften Korrekturen des öffentlichen Quellstands. Automatische Prüfungen
@@ -45,8 +56,9 @@ vor der Freigabe durchführen.
   bisherigen Stand, nicht die Softwareversion dieses Kandidaten.
 - Die Quellvorabversion ersetzt nicht die laufende Online-Version `1.37.5`.
   Der Start einer eigenen Installation setzt weiterhin die dokumentierte
-  Vertrauensgrenze der Anmeldung voraus. Es gibt noch keinen Tag, kein Release
-  und kein Deployment für diesen Kandidaten.
+  Vertrauensgrenze der Anmeldung voraus. Das
+  [öffentliche Quellarchiv](https://github.com/Windwanderer74/novaspace-connector/releases/tag/online-v1.37.6-rc.1)
+  ist unverändert. Es war kein Deployment.
 
 ## 1.37.0 – 31. Oktober 2026
 

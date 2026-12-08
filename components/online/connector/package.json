@@ -1,6 +1,6 @@
 {
   "name": "novaspace-online-connector",
-  "version": "1.37.6-rc.1",
+  "version": "1.37.6-rc.2",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
@@ -22,7 +22,7 @@
     "@modelcontextprotocol/server": "^2.0.0",
     "@nextcloud/files": "4.1.0",
     "drizzle-orm": "0.45.2",
-    "fast-xml-parser": "5.11.1",
+    "fast-xml-parser": "5.12.1",
     "ical.js": "2.2.1",
     "next": "16.5.0",
     "react": "19.2.9",
@@ -48,5 +48,13 @@
     "wrangler": "4.92.0"
   },
   "type": "module",
-  "license": "AGPL-3.0-or-later"
+  "license": "AGPL-3.0-or-later",
+  "overrides": {
+    "@nextcloud/files": {
+      "webdav": {
+        ".": "5.12.0",
+        "minimatch": "11.0.10"
+      }
+    }
+  }
 }

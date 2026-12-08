@@ -17,6 +17,27 @@ else:
     raise SystemExit('Write the archive outside the source component.')
 manifest = json.loads((root / 'SHA256SUMS.json').read_text())
 files = dict(manifest['files'])
+package = json.loads((root / 'package.json').read_bytes())
+inventory = json.loads((root / 'DEPENDENCIES.json').read_bytes())
+if manifest.get('version') != package['version']:
+    raise SystemExit('Archive manifest version differs from package.json.')
+if inventory.get('schemaVersion') != 2 or inventory.get('packageVersion') != package['version']:
+    raise SystemExit('License inventory does not match the release version. Run tools/dependency-report.py.')
+bindings = {
+    'packageLockSha256': 'package-lock.json',
+    'browserBundleSha256': 'browser/jsloader-mindmap-v1.js',
+    'licenseSourcesSha256': 'LICENSE_SOURCES.json',
+}
+for key, name in bindings.items():
+    if hashlib.sha256((root / name).read_bytes()).hexdigest() != inventory.get(key):
+        raise SystemExit('Stale license inventory for ' + name + '. Run tools/dependency-report.py.')
+required = {'DEPENDENCIES.json', 'LICENSE', 'REUSE.toml', 'THIRD_PARTY_NOTICES.md', *bindings.values()}
+if required - files.keys():
+    raise SystemExit('Required license inventory files missing from the archive manifest.')
+supplements = json.loads((root / 'LICENSE_SOURCES.json').read_bytes())['notices']
+for entry in [*supplements, *(f for row in inventory['noticePackages'] for f in row['licenseFiles'])]:
+    if files.get(entry['path']) != entry['sha256']:
+        raise SystemExit('License text absent from archive manifest or out of date: ' + entry['path'])
 files['SHA256SUMS.json'] = hashlib.sha256((root / 'SHA256SUMS.json').read_bytes()).hexdigest()
 buffer = io.BytesIO()
 with tarfile.open(fileobj=buffer, mode='w', format=tarfile.PAX_FORMAT) as archive:

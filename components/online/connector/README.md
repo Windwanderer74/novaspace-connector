@@ -1,10 +1,15 @@
-## Öffentlicher Quellkandidat 1.37.6-rc.1 – nicht veröffentlicht
+## Quellkandidat 1.37.6-rc.2 – Aktualisierung der Lizenzbeilagen
 
-Diese Vorabversion wird aus dem öffentlichen Online-Connector-Quellstand
-vorbereitet. Sie ist kein Export, Ersatz oder Update der im
-[Projekt-README](../../../README.md) dokumentierten laufenden Version 1.37.5.
-Die native Plattform-App und der gemeinsame Freigabekatalog bleiben unverändert.
-Für die lokale Prüfung siehe [BUILD.md](BUILD.md).
+Dieser Kandidat basiert auf dem öffentlichen Quellarchiv
+[1.37.6-rc.1](https://github.com/Windwanderer74/novaspace-connector/releases/tag/online-v1.37.6-rc.1).
+Er ergänzt das aktualisierte [Lizenzinventar und die Beilagen](THIRD_PARTY_NOTICES.md)
+und übernimmt die bereits auf `main` vorgenommenen Aktualisierungen der
+gesperrten Abhängigkeiten. Die Anwendungsfunktionen und der gemeinsame
+Freigabekatalog bleiben gegenüber `rc.1` unverändert.
+
+Das Paket ist kein Export, Ersatz oder Update der laufenden NovaSpace-Installation
+und enthält weder die native Plattform-App noch den separaten MCP-Starter.
+Es ist keine Freigabe zur Produktion. Für die lokale Prüfung siehe [BUILD.md](BUILD.md).
 
 ---
 

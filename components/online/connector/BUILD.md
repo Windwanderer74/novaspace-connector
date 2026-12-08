@@ -16,13 +16,23 @@ npm run test:built
 
 `npm run check:browser` prüft die Syntax der mitgelieferten JavaScript-Datei und vergleicht sie bytegenau mit einem Neubau im Speicher. Die Prüfung überschreibt nichts und läuft auch auf GitHub. `npm run lint` lässt nur diese erzeugte Browserdatei aus. Ihre Quellmodule und die Vorlage bleiben im Lint, dessen bestehende Befunde separat behoben werden.
 
-Nach erfolgreicher Prüfung kann das Quellarchiv erzeugt werden:
+Vor dem Paketbau das Lizenzinventar aus den gesperrten Abhängigkeiten aktualisieren:
+
+```sh
+python3 tools/dependency-report.py
+```
+
+Der Bericht prüft das eingecheckte Browser-Bündel gegen einen frischen Build und unterscheidet Lockfile-Einträge, gelesene Browser-Baueingaben und Pakete mit tatsächlichem Ausgabebeitrag. Die separat belegten Lizenzbeilagen sind in [LICENSE_SOURCES.json](LICENSE_SOURCES.json) festgehalten. Bei Versionswechseln von dort referenzierten Paketen die Herkunft und Lizenztexte erneut prüfen.
+
+Anschließend die geprüfte Paketversion und die Hashes geänderter oder neuer Paketdateien in `SHA256SUMS.json` nachführen. Dann das Quellarchiv erzeugen:
 
 ```sh
 python3 tools/package.py --output /tmp/novaspace-online-source.tar.gz
 ```
 
-Das Archiv enthält nur Dateien aus `SHA256SUMS.json` und das Manifest selbst; Abhängigkeiten, Build-Ausgaben, Laufzeitdateien und Zugangsdaten sind ausgeschlossen. Ein installierter Abhängigkeitsbaum ist nicht Teil des Archivs. Vollständige historische Git-Referenzen werden nicht importiert; die Herkunft bleibt dateigenau nachvollziehbar.
+Das Archiv enthält nur die in `SHA256SUMS.json` festgelegten Dateien und das Manifest selbst. Dazu gehören die Quellen, das eingecheckte Browser-Bündel, die Lizenzbeilagen und `REUSE.toml` mit der Zuordnung der Fremdassets. Die referenzierten Lizenztexte liegen auch unter `LICENSES/` bei, damit sich das entpackte Quellpaket eigenständig mit REUSE prüfen lässt. Ein installierter Abhängigkeitsbaum, eine gebaute Worker-Ausgabe, zusätzliche Laufzeitdateien und Zugangsdaten werden nicht mitgeliefert.
+
+Der Paketbau stoppt bei einem veralteten Lizenzinventar oder bei fehlenden bzw. abweichenden Lizenzbeilagen. Vor einer Veröffentlichung das fertige Archiv zurücklesen und zusammen mit Versionsstand, Prüfsumme, Lizenzinventar und Beilagen ablegen. [SOURCE_PROVENANCE.json](SOURCE_PROVENANCE.json) bleibt der historische Herkunftsnachweis und ist kein aktuelles Release-Manifest.
 
 ## Konfiguration und Anmeldung
 

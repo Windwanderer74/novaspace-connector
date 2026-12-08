@@ -17,7 +17,9 @@ if(checking){
   if(!saved.equals(Buffer.from(generated,'utf8')))throw new Error(target+' differs from a fresh build. Run npm run build:browser and review the generated changes.');
   console.log(target+' has valid syntax and matches a fresh build byte for byte.');
 }else{
-  await mkdir('.sites-runtime',{recursive:true});
   await writeFile(target,generated);
+}
+if(!checking || process.argv.includes('--write-metafile')){
+  await mkdir('.sites-runtime',{recursive:true});
   await writeFile('.sites-runtime/browser-build-inputs.json',JSON.stringify(result.metafile,null,2)+'\n');
 }

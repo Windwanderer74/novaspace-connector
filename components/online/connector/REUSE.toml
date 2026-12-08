@@ -1,0 +1,467 @@
+version = 1
+
+[[annotations]]
+path = [
+  "ops/general-tables-bridge/appinfo/info.xml",
+  "ops/general-tables-bridge/appinfo/routes.php",
+  "ops/general-tables-bridge/installer-template.php",
+  "ops/general-tables-bridge/lib/Controller/GeneralController.php",
+  "ops/general-tables-bridge/lib/Service/GeneralWriteService.php",
+  "ops/intake-bridge/appinfo/info.xml",
+  "ops/intake-bridge/appinfo/routes.php",
+  "ops/intake-bridge/installer-template.php",
+  "ops/intake-bridge/lib/Controller/RegisterController.php",
+  "ops/intake-bridge/lib/Service/RegisterWriteService.php",
+  "ops/tables-pilot-bridge/appinfo/info.xml",
+  "ops/tables-pilot-bridge/appinfo/routes.php",
+  "ops/tables-pilot-bridge/installer-template.php",
+  "ops/tables-pilot-bridge/lib/Controller/PilotController.php",
+  "ops/tables-pilot-bridge/lib/Service/PilotWriteService.php",
+  "ops/tables-pilot-bridge/original-manifest.json",
+  "ops/tables-read-bridge/Controller.php",
+  "ops/tables-read-bridge/info.xml",
+  "ops/tables-read-bridge/routes.php",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# Verified first-party Online Connector tests. Exceptions remain out of scope.
+[[annotations]]
+path = [
+  "tests/announcements-read.test.mjs",
+  "tests/attachments.test.mjs",
+  "tests/calendar-comfort.test.mjs",
+  "tests/calendar-exchange.test.mjs",
+  "tests/calendar-invitations.test.mjs",
+  "tests/calendar-links-recovery.test.mjs",
+  "tests/calendar-management.test.mjs",
+  "tests/calendar-meetings.test.mjs",
+  "tests/calendar-occurrences.test.mjs",
+  "tests/calendar-planning.test.mjs",
+  "tests/calendar-series-care.test.mjs",
+  "tests/calendar-series.test.mjs",
+  "tests/calendar-write.test.mjs",
+  "tests/condition-lists.test.mjs",
+  "tests/connection-functions.test.mjs",
+  "tests/connection-policy.test.mjs",
+  "tests/contact-books.test.mjs",
+  "tests/contact-comfort.test.mjs",
+  "tests/contact-context.test.mjs",
+  "tests/contact-duplicates.test.mjs",
+  "tests/contact-transfer.test.mjs",
+  "tests/contact-work.test.mjs",
+  "tests/deck-browser-workflow.test.mjs",
+  "tests/deck-card-move.test.mjs",
+  "tests/deck-lifecycle.test.mjs",
+  "tests/deck-mindmap-workflow.test.mjs",
+  "tests/deck-shares.test.mjs",
+  "tests/deck-trash.test.mjs",
+  "tests/deck-work.test.mjs",
+  "tests/files-organize-content.test.mjs",
+  "tests/files-search-copy.test.mjs",
+  "tests/files-shares.test.mjs",
+  "tests/files-trash.test.mjs",
+  "tests/files-upload-link.test.mjs",
+  "tests/files-write.test.mjs",
+  "tests/general-tables-write.test.mjs",
+  "tests/github-bridge.test.mjs",
+  "tests/groupware.test.mjs",
+  "tests/intake-downloads.test.mjs",
+  "tests/inventory-delegated.test.mjs",
+  "tests/inventory.test.mjs",
+  "tests/mail-read.test.mjs",
+  "tests/mindmap-editor.test.mjs",
+  "tests/mindmap-progress.test.mjs",
+  "tests/mindmap.test.mjs",
+  "tests/nextcloud-read.test.mjs",
+  "tests/notes-lifecycle.test.mjs",
+  "tests/oauth-consent.test.mjs",
+  "tests/pdf-assembly.test.py",
+  "tests/pdf-original-chunk.test.mjs",
+  "tests/pdf-workbench.test.py",
+  "tests/planning-response-limits.test.mjs",
+  "tests/planning.test.mjs",
+  "tests/platform-foundation.test.mjs",
+  "tests/platform-native-context.test.mjs",
+  "tests/platform-registry-fixture.mjs",
+  "tests/platform-registry-gateway.test.mjs",
+  "tests/project-capsule-card.test.mjs",
+  "tests/project-capsule-resume.test.mjs",
+  "tests/project-creation.test.mjs",
+  "tests/shared-task-content.test.mjs",
+  "tests/source-capsule.test.mjs",
+  "tests/tables-image-read.test.mjs",
+  "tests/tables-write.test.mjs",
+  "tests/task-lists.test.mjs",
+  "tests/upload-original.test.py",
+  "tests/work-step.test.mjs",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# Verified first-party Online Connector library files. Exceptions remain out of scope.
+[[annotations]]
+path = [
+  "lib/access.ts",
+  "lib/attachment-files.ts",
+  "lib/calendar-comfort.ts",
+  "lib/calendar-event-options.ts",
+  "lib/calendar-exchange.ts",
+  "lib/calendar-invitations.ts",
+  "lib/calendar-links.ts",
+  "lib/calendar-management.ts",
+  "lib/calendar-meetings.ts",
+  "lib/calendar-occurrences.ts",
+  "lib/calendar-planning.ts",
+  "lib/calendar-recovery.ts",
+  "lib/calendar-series-care.ts",
+  "lib/calendar-series.ts",
+  "lib/calendar-settings.ts",
+  "lib/calendar-trash.ts",
+  "lib/calendar-write.ts",
+  "lib/connection-functions.ts",
+  "lib/connection-policy.ts",
+  "lib/contact-book-management.ts",
+  "lib/contact-comfort.ts",
+  "lib/contact-context.ts",
+  "lib/contact-duplicates.ts",
+  "lib/contact-exchange.ts",
+  "lib/contact-settings.ts",
+  "lib/contact-transfer.ts",
+  "lib/contacts.ts",
+  "lib/deck-attachments.ts",
+  "lib/deck-card-move.ts",
+  "lib/deck-card-snapshot.ts",
+  "lib/deck-mindmap-workflow.ts",
+  "lib/deck-planning.ts",
+  "lib/deck-shares.ts",
+  "lib/deck-trash.ts",
+  "lib/deck-work.ts",
+  "lib/deck.ts",
+  "lib/files-download.ts",
+  "lib/files-image.ts",
+  "lib/files-organize.ts",
+  "lib/files-search-copy.ts",
+  "lib/files-shares.ts",
+  "lib/files-trash.ts",
+  "lib/files-upload.ts",
+  "lib/files-write.ts",
+  "lib/github-bridge.ts",
+  "lib/groupware-codec.ts",
+  "lib/groupware-dav.ts",
+  "lib/inventory-delegated.ts",
+  "lib/inventory.ts",
+  "lib/mcp-announcements.ts",
+  "lib/mcp-attachments.ts",
+  "lib/mcp-calendar-comfort.ts",
+  "lib/mcp-calendar-exchange.ts",
+  "lib/mcp-calendar-invitations.ts",
+  "lib/mcp-calendar-links.ts",
+  "lib/mcp-calendar-management.ts",
+  "lib/mcp-calendar-meetings.ts",
+  "lib/mcp-calendar-occurrences.ts",
+  "lib/mcp-calendar-planning.ts",
+  "lib/mcp-calendar-recovery.ts",
+  "lib/mcp-calendar-series-care.ts",
+  "lib/mcp-calendar-series.ts",
+  "lib/mcp-calendar.ts",
+  "lib/mcp-catalog.ts",
+  "lib/mcp-contact-book-management.ts",
+  "lib/mcp-contact-comfort.ts",
+  "lib/mcp-contact-context.ts",
+  "lib/mcp-contact-duplicates.ts",
+  "lib/mcp-contact-transfer.ts",
+  "lib/mcp-contact-work.ts",
+  "lib/mcp-deck-card-move.ts",
+  "lib/mcp-deck-shares.ts",
+  "lib/mcp-deck-trash.ts",
+  "lib/mcp-deck-work.ts",
+  "lib/mcp-file-content.ts",
+  "lib/mcp-file-shares.ts",
+  "lib/mcp-file-trash.ts",
+  "lib/mcp-files.ts",
+  "lib/mcp-github.ts",
+  "lib/mcp-groupware.ts",
+  "lib/mcp-inventory.ts",
+  "lib/mcp-mail.ts",
+  "lib/mcp-mindmap.ts",
+  "lib/mcp-nextcloud.ts",
+  "lib/mcp-notes-lifecycle.ts",
+  "lib/mcp-permissions.ts",
+  "lib/mcp-planning.ts",
+  "lib/mcp-project-creation.ts",
+  "lib/mcp-tables-general-write.ts",
+  "lib/mcp-tables-write.ts",
+  "lib/mcp-tables.ts",
+  "lib/mcp-talk.ts",
+  "lib/mcp-task-lists.ts",
+  "lib/mcp.ts",
+  "lib/mindmap-core.ts",
+  "lib/mindmap-deck-core.ts",
+  "lib/mindmap-deck.ts",
+  "lib/mindmap-workflow-core.ts",
+  "lib/mindmap.ts",
+  "lib/nextcloud-announcements-read.ts",
+  "lib/nextcloud-mail-read.ts",
+  "lib/nextcloud-read.ts",
+  "lib/nextcloud-talk-read.ts",
+  "lib/notes-files.ts",
+  "lib/notes-lifecycle.ts",
+  "lib/notes.ts",
+  "lib/oauth.ts",
+  "lib/pdf-original-chunk.ts",
+  "lib/pdf-read.ts",
+  "lib/planning-json.ts",
+  "lib/platform-foundation.ts",
+  "lib/platform-native-context.ts",
+  "lib/platform-reference-store.ts",
+  "lib/platform-registry.ts",
+  "lib/project-capsule-card.ts",
+  "lib/project-creation.ts",
+  "lib/raw-php.d.ts",
+  "lib/runtime-config.ts",
+  "lib/shared-task-content.ts",
+  "lib/source-capsule-core.ts",
+  "lib/tables-general-write.ts",
+  "lib/tables-read.ts",
+  "lib/tables-write.ts",
+  "lib/tasks.ts",
+  "lib/text-file-limits.ts",
+  "lib/work-step-core.ts",
+  "lib/work-step.ts",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# Verified first-party Online Connector app, browser and support sources.
+[[annotations]]
+path = [
+  "app/.well-known/oauth-authorization-server/route.ts",
+  "app/.well-known/oauth-protected-resource/deck-mcp/route.ts",
+  "app/.well-known/oauth-protected-resource/route.ts",
+  "app/anleitung/page.tsx",
+  "app/chatgpt-auth.ts",
+  "app/deck-mcp/route.ts",
+  "app/globals.css",
+  "app/layout.tsx",
+  "app/oauth/authorize/route.ts",
+  "app/oauth/register/route.ts",
+  "app/oauth/token/route.ts",
+  "app/page.tsx",
+  "browser/condition-editor-ui.ts",
+  "browser/deck-mindmap-client.ts",
+  "browser/deck-mindmap-ui.ts",
+  "browser/linked-card-notes.ts",
+  "browser/mindmap-editor-core.ts",
+  "browser/mindmap-editor-ui.ts",
+  "browser/nextcloud-browser-client.ts",
+  "browser/source-capsule-client.ts",
+  "browser/source-capsule-ui.ts",
+  "browser/task-content-client.ts",
+  "browser/task-content-editor-ui.ts",
+  "browser/work-step-client.ts",
+  "build/sites-vite-plugin.ts",
+  "db/index.ts",
+  "db/schema.ts",
+  "drizzle.config.ts",
+  "eslint.config.mjs",
+  "next.config.ts",
+  "ops/pdf-bridge-repair-0.1.1.php",
+  "ops/register-share-soul-0.1.0.php",
+  "ops/release-1363/topics/source/config.ts",
+  "ops/release-1363/topics/source/selection.ts",
+  "ops/tables-http-test-0.1.0.php",
+  "ops/tables-read-bridge-install-0.1.0.php",
+  "ops/tables-write-pilot-0.1.1.php",
+  "postcss.config.mjs",
+  "scripts/assemble-pdf-chunk.py",
+  "scripts/package-general-tables.py",
+  "scripts/package-intake-bridge.py",
+  "scripts/package-tables-http-pilot.py",
+  "scripts/pdf-workbench.py",
+  "scripts/upload-original.py",
+  "vite.config.ts",
+  "worker/index.ts",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party files traced through public Git history and current source-package hashes.
+[[annotations]]
+path = [
+  "lib/connector-version.ts",
+  "scripts/build-connection-functions.mjs",
+  "scripts/build-verified.sh",
+  "scripts/install-ci.sh",
+  "scripts/sites-env.sh",
+  "scripts/test-unit.mjs",
+  "tests/rendered-html.test.mjs",
+  "tests/talk-read.test.mjs",
+  "tools/dependency-report.py",
+  "tools/package.py",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party documentation and reference files verified against the package manifest.
+[[annotations]]
+path = [
+  "BUILD.md",
+  "LEGACY_OPS.md",
+  "README.md",
+  "lib/connection-functions.json",
+  "ops/platform-foundation/schema-reference.sql",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party project configuration and the placeholder-only environment example.
+[[annotations]]
+path = [
+  ".gitignore",
+  ".npmrc",
+  "config/environment.example",
+  "package.json",
+  "tsconfig.json",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party test report and source archive checksum manifest.
+[[annotations]]
+path = [
+  "TEST_RESULTS.json",
+  "SHA256SUMS.json",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party source provenance and synthetic PDF fixture.
+[[annotations]]
+path = [
+  "SOURCE_PROVENANCE.json",
+  "tests/fixtures/intake-pages.pdf",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# The helper embeds an SPDX-looking string for its generated output.
+# Treat that string as output content, not the helper's own header.
+[[annotations]]
+path = ["scripts/build-browser-workflow.mjs"]
+precedence = "override"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# Historical first-party installers embed code with its own SPDX text.
+# Use the verified outer-file license rather than nested payload strings.
+[[annotations]]
+path = [
+  "ops/general-tables-install-test-0.3.0.php",
+  "ops/intake-install-test-0.2.1.php",
+  "ops/tables-pilot-http-install-0.1.2.php",
+]
+precedence = "override"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# Project-authored dependency inventory and notice index.
+# Referenced third-party packages and their license texts retain their own terms.
+[[annotations]]
+path = [
+  "DEPENDENCIES.json",
+  "LICENSE_SOURCES.json",
+  "THIRD_PARTY_NOTICES.md",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# SVGs from the Next.js create-next-app template (v16.2.6).
+# The packaged upstream notice remains in THIRD_PARTY_LICENSES/next/license.md.
+[[annotations]]
+path = [
+  "public/file.svg",
+  "public/globe.svg",
+  "public/window.svg",
+]
+SPDX-License-Identifier = "MIT"
+SPDX-FileCopyrightText = "2025 Vercel, Inc."
+
+# Historical first-party browser source. Its existing SPDX license header is authoritative.
+[[annotations]]
+path = ["snapshots/jsloader-before-mindmap-workflow.js"]
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# Mechanical project metadata. This does not license dependencies referenced by the lock file.
+[[annotations]]
+path = [
+  ".wrangler/deploy/config.json",
+  "package-lock.json",
+]
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "NONE"
+
+# Empty migration journal: retain the existing license from SOURCE_PROVENANCE.json.
+[[annotations]]
+path = ["drizzle/meta/_journal.json"]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "NONE"
+
+# Original upstream MIT notices retain their embedded copyright statements.
+[[annotations]]
+path = [
+  "THIRD_PARTY_LICENSES/is-svg/license",
+  "THIRD_PARTY_LICENSES/next/license.md",
+]
+SPDX-License-Identifier = "MIT"
+
+# Generated upstream notice heading from @nextcloud/event-bus 3.3.3.
+# Use the package-declared license; the file itself names no copyright holder.
+[[annotations]]
+path = ["THIRD_PARTY_LICENSES/_nextcloud_event-bus/dist/vendor.LICENSE.txt"]
+SPDX-License-Identifier = "GPL-3.0-or-later"
+SPDX-FileCopyrightText = "NOASSERTION"
+
+# Verbatim upstream GPL license document, not a software source file.
+[[annotations]]
+path = ["THIRD_PARTY_LICENSES/_nextcloud_event-bus/GPL-3.0-or-later.txt"]
+SPDX-License-Identifier = "LicenseRef-FSF-Verbatim-License-Document"
+SPDX-FileCopyrightText = "2007 Free Software Foundation, Inc. <https://fsf.org/>"
+
+# Unmodified MIT license text from @babel/helpers, including its regenerator notice.
+[[annotations]]
+path = ["THIRD_PARTY_LICENSES/babel-helpers/LICENSE"]
+SPDX-License-Identifier = "MIT"
+
+# Unmodified ChatGPT Sites starter files; its original MIT notice is shipped with the source archive.
+[[annotations]]
+path = [
+  ".openai/hosting.json",
+  "public/favicon.svg",
+]
+SPDX-License-Identifier = "MIT"
+SPDX-FileCopyrightText = "2026 OpenAI"
+
+# Generated browser bundle: its first line adds prose to an SPDX tag.
+# Keep the applicable declarations and all embedded attribution; the bundle is unchanged.
+# MIT and the DOMPurify alternative are explicit in the bundle notices.
+# The esbuild output inventory also records semver's ISC-licensed code.
+# See THIRD_PARTY_NOTICES.md for the separate build-input inventory.
+[[annotations]]
+path = ["browser/jsloader-mindmap-v1.js"]
+precedence = "override"
+SPDX-License-Identifier = "AGPL-3.0-or-later AND GPL-3.0-or-later AND ISC AND MIT AND (Apache-2.0 OR MPL-2.0)"
+SPDX-FileCopyrightText = [
+  "2012-2013 TJ Holowaychuk",
+  "2014-present Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE",
+  "2015 Andreas Lubbe",
+  "2015 Tiancheng \"Timothy\" Gu",
+  "2019 Nextcloud GmbH and Nextcloud contributors",
+  "2022 Nextcloud GmbH and Nextcloud contributors",
+  "2023 Nextcloud GmbH and Nextcloud contributors",
+  "2024 Nextcloud GmbH and Nextcloud contributors",
+  "2025 Nextcloud GmbH and Nextcloud contributors",
+  "Arne Dammann <https://novaspace.info/>",
+  "Cure53 and other contributors",
+  "Isaac Z. Schlueter and Contributors",
+]
