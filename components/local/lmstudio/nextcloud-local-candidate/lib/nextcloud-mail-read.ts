@@ -131,14 +131,28 @@ export async function verifyMailDraftTarget(accountId: number, mailboxId: number
   return { account: owner, mailboxId };
 }
 type DraftReadGuard = { subject: string; expectedAccount: string; to: string[] };
+function draftRecipientsMatch(raw: unknown, expected: readonly string[]): boolean {
+  // Ordinary reads tolerate missing fields. A verified draft must not treat
+  // missing or malformed recipient data as proof that the list is empty.
+  if (!object(raw) || !Array.isArray(raw.to) || raw.to.length !== expected.length
+    || !Array.isArray(raw.cc) || raw.cc.length !== 0
+    || !Array.isArray(raw.bcc) || raw.bcc.length !== 0) return false;
+  const actual: string[] = [];
+  for (const address of raw.to) {
+    if (!object(address) || typeof address.email !== "string" || !address.email) return false;
+    actual.push(address.email.toLowerCase());
+  }
+  const wanted = expected.map(email => email.toLowerCase()).sort();
+  return actual.sort().every((email, index) => email === wanted[index]);
+}
 export async function readMailMessage(accountId: number, mailboxId: number, messageId: number, maxChars: number, draft?: DraftReadGuard) {
   const ctx = await context(accountId, mailboxId);
-  const before = envelope((await get(`/index.php/apps/mail/api/messages/${messageId}`)).data, mailboxId);
+  const raw = (await get(`/index.php/apps/mail/api/messages/${messageId}`)).data;
+  const before = envelope(raw, mailboxId);
   if (before.messageId !== messageId) throw new Error("Mail lieferte eine andere Nachrichtenkennung.");
   if (draft) {
-    const emails = (values: string[]) => values.map(v => v.toLowerCase()).sort().join(",");
     if (ctx.account !== draft.expectedAccount || before.flags.draft !== true || before.subject !== draft.subject
-      || before.cc.length || emails(before.to.map(v => v.email)) !== emails(draft.to)) throw new Error("Der neue Entwurf passt nicht zur Zielauswahl.");
+      || !draftRecipientsMatch(raw, draft.to)) throw new Error("Der neue Entwurf passt nicht zur Zielauswahl.");
   }
   const { data, partial } = await get(`/ocs/v2.php/apps/mail/message/${messageId}`, {}, true);
   if (!object(data) || data.id !== messageId || data.uid !== before.uid

@@ -1421,11 +1421,12 @@
       "path": "lib/nextcloud-mail-read.ts",
       "sourcePath": "lib/nextcloud-mail-read.ts",
       "sourceSha256": "58264b95f54299f940948d7ed69e25f0762c04f10884b4b765509be7506a9e3b",
-      "publishedSha256": "f97b232c0773321ff8906ad2a88bc1173c3cd68ed1ceb90f91c7f75e1a8edb88",
+      "publishedSha256": "f54524362608f6111d572f41ba303e6216d96714ca4b8515bd6df6493faf9425",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
         "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate.",
-        "Use the configured native Drafts mailbox and recheck it before the account-level write."
+        "Use the configured native Drafts mailbox and recheck it before the account-level write.",
+        "Require complete To, Cc and Bcc lists before verifying the stored draft."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2947,10 +2948,11 @@
       "path": "tests/mail-drafts.test.mjs",
       "sourcePath": "tests/mail-drafts.test.mjs",
       "sourceSha256": "17c91d825ea1cb600943a073c2f16451ac40aefed2d1870fbbda9f2b5f36b8f8",
-      "publishedSha256": "9904ca4f6bf3aa9765297164967fb3aa4a9ef54ac532b46f119b83d3f0557fef",
+      "publishedSha256": "b0e8c490fe7c27723073cacb271e16562d71c2906ed7f2abb4f7019f72eb06d1",
       "changes": [
         "First-party public candidate file in its published form; see wave2CandidateUpdate for source integration references.",
-        "Cover configured mailbox selection, complete read-back, and legacy tool-policy denial."
+        "Cover configured mailbox selection, complete read-back, and legacy tool-policy denial.",
+        "Verify recipient read-back with absent, malformed and differing lists as well as a matching nonempty list."
       ],
       "license": "AGPL-3.0-or-later"
     }

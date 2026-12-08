@@ -1175,10 +1175,11 @@
       "path": "nextcloud-local-candidate/lib/nextcloud-mail-read.ts",
       "sourcePath": "nextcloud-local-candidate/lib/nextcloud-mail-read.ts",
       "sourceSha256": "58264b95f54299f940948d7ed69e25f0762c04f10884b4b765509be7506a9e3b",
-      "publishedSha256": "f97b232c0773321ff8906ad2a88bc1173c3cd68ed1ceb90f91c7f75e1a8edb88",
+      "publishedSha256": "f54524362608f6111d572f41ba303e6216d96714ca4b8515bd6df6493faf9425",
       "changes": [
         "Own-code SPDX notice; existing third-party notices retained",
-        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity.",
+        "Require complete To, Cc and Bcc lists before verifying the stored draft."
       ],
       "license": "AGPL-3.0-or-later"
     },
@@ -2307,9 +2308,10 @@
       "path": "topics-candidate/tests/mail-draft-local.test.cjs",
       "sourcePath": "topics-candidate/tests/mail-draft-local.test.cjs",
       "sourceSha256": "a5e22ef6da31fe50085621ba728cb1ce3b78a4da9718fd032989caaef320d968",
-      "publishedSha256": "a5e22ef6da31fe50085621ba728cb1ce3b78a4da9718fd032989caaef320d968",
+      "publishedSha256": "8305d2869932482ffbd723ecf73f30e10e034affff5d7024d60394002dc51346",
       "changes": [
-        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity."
+        "Personal LM Studio Wave 2 parity; see lmStudioWave2Parity.",
+        "Exercise missing and unexpected Bcc in stdio read-back without repeating the native POST."
       ],
       "license": "AGPL-3.0-or-later"
     }

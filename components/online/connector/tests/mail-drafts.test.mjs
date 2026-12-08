@@ -28,7 +28,7 @@ const scopes=['mail:read','mail:draft'];
 const account=[{accountId:2,name:'Pilot',emailAddress:'pilot@example.test',isDelegated:true,draftsMailboxId:14}];
 const mailbox={databaseId:14,accountId:2,name:'Drafts',specialUse:['\\Drafts'],attributes:[]};
 const atDrafts=[identity(),json(account),json({id:2,mailboxes:[mailbox]}),json(account)];
-const header={databaseId:41,uid:51,mailboxId:14,subject:input.subject,dateInt:1700000000,flags:{draft:true,seen:false},messageId:'<dummy@test.invalid>',to:[],cc:[]};
+const header={databaseId:41,uid:51,mailboxId:14,subject:input.subject,dateInt:1700000000,flags:{draft:true,seen:false},messageId:'<dummy@test.invalid>',to:[],cc:[],bcc:[]};
 const mailBody={id:41,uid:51,messageId:header.messageId,flags:{draft:true,seen:false},body:'<p>Draft probe only.</p>',attachments:[]};
 const readBack=[identity(),json(account),json({id:2,mailboxes:[mailbox]}),json(header),ocs(mailBody)];
 const mutations=()=>requests.filter(r=>r.options.method==='POST');
@@ -61,6 +61,25 @@ test('Draft addresses reject oversized, ambiguous and line-breaking values befor
    assert.equal(requests.length, 0);
   }
  }
+});
+test('Read-back requires all recipient lists and matches exactly the requested To addresses',async()=>{
+ const prefix=[...atDrafts,json({id:41}),...readBack.slice(0,3)];
+ const address={label:'Fixture recipient',email:'colleague@example.test'};
+ for(const field of ['to','cc','bcc']){
+  for(const value of [undefined,null,{},[{}],[address]]){
+   reset([...prefix,json({...header,[field]:value})]);
+   const {structuredContent:r}=await call('mail_create_draft',input,scopes);
+   assert.equal(r.outcome,'unknown',field);assert.equal(r.messageId,41);assert.equal(r.retryAutomatically,false);
+   assert.equal(mutations().length,1);
+   assert.ok(requests.every(x=>!String(x.url).includes('/ocs/v2.php/apps/mail/message/')));
+  }
+ }
+ const specified={...input,to:[address.email,'second@example.test']};
+ const returned=[{email:'SECOND@example.test'},address];
+ reset([...prefix,json({...header,to:returned}),ocs(mailBody)]);
+ const {structuredContent:r}=await call('mail_create_draft',specified,scopes);
+ assert.equal(r.outcome,'verified');assert.equal(r.recipientCount,2);assert.equal(r.sent,false);
+ assert.equal(mutations().length,1);
 });
 test('Wrong mailbox or account stops before POST',async()=>{
  reset([identity(),json(account)]);

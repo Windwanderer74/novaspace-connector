@@ -20,7 +20,8 @@ function fixture() {
  const json=data=>Response.json(data);
  const ocs=data=>json({ocs:{meta:{status:'ok',statuscode:200},data}});
  const header={databaseId:41,uid:51,mailboxId:14,subject:'Local draft acceptance',
-  dateInt:1700000000,messageId:'<fixture@example.test>',flags:{seen:false,draft:true},to:[],cc:[]};
+  dateInt:1700000000,messageId:'<fixture@example.test>',flags:{seen:false,draft:true},to:[],cc:[],
+  bcc:mode==='missing-bcc'?undefined:mode==='unexpected-bcc'?[{email:'other@example.test'}]:[]};
  globalThis.fetch=async (input,options={})=>{
   const u=new URL(String(input)), method=options.method??'GET';
   if(u.origin!=='https://cloud.example.invalid') throw Error('Outside fixture origin');
@@ -121,4 +122,13 @@ test('Real stdio refuses the wrong configured folder and does not retry an uncon
   assert.equal(r.outcome,'unknown');assert.equal(r.messageId,41);assert.equal(r.retryAutomatically,false);
   assert.deepEqual(posts(),['POST /index.php/apps/mail/api/accounts/2/draft']);
  });
+});
+test('Real stdio never verifies a draft with missing or unexpected blind-copy recipients',async t=>{
+ for(const mode of ['missing-bcc','unexpected-bcc']){
+  await use(t,{mode},async ({call,posts})=>{
+   const r=(await call('mail_create_draft',draftArgs)).structuredContent;
+   assert.equal(r.outcome,'unknown');assert.equal(r.messageId,41);assert.equal(r.retryAutomatically,false);
+   assert.deepEqual(posts(),['POST /index.php/apps/mail/api/accounts/2/draft']);
+  });
+ }
 });
