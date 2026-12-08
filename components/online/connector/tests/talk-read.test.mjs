@@ -37,14 +37,14 @@ test('Capabilities reports actual scopes and server evidence without leaking app
  assert.equal(d.account,'ChatGPT');assert.equal(d.serverVersion,'34.0.4');assert.equal(d.connectorVersion,expectedConnectorVersion);assert.deepEqual(d.grantedConnectorScopes,['files:read','nextcloud:read']);assert.equal(d.mindmap.readAuthorized,true);assert.equal(d.mindmap.writeAuthorized,false);assert.equal(d.mindmap.automaticDeckSyncImplemented,false);assert.equal(d.talk.readAuthorized,false);assert.equal(d.mail.readImplemented,true);assert.equal(d.files.pdfHealthVerified,false);assert.equal(d.files.deleteImplemented,true);assert.equal(d.files.binaryUploadImplemented,true);assert.equal(d.files.binaryUploadAuthorized,false);assert.equal(d.files.binaryUploadMaxBytes,52428800);assert.equal(d.files.binaryUploadOverwrite,false);assert.equal(d.files.deleteAuthorized,false);assert.equal(d.contacts.contactMergeImplemented,true);assert.equal(d.contacts.addressBookShareWriteImplemented,true);assert.equal(d.contacts.addressBookSharingAuthorized,false);assert.equal(d.contacts.addressBookManageAuthorized,false);assert.equal(d.deck.trashWriteAuthorized,false);assert.equal(d.calendar.selectedCalendarSearchImplemented,true);assert.equal(d.calendar.seriesTimeShiftImplemented,true);assert.equal(d.calendar.seriesFutureChangeImplemented,false);assert.equal(d.calendar.displayReminderDeliveryVerified,false);assert.doesNotMatch(JSON.stringify(d),/not-returned|test-only|service-login/);
  assert.equal(new URL(requests[1].url).pathname,'/portal/ocs/v2.php/cloud/capabilities');
  assert.equal(d.mcpCatalog.checked,true);assert.equal(d.mcpCatalog.source,'running_worker_in_process_sdk_tools_list');
- assert.equal(d.mcpCatalog.toolCount,211);assert.equal(d.mcpCatalog.uniqueToolCount,211);assert.equal(d.mcpCatalog.nextCursor,null);
- assert.equal(d.mcpCatalog.toolNames.length,211);assert.equal(d.mcpCatalog.calendar1360.length,11);assert.ok(d.mcpCatalog.calendar1360.every(t=>t.advertised&&t.position>0));
+ assert.equal(d.mcpCatalog.toolCount,216);assert.equal(d.mcpCatalog.uniqueToolCount,216);assert.equal(d.mcpCatalog.nextCursor,null);
+ assert.equal(d.mcpCatalog.toolNames.length,216);assert.equal(d.mcpCatalog.calendar1360.length,11);assert.ok(d.mcpCatalog.calendar1360.every(t=>t.advertised&&t.position>0));
  assert.match(d.mcpCatalog.catalogSha256,/^[a-f0-9]{64}$/);assert.ok(d.mcpCatalog.responseBytes>0);
  assert.equal(requests.length,3,'Existing identity, capabilities and native platform reads only');
 });
 test('Catalog diagnostic uses actual tools/list without any upstream request or tool execution',async()=>{
  reset();const d=await api.readMcpCatalog(api.createDeckMcpServer);
- assert.equal(d.checked,true);assert.equal(d.toolCount,211);assert.equal(d.uniqueToolCount,211);assert.equal(d.nextCursor,null);
+ assert.equal(d.checked,true);assert.equal(d.toolCount,216);assert.equal(d.uniqueToolCount,216);assert.equal(d.nextCursor,null);
  assert.equal(d.calendar1360.length,11);assert.ok(d.calendar1360.every(t=>t.advertised));assert.equal(requests.length,0);
 });
 test('Room selection is bounded and excludes private PIN/session/message previews',async()=>{

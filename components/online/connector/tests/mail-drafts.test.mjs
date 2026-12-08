@@ -1,0 +1,106 @@
+// SPDX-FileCopyrightText: Arne Dammann <https://novaspace.info/>
+// SPDX-License-Identifier: AGPL-3.0-or-later
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { build } from 'esbuild';
+import { mkdir } from 'node:fs/promises';
+import { registryConfig, registryResponse, testPrincipal } from './platform-registry-fixture.mjs';
+await mkdir('.sites-runtime/test', { recursive: true });
+await build({stdin:{contents:`export {createDeckMcpServer} from './lib/mcp'; export {setDeckRuntimeConfig} from './lib/runtime-config'; export {normalizeScope} from './lib/oauth'; export {parseConnectionPolicy,inheritedPolicy} from './lib/connection-policy'; export {withGatewayPrincipal} from './lib/platform-registry'; export {CONNECTION_FUNCTIONS} from './lib/connection-functions';`,resolveDir:process.cwd(),loader:'ts'},bundle:true,platform:'node',format:'esm',packages:'external',outfile:'.sites-runtime/test/mail-drafts.mjs'});
+const api=await import('../.sites-runtime/test/mail-drafts.mjs');
+const {createMcpHandler}=await import('@modelcontextprotocol/server');
+api.setDeckRuntimeConfig({NEXTCLOUD_BASE_URL:'https://cloud.example.test/portal',NEXTCLOUD_LOGIN_NAME:'service-login',NEXTCLOUD_APP_PASSWORD:'test-only',OAUTH_SIGNING_SECRET:'local-test-key-not-a-production-key-123',CONNECTOR_ALLOWED_EMAIL:'owner@example.test',CONNECTOR_PUBLIC_ORIGIN:'https://connector.example.test',...registryConfig});
+const handler=createMcpHandler(()=>api.createDeckMcpServer(),{legacy:'stateless',responseMode:'json'});
+const nativeFetch=globalThis.fetch;
+let requests=[],replies=[];
+globalThis.fetch=async(url,options)=>{requests.push({url,options});const reply=replies.shift();assert.ok(reply,'Unexpected upstream request');return new Response(reply.body,{status:reply.status??200,headers:reply.headers??{'content-type':'application/json'}});};
+const ocs=data=>({body:JSON.stringify({ocs:{meta:{status:'ok',statuscode:200},data}})});
+const identity=()=>({status:207,body:'<d:multistatus xmlns:d="DAV:"><d:response><d:href>/portal/remote.php/dav/</d:href><d:propstat><d:prop><d:current-user-principal><d:href>/portal/remote.php/dav/principals/users/ChatGPT/</d:href></d:current-user-principal></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>'});
+const reset=(data=[])=>{requests=[];replies=[...data];};
+async function call(name,args={},scopes=['mail:read']){
+ const response=await handler.fetch(new Request('https://connector.example.test/deck-mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream','mcp-protocol-version':'2025-06-18'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}})}),{authInfo:{token:'mock',clientId:'mock',scopes,resource:new URL('https://connector.example.test/deck-mcp')}});
+ const text=await response.text();const data=response.headers.get('content-type')?.includes('text/event-stream')?text.split('\n').filter(x=>x.startsWith('data:')).map(x=>JSON.parse(x.slice(5))).find(x=>x.id===1):JSON.parse(text);
+ assert.ok(data.result,JSON.stringify(data));return data.result;
+}
+const json=data=>({body:JSON.stringify(data)});
+const input={accountId:2,mailboxId:14,expectedAddress:'pilot@example.test',subject:'NovaSpace draft probe',text:'Draft probe only.'};
+const scopes=['mail:read','mail:draft'];
+const account=[{accountId:2,name:'Pilot',emailAddress:'pilot@example.test',isDelegated:true}];
+const mailbox={databaseId:14,accountId:2,name:'Drafts',specialUse:['\\Drafts'],attributes:[]};
+const atDrafts=[identity(),json(account),json(account),json({id:2,mailboxes:[mailbox]})];
+const header={databaseId:41,uid:51,mailboxId:14,subject:input.subject,dateInt:1700000000,flags:{draft:true,seen:false},messageId:'<dummy@test.invalid>',to:[],cc:[]};
+const mailBody={id:41,uid:51,messageId:header.messageId,flags:{draft:true,seen:false},body:'<p>Draft probe only.</p>',attachments:[]};
+const readBack=[identity(),json(account),json({id:2,mailboxes:[mailbox]}),json(header),ocs(mailBody)];
+const mutations=()=>requests.filter(r=>r.options.method==='POST');
+test('Separate consent, no historical grant and no SEND schema fields',async()=>{
+ assert.doesNotMatch(api.normalizeScope(null),/mail:draft/);
+ for(const granted of [[],['mail:read'],['mail:draft']]){
+  reset();const r=await call('mail_create_draft',input,granted);assert.equal(r.isError,true);assert.equal(requests.length,0);
+ }
+ for(const a of [{...input,sendAt:123},{...input,draftId:41},{...input,attachments:[5]},{...input,to:['a@b.test\r\nBcc: other@b.test']}]){
+  reset();const r=await call('mail_create_draft',a,scopes);assert.equal(r.isError,true);assert.equal(requests.length,0);
+ }
+});
+test('Native delegated target is checked and saved once via the exact draft-only POST followed by a readback',async()=>{
+ reset([...atDrafts,json({id:41}),...readBack]);
+ const r=await call('mail_create_draft',input,scopes);
+ assert.equal(r.structuredContent.outcome,'verified');assert.equal(r.structuredContent.sent,false);
+ assert.equal(r.structuredContent.bodyReadBack,true);assert.equal(r.structuredContent.submittedTextFound,true);
+ assert.equal(r.structuredContent.messageId,41);assert.equal(r.structuredContent.draftFlag,true);
+ assert.equal(mutations().length,1);const post=mutations()[0];
+ assert.equal(new URL(post.url).pathname,'/portal/index.php/apps/mail/api/accounts/2/draft');
+ assert.deepEqual(JSON.parse(post.options.body),{subject:input.subject,body:input.text,to:'',cc:'',bcc:'',isHtml:false});
+ assert.ok(requests.every(x=>x.options.redirect==='manual'&&new URL(x.url).hostname==='cloud.example.test'));
+});
+test('Draft addresses reject oversized, ambiguous and line-breaking values before any request', async () => {
+ const invalid = ['a'.repeat(249) + '@b.test', 'a@@b.test', 'a@b..test', 'a@b', 'a@b.test\n', ' Name <a@b.test>'];
+ for (const address of invalid) {
+  for (const a of [{ ...input, expectedAddress: address }, { ...input, to: [address] }]) {
+   reset();
+   assert.equal((await call('mail_create_draft', a, scopes)).isError, true);
+   assert.equal(requests.length, 0);
+  }
+ }
+});
+test('Wrong mailbox or account stops before POST',async()=>{
+ reset([identity(),json(account)]);
+ assert.equal((await call('mail_create_draft',{...input,expectedAddress:'foreign@example.test'},scopes)).isError,true);
+ assert.equal(mutations().length,0);
+ reset(atDrafts);
+ assert.equal((await call('mail_create_draft',{...input,mailboxId:15},scopes)).isError,true);
+ assert.equal(mutations().length,0);
+});
+test('Ambiguous save or wrong post-save metadata never sends a second POST or reads other mail content',async()=>{
+ for(const bad of [{status:302,body:'redirect'},{status:500,body:'access log'},{body:'not JSON'},json({id:0})]){
+  reset([...atDrafts,bad]);const r=await call('mail_create_draft',input,scopes);
+  assert.equal(r.structuredContent.outcome,'unknown');assert.equal(r.structuredContent.retryAutomatically,false);
+  assert.equal(mutations().length,1);
+ }
+ for(const bad of [{...header,flags:{seen:false,draft:false}},{...header,subject:'Other Message'},{...header,mailboxId:15}]){
+  reset([...atDrafts,json({id:41}),...readBack.slice(0,3),json(bad)]);
+  const r=await call('mail_create_draft',input,scopes);
+  assert.equal(r.structuredContent.outcome,'unknown');assert.equal(mutations().length,1);
+  assert.ok(requests.every(x=>!String(x.url).includes('/ocs/v2.php/apps/mail/message/')));
+ }
+});
+test('Old policies preserve Mail reading but cannot grant writing a draft; revoke before mutation',async()=>{
+ const p=api.inheritedPolicy();
+ const oldApps={...p.apps};delete oldApps.mailDrafts;
+ assert.equal(api.parseConnectionPolicy({...p,apps:oldApps}).apps.mailDrafts,'off');
+ const principal={...testPrincipal,scopes};
+ const app={...p.apps,mailDrafts:'write'};
+ const areas=Object.fromEntries(api.CONNECTION_FUNCTIONS.areas.map(a=>[a.id,app[a.app]]));
+ const option=async (apps,allowedTools)=>{
+  const response=await registryResponse('active').json();
+  response.ocs.data.connection.accessPolicy={...p,version:2,apps,functions:{version:1,catalogue:api.CONNECTION_FUNCTIONS.hash,areas,allowedTools}};
+  return json(response);
+ };
+ const invoke=()=>api.withGatewayPrincipal(principal,()=>call('mail_create_draft',input,scopes));
+ reset([await option(app,[])]);
+ assert.equal((await invoke()).structuredContent.outcome,'function_access_disabled');assert.equal(requests.length,1);
+ reset([await option({...app,mailDrafts:'off'},['mail_create_draft'])]);
+ assert.equal((await invoke()).structuredContent.outcome,'app_access_disabled');assert.equal(requests.length,1);
+ reset([await option(app,['mail_create_draft']),...atDrafts,json({id:41}),...readBack]);
+ assert.equal((await invoke()).structuredContent.outcome,'verified');assert.equal(mutations().length,1);
+});
+process.on('exit',()=>{globalThis.fetch=nativeFetch;});

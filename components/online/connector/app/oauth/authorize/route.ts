@@ -23,7 +23,10 @@ import {
   NEXTCLOUD_READ_SCOPE,
   TALK_READ_SCOPE,
   MAIL_READ_SCOPE,
+  MAIL_DRAFT_SCOPE,
   ANNOUNCEMENTS_READ_SCOPE,
+  FORMS_READ_SCOPE,
+  BOOKMARKS_READ_SCOPE,
   TABLES_READ_SCOPE,
   TABLES_WRITE_SCOPE,
   INVENTORY_READ_SCOPE,
@@ -125,7 +128,10 @@ export async function GET(request: Request) {
     "inventory:write": "Neue Inventory-Stammdatensätze nach ausdrücklicher Kontoprüfung anlegen und zurücklesen; zusätzlich inventory:read erforderlich. Keine Bearbeitung oder Löschung bestehender Geräte und keine Soul-Freigabe",
     "tables:read": "Sichtbare Nextcloud-Tabellen, Spalten und Datensätze lesen und begrenzte Datensatzseiten durchsuchen; keine Änderungen",
     "nextcloud:read": "Nextcloud-Konto, Serverversion und sichtbare Funktionen prüfen (keine Inhalte oder Änderungen)",
+    "forms:read": "Eigene oder geteilte Nextcloud-Formulare und berechtigte Eingänge lesen",
+    "bookmarks:read": "Berechtigte Nextcloud-Lesezeichen suchen; ohne Öffnen der Zielseiten",
     "announcements:read": "Sichtbare Nextcloud-Bekanntmachungen und Herausgeberauskunft lesen; ohne Veröffentlichen, Kommentieren, Löschen oder Benachrichtigungsänderung",
+    "mail:draft": "Neue Mail-Entwürfe in einem bereits zugänglichen Postfach speichern; kein Versand und keine Terminierung",
     "mail:read": "Vorhandene Nextcloud-Mailkonten, Ordner und Nachrichten lesen; ohne Versand, Entwürfe oder Gelesen-Markierung. Nextcloud kann interne Caches und Ordnerzuordnungen aktualisieren.",
     "talk:read": "Bestehende Nextcloud-Talk-Räume und Nachrichten lesen, einschließlich Konto-/Funktionsprüfung; ohne Senden, Beitritt oder Gelesen-Markierung",
   };
@@ -133,7 +139,7 @@ export async function GET(request: Request) {
   const permissions = requested.map(scope => `<li>${escapeHtml(scopeDescriptions[scope] ?? scope)}</li>`).join("");
   // Older connector registrations still request Deck scopes only. Offer the
   // additional permissions explicitly; never add them without checked consent.
-  const optionalScopes = [GITHUB_READ_SCOPE, GITHUB_WRITE_SCOPE, DECK_SHARE_SCOPE, DECK_TRASH_SCOPE, CALENDAR_SCHEDULE_SCOPE, CALENDAR_ORGANIZE_SCOPE, CALENDAR_MANAGE_SCOPE, CALENDAR_SHARE_SCOPE, TASKS_READ_SCOPE, TASKS_WRITE_SCOPE, CONTACTS_READ_SCOPE, CONTACTS_WRITE_SCOPE, CONTACTS_SHARE_SCOPE, CONTACTS_MANAGE_SCOPE, NOTES_READ_SCOPE, NOTES_WRITE_SCOPE, CALENDAR_READ_SCOPE, FILES_READ_SCOPE, CALENDAR_WRITE_SCOPE, FILES_WRITE_SCOPE, NEXTCLOUD_READ_SCOPE, TALK_READ_SCOPE, MAIL_READ_SCOPE, ANNOUNCEMENTS_READ_SCOPE, FILES_ORGANIZE_SCOPE, FILES_PDF_SCOPE, FILES_DOWNLOAD_SCOPE, FILES_SHARE_SCOPE, FILES_TRASH_SCOPE, TABLES_READ_SCOPE, TABLES_WRITE_SCOPE, INVENTORY_READ_SCOPE, INVENTORY_WRITE_SCOPE].filter(scope => !requested.includes(scope));
+  const optionalScopes = [GITHUB_READ_SCOPE, GITHUB_WRITE_SCOPE, DECK_SHARE_SCOPE, DECK_TRASH_SCOPE, CALENDAR_SCHEDULE_SCOPE, CALENDAR_ORGANIZE_SCOPE, CALENDAR_MANAGE_SCOPE, CALENDAR_SHARE_SCOPE, TASKS_READ_SCOPE, TASKS_WRITE_SCOPE, CONTACTS_READ_SCOPE, CONTACTS_WRITE_SCOPE, CONTACTS_SHARE_SCOPE, CONTACTS_MANAGE_SCOPE, NOTES_READ_SCOPE, NOTES_WRITE_SCOPE, CALENDAR_READ_SCOPE, FILES_READ_SCOPE, CALENDAR_WRITE_SCOPE, FILES_WRITE_SCOPE, NEXTCLOUD_READ_SCOPE, TALK_READ_SCOPE, MAIL_READ_SCOPE, MAIL_DRAFT_SCOPE, ANNOUNCEMENTS_READ_SCOPE, FORMS_READ_SCOPE, BOOKMARKS_READ_SCOPE, FILES_ORGANIZE_SCOPE, FILES_PDF_SCOPE, FILES_DOWNLOAD_SCOPE, FILES_SHARE_SCOPE, FILES_TRASH_SCOPE, TABLES_READ_SCOPE, TABLES_WRITE_SCOPE, INVENTORY_READ_SCOPE, INVENTORY_WRITE_SCOPE].filter(scope => !requested.includes(scope));
 
   const optionalPermissions = optionalScopes.length ? `<fieldset style="border:1px solid #475569;border-radius:10px;padding:16px;margin:20px 0"><legend>Zusätzliche Zugriffe auswählen</legend><p>Aktiviere die gewünschten Bereiche. Kalender-Schreibzugriff erlaubt auch das Löschen einzelner Termine in deinen freigegebenen Kalendern.</p>${optionalScopes.map(scope => `<label style="display:block;margin:16px 0"><input type="checkbox" name="additional_scope" value="${scope}"> ${escapeHtml(scopeDescriptions[scope])}</label>`).join("")}<p>Ohne Auswahl bleibt es bei den oben aufgeführten Rechten. Diese Zustimmung allein legt noch keine Termine, Ordner oder Dateien an.</p></fieldset>` : "";
   const hidden = [
@@ -169,7 +175,7 @@ export async function POST(request: Request) {
   }
 
   const additionalScopes = form.getAll("additional_scope");
-  if (additionalScopes.some(scope => typeof scope !== "string" || ![GITHUB_READ_SCOPE, GITHUB_WRITE_SCOPE, DECK_SHARE_SCOPE, DECK_TRASH_SCOPE, CALENDAR_SCHEDULE_SCOPE, CALENDAR_ORGANIZE_SCOPE, CALENDAR_MANAGE_SCOPE, CALENDAR_SHARE_SCOPE, TASKS_READ_SCOPE, TASKS_WRITE_SCOPE, CONTACTS_READ_SCOPE, CONTACTS_WRITE_SCOPE, CONTACTS_SHARE_SCOPE, CONTACTS_MANAGE_SCOPE, NOTES_READ_SCOPE, NOTES_WRITE_SCOPE, CALENDAR_READ_SCOPE, FILES_READ_SCOPE, CALENDAR_WRITE_SCOPE, FILES_WRITE_SCOPE, NEXTCLOUD_READ_SCOPE, TALK_READ_SCOPE, MAIL_READ_SCOPE, ANNOUNCEMENTS_READ_SCOPE, FILES_ORGANIZE_SCOPE, FILES_PDF_SCOPE, FILES_DOWNLOAD_SCOPE, FILES_SHARE_SCOPE, FILES_TRASH_SCOPE, TABLES_READ_SCOPE, TABLES_WRITE_SCOPE, INVENTORY_READ_SCOPE, INVENTORY_WRITE_SCOPE].includes(scope))) {
+  if (additionalScopes.some(scope => typeof scope !== "string" || ![GITHUB_READ_SCOPE, GITHUB_WRITE_SCOPE, DECK_SHARE_SCOPE, DECK_TRASH_SCOPE, CALENDAR_SCHEDULE_SCOPE, CALENDAR_ORGANIZE_SCOPE, CALENDAR_MANAGE_SCOPE, CALENDAR_SHARE_SCOPE, TASKS_READ_SCOPE, TASKS_WRITE_SCOPE, CONTACTS_READ_SCOPE, CONTACTS_WRITE_SCOPE, CONTACTS_SHARE_SCOPE, CONTACTS_MANAGE_SCOPE, NOTES_READ_SCOPE, NOTES_WRITE_SCOPE, CALENDAR_READ_SCOPE, FILES_READ_SCOPE, CALENDAR_WRITE_SCOPE, FILES_WRITE_SCOPE, NEXTCLOUD_READ_SCOPE, TALK_READ_SCOPE, MAIL_READ_SCOPE, MAIL_DRAFT_SCOPE, ANNOUNCEMENTS_READ_SCOPE, FORMS_READ_SCOPE, BOOKMARKS_READ_SCOPE, FILES_ORGANIZE_SCOPE, FILES_PDF_SCOPE, FILES_DOWNLOAD_SCOPE, FILES_SHARE_SCOPE, FILES_TRASH_SCOPE, TABLES_READ_SCOPE, TABLES_WRITE_SCOPE, INVENTORY_READ_SCOPE, INVENTORY_WRITE_SCOPE].includes(scope))) {
 
     return html("<h1>Ungültige zusätzliche Berechtigung</h1>", 400);
   }

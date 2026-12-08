@@ -111,10 +111,24 @@ export async function listMailMessages(accountId: number, mailboxId: number, lim
   return { ...ctx, accountId, messages, nextCursor,
     paginationNote: "Zeitcursor (Sekunden), keine Nachrichten-ID. Reihenfolge folgt der Nextcloud-Mail-Einstellung. Gleichzeitige Nachrichten an der Seitengrenze können übersprungen werden; keine vollständige Archivsuche. Bei Änderung der Sortierung neu beginnen.", note: NOTE };
 }
-export async function readMailMessage(accountId: number, mailboxId: number, messageId: number, maxChars: number) {
+export async function verifyMailDraftTarget(accountId: number, mailboxId: number, expectedAddress: string) {
+  const owner = (await nextcloudIdentity()).uid;
+  const target = (await accounts()).find(row => row.accountId === accountId && row.emailAddress.toLowerCase() === expectedAddress.toLowerCase());
+  if (!target) throw new Error("Gewähltes Mailkonto passt nicht zur ausdrücklich angegebenen Adresse.");
+  const drafts = (await folders(accountId)).filter(row => row.selectable && row.specialUse.some(v => /^\\?drafts$/i.test(v)));
+  if (drafts.length !== 1 || drafts[0].mailboxId !== mailboxId) throw new Error("Eindeutiger nativer Entwurfsordner nicht bestätigt.");
+  return { account: owner, mailboxId };
+}
+type DraftReadGuard = { subject: string; expectedAccount: string; to: string[] };
+export async function readMailMessage(accountId: number, mailboxId: number, messageId: number, maxChars: number, draft?: DraftReadGuard) {
   const ctx = await context(accountId, mailboxId);
   const before = envelope((await get(`/index.php/apps/mail/api/messages/${messageId}`)).data, mailboxId);
   if (before.messageId !== messageId) throw new Error("Mail lieferte eine andere Nachrichtenkennung.");
+  if (draft) {
+    const emails = (values: string[]) => values.map(v => v.toLowerCase()).sort().join(",");
+    if (ctx.account !== draft.expectedAccount || before.flags.draft !== true || before.subject !== draft.subject
+      || before.cc.length || emails(before.to.map(v => v.email)) !== emails(draft.to)) throw new Error("Der neue Entwurf passt nicht zur Zielauswahl.");
+  }
   const { data, partial } = await get(`/ocs/v2.php/apps/mail/message/${messageId}`, {}, true);
   if (!object(data) || data.id !== messageId || data.uid !== before.uid
     || (before.internetMessageId !== null && data.messageId !== before.internetMessageId)

@@ -17,8 +17,10 @@
       "sourcePath": "ops/platform-foundation/nextcloud-app/appinfo/connector-functions.json",
       "publishedPath": "app/appinfo/connector-functions.json",
       "sourceSha256": "33c27312de78289304939832f62a43b8870c51e441fb7dc3321b28f053825de5",
-      "publishedSha256": "33c27312de78289304939832f62a43b8870c51e441fb7dc3321b28f053825de5",
-      "changes": []
+      "publishedSha256": "5c462385884b4d13a10eff5e2e825cf574daba3c5b2beb04a7c50af4d01ed26a",
+      "changes": [
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
+      ]
     },
     {
       "sourcePath": "ops/platform-foundation/nextcloud-app/appinfo/info.xml",
@@ -183,9 +185,10 @@
       "sourcePath": "ops/platform-foundation/nextcloud-app/lib/Service/ConnectionFunctions.php",
       "publishedPath": "app/lib/Service/ConnectionFunctions.php",
       "sourceSha256": "11954ba89a26ff17fa37c941f02c38fa82462665bd8acf40674ac720b474b3de",
-      "publishedSha256": "62623ba23094d413c91d163a9475b3b29caac0adfe3bb130cb1f58edd45361b6",
+      "publishedSha256": "00a0af0dd2465eb652d4d1531cacd5f5c40e7f645b171ebf3f4d03f1c52ba2bc",
       "changes": [
-        "SPDX comment and/or public help URL only; otherwise byte-equal to installer-confirmed runtime source."
+        "SPDX comment and/or public help URL only; otherwise byte-equal to installer-confirmed runtime source.",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
       ]
     },
     {
@@ -201,9 +204,10 @@
       "sourcePath": "ops/platform-foundation/nextcloud-app/lib/Service/ConnectionPolicy.php",
       "publishedPath": "app/lib/Service/ConnectionPolicy.php",
       "sourceSha256": "88a8556a252dee931d4437888110bb9cf6706d808ce15ed94ce79db9a91f79a9",
-      "publishedSha256": "ccc39dd6ec85e19d9bdf03a9088d6602850945717611d6a729a336353f34f85a",
+      "publishedSha256": "c8e21bdff62a68b5e646653aeb9deaf0a178841e1a0657b9ae258748df9544d7",
       "changes": [
-        "SPDX comment and/or public help URL only; otherwise byte-equal to installer-confirmed runtime source."
+        "SPDX comment and/or public help URL only; otherwise byte-equal to installer-confirmed runtime source.",
+        "Wave 2 integration into the public REUSE baseline; see wave2CandidateUpdate."
       ]
     },
     {
@@ -297,6 +301,26 @@
     {
       "publishedPath": "app/appinfo/trusted-gateway.example.json",
       "publishedSha256": "a6564ef013effcaf7ce784edbb7c1051c3180615dbcca0dd164a8334ebed32ba"
+    },
+    {
+      "publishedPath": "tests/platform-function-cases.php",
+      "sourcePath": "tests/platform-function-cases.php",
+      "sourceSha256": "6ef811d96287f59bdc77f680863a6751ecca53feef6077f85eb53e5d080e2e8a",
+      "publishedSha256": "6f91ddd2a0a6b2c9b1a18ae0875df2928d11a85d2638438192a74fabb351fa98",
+      "changes": [
+        "Derived from the file at the public base commit in wave2CandidateUpdate."
+      ],
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "publishedPath": "tests/platform-ui-cases.php",
+      "sourcePath": "tests/platform-ui-cases.php",
+      "sourceSha256": "07cab3cb7421853b61c036bf749d12865b5b52842980b6091f00a8add9812b8b",
+      "publishedSha256": "c4097c3d03446cb861b238c7d6f530612709603de8c6339d0adc5c9ceabfb297",
+      "changes": [
+        "Derived from the file at the public base commit in wave2CandidateUpdate."
+      ],
+      "license": "AGPL-3.0-or-later"
     }
   ],
   "configurationChange": {
@@ -371,5 +395,20 @@
     "source": "Operator-confirmed source-verified installer with pinned input and payload hashes",
     "directServerAccessByAssistant": false,
     "trustExampleOnly": true
+  },
+  "wave2CandidateUpdate": {
+    "date": "2026-12-08",
+    "publicBaseCommit": "b75ae313121d58591c3c33b52557ca4c4648f3ac",
+    "formsPublicSource": "https://github.com/Windwanderer74/novaspace-connector/pull/50",
+    "bookmarksPublicSource": "https://github.com/Windwanderer74/novaspace-connector/pull/62",
+    "liveEvidence": "docs/updates/wave2-live-evidence.md",
+    "candidateInstalledByPublication": false,
+    "publishedPaths": [
+      "app/appinfo/connector-functions.json",
+      "app/lib/Service/ConnectionFunctions.php",
+      "app/lib/Service/ConnectionPolicy.php",
+      "tests/platform-function-cases.php",
+      "tests/platform-ui-cases.php"
+    ]
   }
 }
