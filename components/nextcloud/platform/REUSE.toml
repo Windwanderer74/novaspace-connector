@@ -59,3 +59,39 @@ path = [
   "tools/package.py",
 ]
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party documentation, publication records, and app assets.
+# Exact paths are verified by Git history and package hashes.
+[[annotations]]
+path = [
+  "DEPLOYED_SOURCE_CHECK.json",
+  "INSTALL.md",
+  "INTEGRATION_RESULTS.json",
+  "LIVE-TEST-0.5.0.md",
+  "LIVE-TEST.md",
+  "README.md",
+  "SHA256SUMS.json",
+  "SOURCE_PROVENANCE.json",
+  "TEST_RESULTS.json",
+  "app/appinfo/connector-functions.json",
+  "app/appinfo/info.xml",
+  "app/appinfo/trusted-gateway.example.json",
+  "app/appinfo/trusted-gateway.json",
+  "app/css/connections-scroll.css",
+  "app/css/connections.css",
+  "app/img/app.svg",
+  "app/js/connections-autosave.js",
+  "app/js/connections.js",
+  "integration/README.md",
+  "integration/requirements.txt",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# The Markdown table quotes the credits of two distinct upstream fixtures.
+# They are not copyright statements for this first-party report.
+[[annotations]]
+path = ["THIRD_PARTY_NOTICES.md"]
+precedence = "override"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"

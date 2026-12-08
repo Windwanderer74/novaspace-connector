@@ -55,3 +55,21 @@ path = [
   "tools/package.py",
 ]
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# First-party documentation, publication records, and app assets.
+# Exact paths are verified by Git history and package hashes.
+[[annotations]]
+path = [
+  ".gitignore",
+  "BUILD.md",
+  "README.md",
+  "SHA256SUMS.json",
+  "SOURCE_PROVENANCE.json",
+  "TEST_RESULTS.json",
+  "app/appinfo/info.xml",
+  "update-0.2.11/appinfo/info.xml",
+  "update-0.2.12/appinfo/info.xml",
+  "update-0.2.13/appinfo/info.xml",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
