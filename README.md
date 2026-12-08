@@ -34,6 +34,7 @@ Beide Arbeitswege wurden mit Nextcloud 34.0.2 geprüft. Nach dem Entzug der jewe
 ## NovaSpace Online Connector · öffentlicher Quellcode
 
 [![OpenSSF Best Practices – Passing für den NovaSpace Online Connector](https://www.bestpractices.dev/projects/17537/badge)](https://www.bestpractices.dev/en/projects/17537/passing)
+[![REUSE – Lizenzprüfung für das gesamte Repository](https://github.com/Windwanderer74/novaspace-connector/actions/workflows/novaspace-reuse.yml/badge.svg?branch=main&event=push)](https://github.com/Windwanderer74/novaspace-connector/actions/workflows/novaspace-reuse.yml?query=branch%3Amain+event%3Apush)
 
 Der öffentliche **NovaSpace Online Connector** hat im OpenSSF-Best-Practices-Profil #17537 **100 % auf der Stufe Passing** erreicht. Das Abzeichen gilt für den Online Connector, nicht für das gesamte Repository oder den separaten MCP-Starter.
 
