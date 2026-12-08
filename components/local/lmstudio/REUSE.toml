@@ -241,3 +241,83 @@ path = [
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 SPDX-FileCopyrightText = "NONE"
+
+# Carried MIT notices, including the MIT text in the Apache-labeled lms-isomorphic package.
+# These declarations describe the notice files, not a package-wide licensing decision.
+[[annotations]]
+path = [
+  "nextcloud-local-candidate/THIRD_PARTY_LICENSES/anynum__LICENSE",
+  "nextcloud-local-candidate/THIRD_PARTY_LICENSES/esbuild__LICENSE.md",
+  "nextcloud-local-candidate/THIRD_PARTY_LICENSES/fast-xml-builder__LICENSE",
+  "nextcloud-local-candidate/THIRD_PARTY_LICENSES/fast-xml-parser__LICENSE",
+  "nextcloud-local-candidate/THIRD_PARTY_LICENSES/is-unsafe__LICENSE",
+  "nextcloud-local-candidate/THIRD_PARTY_LICENSES/strnum__LICENSE",
+  "nextcloud-local-candidate/THIRD_PARTY_LICENSES/xml-naming__LICENSE",
+  "nextcloud-local-candidate/THIRD_PARTY_LICENSES/zod__LICENSE",
+  "topics-candidate/THIRD_PARTY_LICENSES/@lmstudio__lms-isomorphic__LICENSE",
+  "topics-candidate/THIRD_PARTY_LICENSES/@types__node__LICENSE",
+  "topics-candidate/THIRD_PARTY_LICENSES/color-convert__LICENSE",
+  "topics-candidate/THIRD_PARTY_LICENSES/color-name__LICENSE",
+  "topics-candidate/THIRD_PARTY_LICENSES/esbuild__LICENSE.md",
+  "topics-candidate/THIRD_PARTY_LICENSES/jsonschema__LICENSE",
+  "topics-candidate/THIRD_PARTY_LICENSES/node_modules_ansi-styles/license",
+  "topics-candidate/THIRD_PARTY_LICENSES/node_modules_chalk/license",
+  "topics-candidate/THIRD_PARTY_LICENSES/node_modules_has-flag/license",
+  "topics-candidate/THIRD_PARTY_LICENSES/node_modules_path-key/license",
+  "topics-candidate/THIRD_PARTY_LICENSES/node_modules_shebang-command/license",
+  "topics-candidate/THIRD_PARTY_LICENSES/node_modules_shebang-regex/license",
+  "topics-candidate/THIRD_PARTY_LICENSES/node_modules_supports-color/license",
+  "topics-candidate/THIRD_PARTY_LICENSES/undici-types__LICENSE",
+  "topics-candidate/THIRD_PARTY_LICENSES/ws__LICENSE",
+  "topics-candidate/THIRD_PARTY_LICENSES/zod__LICENSE",
+  "topics-candidate/plugin.cjs.LEGAL.txt",
+]
+SPDX-License-Identifier = "MIT"
+
+# This upstream notice supplies a year, but names no copyright holder.
+[[annotations]]
+path = [
+  "nextcloud-local-candidate/THIRD_PARTY_LICENSES/path-expression-matcher__LICENSE",
+]
+precedence = "override"
+SPDX-License-Identifier = "MIT"
+SPDX-FileCopyrightText = "NOASSERTION"
+
+# These Apache texts contain template or prose that is not an attribution.
+[[annotations]]
+path = [
+  "topics-candidate/THIRD_PARTY_LICENSES/@lmstudio__sdk__LICENSE",
+  "topics-candidate/THIRD_PARTY_LICENSES/typescript__LICENSE.txt",
+]
+precedence = "override"
+SPDX-License-Identifier = "Apache-2.0"
+SPDX-FileCopyrightText = "NOASSERTION"
+
+# Retained MPL text without a named copyright holder.
+[[annotations]]
+path = [
+  "nextcloud-local-candidate/THIRD_PARTY_LICENSES/ical.js-LICENSE",
+]
+precedence = "override"
+SPDX-License-Identifier = "MPL-2.0"
+SPDX-FileCopyrightText = "NOASSERTION"
+
+# Retained ISC notice; preserve the copyright credit present in the file.
+[[annotations]]
+path = [
+  "topics-candidate/THIRD_PARTY_LICENSES/zod-to-json-schema__LICENSE",
+]
+SPDX-License-Identifier = "ISC"
+
+# Exact upstream transition notice: different contributions retain different terms.
+# The LicenseRef preserves this notice without claiming that every contribution has one license.
+[[annotations]]
+path = [
+  "nextcloud-local-candidate/THIRD_PARTY_LICENSES/@modelcontextprotocol__core__LICENSE",
+  "nextcloud-local-candidate/THIRD_PARTY_LICENSES/@modelcontextprotocol__server__LICENSE",
+  "topics-candidate/THIRD_PARTY_LICENSES/@modelcontextprotocol__client__LICENSE",
+  "topics-candidate/THIRD_PARTY_LICENSES/@modelcontextprotocol__core__LICENSE",
+]
+precedence = "override"
+SPDX-License-Identifier = "LicenseRef-MCP-Transition"
+SPDX-FileCopyrightText = "2024-2025 Model Context Protocol a Series of LF Projects, LLC."
