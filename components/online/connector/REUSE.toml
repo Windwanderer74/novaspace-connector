@@ -366,3 +366,13 @@ path = [
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+# Project-authored dependency inventory and notice index.
+# Referenced third-party packages and their license texts retain their own terms.
+[[annotations]]
+path = [
+  "DEPENDENCIES.json",
+  "THIRD_PARTY_NOTICES.md",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
