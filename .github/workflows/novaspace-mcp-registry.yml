@@ -1,0 +1,109 @@
+# SPDX-FileCopyrightText: Arne Dammann <https://novaspace.info/>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: NovaSpace MCP Registry
+
+'on':
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/novaspace-mcp-registry.yml'
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: novaspace-mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Windwanderer74/novaspace-connector' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      REGISTRY: https://registry.modelcontextprotocol.io
+      MCP_SERVER: io.github.Windwanderer74/novaspace-connector
+      MCP_VERSION: 1.38.0-rc.3
+      MCP_PUBLISHER_VERSION: v1.8.26
+      MCP_PUBLISHER_SHA256: 0236fbded8db89b856ac1497158895350e29343e57d6106647ee30cd570af2e6
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify the released bundle and check the registry
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle_url="https://github.com/$GITHUB_REPOSITORY/releases/download/mcpb-$MCP_VERSION/novaspace-mcp-connector-$MCP_VERSION.mcpb"
+          jq -e --arg name "$MCP_SERVER" --arg version "$MCP_VERSION" --arg url "$bundle_url" '
+            .name == $name and .version == $version and (has("remotes") | not)
+            and (.packages | length == 1)
+            and (.packages[0] | .identifier == $url and .registryType == "mcpb"
+              and .transport.type == "stdio" and (.fileSha256 | test("^[0-9a-f]{64}$")))
+          ' server.json >/dev/null
+          bundle="$RUNNER_TEMP/novaspace.mcpb"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 60 --output "$bundle" "$bundle_url"
+          printf '%s  %s\n' "$(jq -r '.packages[0].fileSha256' server.json)" "$bundle" | sha256sum --strict --check
+          encoded_name="$(jq -rn --arg name "$MCP_SERVER" '$name | @uri')"
+          entry="$REGISTRY/v0.1/servers/$encoded_name/versions/$MCP_VERSION"
+          printf 'entry=%s\n' "$entry" >> "$GITHUB_OUTPUT"
+          status="$(curl --silent --show-error --proto '=https' --max-time 30 --output "$RUNNER_TEMP/registry-before.json" \
+            --write-out '%{http_code}' "$entry")"
+          case "$status" in
+            404) echo 'publish=true' >> "$GITHUB_OUTPUT" ;;
+            200) echo 'Version already exists. The final step will compare its metadata.' ;;
+            *) echo "Unexpected registry status: HTTP $status" >&2; exit 1 ;;
+          esac
+
+      - name: Install cosign
+        if: steps.preflight.outputs.publish == 'true'
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Verify and install the pinned MCP publisher
+        if: steps.preflight.outputs.publish == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION"
+          for file in "$archive" "$archive.sigstore.json"; do
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --max-time 60 --output "$file" "$base/$file"
+          done
+          printf '%s  %s\n' "$MCP_PUBLISHER_SHA256" "$archive" | sha256sum --strict --check
+          cosign verify-blob --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" \
+            --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$archive"
+          tar -xzf "$archive" mcp-publisher
+
+      - name: Publish using GitHub OIDC
+        if: steps.preflight.outputs.publish == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc --registry "$REGISTRY"
+          "$RUNNER_TEMP/mcp-publisher" publish
+
+      - name: Verify the public listing
+        shell: bash
+        env:
+          ENTRY: ${{ steps.preflight.outputs.entry }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --proto '=https' --max-time 30 \
+            --retry 4 --retry-delay 4 --retry-all-errors --output "$RUNNER_TEMP/registry-after.json" "$ENTRY"
+          jq -e --slurpfile expected server.json '
+            (.server | {name, version, websiteUrl, packages: [.packages[] |
+              {identifier, registryType, fileSha256, transport: {type: .transport.type}}]}) ==
+            ($expected[0] | {name, version, websiteUrl, packages})
+            and ((.server.remotes // []) | length == 0)
+          ' "$RUNNER_TEMP/registry-after.json" >/dev/null
+          printf 'Public MCP Registry entry verified: %s\n' "$ENTRY"
