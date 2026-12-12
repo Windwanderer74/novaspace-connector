@@ -2,12 +2,35 @@
 
 **Installationskandidat 1.38.0-rc.3** · Nextcloud-Steuer-App **0.6.2-projekt1** · RAG-Suchdienst **0.1.0-rc.1**
 
-Der Starter bietet zwei Arbeitswege. Beim Projektlesen findet er eine freigegebene Mindmap nach ihrem Dateinamen, öffnet sie und liest die verknüpfte Deckkarte. Bei der Inhaltssuche liefert er zu einem Suchwort einen Fundort im freigegebenen, indexierten Ordner. Das Eigentümerkonto entscheidet über die einzelnen Funktionen. Beide Wege können auf derselben Verbindung genutzt werden.
+**Deine Nextcloud bleibt deine Nextcloud.** Du brauchst kein Konto auf novaspace.info. Du installierst einmal die Steuer-App auf deiner eigenen Instanz und richtest ein privates Verbindungsprofil auf dem Rechner ein, auf dem der Connector läuft.
 
+## So greift der Connector auf deine Cloud zu
+
+```mermaid
+flowchart TD
+    accTitle: Eigene Nextcloud mit einem lokalen KI-Client verbinden
+    accDescr: Das Eigentümerkonto bestätigt die Verbindung und teilt ein Board. Der lokale Connector verwendet ein privates Profil und liest mit dem Dienstkonto.
+    O["Eigentümerkonto"] -->|bestätigt Verbindung und Werkzeuge| N["Eigene Nextcloud mit Steuer-App und Deck"]
+    O -->|teilt ein Board zum Lesen| D["Separates Dienstkonto"]
+    C["KI-Client"] -->|startet lokal| L["NovaSpace-Connector"]
+    P["Privates Profil auf deinem Rechner"] -->|konfiguriert| L
+    L -->|verwendet das App-Passwort des Dienstkontos| D
+    D -->|liest nur freigegebene Karten| N
+```
+
+Die **Steuer-App** merkt sich, welche Verbindung und Werkzeuge das Eigentümerkonto freigegeben hat. Das **Dienstkonto** hat keine Adminrolle. Es kann nur auf Daten zugreifen, für die es in Nextcloud Rechte hat. Gib ihm für den Einstieg nur Leserechte am Testboard. Das **private Profil** enthält den Schlüssel und das App-Passwort für den lokalen Connector. Auf den Server kommt nur die öffentliche Vertrauensdatei `trusted-gateway.json`.
+
+## Welcher Weg passt?
+
+- **Zum ersten Mal verbinden.** Beginne bei [Schritt 1](#1-paket-herunterladen). Für den Einstieg genügt eine harmlose **Deck-Testkarte**, ohne Mindmap, OCR oder RAG.
+- **Linux-Profil schon gekoppelt.** Wenn dein Client MCPB importieren kann, geh zum [Linux-Vorabrelease](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3) und verwende dein vorhandenes Profil. Du musst die Steuer-App nicht erneut installieren.
+- **Mit LM Studio oder einem anderen stdio-Client starten.** Benutze den lokalen Starter. [Schritt 5](#5-mcp-client-starten-und-ersten-treffer-prüfen) zeigt die Einstellungen für Linux und WSL. Ein MCPB-Import ist dafür nicht nötig.
+
+Das **Starter-ZIP** enthält die Steuer-App und den lokalen Connector. Die **`.mcpb`-Datei** startet nur den Connector. Sie enthält weder die Server-App noch dein Profil.
 
 | Wo | Was du brauchst |
 | --- | --- |
-| Nextcloud-Server | Nextcloud 34.0.2 als geprüfte Basis, Zugriff auf den konfigurierten App-Pfad und `occ` als Webserver-Benutzer. Für Projektlesen mit Karten die Nextcloud-App Deck aktivieren. Nur für die Inhaltssuche einen eingerichteten RAG-Dienst oder AppAPI und einen betriebsbereiten Linux/AMD64-HaRP-Deploy-Daemon. |
+| Nextcloud-Server | Nextcloud 34.0.2 als geprüfte Basis, Zugriff auf den konfigurierten App-Pfad und `occ` als Webserver-Benutzer. Für die erste Deckkarte und das Projektlesen Deck aktivieren. Nur für die Inhaltssuche einen eingerichteten RAG-Dienst oder AppAPI und einen betriebsbereiten Linux/AMD64-HaRP-Deploy-Daemon. |
 | Starter-Rechner | Linux oder WSL, Python 3.10+, OpenSSL, Node.js 22, unzip und sha256sum. Der Client muss einen lokalen stdio-Prozess in dieser Umgebung starten können. Für den Betrieb genügt die enthaltene `connector.cjs`. |
 | Konten | Ein Eigentümerkonto für Genehmigung und Testordner sowie ein eigenes Dienstkonto ohne Adminrolle. Verwende ein eigenes Dienstkonto für diesen Arbeitsraum und teile nur die vorgesehenen Daten mit ihm. Der Starter arbeitet mit den nativen Zugriffsrechten dieses Kontos. Erzeuge für das Dienstkonto unter **Persönliche Einstellungen → Sicherheit** ein eigenes App-Passwort. |
 
@@ -46,7 +69,7 @@ php "$NC_ROOT/occ" app:enable novaspace_platform &&
 php "$NC_ROOT/occ" app:list --enabled
 ```
 
-Erwartet wird `novaspace_platform: 0.6.2`. Für Projektlesen aktiviere Deck und gehe direkt zu Schritt 3.
+Erwartet wird `novaspace_platform: 0.6.2`. Für eine erste Deckkarte oder das Projektlesen aktiviere Deck und geh direkt zu Schritt 3. Den folgenden Abschnitt zum Suchdienst brauchst du nur für die Inhaltssuche.
 
 **Nur für die Inhaltssuche.** Prüfe den Suchdienst mit `php "$NC_ROOT/occ" app_api:app:list` und die Dienstkennung mit `php "$NC_ROOT/occ" config:app:get novaspace_platform rag_service_account`. Bei einem eingerichteten Suchdienst müssen `novaspace_rag_pilot` 0.1.0 aktiv und die Kennung dein vorgesehenes Dienstkonto sein.
 
@@ -74,7 +97,7 @@ Prüfe am Docker-Host das laufende Image mit `docker inspect --format '{{.Image}
 
 ## 3. Persönliches Gateway vorbereiten und koppeln
 
-**Starter-Rechner.** Setze die Browser-Basisadresse deiner Nextcloud, gegebenenfalls mit Unterpfad, sowie die tatsächlichen Konto-UIDs. Für entfernte Instanzen wird HTTPS benötigt. Lokal sind HTTP-Adressen mit numerischem Loopback möglich. Verwende für das Profil einen privaten Pfad im Linux-Dateisystem.
+**Starter-Rechner.** Setze die Browser-Basisadresse deiner Nextcloud, gegebenenfalls mit Unterpfad, sowie die tatsächlichen Konto-UIDs. Für entfernte Instanzen wird HTTPS benötigt. Lokal sind HTTP-Adressen mit numerischem Loopback möglich. Verwende für das Profil einen privaten Pfad im Linux-Dateisystem. Nutze später dieselbe erreichbare Nextcloud-Adresse wie bei der Kopplung. Das Profil ist an diese Adresse gebunden. Eine HTTPS-Adresse kannst du deshalb nicht einfach durch eine lokale HTTP-Adresse ersetzen.
 
 ```bash
 profil="$HOME/.novaspace-mcp"
@@ -101,10 +124,11 @@ python3 gateway-setup.py koppeln "$profil"
 
 | Arbeitsweg | Bereiche mit Stufe Lesen | Einzelne Funktionen |
 | --- | --- | --- |
+| Erste Deckkarte | Deck | Deck-Karte mit Versionsnachweis lesen |
 | Projektlesen | Dateien, Mindmap, Deck | Dateinamensuche, Mindmap strukturiert lesen, Deck-Karte mit Versionsnachweis lesen |
 | Inhaltssuche | Dateien | KI-Suche (RAG), PDF-Originalabschnitt übertragen |
 
-Für beide Wege zusammen wähle beide Zeilen. Warte auf **Gespeichert**. Prüfe danach im Terminal:
+Wenn du Funktionen aus mehreren Zeilen brauchst, kombiniere die ausgewählten Leserechte. Warte auf **Gespeichert**. Prüfe danach im Terminal:
 
 ```bash
 python3 gateway-setup.py status "$profil"
@@ -114,6 +138,8 @@ node connector.cjs "$profil" --check
 Erst `MCP_ERSTEINRICHTUNG_OK` und `MCP_GATEWAY_OK` bestätigen die benötigten Rechte und das technische Konto. Bei `MCP_KOPPLUNG_OK` ist die Verbindung angelegt, die Freigabe einer Starter-Funktion steht noch aus.
 
 ## 4. Projekt oder Suchordner freigeben
+
+**Für eine erste Deckkarte.** Lege ein Testboard mit einer Karte ohne private Inhalte an oder nimm ein vorhandenes Testboard. Teile es in Deck mit dem Dienstkonto, ohne Bearbeiten, Teilen oder Verwalten zu erlauben. Die Werkzeugfreigabe aus Schritt 3 ersetzt diese Boardfreigabe nicht. Kopiere den Kartenlink und geh zu Schritt 5.
 
 **Für Projektlesen.** Teile im Eigentümerkonto den Projektordner mit einer vorhandenen KityMinder-Datei (`.km`) zum Lesen mit dem Dienstkonto. Teile das zugehörige Board in Deck mit demselben Konto zum Lesen. Der Kartenlink in der Mindmap muss zu dieser Nextcloud und einer vorhandenen Karte führen. Verwende den Ordnerpfad, unter dem das Dienstkonto die Freigabe sieht. Dafür sind weder Indexierung noch PDF-Freigaben vorgesehen. Fahre mit Schritt 5 fort.
 
@@ -141,7 +167,9 @@ Bei `completed` oder `unchanged` kannst du suchen. Bei `paused`, `deferred` oder
 
 ## 5. MCP-Client starten und ersten Treffer prüfen
 
-Lege im MCP-Client einen lokalen Server mit Transport **stdio** an. Ermittle auf dem Starter-Rechner mit `command -v node`, `realpath connector.cjs` und `realpath "$profil"` die drei tatsächlichen absoluten Pfade. Beispiel für einen Client mit `mcpServers`-Konfiguration:
+**Linux mit MCPB-fähigem Desktop-Client.** Lade das [MCPB-Vorabpaket](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3) herunter und wähle es in deinem Client beim Installieren einer Erweiterung aus. Wähle als Profilordner den Ordner aus Schritt 3. Der Lesetest mit einer echten Nextcloud ist bestanden. Der Import per Klick in einer Desktop-App ist für dieses Vorabpaket noch nicht abgenommen.
+
+**LM Studio und andere stdio-Clients.** Lege im MCP-Client einen lokalen Server mit Transport **stdio** an. Ermittle auf dem Starter-Rechner mit `command -v node`, `realpath connector.cjs` und `realpath "$profil"` die drei tatsächlichen absoluten Pfade. Beispiel für einen Client mit `mcpServers`-Konfiguration:
 
 ```json
 {
@@ -156,7 +184,15 @@ Lege im MCP-Client einen lokalen Server mit Transport **stdio** an. Ermittle auf
 
 Bei einem Windows-Client, der den Prozess in WSL starten soll, verwende `wsl.exe` als Befehl und die Argumente `-d`, den Namen deiner Distribution, `--exec`, dann die drei aufgelösten Linux-Pfade in dieser Reihenfolge. Der Prozess muss unter dem Linux-Nutzer laufen, dem das Profil gehört.
 
-**Projektlesen.** Nach einer neu erteilten Berechtigung den lokalen MCP-Prozess neu starten, damit die Werkzeugliste neu eingelesen wird. Der Entzug einer Berechtigung wirkt auch in einer laufenden Sitzung.
+### Erste Deckkarte prüfen
+
+Übergib dem Werkzeug `deck_read_card` unter `link` den unveränderten Link deiner Testkarte. In einem KI-Client kannst du auch sagen: „Lies diese Deckkarte über NovaSpace und nenne mir ihren Titel: [dein Kartenlink].“ Vergleiche den Titel mit der Karte in deinem Nextcloud-Board.
+
+Wenn das Werkzeug fehlt, kontrolliere in **KI-Verbindungen** die Deck-Lesefreigabe und starte den lokalen MCP-Prozess neu. Wenn das Werkzeug da ist, aber die Karte nicht gelesen werden darf, prüfe die Boardfreigabe für das Dienstkonto. Das sind zwei getrennte Rechte.
+
+### Mindmap und verknüpfte Deckkarte prüfen
+
+Nach einer neu erteilten Berechtigung den lokalen MCP-Prozess neu starten, damit die Werkzeugliste neu eingelesen wird. Der Entzug einer Berechtigung wirkt auch in einer laufenden Sitzung.
 
 1. Rufe `files_search` mit `mode: "name"`, dem Dienstkonto-Pfad des Projektordners und dem Dateinamen auf.
 2. Übernimm aus dem passenden Treffer `path` und `fileId` für `mindmap_read` (als `path` und `expectedFileId`).
@@ -170,7 +206,9 @@ node projektprobe.mjs "$profil" "/Projekte/MeinProjekt.km" 42
 
 Der Erfolgscode lautet `PROJEKT_LESEN_LIVE_OK` mit den Kennungen der tatsächlich gefundenen Objekte. Für den KI-Client kannst du entsprechend sagen: „Finde MeinProjekt.km im Ordner Projekte und lies die darin verknüpfte Karte 42.“
 
-**Inhaltssuche.** Öffne die Werkzeugliste. Rufe **files_search** mit dem zurückgelesenen Dienstpfad und dem Prüfwort auf, zum Beispiel:
+### Optional einen Treffer in einem Dokument prüfen
+
+Öffne die Werkzeugliste. Rufe **files_search** mit dem zurückgelesenen Dienstpfad und dem Prüfwort auf, zum Beispiel:
 
 ```json
 {"folder":"/MCP-Erstprobe","query":"Mondsichelgarten","mode":"content"}
@@ -180,7 +218,7 @@ Der Beleg muss **Ersttreffer.pdf, Seite 1** nennen. Öffne den Dateilink als Eig
 
 ## 6. Zugriff entziehen und Wirkung prüfen
 
-Für Projektlesen kannst du die Boardfreigabe oder das Einzelrecht für die Kartenlesung entziehen. Danach muss der Kartenaufruf in derselben Sitzung scheitern. Die separat freigegebene Mindmap bleibt lesbar.
+Für die Deck-Testkarte oder das Projektlesen kannst du die Boardfreigabe oder das Einzelrecht für die Kartenlesung entziehen. Danach muss der Kartenaufruf in derselben Sitzung scheitern. Wenn auch eine Mindmap freigegeben ist, bleibt diese separat lesbar.
 
 Für die Inhaltssuche entferne als Eigentümer bei **MCP-Erstprobe → Teilen** die Benutzerfreigabe an das Dienstkonto. Lass die MCP-Sitzung geöffnet und rufe dieselbe Suche erneut auf. Erwartet wird ein Werkzeugfehler ohne Fundstelle. Nach Entfernen des Mounts meldet der Starter die Stufe `folder_metadata`. Prüfe zusätzlich den direkten Gateway-Aufruf mit der vorher notierten Ordner-ID und dem Dienstpfad:
 

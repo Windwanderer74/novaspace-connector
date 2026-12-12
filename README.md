@@ -4,6 +4,20 @@
 
 Dateien finden, Aufgaben organisieren, Termine planen und Informationen miteinander verbinden: Der Nextcloud Connector von NovaSpace macht unterstützte Funktionen einer angebundenen Nextcloud-Installation für KI-Programme zugänglich. Welche Bereiche eine Verbindung lesen oder bearbeiten darf, wird ausdrücklich festgelegt.
 
+## Einstieg für die eigene Nextcloud · App und MCP-Starter
+
+Du kannst NovaSpace mit **deiner eigenen Nextcloud** nutzen. Ein Konto auf novaspace.info brauchst du nicht. Die Steuer-App kommt einmalig auf deinen Server und der Connector läuft auf deinem Rechner.
+
+| Wo stehst du? | Dein nächster Schritt |
+| --- | --- |
+| **Noch keine Verbindung eingerichtet** | Die [Einbauanleitung für die eigene Nextcloud](docs/mcp-starter-1.38.0-rc.3.md) führt von der Steuer-App bis zur ersten Deckkarte. Dazu brauchst du Zugriff auf den App-Ordner und den Nextcloud-Befehl `occ` oder Hilfe von deinem Admin. |
+| **Profil schon gekoppelt, Linux-Client mit MCPB-Unterstützung** | Das [Linux-MCPB-Vorabpaket](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3) herunterladen und den vorhandenen Profilordner auswählen. Das Paket installiert nichts auf dem Server. |
+| **LM Studio oder ein anderer lokaler Client mit stdio** | Den Connector aus dem Starter verwenden. Die [Anleitung zur Client-Konfiguration](docs/mcp-starter-1.38.0-rc.3.md#5-mcp-client-starten-und-ersten-treffer-prüfen) zeigt die Einstellungen für Linux und WSL. |
+
+[Steuer-App und lokalen Starter herunterladen (ZIP)](downloads/novaspace-mcp-starter-1.38.0-rc.3.zip?raw=true) · [SHA-256 für das Starter-ZIP](downloads/novaspace-mcp-starter-1.38.0-rc.3.zip.sha256?raw=true)
+
+**Für den Anfang reicht eine Testkarte in Deck.** Eine Mindmap, OCR und der Suchdienst sind dafür nicht nötig. Inhaltssuche in freigegebenen Dokumenten ist ein eigener, optionaler Schritt. Geprüfte Basis für die Einrichtung ist Nextcloud 34.0.2.
+
 ## Vollständigen Connector für Nextcloud 34 herunterladen
 
 **NovaSpace MCP 1.38.0-pilot.18.1** ist als Vorabversion verfügbar. Das Korrekturpaket ergänzt den MIT-Lizenztext für `@nodable/entities` 3.1.0. Das ZIP enthält den Connector, seinen Quellcode und die mitgelieferten Nextcloud-Apps. Für den Einstieg in LM Studio mit einem eigenen Deck-Board brauchst du die Steuer-App 0.6.3 und Deck 1.18.7. Die Kurzanleitung führt von der Installation bis zum Lesen der ersten Karte. Die PDF eignet sich zum Vorlesen und enthält die Befehle im Anhang. Für diese Version setze im ersten Befehlsblock der Anleitung `paket=novaspace-mcp-1.38.0-pilot.18.1`.
@@ -15,21 +29,6 @@ Im Test mit einem simulierten Nextcloud-Server konnte der Connector Titel und Be
 **ChatGPT (Beta)** · [Installationsanleitung online lesen](https://github.com/Windwanderer74/novaspace-connector/blob/f85f60c81878505adcd3b0a1d9f166031a2ef32f/docs/novaspace-stufe-1-installationsanleitung.md) · [Markdown herunterladen](https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.18.1/NovaSpace-Stufe-1-Installationsanleitung.md)
 
 **LM Studio** · [Kurzanleitung zur ersten Deckkarte](https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.18/NovaSpace-Erste-Deckkarte-pilot.18.md) · [PDF zum Vorlesen](https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.18/NovaSpace-Erste-Deckkarte-pilot18-Hoerfassung.pdf)
-
-## Einstieg für die eigene Nextcloud · App und MCP-Starter
-
-Mit dem **NovaSpace MCP-Starter 1.38.0-rc.3** verbindest du einen KI-Client mit deiner eigenen Nextcloud. Das ZIP enthält die Nextcloud-App, den lokalen Connector für Linux oder WSL, die Einbauanleitung und eine Prüf-PDF.
-
-[App und MCP-Starter herunterladen (ZIP)](downloads/novaspace-mcp-starter-1.38.0-rc.3.zip?raw=true) · [SHA-256-Datei](downloads/novaspace-mcp-starter-1.38.0-rc.3.zip.sha256?raw=true) · [Einbauanleitung öffnen](docs/mcp-starter-1.38.0-rc.3.md)
-
-| Was möchtest du tun? | Was braucht deine Nextcloud dafür? |
-| --- | --- |
-| Eine Projekt-Mindmap am Dateinamen finden, öffnen und die verknüpfte Karte lesen | Die Nextcloud-App Deck und Lesefreigaben für den Projektordner und das zugehörige Board. |
-| Eine Textstelle in einer PDF finden und die Seite im Original prüfen | Den NovaSpace-Suchdienst und einen freigegebenen, indexierten Ordner. Für die Neueinrichtung des Suchdienstes brauchst du AppAPI und einen HaRP-Deploy-Daemon mit Docker auf Linux/AMD64. |
-
-Für den Einbau brauchst du Zugriff auf den App-Ordner und den Nextcloud-Befehl `occ`. Der Starter läuft mit Node.js 22. In deinem Eigentümerkonto bestätigst du die Verbindung und wählst die erlaubten Funktionen. Du teilst die gewünschten Inhalte mit einem separaten Dienstkonto.
-
-Beide Arbeitswege wurden mit Nextcloud 34.0.2 geprüft. Nach dem Entzug der jeweiligen Freigabe wurde der Zugriff auch in der laufenden MCP-Sitzung gesperrt.
 
 ## NovaSpace Online Connector · öffentlicher Quellcode
 
