@@ -6,7 +6,7 @@
   "description": "NovaSpace für die eigene Nextcloud · LM Studio Leseprobe",
   "type": "commonjs",
   "scripts": {
-    "build": "tsc && esbuild src/index.ts --bundle --platform=node --target=node22 --external:@lmstudio/sdk --outfile=dist/index.cjs --legal-comments=linked",
+    "build": "node tools/embed.cjs && tsc && esbuild src/index.ts --bundle --platform=node --target=node22 --external:@lmstudio/sdk --outfile=dist/index.cjs --legal-comments=linked",
     "test": "npm run build && node --test tests/*.test.cjs",
     "probe": "npm run build && esbuild tests/session.test.cjs --bundle --platform=node --target=node22 --outfile=dist/probe.cjs --legal-comments=linked"
   },

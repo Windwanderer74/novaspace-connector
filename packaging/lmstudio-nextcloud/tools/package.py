@@ -70,6 +70,8 @@ with zipfile.ZipFile(options.output, 'w') as archive:
             put('Pruefung/Lizenzen/' + name + '/' + doc.name, doc.read_bytes())
     for name in ['README.md', 'REUSE.toml', 'package.json', 'package-lock.json', 'manifest.json',
                  'tsconfig.json', 'src/index.ts', 'src/launch.ts', 'src/core.generated.ts',
+                 'src/setup.ts', 'src/setup.generated.ts', 'setup/entry.cjs', 'setup/view.html',
+                 'tests/setup.test.cjs', 'tools/embed.cjs',
                  'tests/fixture.cjs', 'tests/session.test.cjs', 'fixtures/catalogue.json',
                  'tools/prepare.py', 'tools/package.py', 'tools/probe-linux.sh']:
         put('Plugin/' + name, (ROOT / name).read_bytes())

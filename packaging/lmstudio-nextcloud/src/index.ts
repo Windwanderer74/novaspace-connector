@@ -5,17 +5,20 @@ import { createConfigSchematics, rawFunctionTool, type PluginContext,
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { absolutePath, stage } from "./launch";
+import { locate, startSetup, stopSetup } from "./setup";
 export { wslArgs, wslNode } from "./launch";
 
 export const configSchematics = createConfigSchematics()
+  .field("setup", "boolean", { displayName: "Einrichtung im Browser öffnen",
+    subtitle: "Für die eigene Nextcloud. Unter Windows zuerst die WSL-Distribution eintragen. Danach hier wieder ausschalten." }, false)
   .field("enabled", "boolean", { displayName: "Leseprobe aktivieren",
     subtitle: "Nur eine Testdatei. Ihr Inhalt wird im Modellkontext sichtbar." }, false)
-  .field("profile", "string", { displayName: "Gekoppeltes Linux-Profil",
-    subtitle: "Absoluter Ordnerpfad in Linux oder WSL. Keine Passwörter eintragen." }, "")
+  .field("profile", "string", { displayName: "Eigenes Linux-Profil (optional)",
+    subtitle: "Nach geführter Einrichtung leer lassen. Sonst absoluter Linux-Pfad." }, "")
   .field("distribution", "string", { displayName: "WSL-Distribution (nur Windows)" }, "")
   .field("binary", "string", { displayName: "Node.js in WSL (optional)",
     subtitle: "Leer lassen, wenn node direkt startet. Sonst den absoluten Pfad zu einer vertrauenswürdigen Node-Installation angeben." }, "")
-  .field("actor", "string", { displayName: "Kennung des Nextcloud-Dienstkontos" }, "")
+  .field("actor", "string", { displayName: "Dienstkonto (nur bei eigenem Profil)" }, "")
   .field("file", "string", { displayName: "Testdatei in der Nextcloud",
     subtitle: "Pfad im Dienstkonto, zum Beispiel /Test/Leseprobe.txt" }, "")
   .build();
@@ -27,9 +30,16 @@ export async function toolsProvider(ctl: ToolsProviderController): Promise<Tool[
   const cfg = ctl.getPluginConfig(configSchematics);
   const signal = ctl.abortSignal;
   signal.throwIfAborted();
+  const runtime = {distribution:cfg.get("distribution"), binary:cfg.get("binary"), signal};
+  if (cfg.get("setup")) {
+    await startSetup(runtime);
+    return [];
+  }
+  stopSetup();
   if (!cfg.get("enabled")) return [];
-  const profile = cfg.get("profile"), file = cfg.get("file"), actor = cfg.get("actor");
-  const distribution = cfg.get("distribution");
+  const file = cfg.get("file");
+  let profile = cfg.get("profile"), actor = cfg.get("actor");
+  if (!profile && !actor) ({profile, actor} = await locate(runtime));
   if (!absolutePath(profile) || !absolutePath(file) || !/\.txt$/i.test(file) ||
       !actor.trim() || /[:\x00-\x1f\x7f]/.test(actor)) {
     throw new Error("Linux-Profil, Kennung des Dienstkontos und absoluten TXT-Pfad prüfen.");
@@ -44,7 +54,7 @@ export async function toolsProvider(ctl: ToolsProviderController): Promise<Tool[
   };
   const onAbort = () => { void close(); };
   try {
-    const staged = await stage(profile, distribution, cfg.get("binary"), signal);
+    const staged = await stage(profile, runtime.distribution, runtime.binary, signal);
     cleanup = staged.cleanup;
     signal.throwIfAborted();
     signal.addEventListener("abort", onAbort, { once: true });

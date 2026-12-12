@@ -31,7 +31,7 @@ export function wslNode(value: string) {
   return value;
 }
 
-async function command(file: string, profile: string, distribution: string, binary: string, signal: AbortSignal) {
+export async function command(file: string, profile: string, distribution: string, binary: string, signal: AbortSignal) {
   if (process.platform === "linux") {
     return { command: process.execPath, args: [file, profile] };
   }
@@ -46,7 +46,7 @@ async function command(file: string, profile: string, distribution: string, bina
     env: { SystemRoot: root, WINDIR: root }
   });
   const path = stdout.replace(/\r?\n$/, "");
-  if (!absolutePath(path) || !path.endsWith("/connector.cjs")) throw new Error("WSL-Pfad ungültig.");
+  if (!absolutePath(path) || !path.endsWith("/" + win32.basename(file))) throw new Error("WSL-Pfad ungültig.");
   return { command: wsl, args: [...flags, node, path, profile] };
 }
 
