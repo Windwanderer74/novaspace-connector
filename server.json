@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Windwanderer74/novaspace-connector",
+  "title": "NovaSpace MCP Connector",
+  "description": "Search files and read mindmaps and Deck cards in your own Nextcloud. Linux pilot, Node.js 22+.",
+  "version": "1.38.0-rc.3",
+  "repository": {
+    "url": "https://github.com/Windwanderer74/novaspace-connector",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/mcp-starter-1.38.0-rc.3.md",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Windwanderer74/novaspace-connector/releases/download/mcpb-1.38.0-rc.3/novaspace-mcp-connector-1.38.0-rc.3.mcpb",
+      "fileSha256": "fa44d5bd34d2f3cbb367b3799914fe5c5d502f3bc94685dbcc09721edacc4ad0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
