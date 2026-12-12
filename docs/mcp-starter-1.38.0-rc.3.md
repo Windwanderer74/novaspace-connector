@@ -18,7 +18,7 @@ flowchart TD
     D -->|liest nur freigegebene Karten| N
 ```
 
-Die **Steuer-App** merkt sich, welche Verbindung und Werkzeuge das Eigentümerkonto freigegeben hat. Das **Dienstkonto** hat keine Adminrolle und sieht nur die Daten, die du ihm in Nextcloud teilst. Das **private Profil** enthält den Schlüssel und das App-Passwort für den lokalen Connector. Auf den Server kommt nur die öffentliche Vertrauensdatei `trusted-gateway.json`.
+Die **Steuer-App** merkt sich, welche Verbindung und Werkzeuge das Eigentümerkonto freigegeben hat. Das **Dienstkonto** hat keine Adminrolle. Es kann nur auf Daten zugreifen, für die es in Nextcloud Rechte hat. Gib ihm für den Einstieg nur Leserechte am Testboard. Das **private Profil** enthält den Schlüssel und das App-Passwort für den lokalen Connector. Auf den Server kommt nur die öffentliche Vertrauensdatei `trusted-gateway.json`.
 
 ## Welcher Weg passt?
 
