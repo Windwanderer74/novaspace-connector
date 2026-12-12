@@ -8,6 +8,7 @@ version = 1
 [[annotations]]
 path = [
   "SHA256SUMS.txt",
+  "novaspace-platform-app-0.6.3.tar.gz.sha256",
   "novaspace-mcp-starter-1.38.0-rc.1.zip.sha256",
   "novaspace-mcp-starter-1.38.0-rc.3.zip.sha256",
 ]
@@ -24,10 +25,11 @@ path = [
 SPDX-License-Identifier = "AGPL-3.0-or-later AND LicenseRef-FSF-Verbatim-License-Document"
 SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free Software Foundation, Inc. <http://fsf.org/>"]
 
-# Version 0.6.1 also contains JavaScript with Nextcloud GPL headers.
+# Versions 0.6.1 and 0.6.3 also contain JavaScript with Nextcloud GPL headers.
 [[annotations]]
 path = [
   "novaspace-platform-app-0.6.1.tar.gz",
+  "novaspace-platform-app-0.6.3.tar.gz",
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later AND GPL-3.0-or-later AND LicenseRef-FSF-Verbatim-License-Document"
 SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free Software Foundation, Inc. <http://fsf.org/>", "2019 Nextcloud GmbH and Nextcloud contributors"]

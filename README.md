@@ -8,6 +8,14 @@ Dateien finden, Aufgaben organisieren, Termine planen und Informationen miteinan
 
 Du kannst NovaSpace mit **deiner eigenen Nextcloud** nutzen. Ein Konto auf novaspace.info brauchst du nicht. Die Steuer-App kommt einmalig auf deinen Server und der Connector läuft auf deinem Rechner.
 
+### Steuer-App 0.6.3 einzeln herunterladen
+
+[**NovaSpace KI Connector für die eigene Nextcloud (tar.gz, 101 KB)**](downloads/novaspace-platform-app-0.6.3.tar.gz?raw=true) · [SHA-256](downloads/novaspace-platform-app-0.6.3.tar.gz.sha256?raw=true) · [Installation und Voraussetzungen](docs/steuer-app-0.6.3.md)
+
+Diese Vorabversion enthält die Server-App aus dem [Komplettpaket 1.38.0-pilot.18.1](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18.1). Die Administration installiert sie auf der eigenen Nextcloud. Für LM Studio brauchst du zusätzlich den MCP-Connector und ein gekoppeltes Profil.
+
+### Einstieg mit dem MCP-Starter 1.38.0-rc.3
+
 | Wo stehst du? | Dein nächster Schritt |
 | --- | --- |
 | **Noch keine Verbindung eingerichtet** | Die [Einbauanleitung für die eigene Nextcloud](docs/mcp-starter-1.38.0-rc.3.md) führt von der Steuer-App bis zur ersten Deckkarte. Dazu brauchst du Zugriff auf den App-Ordner und den Nextcloud-Befehl `occ` oder Hilfe von deinem Admin. |
