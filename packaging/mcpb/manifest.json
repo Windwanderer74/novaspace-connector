@@ -1,0 +1,38 @@
+{
+  "manifest_version": "0.3",
+  "name": "novaspace-mcp-connector",
+  "display_name": "NovaSpace MCP Connector",
+  "version": "1.38.0-rc.3",
+  "description": "Search files and read mindmaps and Deck cards in your own Nextcloud from an MCP client. The connector uses the permissions you grant to an existing NovaSpace gateway profile.",
+  "author": {
+    "name": "Arne Dammann",
+    "url": "https://novaspace.info/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Windwanderer74/novaspace-connector.git"
+  },
+  "homepage": "https://novaspace.info/",
+  "documentation": "https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/mcp-starter-1.38.0-rc.3.md",
+  "license": "AGPL-3.0-or-later",
+  "server": {
+    "type": "node",
+    "entry_point": "connector.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/connector.cjs", "${user_config.profile_directory}"]
+    }
+  },
+  "compatibility": {
+    "platforms": ["linux"],
+    "runtimes": { "node": ">=22.0.0" }
+  },
+  "user_config": {
+    "profile_directory": {
+      "type": "directory",
+      "title": "NovaSpace gateway profile",
+      "description": "Select the existing private, paired profile directory on this Linux system. Do not copy its files into the bundle.",
+      "required": true
+    }
+  }
+}
