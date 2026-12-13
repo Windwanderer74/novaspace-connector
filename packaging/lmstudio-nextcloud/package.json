@@ -1,9 +1,9 @@
 {
   "name": "novaspace-nextcloud-connector",
-  "version": "0.1.0-dev.3",
+  "version": "0.1.0",
   "private": true,
   "license": "AGPL-3.0-or-later",
-  "description": "NovaSpace für die eigene Nextcloud · LM Studio Leseprobe",
+  "description": "Mit LM Studio auf die freigegebenen Funktionen der eigenen Nextcloud zugreifen",
   "type": "commonjs",
   "scripts": {
     "build": "node tools/embed.cjs && tsc && esbuild src/index.ts --bundle --platform=node --target=node22 --external:@lmstudio/sdk --outfile=dist/index.cjs --legal-comments=linked",
@@ -19,5 +19,5 @@
     "esbuild": "0.28.0",
     "typescript": "5.9.3"
   },
-  "displayName": "NovaSpace für Nextcloud · Leseprobe"
+  "displayName": "NovaSpace für Nextcloud"
 }

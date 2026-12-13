@@ -6,6 +6,7 @@ const http = require("node:http");
 const crypto = require("node:crypto");
 const { homedir } = require("node:os");
 const { join } = require("node:path");
+const { selection } = require("./access.cjs");
 const PAGE = /* embed */ require("node:fs").readFileSync(join(__dirname, "view.html"), "utf8");
 const root = join(homedir(), ".novaspace-lmstudio");
 const profile = join(root, "profile");
@@ -50,11 +51,12 @@ function guarded(path, directory = false) {
     st.uid === process.geteuid() && !(st.mode & 0o077));
   return true;
 }
-function read() {
-  if (!guarded(root, true) || !guarded(profile, true)) return null;
+function read(directory = profile) {
+  const managed = directory === profile;
+  if ((managed && !guarded(root, true)) || !guarded(directory, true)) return null;
   try {
     function file(name) {
-      const path = join(profile, name);
+      const path = join(directory, name);
       check(guarded(path));
       return fs.readFileSync(path, "utf8");
     }
@@ -63,10 +65,11 @@ function read() {
     const key = crypto.createPrivateKey(file("gateway.pem"));
     const trust = publicPart(state.cloud, key);
     const saved = JSON.parse(file("trusted-gateway.json"));
-    check(Object.keys(saved).length === Object.keys(trust).length &&
-      Object.keys(trust).every(k => saved[k] === trust[k]));
+    // Manually coupled pilot profiles may omit the display label.
+    check(["kid","issuer","audienceBase","publicKey"].every(k => saved[k] === trust[k]));
+    if (managed) check(Object.keys(saved).length === Object.keys(trust).length && saved.label === trust.label);
     let password;
-    if (guarded(join(profile, "app-password"))) {
+    if (guarded(join(directory, "app-password"))) {
       password = file("app-password").trim();
       check(pass.test(password));
     }
@@ -214,12 +217,10 @@ function session(signal) {
       write(join(profile, "app-password"), password);
     }
     pending = undefined;
-    const policy = c.accessPolicy;
-    const allowed = policy?.enabled === true && policy.configured === true && policy.version === 2 &&
-      ["read","write"].includes(policy.apps?.files) && Array.isArray(policy.functions?.allowedTools) &&
-      policy.functions.allowedTools.includes("files_read_text");
-    return {step: "paired", allowed, write: policy?.apps?.files === "write",
-      actor: state.actor, cloud: state.cloud};
+    const grants = selection(c.accessPolicy);
+    return {step: "paired", allowed: !!(grants.read.length || grants.write.length),
+      write: grants.write.length > 0, reads: grants.read.length, writes: grants.write.length,
+      textRead: grants.read.includes("files_read_text"), actor: state.actor, cloud: state.cloud};
   };
 }
 function serve() {
@@ -294,13 +295,30 @@ function serve() {
     process.stdout.write(origin + "/#" + secret + "\n");
   });
 }
+// No new server or file writes. Only the selection crosses the WSL boundary.
+async function grants(directory, actor) {
+  check(directory?.startsWith("/") && actor);
+  const p = read(directory);
+  check(p?.password && p.state.actor === actor);
+  const d = await rpc(p, p.password, "status", AbortSignal.timeout(20000));
+  const c = d.connection;
+  check(d.nativeUid === actor && d.ownerDelegationEnabled === false &&
+    d.journalScope === "connection_configuration" && c?.registered === true &&
+    c.active === true && c.reason === "active" && c.connection?.ownerUid === p.state.owner &&
+    c.connection.nativeUid === actor && c.connection.channel === "cloud_connector" &&
+    Number.isSafeInteger(c.connection.revision) && c.connection.revision > 0 &&
+    typeof c.connection.connectionId === "string" && /^[a-f0-9-]{36}$/.test(c.connection.connectionId));
+  process.stdout.write(JSON.stringify({...selection(c.accessPolicy), cloud:p.state.cloud}));
+}
 if (require.main === module) {
   try {
     const [major, minor] = process.versions.node.split(".").map(Number);
     check(process.platform === "linux" && (major > 22 || major === 22 && minor >= 13));
     process.umask(0o077);
     if (process.argv[2] === "--serve") serve();
-    else {
+    else if (process.argv[2] === "--grants") {
+      grants(process.argv[3], process.argv[4]).catch(() => { process.exitCode = 1; });
+    } else {
       check(process.argv[2] === "--locate");
       const p = read();
       check(p?.password);

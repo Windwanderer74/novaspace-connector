@@ -13,7 +13,7 @@ import { setupSource } from "./setup.generated";
 
 type Runtime = { distribution: string, binary: string, provision: boolean, signal: AbortSignal };
 
-async function helper<T>(runtime: Runtime, mode: "--serve" | "--locate",
+async function helper<T>(runtime: Runtime, mode: "--serve" | "--locate" | "--grants",
     run: (exe: string, args: string[], env: NodeJS.ProcessEnv) => Promise<T>) {
   runtime.signal.throwIfAborted();
   const dir = await mkdtemp(join(tmpdir(), "novaspace-setup-"));
@@ -45,6 +45,22 @@ export async function locate(runtime: Runtime): Promise<{profile:string, actor:s
   }
 }
 
+export type Grants = {cloud:string; read:string[], write:string[], apps:Record<string,string>};
+
+export async function readGrants(runtime: Runtime, profile: string, actor: string): Promise<Grants> {
+  return helper(runtime, "--grants", async (exe, args, env) => {
+    const {stdout} = await promisify(execFile)(exe, [...args, profile, actor], {
+      env, signal:runtime.signal, timeout:30000, maxBuffer:65536, windowsHide:true
+    });
+    const data = JSON.parse(stdout);
+    if (!Array.isArray(data.read) || !Array.isArray(data.write) || !data.apps ||
+        ![...data.read, ...data.write].every(name => typeof name === "string" && /^[a-z][a-z0-9_]*$/.test(name))) {
+      throw new Error("Unbestätigte Freigabe.");
+    }
+    return data;
+  });
+}
+
 // A Linux listener may become available in Windows only after the WSL relay starts.
 // The probe never submits the URL fragment or follows a redirect.
 export async function awaitHelper(href: string, signal: AbortSignal) {
@@ -69,7 +85,7 @@ export async function awaitHelper(href: string, signal: AbortSignal) {
   throw new RuntimeIssue("Die lokale Einrichtung ist noch nicht erreichbar. Prüfe die WSL-Distribution und schalte „Einrichtung im Browser öffnen“ aus und wieder ein.");
 }
 
-async function openBrowser(href: string, signal: AbortSignal) {
+export async function openBrowser(href: string, signal: AbortSignal) {
   await awaitHelper(href, signal);
   signal.throwIfAborted();
   const windows = process.platform === "win32";

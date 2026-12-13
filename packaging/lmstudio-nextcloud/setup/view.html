@@ -87,7 +87,7 @@ footer{display:flex;margin:14px 4px 0}
 <path d="M7 25V11l15 14V11" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
 <path d="M28 5l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#63e3bd"/>
 </svg>NovaSpace</div>
-<span class="badge">LM Studio · Leseprobe</span>
+<span class="badge">LM Studio · Nextcloud</span>
 </header>
 <article>
 <ol aria-label="Einrichtung">
@@ -104,7 +104,7 @@ footer{display:flex;margin:14px 4px 0}
 <input name="owner" required placeholder="z. B. alex" maxlength="255" spellcheck="false"></label>
 <label>Kennung des Dienstkontos
 <input name="actor" required placeholder="z. B. cloud-dienst" maxlength="255" spellcheck="false"></label>
-<small>Ein separates Konto, mit dem du später die Testdatei teilst.</small>
+<small>Ein eigenes Konto mit Zugriff nur auf die benötigten Daten.</small>
 <aside><b>Vor der Einrichtung</b>Wir prüfen die Nextcloud und den Zugang zur Steuer-App ohne Anmeldung. Erst danach entsteht das Schlüsselpaar auf diesem Rechner.</aside>
 <button>Cloud prüfen und Profil anlegen</button>
 </form>
@@ -136,7 +136,7 @@ footer{display:flex;margin:14px 4px 0}
 <p>Melde dich in Nextcloud als <strong id="owner"></strong> an. Bestätige nur, wenn die Kennung und der technische Zugang <strong id="technical"></strong> übereinstimmen.</p>
 <aside><b>Verbindungskennung</b><code id="client"></code> · <span id="ticket"></span></aside>
 <a class="button" id="link" target="_blank" rel="noopener noreferrer">Nextcloud öffnen ↗</a>
-<p style="margin-top:16px">Für die Leseprobe in Nextcloud unter <b>Arbeit → Dateien</b> „Lesen“ wählen und „Textdatei lesen“ erlauben. Warte auf „Gespeichert“. Beim Wechsel zurück in diesen Tab prüfen wir die Verbindung.</p>
+<p style="margin-top:16px">Schalte die Verbindung in Nextcloud ein. Wähle die benötigten Bereiche und unter <b>Einzelne Funktionen</b> die passenden Rechte. Warte auf „Gespeichert“. Beim Wechsel zurück prüfen wir die Verbindung.</p>
 <div class="row"><button class="link" data-action="check">Bestätigung prüfen</button>
 <button class="link" data-action="info">Zurück zum Dienstkonto</button></div>
 </section>
@@ -150,12 +150,12 @@ footer{display:flex;margin:14px 4px 0}
 <p id="rights"></p>
 <aside id="grant" hidden></aside>
 <div id="handover" hidden>
-<aside><b>Für die Leseprobe</b>Teile eine harmlose TXT-Datei mit <strong id="reader"></strong> zum Lesen, falls noch keine freigegeben ist. Der Inhalt wird beim Abruf im Chat sichtbar.</aside>
+<aside><b>Was das Modell sehen kann</b>Die Rechte des Dienstkontos <strong id="reader"></strong> gelten zusätzlich. Die abgerufenen Inhalte können im Chat bleiben, auch wenn du ein Recht später entziehst.</aside>
 <h2 style="font-size:18px;margin:0">Nach dem Abschließen in LM Studio</h2>
 <ul class="steps">
 <li>„Einrichtung im Browser öffnen“ ausschalten.</li>
-<li>Bei „Testdatei in der Nextcloud“ den Pfad aus Sicht des Dienstkontos eintragen.</li>
-<li>„Leseprobe aktivieren“ einschalten. Profil und Dienstkonto bleiben leer.</li>
+<li>„Freigegebene Funktionen nutzen“ einschalten. Die getrennte Leseprobe bleibt aus.</li>
+<li>Zum Lesen genügt das. Für Schreibzugriffe zusätzlich „Änderungen zulassen“ wählen. Profil und Dienstkonto bleiben leer.</li>
 </ul>
 <button data-action="close">Einrichtung abschließen</button>
 </div>
@@ -171,7 +171,7 @@ footer{display:flex;margin:14px 4px 0}
 <section id="closed" hidden>
 <h1>Einrichtung beendet</h1>
 <p>Du kannst diesen Tab schließen. Das lokale Profil bleibt erhalten.</p>
-<p id="next" hidden>In LM Studio „Einrichtung im Browser öffnen“ ausschalten, den Pfad zur Testdatei eintragen und „Leseprobe aktivieren“ einschalten.</p>
+<p id="next" hidden>In LM Studio „Einrichtung im Browser öffnen“ ausschalten und „Freigegebene Funktionen nutzen“ einschalten.</p>
 </section>
 <p id="message" role="status" aria-live="polite"></p>
 </article>
@@ -239,11 +239,16 @@ function show(d) {
     $("savedTarget").textContent = d.cloud;
     $("savedActor").textContent = d.actor;
   } else if (d.step === "paired") {
-    $("result").textContent = d.allowed ? "Lesefunktion freigegeben" : "Verbunden, Leserecht fehlt";
-    $("rights").textContent = d.allowed ? "Die Steuer-App erlaubt das Lesen von Text. Die Datei selbst wurde noch nicht geprüft." :
-      "Schalte in der Steuer-App den KI-Zugang ein. Wähle unter „Arbeit → Dateien“ die Stufe „Lesen“ und unter „Einzelne Funktionen“ die Option „Textdatei lesen“. Warte auf „Gespeichert“.";
+    $("result").textContent = d.allowed ? "Verbindung bestätigt" : "Verbunden, noch keine Freigabe";
+    const counts = [
+      d.reads && d.reads + (d.reads === 1 ? " Lesefunktion" : " Lesefunktionen"),
+      d.writes && d.writes + (d.writes === 1 ? " Funktion für Änderungen" : " Funktionen für Änderungen")
+    ].filter(Boolean);
+    $("rights").textContent = d.allowed ?
+      "Du hast in Nextcloud " + counts.join(" und ") + " ausgewählt. Weitere App-Rechte und die Auswahl in LM Studio können die Liste einschränken." :
+      "Öffne die Steuer-App. Aktiviere den KI-Zugang, wähle einen Bereich und erlaube die gewünschten einzelnen Funktionen. Warte auf „Gespeichert“.";
     $("grant").hidden = !d.write;
-    $("grant").textContent = d.write ? "Dateien steht auf „Lesen und Schreiben“. Für die Leseprobe reicht „Lesen“. Ändere das bei Bedarf in der Steuer-App." : "";
+    $("grant").textContent = d.write ? "Änderungen bleiben in LM Studio ausgeschaltet, bis du sie dort ausdrücklich zulässt. Dazu können auch Freigaben und Löschungen gehören." : "";
     $("handover").hidden = !d.allowed;
     $("reader").textContent = d.actor;
     $("manage").href = d.cloud + "/index.php/apps/novaspace_platform/";
@@ -291,7 +296,7 @@ async function send(action, args = {}) {
         $("grant").hidden = true;
         $("leave").hidden = false;
         $("result").textContent = "Zugriff ungeklärt";
-        $("rights").textContent = "Die letzte Prüfung konnte die Leseberechtigung nicht bestätigen.";
+        $("rights").textContent = "Die letzte Prüfung konnte die Freigaben nicht bestätigen.";
       }
       $("message").textContent = data.error;
     }

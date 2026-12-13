@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: Arne Dammann <https://novaspace.info/>
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Assemble the private development package. No publish, installer or machine-specific defaults."""
+"""Prepare the plugin directory and matching reproducible sources without publishing."""
 import hashlib
 import json
 import sys
@@ -65,6 +65,7 @@ def plugin():
         "packages": {"": {k: unit[k] for k in ("name", "version", "license", "dependencies")},
                      **{k: lock["packages"][k] for k in sorted(names)}}})
     add("Plugin/manifest.json", root / "manifest.json")
+    add("Plugin/README.md", root / "HUB.md")
     header = "// SPDX-FileCopyrightText: Arne Dammann <https://novaspace.info/>\n// SPDX-License-Identifier: AGPL-3.0-or-later\n"
     add("Plugin/src/index.ts", header + 'export { main } from "../connector.cjs";\n')
     add("Plugin/connector.d.cts", header + 'import type { PluginContext } from "@lmstudio/sdk";\n'
@@ -85,9 +86,10 @@ def plugin():
 
 
 plugin()
-for name in ("README.md", "PRUEFUNG.md"):
+for name in ("README.md", "PRUEFUNG.md", "FREIGABE.md"):
     add(name, root / name)
-for name in ("README.md", "PRUEFUNG.md", "manifest.json", "package.json", "package-lock.json", "tsconfig.json",
+for name in ("README.md", "PRUEFUNG.md", "HUB.md", "FREIGABE.md", "manifest.json",
+             "src/tools.ts", "src/transfer.ts", "setup/access.cjs", "tests/grants.test.cjs", "tests/transfer.test.cjs", "package.json", "package-lock.json", "tsconfig.json",
              "REUSE.toml", ".gitignore", "src/index.ts", "src/launch.ts", "src/setup.ts", "src/core.generated.ts",
              "src/setup.generated.ts", "src/runtime.ts", "setup/entry.cjs", "setup/view.html", "tools/embed.cjs",
              "tools/prepare.py", "tools/probe-linux.sh", "tools/package.py", "tools/build-plugin.py", "tests/fixture.cjs",

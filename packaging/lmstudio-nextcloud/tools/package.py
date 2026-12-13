@@ -68,7 +68,8 @@ with zipfile.ZipFile(options.output, 'w') as archive:
         for doc in sorted(docs):
             name = package.replace('node_modules/', '').replace('/', '_') + '-' + details['version']
             put('Pruefung/Lizenzen/' + name + '/' + doc.name, doc.read_bytes())
-    for name in ['README.md', 'PRUEFUNG.md', 'REUSE.toml', 'package.json', 'package-lock.json', 'manifest.json',
+    for name in ['HUB.md', 'FREIGABE.md', 'src/tools.ts', 'src/transfer.ts', 'setup/access.cjs',
+                 'tests/grants.test.cjs', 'tests/transfer.test.cjs', 'README.md', 'PRUEFUNG.md', 'REUSE.toml', 'package.json', 'package-lock.json', 'manifest.json',
                  'tsconfig.json', 'src/index.ts', 'src/launch.ts', 'src/core.generated.ts',
                  'src/setup.ts', 'src/runtime.ts', 'src/setup.generated.ts', 'setup/entry.cjs', 'setup/view.html',
                  'tests/setup.test.cjs', 'tests/runtime.test.cjs', 'tools/embed.cjs',

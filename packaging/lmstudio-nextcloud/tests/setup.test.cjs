@@ -9,6 +9,7 @@ const fs = require("node:fs");
 const {tmpdir} = require("node:os");
 const {join} = require("node:path");
 const crypto = require("node:crypto");
+const catalogue = require("../fixtures/catalogue.json");
 const {cloudUrl, approval} = require("../setup/entry.cjs");
 
 const source = fs.readFileSync(join(__dirname,"../src/setup.generated.ts"),"utf8");
@@ -124,7 +125,9 @@ async function pairing(t, fakeTime) {
       data.connection = {registered:confirmed, active:confirmed && !revoked,
         reason:revoked ? "revoked" : "not_registered", connection:{nativeUid:actor,ownerUid:bound},
         accessPolicy:{version:2,configured:true,enabled:true,apps:{files:"read"},
-          functions:{allowedTools:allowed ? ["files_read_text"] : []}}};
+          functions:{version:1, catalogue:catalogue.hash,
+            areas:Object.fromEntries(catalogue.areas.map(a=>[a.id,a.id==="files"?"read":"off"])),
+            allowedTools:allowed ? ["files_read_text"] : []}}};
     }
     respond({ocs:{meta:{status:"ok",statuscode:200},data}});
   });
