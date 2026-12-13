@@ -11,7 +11,9 @@ Mit der Steuer-App entscheidest du in deiner Nextcloud, welche Verbindung aktiv 
 
 - **Ich verwalte den Server.** Für die Installation der App genügt das kleine Archiv oben. Es enthält die unveränderte Steuer-App aus dem [Komplettpaket 1.38.0-pilot.18.1](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18.1). Wenn du das Paket schon hast, findest du dieselbe Datei im Ordner `app/`.
 - **Ich nutze eine verwaltete Nextcloud.** Schicke diese Seite an deine Administration oder deinen Hoster. Kläre zuerst, ob eigene Apps, ein separates Dienstkonto und die Einrichtung des Vertrauensprofils möglich sind.
-- **Ich möchte auch LM Studio verbinden.** Für diesen Pilot brauchst du zusätzlich den MCP-Connector und die persönliche Kopplung. Das Komplettpaket enthält die App und den Connector für Linux oder WSL. Das einzelne App-Archiv installiert kein LM-Studio-Plugin.
+- **Ich möchte LM Studio verbinden.** Öffne das [Plugin für die eigene Nextcloud im LM Studio Hub](https://lmstudio.ai/novaspace/nextcloud-connector) und wähle **Run in LM Studio**. Das Plugin läuft auf deinem Rechner unter Linux oder Windows mit WSL. Die Steuer-App wird separat auf dem Server installiert.
+
+[Steuer-App und Tutorials auf NovaSpace](https://novaspace.info/index.php/apps/novaspace_site/anleitungen#eigene-nextcloud) · [Anleitung zum Plugin](../packaging/lmstudio-nextcloud/README.md) · [Prüfergebnisse und Grenzen](../packaging/lmstudio-nextcloud/PRUEFUNG.md)
 
 ## Erstinstallation auf dem Server
 
@@ -36,6 +38,12 @@ Prüfe, ob `novaspace_platform` in Version 0.6.3 aktiv ist und **KI-Verbindungen
 
 Die App wird ohne eingerichteten Vertrauenseintrag ausgeliefert. Im Pilot koppeln Administration und Nutzer die eigene Nextcloud mit dem lokalen Connector. Dazu gehören ein getrenntes Dienstkonto ohne Adminrechte, ein privates Profil auf dem Connector-Rechner und der dazugehörige öffentliche Vertrauenseintrag auf dem Server. App-Passwort und privater Schlüssel bleiben auf dem Connector-Rechner.
 
+### Plugin aus dem LM Studio Hub
+
+Öffne in LM Studio die Einstellungen von `novaspace/nextcloud-connector` und aktiviere **Einrichtung im Browser öffnen**. Die [Anleitung zum Plugin](../packaging/lmstudio-nextcloud/README.md) führt durch die Kopplung. Mit der Steuer-App 0.6.3 bestätigt die Administration das öffentliche Profil **manuell**. Abschnitt 3 der Anleitung beschreibt diesen Schritt mit dem Linux-Pilotpaket. Der private Schlüssel bleibt auf deinem Rechner.
+
+### Manuelle Einrichtung mit dem Komplettpaket
+
 Die [Kurzanleitung für LM Studio](https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.18/NovaSpace-Erste-Deckkarte-pilot.18.md) beschreibt die Kopplung ab Schritt 3. Verwende den entpackten Ordner `novaspace-mcp-1.38.0-pilot.18.1` und für das Kartenbeispiel zusätzlich Deck. Gib für die erste Probe nur die benötigten Lesefunktionen und ein Testboard frei. Prüfe anschließend, dass ein entzogener Zugriff gesperrt bleibt.
 
-Der Pilot nutzt das lokale MCP-Profil über Linux oder WSL. Die geführte Installation über den LM Studio Hub und die Aufnahme in den Nextcloud App Store sind weitere Vorhaben.
+Die Steuer-App 0.6.3 wird manuell installiert. Die Aufnahme in den Nextcloud App Store ist geplant.

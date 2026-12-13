@@ -10,11 +10,11 @@ Du kannst NovaSpace mit **deiner eigenen Nextcloud** nutzen. Ein Konto auf novas
 
 ### LM Studio mit der eigenen Nextcloud verbinden · Plugin 0.1.0
 
-[**Plugin und Quellcode herunterladen (ZIP, 3 MB)**](downloads/NovaSpace-LMStudio-Nextcloud-0.1.0.zip?raw=true) · [SHA-256](downloads/NovaSpace-LMStudio-Nextcloud-0.1.0.zip.sha256?raw=true) · [Einrichtung](packaging/lmstudio-nextcloud/README.md) · [Prüfergebnisse](packaging/lmstudio-nextcloud/PRUEFUNG.md)
+[**Plugin im LM Studio Hub öffnen**](https://lmstudio.ai/novaspace/nextcloud-connector) · [Plugin und Quellcode herunterladen (ZIP, 3 MB)](downloads/NovaSpace-LMStudio-Nextcloud-0.1.0.zip?raw=true) · [SHA-256](downloads/NovaSpace-LMStudio-Nextcloud-0.1.0.zip.sha256?raw=true) · [Einrichtung](packaging/lmstudio-nextcloud/README.md) · [Prüfergebnisse](packaging/lmstudio-nextcloud/PRUEFUNG.md)
 
 Mit `novaspace/nextcloud-connector` kann dein Modell zum Beispiel einen Ordner auflisten, eine Textdatei lesen und Deck-Boards anzeigen. Du wählst die Funktionen in deiner Nextcloud aus. Änderungen sind im Plugin anfangs ausgeschaltet.
 
-Für Windows mit WSL und Linux. Du brauchst die Steuer-App und ein eigenes Dienstkonto. Mit der unten verlinkten Steuer-App 0.6.3 bestätigt die Administration den öffentlichen Schlüssel manuell. Das ZIP enthält Plugin, Anleitung und Quellen. Der persönliche Anschluss `novaspace/connector` bleibt eigenständig.
+Für Windows mit WSL und Linux. Du brauchst die [Steuer-App 0.6.3](docs/steuer-app-0.6.3.md) und ein eigenes Dienstkonto. Bei dieser App-Version bestätigt die Administration den öffentlichen Schlüssel manuell. Das ZIP enthält Plugin, Anleitung und Quellen. Der persönliche Anschluss `novaspace/connector` bleibt eigenständig.
 
 ### Steuer-App 0.6.3 einzeln herunterladen
 
