@@ -5,3 +5,4 @@
 7b670d599932fb8e245e578d108c16e667b36a4d9eb95f3df3fe19ef7884facc  novaspace-platform-app-0.6.1.tar.gz
 2bd8b79413d0a62ea326efa1690f3b387aa5dd4925b165b47e942f48bad578c4  novaspace-rag-einbau-0.6.1.zip
 b157348d707901aa5b3b6fff3c6c7d8b54e5280e26e3c62191daef289196a0b4  novaspace-platform-app-0.6.3.tar.gz
+f583922ca3e93bb3db4bcd4cf8f9e64adb8c7325ddef21b7e2be6eb2bf9302fb  NovaSpace-LMStudio-Nextcloud-0.1.0.zip

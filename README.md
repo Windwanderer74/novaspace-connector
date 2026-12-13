@@ -8,6 +8,14 @@ Dateien finden, Aufgaben organisieren, Termine planen und Informationen miteinan
 
 Du kannst NovaSpace mit **deiner eigenen Nextcloud** nutzen. Ein Konto auf novaspace.info brauchst du nicht. Die Steuer-App kommt einmalig auf deinen Server und der Connector läuft auf deinem Rechner.
 
+### LM Studio mit der eigenen Nextcloud verbinden · Plugin 0.1.0
+
+[**Plugin und Quellcode herunterladen (ZIP, 3 MB)**](downloads/NovaSpace-LMStudio-Nextcloud-0.1.0.zip?raw=true) · [SHA-256](downloads/NovaSpace-LMStudio-Nextcloud-0.1.0.zip.sha256?raw=true) · [Einrichtung](packaging/lmstudio-nextcloud/README.md) · [Prüfergebnisse](packaging/lmstudio-nextcloud/PRUEFUNG.md)
+
+Mit `novaspace/nextcloud-connector` kann dein Modell zum Beispiel einen Ordner auflisten, eine Textdatei lesen und Deck-Boards anzeigen. Du wählst die Funktionen in deiner Nextcloud aus. Änderungen sind im Plugin anfangs ausgeschaltet.
+
+Für Windows mit WSL und Linux. Du brauchst die Steuer-App und ein eigenes Dienstkonto. Mit der unten verlinkten Steuer-App 0.6.3 bestätigt die Administration den öffentlichen Schlüssel manuell. Das ZIP enthält Plugin, Anleitung und Quellen. Der persönliche Anschluss `novaspace/connector` bleibt eigenständig.
+
 ### Steuer-App 0.6.3 einzeln herunterladen
 
 [**NovaSpace KI Connector für die eigene Nextcloud (tar.gz, 101 KB)**](downloads/novaspace-platform-app-0.6.3.tar.gz?raw=true) · [SHA-256](downloads/novaspace-platform-app-0.6.3.tar.gz.sha256?raw=true) · [Installation und Voraussetzungen](docs/steuer-app-0.6.3.md)
@@ -151,6 +159,7 @@ hat der Projektverantwortliche die neue Oberfläche angesehen und ausdrücklich 
 | Online-Connector | **1.37.0** |
 | Native Plattform-App / KI-Verbindungen | **0.6.0**, Autosave-Live-Probe **3/3** |
 | Persönlicher LM-Studio-Kern | **1.36.3-local.1** |
+| LM Studio für die eigene Nextcloud | [**0.1.0**](packaging/lmstudio-nextcloud/README.md), Eintrag **novaspace/nextcloud-connector** |
 | NovaSpace Connector in LM Studio | **0.1.26**, Eintrag **novaspace/connector** |
 
 Der vorhandene persönliche Anschluss wurde ohne erneute Installation weiterverwendet.

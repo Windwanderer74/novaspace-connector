@@ -30,4 +30,4 @@ Dateitransfers und die beiden Statusabfragen sind separat zuschaltbar. Für Uplo
 
 Die Werkzeugauswahl wurde mit dem LM-Studio-SDK unter Linux und Windows mit WSL an einer simulierten Nextcloud geprüft. Die Leseprobe der Vorgängerversion lief in LM Studio 0.4.31 mit Nextcloud 34.0.2. Für Nextcloud 35 liegt noch kein Praxistest dieses Plugins vor.
 
-[Anleitung und Quellcode des Plugins](https://github.com/Windwanderer74/novaspace-connector/tree/main/packaging/lmstudio-nextcloud) · [MCP-Kern](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18.1) · AGPL-3.0-or-later
+[Anleitung und Quellcode des Plugins](https://github.com/Windwanderer74/novaspace-connector/tree/50af7ab8a0985264f1138498bab492521bd7289a/packaging/lmstudio-nextcloud) · [MCP-Kern](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18.1) · AGPL-3.0-or-later
