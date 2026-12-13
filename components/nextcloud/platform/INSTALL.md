@@ -1,15 +1,17 @@
-# App 0.6.0: Einbau und Prüfstand
+# App 0.6.0 · Einbau und Prüfstand der früheren Veröffentlichung
 
 Das App-Archiv enthält `novaspace_platform/`, die Quellen und die AGPL-Lizenz.
 Vor Verwendung die SHA-256-Prüfsumme prüfen und außerhalb der Cloud entpacken.
 Die enthaltene Gateway-Konfiguration ist inaktiv; eine vorhandene eigene
 `appinfo/trusted-gateway.json` installationsbezogen erhalten.
 
+**Geltungsbereich.** Die folgenden Schritte dokumentieren das frühere Update auf die [veröffentlichte App 0.6.0](https://github.com/Windwanderer74/novaspace-connector/blob/main/downloads/novaspace-platform-app-0.6.0.tar.gz). Die [Entwicklungsarchive](README.md#welches-paket-entsteht-hier) mit `dev` im Namen tragen dieselbe interne Versionsnummer und haben einen anderen Funktionsumfang. Für die eigene Nextcloud mit LM Studio verwende die [Anleitung zur Steuer-App 0.6.3](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/steuer-app-0.6.3.md).
+
 ## Update einer vorhandenen App 0.5.0
 
 Quelle, Versionsmetadaten, Aktivierung, eigene Vertrauenskonfiguration sowie
 Datenbank sichern und prüfen. Danach die geprüften Programmdateien im bestehenden
-Apppfad bereitstellen und das native Nextcloud-App-Upgrade für die Version0.6.0
+Apppfad bereitstellen und das native Nextcloud-App-Upgrade für die Version 0.6.0
 verwenden. Das Update fügt gegenüber0.5.0 keine Migration oder Tabelle hinzu;
 alle sieben Plattformtabellen und vorhandenen Einzelrechte sind zu erhalten.
 Die bisherige v2-Rechteauswertung bleibt bindend. Keine neue Verbindung nötig.

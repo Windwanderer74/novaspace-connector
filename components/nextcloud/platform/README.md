@@ -1,4 +1,21 @@
-# NovaSpace KI Connector · App 0.6.0
+# NovaSpace KI Connector · Quellstand der Plattform-App
+
+**Du möchtest die App installieren?** Die [Anleitung zur Steuer-App 0.6.3](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/steuer-app-0.6.3.md) beschreibt den Download für die eigene Nextcloud und die Einrichtung mit LM Studio.
+
+## Welches Paket entsteht hier?
+
+Die App meldet in `appinfo/info.xml` weiterhin 0.6.0. Der [veröffentlichte Stand vom 31. Oktober](https://github.com/Windwanderer74/novaspace-connector/tree/cdc9fc46318a7fea89963154b551d354a55a454d/components/nextcloud/platform) ist über die unten verlinkten Archive verfügbar. Seit [Änderung #68](https://github.com/Windwanderer74/novaspace-connector/pull/68) enthalten der Funktionskatalog und zwei PHP-Dateien zusätzliche Regeln für Forms, Bookmarks und Mailentwürfe. Der [Vergleich der Kataloge](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/SOURCE_STATUS.md#welche-werkzeuge-unterscheiden-sich) beschreibt auch die Unterschiede zur separat angebotenen 0.6.3.
+
+Aus diesem Quellverzeichnis erzeugst du **Entwicklungsarchive für Tests**. Die Dateinamen enthalten die interne App-Version, `dev` und die ersten zwölf Zeichen der SHA-256-Prüfsumme von `SHA256SUMS.json`. Das App- und das Quellarchiv erhalten dieselbe Kennung. Den vollständigen Wert gibt das Programm als `manifestSha256` aus. Ein geänderter Name bewirkt kein Nextcloud-Update.
+
+```sh
+python3 tests/test_package.py
+python3 tools/package.py /tmp/novaspace-platform-test
+```
+
+Wähle ein freies Ausgabeverzeichnis außerhalb der Quellen. Existiert einer der beiden Zielnamen, bricht das Programm vor dem Schreiben ab. Die Prüfung umfasst die Namen, die wiederholbare Erstellung, die Inhalte und den Schutz vorhandener Dateien.
+
+## Veröffentlichung 0.6.0 vom 31. Oktober 2026
 
 Stand: **31. Oktober 2026**. Die Verwaltungsseite **KI-Verbindungen** erhält den
 Namen **NovaSpace KI Connector**, kurze Funktionsnamen und deutsche alphabetische
@@ -17,11 +34,11 @@ Connectorrechte und native Objektgrenzen bleiben erhalten. Haupt- und
 Bereichsschalter begrenzen die Einzelwahl weiterhin. Der Online-Anschluss nutzt
 die bereits veröffentlichte Rechteauswertung **1.37.0**.
 
-- [App 0.6.0 herunterladen](../../../downloads/novaspace-platform-app-0.6.0.tar.gz)
-- [Vollständiges Quellarchiv](../../../downloads/novaspace-platform-source-0.6.0.tar.gz)
-- [SHA-256-Prüfsummen](../../../downloads/SHA256SUMS.txt)
+- [App 0.6.0 herunterladen](https://github.com/Windwanderer74/novaspace-connector/blob/main/downloads/novaspace-platform-app-0.6.0.tar.gz)
+- [Vollständiges Quellarchiv](https://github.com/Windwanderer74/novaspace-connector/blob/main/downloads/novaspace-platform-source-0.6.0.tar.gz)
+- [SHA-256-Prüfsummen](https://github.com/Windwanderer74/novaspace-connector/blob/main/downloads/SHA256SUMS.txt)
 - [Kleine Live-Testreihe:3/3 bestanden](LIVE-TEST.md)
-- [Änderungsübersicht](../../../docs/updates/platform-0.6.0.md)
+- [Änderungsübersicht](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/updates/platform-0.6.0.md)
 - [Einbau](INSTALL.md) · [Quellenherkunft](SOURCE_PROVENANCE.json) · [Prüfbericht](TEST_RESULTS.json)
 
 Das Bestandsupdate **0.5.0→0.6.0** ist auf Nextcloud 35.0.2.2 / PHP 8.5.12
@@ -37,16 +54,12 @@ Die eigenen Quellen stehen unter **AGPL-3.0-or-later**, Fremdhinweise bleiben er
 ## Prüfen und Pakete erzeugen
 
 `node tests/run.mjs` benötigt Node.js sowie PHP mit OpenSSL und PDO_SQLite.
-Es prüft PHP-Syntax, native Fixtures einschließlich der70 UI-/Registryfälle,
+Es prüft PHP-Syntax, native Fixtures einschließlich der 70 UI-/Registryfälle,
 acht JavaScript-Speicher-/Transportfälle und die Veröffentlichungsgrenzen.
 Die öffentliche Fassung wurde hier mit PHP 8.3/WASM und SQLite geprüft; der
 separate produktive Update-/Webnachweis steht im Live-Testbericht.
 
-`python3 tools/package.py /tmp/novaspace-platform-060` erzeugt nach Prüfung von
-SHA256SUMS.json deterministische App-/Quellarchive. Ein vorhandenes Ausgabearchiv
-wird nicht überschrieben. Der vollständige abgeleitete Katalog bleibt gegenüber
-App 0.5.0 unverändert; Online 1.37.0 und der persönliche LM-Studio-Anschluss
-werden durch diese Veröffentlichung nicht umgebaut.
+Die Prüfergebnisse in diesem Abschnitt gelten für die damalige Veröffentlichung. Um ihre Dateien nachzubauen, verwende den oben verlinkten Quellstand vom 31. Oktober. Für die spätere Entwicklung gilt die aktuelle [Bauanleitung](#welches-paket-entsteht-hier).
 
 ## Historische Quell- und Integrationsnachweise bis 29. Oktober 2026
 

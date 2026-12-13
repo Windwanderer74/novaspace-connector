@@ -26,7 +26,15 @@ Für einen ersten Versuch reicht eine Textdatei. Welche weiteren Aufgaben mögli
 | [Nextcloud Forms auslesen](docs/updates/forms-read-pilot.md) | „Welche Rückmeldungen sind zu meiner Umfrage eingegangen?“ Für einzelne Antworten brauchst du Zugriff auf die Ergebnisse. |
 | [Nextcloud-Lesezeichen durchsuchen](docs/updates/bookmarks-read-pilot.md) | „Welche Links habe ich zum Thema Barrierefreiheit gespeichert?“ Die Suche in Bookmarks ruft die Zielseiten nicht auf. |
 
-Im [Praxistest mit ChatGPT vom 8. Dezember 2026](docs/updates/wave2-live-evidence.md) wurden die Lesefunktionen für Forms und Bookmarks sowie das Speichern eines Mailentwurfs geprüft.
+### Welche Funktionen bekomme ich mit meinem Paket?
+
+| Verbindung | Forms, Bookmarks und Mailentwürfe |
+| --- | --- |
+| Bestehender NovaSpace-Onlinezugang mit ChatGPT | Im [Praxistest mit ChatGPT vom 8. Dezember 2026](docs/updates/wave2-live-evidence.md) wurden Antworten gelesen, Lesezeichen gesucht und ein Entwurf ohne Versand gespeichert. |
+| Persönlicher [LM-Studio-Anschluss](components/local/lmstudio/README.md) | Im Quellcode enthalten. Die Tests für diese Funktionen nutzten simulierte Nextcloud-Antworten. |
+| Eigene Nextcloud mit [Steuer-App 0.6.3](docs/steuer-app-0.6.3.md) | Diese fünf Werkzeuge fehlen im Katalog der App und im GitHub-Paket des LM-Studio-Plugins 0.1.0. Das gilt auch für das Komplettpaket `pilot.18.1`. |
+
+**Für die eigene Nextcloud** kannst du mit einer Ordnerliste, einer Textdatei oder deinen Deck-Boards beginnen. Zusätzliche Freigaben schalten nur Funktionen frei, die dein Paket enthält. [Pakete und Prüfstand vergleichen](ROADMAP.md#was-ist-verfügbar)
 
 ## Was darf die KI?
 

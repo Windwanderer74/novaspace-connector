@@ -1,8 +1,26 @@
-# Persönlicher LM-Studio-Anschluss – Quellstand 1.36.0
+# Persönlicher LM-Studio-Anschluss
 
-Dieses Paket enthält die bereinigten eigenen Nextcloud-Quellen des persönlichen Kerns **1.36.0-local.1** und der Themenauswahl **0.1.19**, Revision 19, unter **AGPL-3.0-or-later**. Es stammt aus dem tatsächlich ausgelieferten Original-ZIP; dessen Hash und alle drei Dateimanifeste wurden vor der Aufarbeitung vollständig geprüft.
+**Du möchtest deine eigene Nextcloud verbinden?** Dafür gibt es das
+[Plugin `novaspace/nextcloud-connector`](https://github.com/Windwanderer74/novaspace-connector/blob/main/packaging/lmstudio-nextcloud/README.md).
+Die Quellen in diesem Verzeichnis gehören zum früheren persönlichen Anschluss.
 
-| Bestandteil | Belegter Stand |
+## Funktionsumfang der Quellen am 13. Dezember 2026
+
+Der [Kern](nextcloud-local-candidate/TOOL-MANIFEST.json) führt 188 Werkzeuge,
+die [Themenauswahl](topics-candidate/TOOL-MANIFEST.json) 184. Die vier zusätzlichen
+Einträge des Kerns betreffen die Inventarverwaltung. Beide Listen enthalten die
+Lesefunktionen für Forms und Bookmarks sowie das Speichern von Mailentwürfen.
+Die verfügbare Auswahl hängt vom Konto, den Rechten und den gewählten Themen ab.
+
+Der [lokale Test mit simulierten Antworten](BUILD.md) ist getrennt von der
+[Erprobung des Online-Zugangs](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/updates/wave2-live-evidence.md) dokumentiert.
+Die [Übersicht der Softwarestände](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/SOURCE_STATUS.md) ordnet die Downloads zu.
+
+## Früherer Quellstand 1.36.0
+
+Der damalige Stand enthielt die bereinigten eigenen Nextcloud-Quellen des persönlichen Kerns **1.36.0-local.1** und der Themenauswahl **0.1.19**, Revision 19, unter **AGPL-3.0-or-later**. Grundlage war das damals ausgelieferte Original-ZIP. Seine Prüfsumme und alle drei Dateimanifeste wurden vor der Aufarbeitung vollständig geprüft.
+
+| Bestandteil | Damaliger Stand |
 |---|---|
 | Gemeinsamer Ausgangskern | Online 1.36.0, 211 Werkzeugverträge, Quellcheckpoint `e2fd91539d4ba5855646f18eefd06e03609a957a` |
 | Persönlicher Kern | 1.36.0-local.1, 183 Werkzeuge; gehostete Transferwege und kontogebundene Cloud-Funktionen ausgeschlossen |
@@ -22,10 +40,10 @@ Die eigenen Dateien dieser konkreten Nextcloud-Anbindung einschließlich Themena
 
 ## Fortschreibung 29. Oktober 2026
 
-Aktueller Beta-Quellstand: Online1.36.0, persönlich1.36.0-local.1, Themen0.1.19.
-Paket1:29/32; A01/A02/Z01 offen. Ältere Prüfzahlen oben sind historische
-Nachweise und werden nicht als aktuelle Wiederholung ausgegeben. Der aktuelle
-Prüfumfang steht in TEST_RESULTS.json und im [Update](../../../docs/updates/1.36.0.md).
+Am 29. Oktober waren beim damaligen Stand (Online 1.36.0, persönlich 1.36.0-local.1,
+Themen 0.1.19) noch drei der 32 Bedingungen offen. Die [damaligen Ergebnisse](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/updates/1.36.0.md)
+und die [Schlussabnahme am 30. Oktober mit 32 von 32 erfüllten Bedingungen](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/updates/0.1.26.md)
+gehören zu diesem persönlichen Einsatz.
 
 ## Auswahl und Quellenbindung in 0.1.19
 
@@ -33,7 +51,7 @@ Vorhandene Dateien lassen sich aus Suchtreffern über fileRef lesen. Frische
 Map-/Quellenbelege binden die Schreibanfrage, ohne Pfade, IDs und ETags erneut
 vom Modell abzuschreiben. Native Rechte- und Versionsprüfungen bleiben erhalten.
 Die tatsächliche Quellenbindungsprobe mit Gemma war erfolgreich; die gesamte
-Modell-/Bedienungsabnahme bleibt offen. [Änderungen und Testergebnis](../../../docs/updates/0.1.19.md).
+Modell-/Bedienungsabnahme bleibt offen. [Änderungen und Testergebnis](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/updates/0.1.19.md).
 
 
 ## Ausbaublock 2 · Mail-Entwürfe im persönlichen Anschluss
