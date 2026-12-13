@@ -1,6 +1,6 @@
 {
   "name": "novaspace-nextcloud-connector",
-  "version": "0.1.0-dev.1",
+  "version": "0.1.0-dev.3",
   "private": true,
   "license": "AGPL-3.0-or-later",
   "description": "NovaSpace für die eigene Nextcloud · LM Studio Leseprobe",

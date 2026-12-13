@@ -49,7 +49,31 @@ a{color:var(--teal);font-weight:600}
 .row{margin-top:24px}
 #message{margin:0;padding:0 clamp(18px,5vw,36px) 20px;font-size:15px;color:#943818}
 #message:empty{display:none}
+#message.notice{color:var(--teal)}
 footer{display:flex;margin:14px 4px 0}
+.handoff{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0 16px}
+.handoff a{font-size:15px}
+#download{padding:10px 15px}
+#admin{padding:8px 0}
+#trust aside{margin:16px 0}
+#trust code{display:block;font:15px/1.5 ui-monospace,monospace;max-width:32.1ch;word-break:break-all}
+@media(max-width:410px){#trust code{max-width:16.1ch}}
+#trust p{margin-bottom:14px}
+#trust details{color:var(--muted);font-size:14px;margin:12px 0}
+#trust summary{color:var(--teal);font-weight:620;cursor:pointer;padding:5px 0}
+#trust form{border-top:1px solid #d5e0e5;margin-top:18px}
+#trust input[type=checkbox]{vertical-align:middle}
+#account .row{margin-top:16px}
+.steps{padding:0 0 0 1.4em;margin:12px 0 20px;list-style:decimal}
+.steps li{display:list-item;white-space:normal;margin:7px 0;color:var(--muted);font-size:15px}
+.steps li:after{display:none}
+#grant{background:#fff5df;color:#654608}
+#paired [data-action=close]{margin-top:6px}
+#time{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#time.urgent{color:#943818;font-weight:650}
+#extend{background:#e2eeed;padding:6px 12px;color:#085e54;font-size:14px}
+#message{overflow-wrap:anywhere}
+#account strong,#approve strong,#reader{overflow-wrap:anywhere}
 @media(max-width:480px){li{font-size:12px;gap:4px}ol{gap:5px}li span{width:21px;height:21px}li:not(:last-child):after{margin:0}.row button{width:100%}footer{gap:4px}.badge{font-size:12px}}
 @media(max-width:359px){li span{display:none}}
 </style>
@@ -72,38 +96,48 @@ footer{display:flex;margin:14px 4px 0}
 </ol>
 <section id="start" hidden>
 <h1>Eigene Nextcloud verbinden</h1>
-<p>Verwende deine eigene Cloud mit der Steuer-App 0.6.3. Ein NovaSpace-Konto brauchst du dafür nicht.</p>
+<p>Du brauchst eine eigene Nextcloud mit der Steuer-App und ein separates Dienstkonto. Ein NovaSpace-Konto ist nicht nötig.</p>
 <form id="create" autocomplete="off">
 <label>Adresse deiner Nextcloud
 <input name="cloud" type="url" required placeholder="https://cloud.beispiel.de" spellcheck="false" maxlength="2048"></label>
 <label>Deine Nextcloud-Kennung
 <input name="owner" required placeholder="z. B. alex" maxlength="255" spellcheck="false"></label>
 <label>Kennung des Dienstkontos
-<input name="actor" required placeholder="z. B. lm-leser" maxlength="255" spellcheck="false"></label>
+<input name="actor" required placeholder="z. B. cloud-dienst" maxlength="255" spellcheck="false"></label>
 <small>Ein separates Konto, mit dem du später die Testdatei teilst.</small>
-<aside><b>Was passiert jetzt?</b>Wir prüfen die Cloud-Adresse und legen das Schlüsselpaar auf diesem Rechner an. Es werden keine Dateien aus deiner Cloud gelesen.</aside>
+<aside><b>Vor der Einrichtung</b>Wir prüfen die Nextcloud und den Zugang zur Steuer-App ohne Anmeldung. Erst danach entsteht das Schlüsselpaar auf diesem Rechner.</aside>
 <button>Cloud prüfen und Profil anlegen</button>
 </form>
 </section>
 <section id="trust" hidden>
-<h1>Die Cloud vorbereiten</h1>
-<p>Die Administration von <strong id="target"></strong> benötigt einmalig das öffentliche Vertrauensprofil. Ein bereits belegter Schlüssel muss erhalten bleiben.</p>
-<a id="download" download="trusted-gateway.json">Öffentliches Profil herunterladen</a>
-<aside><b>Fingerabdruck zum Abgleichen · SHA-256</b><code id="fingerprint"></code></aside>
+<h1>Schlüssel in Nextcloud bestätigen</h1>
+<p>Deine Cloud · <strong id="target"></strong></p>
+<p>Lade das öffentliche Profil herunter. Öffne die Verwaltung und scrolle unter <b>Sicherheit</b> zu <b>NovaSpace KI Connector</b>. Wähle dort <b>trusted-gateway.json</b> aus.</p>
+<div class="handoff">
+<a id="download" class="button" download="trusted-gateway.json">Profil herunterladen</a>
+<a id="admin" target="_blank" rel="noopener noreferrer">Verwaltung öffnen ↗︎</a>
+</div>
+<aside><b>Fingerabdruck zum Vergleich · SHA-256</b><code id="fingerprint"></code></aside>
+<p>Vergleiche Adresse und vollständigen Fingerabdruck. Bestätige den Schlüssel nur bei Übereinstimmung. Falls du die Verwaltung mit einem anderen Konto geöffnet hast, melde dich dort ab. Kehre dann hierher zurück.</p>
+<details><summary>Jemand anderes verwaltet meine Cloud</summary>Gib der Administration nur die öffentliche Datei <b>trusted-gateway.json</b>. Vergleicht den Fingerabdruck über einen vertrauten Weg. Du kannst diese Seite schließen und später mit demselben Profil fortfahren.</details>
+<details><summary>Der Eintrag fehlt oder ist schon belegt</summary>Für die Verwaltung im Browser brauchst du die Steuer-App 0.6.4 und ein Administrationskonto. Bei 0.6.3 bleibt der manuelle Weg im Linux-Pilotpaket. Falls bereits ein anderer Schlüssel hinterlegt ist, kläre die bestehende Kopplung mit der Administration.</details>
 <form id="connect" autocomplete="off">
-<label><input name="confirmed" type="checkbox" required>Die Administration hat genau dieses Profil eingerichtet.</label>
+<label><input name="confirmed" type="checkbox" required>Genau dieser Schlüssel ist in Nextcloud bestätigt.</label>
+<div id="account" hidden>
 <label>App-Passwort für <strong id="actor"></strong>
 <input name="password" type="password" autocomplete="off" required maxlength="512"></label>
 <small>Nur das App-Passwort des Dienstkontos verwenden. Es geht direkt an deine Cloud und wird erst nach der Bestätigung lokal gespeichert.</small>
 <div class="row"><button>Verbindung prüfen</button></div>
+</div>
 </form>
 </section>
 <section id="approve" hidden>
 <h1>In Nextcloud bestätigen</h1>
-<p>Melde dich in deiner Nextcloud als <strong id="owner"></strong> an. Prüfe dort die Kennung und bestätige die Verbindung. Kehre danach hierher zurück.</p>
-<aside><b>Verbindungskennung</b><code id="client"></code> · Link für zehn Minuten gültig</aside>
+<p>Melde dich in Nextcloud als <strong id="owner"></strong> an. Bestätige nur, wenn die Kennung und der technische Zugang <strong id="technical"></strong> übereinstimmen.</p>
+<aside><b>Verbindungskennung</b><code id="client"></code> · <span id="ticket"></span></aside>
 <a class="button" id="link" target="_blank" rel="noopener noreferrer">Nextcloud öffnen ↗</a>
-<div class="row"><button data-action="check">Bestätigung prüfen</button>
+<p style="margin-top:16px">Für die Leseprobe in Nextcloud unter <b>Arbeit → Dateien</b> „Lesen“ wählen und „Textdatei lesen“ erlauben. Warte auf „Gespeichert“. Beim Wechsel zurück in diesen Tab prüfen wir die Verbindung.</p>
+<div class="row"><button class="link" data-action="check">Bestätigung prüfen</button>
 <button class="link" data-action="info">Zurück zum Dienstkonto</button></div>
 </section>
 <section id="saved" hidden>
@@ -114,40 +148,92 @@ footer{display:flex;margin:14px 4px 0}
 <section id="paired" hidden>
 <h1 id="result"></h1>
 <p id="rights"></p>
-<aside><b>Für die Leseprobe</b>Teile eine harmlose TXT-Datei mit <strong id="reader"></strong> zum Lesen. Der Dateiinhalt wird beim Abruf im Chat sichtbar.</aside>
-<p>Schalte in LM Studio die Einrichtung aus. Lass Profil und Dienstkonto leer, trage den Dateipfad aus Sicht des Dienstkontos ein und aktiviere die Leseprobe.</p>
-<div class="row"><button data-action="check">Rechte erneut prüfen</button>
-<a id="manage" target="_blank" rel="noopener noreferrer">Zur Steuer-App ↗</a></div>
+<aside id="grant" hidden></aside>
+<div id="handover" hidden>
+<aside><b>Für die Leseprobe</b>Teile eine harmlose TXT-Datei mit <strong id="reader"></strong> zum Lesen, falls noch keine freigegeben ist. Der Inhalt wird beim Abruf im Chat sichtbar.</aside>
+<h2 style="font-size:18px;margin:0">Nach dem Abschließen in LM Studio</h2>
+<ul class="steps">
+<li>„Einrichtung im Browser öffnen“ ausschalten.</li>
+<li>Bei „Testdatei in der Nextcloud“ den Pfad aus Sicht des Dienstkontos eintragen.</li>
+<li>„Leseprobe aktivieren“ einschalten. Profil und Dienstkonto bleiben leer.</li>
+</ul>
+<button data-action="close">Einrichtung abschließen</button>
+</div>
+<div class="row"><a id="manage" target="_blank" rel="noopener noreferrer">Zur Steuer-App ↗</a>
+<button class="link" data-action="check">Rechte erneut prüfen</button></div>
+</section>
+<section id="expired" hidden>
+<h1>Einrichtung erneut öffnen</h1>
+<p>Die lokale Sitzung ist beendet oder nicht mehr erreichbar. Ein bereits angelegtes Profil bleibt erhalten.</p>
+<aside><b>In LM Studio</b>Öffne unter „Integrations“ den Eintrag <strong>novaspace/nextcloud-connector</strong>. Schalte „Einrichtung im Browser öffnen“ aus und wieder ein. Verwende den neuen Tab.</aside>
+<p>Du kannst diesen Tab schließen.</p>
 </section>
 <section id="closed" hidden>
 <h1>Einrichtung beendet</h1>
 <p>Du kannst diesen Tab schließen. Das lokale Profil bleibt erhalten.</p>
+<p id="next" hidden>In LM Studio „Einrichtung im Browser öffnen“ ausschalten, den Pfad zur Testdatei eintragen und „Leseprobe aktivieren“ einschalten.</p>
 </section>
 <p id="message" role="status" aria-live="polite"></p>
 </article>
-<footer><span>Lokale Einrichtung · endet nach 15 Minuten</span>
-<button class="link" data-action="close">Beenden</button></footer>
+<footer><div id="time"><span id="remaining"></span>
+<button id="extend" type="button" data-action="extend" title="Die lokale Sitzung ab jetzt 15 Minuten offen halten">Mehr Zeit</button></div>
+<button id="leave" class="link" data-action="close">Beenden</button></footer>
 </main>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const token = location.hash.slice(1);
+let token = location.hash.slice(1);
 history.replaceState(null, "", "/");
 let kid, blob, running = false;
+let until = 0, ticketUntil = 0, current = "", returning = false;
+const clock = setInterval(tick, 1000);
+const duration = ms => Math.ceil(ms / 60000) + " Min.";
+function tick() {
+  const left = until - Date.now();
+  if (!until) return;
+  if (left <= 0) {
+    if (!running) show({step:"expired"});
+    return;
+  }
+  $("remaining").textContent = left <= 60000 ? "Noch unter einer Minute" : "Sitzung · noch " + duration(left);
+  $("time").classList.toggle("urgent",left <= 120000);
+  if (current !== "approve") return;
+  const ms = ticketUntil - Date.now();
+  $("ticket").textContent = ms > 0 ? "Link gültig für ca. " + duration(ms) :
+    "Link abgelaufen. Wähle „Zurück zum Dienstkonto“ und fordere mit dem App-Passwort einen neuen Link an.";
+  if (ms <= 0) {
+    $("link").hidden = true;
+    $("link").removeAttribute("href");
+    document.querySelector("#approve [data-action=check]").hidden = true;
+    returning = false;
+  }
+}
 function show(d) {
+  const wasReady = current === "paired" && !$("handover").hidden;
+  current = d.step;
+  returning = false;
+  $("leave").hidden = current === "paired" && d.allowed;
   $("message").textContent = "";
   $("link").removeAttribute("href");
-  if (blob) URL.revokeObjectURL(blob);
+  if (blob) { URL.revokeObjectURL(blob); blob = undefined; }
+  $("download").removeAttribute("href");
   $("connect").reset();
+  $("account").hidden = true;
+  $("admin").removeAttribute("href");
   if (d.step === "trust") {
     $("target").textContent = d.cloud;
+    $("admin").href = d.adminUrl;
     $("actor").textContent = d.actor;
     $("fingerprint").textContent = kid = d.trust.kid;
     blob = URL.createObjectURL(new Blob([JSON.stringify(d.trust) + "\n"], {type:"application/json"}));
     $("download").href = blob;
   } else if (d.step === "approve") {
     $("owner").textContent = d.owner;
+    $("technical").textContent = d.actor;
     $("client").textContent = d.client;
+    ticketUntil = d.ticketUntil;
+    $("link").hidden = false;
+    document.querySelector("#approve [data-action=check]").hidden = false;
     $("link").href = d.link;
   } else if (d.step === "saved") {
     $("savedTarget").textContent = d.cloud;
@@ -155,15 +241,22 @@ function show(d) {
   } else if (d.step === "paired") {
     $("result").textContent = d.allowed ? "Lesefunktion freigegeben" : "Verbunden, Leserecht fehlt";
     $("rights").textContent = d.allowed ? "Die Steuer-App erlaubt das Lesen von Text. Die Datei selbst wurde noch nicht geprüft." :
-      "Aktiviere in der Steuer-App für diese Verbindung den Bereich Dateien zum Lesen und die Funktion files_read_text.";
+      "Schalte in der Steuer-App den KI-Zugang ein. Wähle unter „Arbeit → Dateien“ die Stufe „Lesen“ und unter „Einzelne Funktionen“ die Option „Textdatei lesen“. Warte auf „Gespeichert“.";
+    $("grant").hidden = !d.write;
+    $("grant").textContent = d.write ? "Dateien steht auf „Lesen und Schreiben“. Für die Leseprobe reicht „Lesen“. Ändere das bei Bedarf in der Steuer-App." : "";
+    $("handover").hidden = !d.allowed;
     $("reader").textContent = d.actor;
     $("manage").href = d.cloud + "/index.php/apps/novaspace_platform/";
-  } else if (d.step === "closed") {
+  } else if (d.step === "closed" || d.step === "expired") {
+    $("next").hidden = !wasReady;
+    clearInterval(clock);
+    token = ""; until = 0;
+    $("create").reset();
     document.querySelector("footer").hidden = true;
     document.querySelector("ol").hidden = true;
   }
   const pos = {start:0, trust:1, approve:2, saved:3, paired:3}[d.step];
-  document.querySelectorAll("li").forEach((li,i) => {
+  document.querySelectorAll("ol li").forEach((li,i) => {
     li.classList.toggle("done",i < pos);
     if (i === pos) li.setAttribute("aria-current","step");
     else li.removeAttribute("aria-current");
@@ -172,27 +265,51 @@ function show(d) {
   const h = $(d.step).querySelector("h1");
   h.tabIndex = -1;
   h.focus();
+  tick();
 }
 async function send(action, args = {}) {
-  if (running) return;
+  if (running || !token) return;
   running = true;
+  $("message").classList.remove("notice");
   $("message").textContent = "Einen Moment bitte …";
   document.querySelectorAll("button").forEach(b => b.disabled = true);
   try {
     const res = await fetch("/api", {method:"POST", headers:{Authorization:"Bearer " + token,
       "Content-Type":"application/json"}, body:JSON.stringify({action,...args})});
     const data = await res.json();
-    if (res.ok) show(data);
-    else if (data.error) $("message").textContent = data.error;
+    if (res.ok) {
+      until = Number(res.headers.get("X-NovaSpace-Until"));
+      if (data.step === "extended") {
+        tick();
+        $("message").classList.add("notice");
+        $("message").textContent = "Du hast wieder 15 Minuten." + (current === "approve" ? " Die Frist des Bestätigungslinks bleibt gleich." : "");
+      } else show(data);
+    }
+    else if (data.error) {
+      if (current === "paired" && action === "check") {
+        $("handover").hidden = true;
+        $("grant").hidden = true;
+        $("leave").hidden = false;
+        $("result").textContent = "Zugriff ungeklärt";
+        $("rights").textContent = "Die letzte Prüfung konnte die Leseberechtigung nicht bestätigen.";
+      }
+      $("message").textContent = data.error;
+    }
     else throw new Error();
   } catch {
-    $("message").textContent = "Die lokale Sitzung ist beendet. Schalte die Einrichtung in LM Studio aus und wieder ein.";
+    show({step:"expired"});
   } finally {
     running = false;
     document.querySelectorAll("button").forEach(b => b.disabled = false);
   }
 }
 $("create").onsubmit = e => { e.preventDefault(); send("create", Object.fromEntries(new FormData(e.target))); };
+$("connect").elements.confirmed.onchange = e => {
+  $("account").hidden = !e.target.checked;
+  const field = $("connect").elements.password;
+  if (e.target.checked) field.focus();
+  else field.value = "";
+};
 $("connect").onsubmit = e => {
   e.preventDefault();
   const field = e.target.elements.password;
@@ -200,7 +317,21 @@ $("connect").onsubmit = e => {
   field.value = "";
 };
 document.querySelectorAll("[data-action]").forEach(b => b.onclick = () => send(b.dataset.action));
-send("info");
+// Recheck only after an explicit jump to Nextcloud. No background polling.
+for (const name of ["link", "manage"]) {
+  $(name).onclick = () => { returning = true; };
+}
+function back() {
+  tick();
+  if (returning && !document.hidden && !running && ["approve","paired"].includes(current)) {
+    returning = false;
+    send("check");
+  }
+}
+document.addEventListener("visibilitychange", back);
+window.addEventListener("focus", back);
+if (/^[a-f0-9]{64}$/.test(token)) send("info");
+else show({step:"expired"});
 </script>
 </body>
 </html>

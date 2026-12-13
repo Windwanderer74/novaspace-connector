@@ -64,6 +64,19 @@ test("a change during GET suppresses even the received content", async t => {
   assert.equal(state.reads, 1);
   assert.equal(state.allowed, false);
 });
+test("repeated model calls never replay old text or use DAV after revocation", async t => {
+  const { state, config, ctl } = await fixture(t);
+  const [tool] = await open(config, ctl);
+  for (let n = 0; n < 2; n++) assert.deepEqual(await read(tool), {ok:true, text:state.text});
+  assert.equal(state.reads,2);
+  const {dav,checks} = state;
+  state.revoke();
+  for (let n = 0; n < 5; n++) denied(await read(tool));
+  assert.equal(state.reads,2);
+  assert.equal(state.dav,dav);
+  assert.ok(state.checks >= checks + 5);
+  ctl.abort();
+});
 test("revoked connection prevents DAV even if the tool stays selected", async t => {
   const { state, config, ctl } = await fixture(t);
   const [tool] = await open(config, ctl);

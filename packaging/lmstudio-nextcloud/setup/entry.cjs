@@ -25,7 +25,9 @@ function cloudUrl(value) {
   try { u = new URL(value); } catch { throw new Problem(hint); }
   check(/^[a-z0-9.-]+$/.test(u.hostname) || u.hostname === "[::1]", hint);
   check(u.protocol === "https:" || ["127.0.0.1", "[::1]"].includes(u.hostname), hint);
-  return u.href.replace(/\/$/, "");
+  const cloud = u.href.replace(/\/$/, "");
+  check(cloud.length <= 255, "Die Cloud-Adresse ist für die Steuer-App zu lang.");
+  return cloud;
 }
 function identities({cloud, owner, actor}) {
   for (const uid of [owner, actor]) check(typeof uid === "string" && uid.length &&
@@ -91,17 +93,44 @@ function prepare(input) {
   } finally { fs.rmSync(lock, {recursive: true, force: true}); }
   return read();
 }
-async function json(url, headers = {}, signal) {
-  const response = await fetch(url, { headers: { Accept: "application/json", ...headers },
-    redirect: "error", signal: AbortSignal.any([signal, AbortSignal.timeout(20000)]) });
-  check(response.status === 200 && response.body, "Adresse, Steuer-App, Vertrauensprofil und Dienstkonto prüfen.");
+async function json(url, headers = {}, signal, kind = "signed") {
+  let response;
+  try {
+    response = await fetch(url, { headers: { Accept: "application/json", ...headers },
+      redirect: "error", signal: AbortSignal.any([signal, AbortSignal.timeout(20000)]) });
+  } catch {
+    throw new Problem("Die Cloud ist nicht direkt erreichbar. Prüfe Adresse, HTTPS und den Netzwerkzugang. Weiterleitungen werden nicht verfolgt.");
+  }
+  if (response.status === 404 && kind !== "cloud") {
+    await response.body?.cancel();
+    throw new Problem("Die Steuer-App ist unter dieser Adresse nicht erreichbar. Prüfe den Cloud-Pfad und ob „NovaSpace KI Connector“ installiert und aktiviert ist.");
+  }
+  if (response.status !== (kind === "preflight" ? 401 : 200) || !response.body) {
+    await response.body?.cancel();
+    if (kind === "cloud") throw new Problem("Der Nextcloud-Status ist nicht erreichbar. Gib die Basisadresse deiner Cloud ein.");
+    if (kind === "preflight") throw new Problem("Der Anmeldedienst der Steuer-App antwortet anders als erwartet. Prüfe die App und den direkten Zugriff auf die Nextcloud-API.");
+    if (response.status === 401) throw new Problem("Die Anmeldung wurde abgelehnt. Prüfe die Kennung und das App-Passwort des Dienstkontos.");
+    if (response.status === 403) throw new Problem("Die Cloud hat den Zugriff verweigert. Prüfe das bestätigte Schlüsselprofil und die Rechte des Dienstkontos.");
+    throw new Problem("Die Steuer-App hat die Verbindung nicht bestätigt. Prüfe Dienstkonto und Vertrauensprofil.");
+  }
   const parts = [];
   let size = 0;
   for await (const chunk of response.body) {
     check((size += chunk.length) <= 1024 * 1024, "Die Antwort der Nextcloud ist zu groß.");
     parts.push(chunk);
   }
-  return JSON.parse(Buffer.concat(parts).toString());
+  try { return JSON.parse(Buffer.concat(parts).toString()); }
+  catch { throw new Problem("Die Cloud liefert keine lesbare API-Antwort. Prüfe die Basisadresse und die Steuer-App."); }
+}
+async function ready(cloud, signal) {
+  const nc = await json(cloud + "/status.php", {}, signal, "cloud");
+  check(nc?.productname === "Nextcloud" && nc.installed === true, "Unter dieser Adresse wurde keine eingerichtete Nextcloud gefunden.");
+  check(nc.maintenance === false && !nc.needsDbUpgrade, "Die Nextcloud wird gewartet oder aktualisiert. Probiere es danach erneut.");
+  check(typeof nc.version === "string" && /^(34|35)\./.test(nc.version), "Der Entwurf unterstützt Nextcloud 34 und 35.");
+  // A protected registry requires a login. Never send credentials to discover it.
+  const result = await json(cloud + registry + "/status?format=json", {"OCS-APIRequest":"true"}, signal, "preflight");
+  check(result?.ocs?.meta?.status === "failure" && result.ocs.meta.statuscode === 997,
+    "Die Cloud hat den erwarteten Anmeldeschritt nicht bestätigt. Prüfe die Steuer-App und die Adresse.");
 }
 async function rpc(p, password, purpose, signal) {
   const {state, key, trust} = p;
@@ -130,7 +159,10 @@ function approval(state, result) {
 }
 function summary(p) {
   if (!p) return {step: "start"};
-  return {step: p.password ? "saved" : "trust", ...identities(p.state), trust: p.trust};
+  const identity = identities(p.state);
+  if (p.password) return {step: "saved", ...identity};
+  return {step: "trust", ...identity, trust: p.trust,
+    adminUrl: identity.cloud + "/index.php/settings/admin/security#ns-gateway"};
 }
 function session(signal) {
   let pending;
@@ -143,10 +175,7 @@ function session(signal) {
     if (input.action === "create") {
       check(!p, "Ein Profil ist schon vorhanden. Es bleibt unverändert.");
       const base = identities(input);
-      const nc = await json(base.cloud + "/status.php", {}, signal);
-      check(nc.installed === true && nc.maintenance === false && !nc.needsDbUpgrade &&
-        /^(34|35)\./.test(nc.version) && nc.productname === "Nextcloud",
-        "Eine betriebsbereite Nextcloud 34 oder 35 wird benötigt.");
+      await ready(base.cloud, signal);
       signal.throwIfAborted();
       return summary(prepare(base));
     }
@@ -162,6 +191,7 @@ function session(signal) {
     const password = p.password ?? (connecting ? input.password :
       (pending?.kid === trust.kid && pending.expires > Date.now() ? pending.password : undefined));
     check(password, "Bitte die Verbindung mit dem App-Passwort erneut beginnen.");
+    if (connecting) await ready(state.cloud, signal);
     const data = await rpc(p, password, "status", signal);
     const c = data.connection;
     check(data.nativeUid === state.actor && c, "Das Dienstkonto stimmt nicht überein.");
@@ -171,7 +201,8 @@ function session(signal) {
       check(connecting, "Die Bestätigung in Nextcloud steht noch aus.");
       const link = approval(state, await rpc(p, password, "setup", signal));
       pending = {kid: trust.kid, password, expires: Date.now() + 600000};
-      return {step: "approve", owner: state.owner, link, client: state.client.slice(0, 12)};
+      return {step: "approve", owner: state.owner, actor: state.actor, link,
+        client: state.client.slice(0, 12), ticketUntil: pending.expires};
     }
     check(c.registered === true && c.connection?.ownerUid === state.owner &&
       c.connection.nativeUid === state.actor, "Die Bestätigung gehört zu einem anderen Konto.");
@@ -187,12 +218,20 @@ function session(signal) {
     const allowed = policy?.enabled === true && policy.configured === true && policy.version === 2 &&
       ["read","write"].includes(policy.apps?.files) && Array.isArray(policy.functions?.allowedTools) &&
       policy.functions.allowedTools.includes("files_read_text");
-    return {step: "paired", allowed, actor: state.actor, cloud: state.cloud};
+    return {step: "paired", allowed, write: policy?.apps?.files === "write",
+      actor: state.actor, cloud: state.cloud};
   };
 }
 function serve() {
   const secret = random(), ctl = new AbortController();
   const act = session(ctl.signal);
+  const instance = crypto.createHash("sha256").update(secret).digest("hex");
+  let deadline, timer;
+  function extend() {
+    clearTimeout(timer);
+    deadline = Date.now() + 15 * 60 * 1000;
+    timer = setTimeout(stop, 15 * 60 * 1000);
+  }
   let origin, busy = false;
   const server = http.createServer({requestTimeout: 10000, headersTimeout: 8000}, async (req, res) => {
     res.setHeader("Cache-Control", "no-store");
@@ -204,6 +243,11 @@ function serve() {
       res.end(JSON.stringify(obj));
     };
     if ("http://" + req.headers.host !== origin) return send(403, {});
+    // Let the launcher recognize this exact helper across WSL before opening a tab.
+    if (req.method === "HEAD" && req.url === "/ready") {
+      res.writeHead(204, {"X-NovaSpace-Instance": instance});
+      return res.end();
+    }
     if (req.method === "GET" && req.url === "/") {
       res.writeHead(200, {"Content-Type": "text/html; charset=utf-8"});
       return res.end(PAGE);
@@ -221,17 +265,24 @@ function serve() {
         check(body.length <= 8192, "Eingabe zu lang.");
       }
       const input = JSON.parse(body);
+      if (ctl.signal.aborted || Date.now() >= deadline) return stop();
       if (input.action === "close") {
         res.once("finish", stop);
         return send(200, {step: "closed"});
       }
-      send(200, await act(input));
+      // Only deliberate steps or a manual extension buy time. No keepalive polling.
+      // The independent ten-minute approval ticket can never be extended here.
+      const data = input.action === "extend" ? {step: "extended"} : await act(input);
+      if (ctl.signal.aborted || Date.now() >= deadline) return stop();
+      if (["create","connect","check","extend"].includes(input.action)) extend();
+      res.setHeader("X-NovaSpace-Until", String(deadline));
+      send(200, data);
     } catch (e) {
       send(400, {error: e instanceof Problem ? e.message :
         "Einrichtung unterbrochen. Lokales Profil und direkte Erreichbarkeit der Cloud prüfen."});
     } finally { busy = false; }
   });
-  const timer = setTimeout(stop, 15 * 60 * 1000);
+  extend();
   function stop() {
     clearTimeout(timer);
     ctl.abort();

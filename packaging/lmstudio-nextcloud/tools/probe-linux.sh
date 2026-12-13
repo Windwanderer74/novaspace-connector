@@ -19,7 +19,7 @@ trap 'rm -rf -- "$work"' EXIT
 tar -xJf "$release.tar.xz" -C "$work" "$release/bin/node"
 cp -- probe.cjs "$work/probe.cjs"
 cd -- "$work"
-echo '2/3  Acht Tests mit lokal simulierter Nextcloud und echtem MCP-Kern'
+echo '2/3  Tests mit lokal simulierter Nextcloud und echtem MCP-Kern'
 env -i PATH=/usr/bin:/bin HOME="$work" TMPDIR="$work" "$work/$release/bin/node" \
   --test --test-reporter=dot ./probe.cjs
 echo '3/3  Probe beendet. Temporaere Dateien werden entfernt.'

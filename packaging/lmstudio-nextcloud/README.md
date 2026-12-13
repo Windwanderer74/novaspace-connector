@@ -1,18 +1,39 @@
 # NovaSpace für die eigene Nextcloud in LM Studio
 
-**Entwicklungsstand 0.1.0-dev.1 · Leseprobe**  
-Der Entwurf `novaspace/nextcloud-connector` lässt das Modell genau eine
-vorab gewählte Textdatei lesen. Er ist bisher nur für die Entwicklung
-gedacht. Der Assistent ist ein erster Entwurf. Die Installation aus dem
-LM Studio Hub und der Windows-Start des Assistenten stehen noch zur Prüfung aus.
+**Entwicklungsstand 0.1.0-dev.3 · Leseprobe**
+
+Mit `novaspace/nextcloud-connector` kann dein Modell eine von dir festgelegte
+Textdatei aus deiner eigenen Nextcloud lesen. Du brauchst kein NovaSpace-Konto.
+Über die Steuer-App kannst du die Lesefunktion wieder entziehen, während die
+Datei für das Dienstkonto freigegeben bleibt.
+
+Der Connector wird derzeit über `lms dev` getestet. Für die Schlüsselübergabe
+im Browser brauchst du die Steuer-App 0.6.4 aus der Entwicklung. Wenn du die
+veröffentlichte 0.6.3 einsetzt, nutze den manuellen Weg in Abschnitt 3.
+Der [Prüfbericht](PRUEFUNG.md) beschreibt den bisherigen Stand.
+
+## Kurzweg mit vorbereiteter Cloud
+
+1. Starte den Connector. Wähle in LM Studio unter **Integrations** den Eintrag
+   **novaspace/nextcloud-connector**. Bei mehreren WSL-Umgebungen trage zuerst
+   die gewünschte **WSL-Distribution** ein.
+2. Schalte **Einrichtung im Browser öffnen** ein. Der Assistent führt dich
+   durch die Schlüsselübergabe und die persönliche Bestätigung. Nach dem
+   Wechsel zurück aus Nextcloud prüft er die Verbindung. Das Leserecht
+   erteilst du selbst in Nextcloud.
+3. Schließe die Einrichtung ab und schalte **Einrichtung im Browser öffnen**
+   wieder aus. Trage bei **Testdatei in der Nextcloud** den Pfad aus Sicht des
+   Dienstkontos ein. Schalte **Leseprobe aktivieren** ein. Die Felder für ein
+   eigenes Profil und Dienstkonto bleiben bei der geführten Einrichtung leer.
 
 ## Vor dem ersten Start
 
-- Eine eigene Nextcloud 34 oder 35 mit der [Steuer-App 0.6.3](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/steuer-app-0.6.3.md)
-  und einem separaten Dienstkonto. Ein Konto bei NovaSpace ist entbehrlich.
-- Ein vertrauenswürdiger Rechner mit Linux und Standardbrowser oder Windows
-  mit WSL und Browser. Die Linux-Laufzeit braucht Node.js ab 22.13.
-  Unter Windows muss der Browser den lokalen WSL-Port erreichen können.
+- Eine eigene Nextcloud mit der Steuer-App und einem separaten Dienstkonto.
+  Der Browserweg wurde mit Nextcloud 34.0.2 und dem internen App-Entwurf
+  0.6.4 geprüft. Die Abnahme unter Nextcloud 35 ist offen.
+- Linux mit Standardbrowser und Node.js ab 22.13 oder Windows mit WSL
+  und einem normalen Linux-Konto. Die Einrichtung setzt voraus, dass der
+  Windows-Browser den lokalen WSL-Port erreichen kann.
 - Die Cloud ist direkt über HTTPS erreichbar, auch in einem Unterordner.
   Die lokale Testumgebung darf HTTP mit 127.0.0.1 oder [::1] verwenden.
   Weiterleitungen und eine Transportbrücke über Unix-Sockets werden hier
@@ -34,30 +55,60 @@ Stand nicht.
 
 ### 2. Einrichtung auf dem eigenen Rechner
 
-Unter Windows die WSL-Distribution eintragen. Das Feld **Node.js in WSL** kann
-leer bleiben, wenn `node` im normalen WSL-Konto ausführbar ist. Andernfalls
-den absoluten Linux-Pfad einer vertrauenswürdigen Node-Datei angeben.
+Unter Windows wird bei einer eindeutig erkennbaren Linux-Distribution der
+Name automatisch gewählt. Bei mehreren Installationen in **WSL-Distribution**
+die gewünschte angeben. Die Verteilungen für Docker und Rancher Desktop eignen
+sich nicht. Das Plugin prüft das Linux-Konto und die Node-Version.
+
+- Wenn `node` in WSL direkt startet, können beide Node-Einstellungen leer bzw. aus bleiben.
+- Für eine vorhandene Installation außerhalb des Suchpfads unter **Node.js in WSL**
+  den absoluten Linux-Pfad zu einer vertrauenswürdigen Node-Datei angeben.
+- Fehlt Node in WSL, kann auf x64 vor dem Start der Einrichtung **Node.js für WSL
+  bereitstellen** aktiviert werden. Diese Option ist standardmäßig aus. Sie lädt
+  beim ersten Einrichten einmalig rund 30 MiB [von nodejs.org](https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz).
+  Das Plugin verifiziert Archiv und ausführbare Datei mit SHA-256, verwendet
+  `tar` und `xz` und legt die Laufzeit unter
+  `~/.novaspace-lms-runtime/node-v22.23.5-linux-x64` im WSL-Konto ab.
+  Dafür sind rund 200 MiB freier Platz während der Einrichtung sinnvoll.
+  Es ändert weder Systempfade noch die vorhandene Node-Installation.
+  Den Schalter für die weitere Nutzung aktiviert lassen. Keine zusätzliche
+  Binärdatei angeben. Beim Lesen wird keine Software nachgeladen. Nach Ende
+  der Nutzung kann diese separate Laufzeit nach dem Ausschalten des Plugins
+  entfernt werden. Die Profilablage ist davon unabhängig.
 
 **Einrichtung im Browser öffnen** einschalten. Solange dieser Schalter aktiv
 ist, bietet das Plugin dem Modell keine Werkzeuge an. Die lokale Seite nimmt
 Cloud-Adresse und die beiden Benutzerkennungen entgegen. Vor der Bestätigung
-die Schreibweise prüfen. Die Seite prüft die Cloud und legt ein Schlüsselpaar an.
+die Schreibweise prüfen. Die Seite prüft zuerst den Cloud-Status und den Anmeldeschritt
+der Steuer-App ohne Zugangsdaten. Die Prüfung erwartet für die geschützte
+Statusroute HTTP 401 mit OCS-Code 997 und folgt keinen Weiterleitungen.
+Sie prüft noch keinen Schlüssel und erkennt keine genaue App-Version.
+Anschließend entsteht das lokale Schlüsselpaar.
 Nur die heruntergeladene Datei `trusted-gateway.json` und den Fingerabdruck der
 Administration zur Verfügung stellen. Der private Schlüssel bleibt lokal.
 
 ### 3. Administration bestätigt das öffentliche Profil
 
-Herkunft, Cloud-Adresse und SHA-256-Fingerabdruck des öffentlichen Schlüssels
-mit der Person abgleichen, die das Profil angelegt hat. Im entpackten
-Pilotpaket den vorgesehenen Installationsbefehl mit den eigenen Pfaden nutzen.
+Für den Entwurf **0.6.4** das öffentliche Profil herunterladen. Mit
+**Verwaltung öffnen** gelangst du zur Sicherheit deiner Nextcloud.
+Unter **NovaSpace KI Connector** die Datei `trusted-gateway.json` auswählen,
+die Cloud-Adresse und den gesamten SHA-256-Fingerabdruck direkt vergleichen
+und bei Übereinstimmung bestätigen. Wenn jemand anderes die Cloud verwaltet,
+nur die öffentliche Datei weitergeben und den Fingerabdruck über einen
+vertrauten Weg vergleichen. Ein anderer vorhandener Schlüssel bleibt bestehen.
+Du kannst die Einrichtung schließen und später mit demselben Profil fortsetzen.
+
+Für die [Steuer-App 0.6.3](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/steuer-app-0.6.3.md)
+bleibt der manuelle Weg im Linux-Pilotpaket erhalten. Nach dem Abgleich von
+Herkunft, Cloud und Fingerabdruck mit den eigenen Pfaden ausführen.
 
 ```sh
 python3 gateway-setup.py vertrauen /pfad/zu/novaspace_platform /pfad/zu/trusted-gateway.json
 ```
 
-Der Befehl akzeptiert das leere Auslieferungsprofil oder denselben Schlüssel mit
-identischen Profildaten. Bei abweichendem Vertrauen stoppen und die bestehende
-Verbindung klären. Der Assistent hat keine administrativen Schreibrechte.
+Dieser ältere Installer akzeptiert 0.6.1 bis 0.6.3. Für 0.6.4 die Verwaltung
+im Browser verwenden. Der lokale Assistent selbst hat keine administrativen
+Schreibrechte.
 
 ### 4. Verbindung und Leserecht bestätigen
 
@@ -66,21 +117,52 @@ Erst nach der Rückmeldung der Administration das **App-Passwort des Dienstkonto
 eingeben. Das persönliche Passwort, private Schlüssel und App-Passwörter gehören
 weder in den Chat noch in die Plugin-Einstellungen.
 
-Über **Nextcloud öffnen** mit dem persönlichen Konto die Kennung vergleichen
-und die Verbindung genehmigen. Der Link gilt zehn Minuten. Auf der lokalen Seite
-**Bestätigung prüfen** wählen. In der Steuer-App die Verbindung aktivieren, den
-Bereich **Dateien** auf Lesen stellen und `files_read_text` freigeben. Der
-Assistent kann diese Freigabe prüfen. Eine Datei liest er dabei noch nicht.
+Falls du gerade als Administrator angemeldet bist, melde dich in Nextcloud ab.
+Über **Nextcloud öffnen** mit dem persönlichen Konto die Kennung und das
+Dienstkonto vergleichen und die Verbindung genehmigen. Der Link gilt zehn
+Minuten. In der Steuer-App die Verbindung einschalten. Warte, bis die Seite
+vollständig geladen ist und **Gespeichert** anzeigt. Unter **Arbeit → Dateien**
+reicht **Lesen** aus. Unter **Einzelne Funktionen** muss **Textdatei lesen**
+aktiv sein. Warte nach der Änderung wieder auf **Gespeichert**.
 
-Die lokale Seite endet nach 15 Minuten oder mit **Beenden**. Den Schalter in
-LM Studio wieder ausschalten. Bei Bedarf erneut einschalten. Der Assistent
-erkennt sein Profil wieder. Ein noch offener Bestätigungslink kann neu beantragt
-werden. Es gibt ein verwaltetes Profil pro Linux-Benutzerkonto. Schlüssel und
+Wechsle zurück zum Assistenten. Nach dem Öffnen des Links zur persönlichen
+Bestätigung oder zur Steuer-App prüft er beim Zurückwechseln einmal den Status.
+Bleibt die Ansicht unverändert, wähle **Bestätigung prüfen** oder **Rechte
+erneut prüfen**. Diese Abfrage liest keine Datei. Der Assistent zeigt auch
+an, wenn der Bereich Dateien noch auf **Lesen und Schreiben** steht.
+
+### Wenn du mehr Zeit brauchst
+
+Nach der Profilerstellung und jedem erfolgreichen Verbindungs- oder
+Rechtecheck hast du wieder 15 Minuten. Mit **Mehr Zeit** kannst du die
+lokale Frist jederzeit vor Ablauf wieder auf 15 Minuten setzen. Die Frist
+für die persönliche Bestätigung in Nextcloud bleibt dabei unverändert.
+Ist der Link abgelaufen, wähle **Zurück zum Dienstkonto**. Gib das
+App-Passwort noch einmal ein, um den Status zu prüfen und bei Bedarf
+einen neuen Link zu erhalten.
+
+Ist die Sitzung beendet oder der Tab nicht mehr erreichbar, schalte in
+LM Studio **Einrichtung im Browser öffnen** aus und wieder ein. Verwende
+den neuen Tab. Der Assistent erkennt das vorhandene Profil. Er prüft vor
+dem Start des Browsers bis zu zehn Sekunden, ob der passende lokale Dienst
+antwortet. Ein erneutes Laden einer alten Adresse startet keine Sitzung.
+
+### Lokale Daten
+
+Es gibt ein verwaltetes Profil pro Linux-Benutzerkonto. Schlüssel und
 Zustand liegen in `~/.novaspace-lmstudio/profile`. Nach bestätigter Kontobindung
 liegt dort auch das App-Passwort als Klartextdatei. Verzeichnis und Dateien
 sind nur für das Linux-Konto zugänglich (0700 und 0600, keine Verschlüsselung).
 Bei falschen Profildaten, verlorenem Schlüssel oder Widerruf das Profil und die
 Zugänge mit der Administration klären. Der Assistent ersetzt sie nicht automatisch.
+
+## Vorbereiteter Plugin-Ordner
+
+Im Entwicklungsarchiv liegt im Ordner `Plugin` die bei der lokalen Probe
+verwendete Fassung mit SDK, Manifest und eingebettetem MCP-Kern. Der Start
+für die Entwicklung erfolgt im Plugin-Ordner mit `lms dev`. Für die spätere
+Abnahme muss LM Studio genau `novaspace/nextcloud-connector` anzeigen.
+Es handelt sich um einen Entwicklungsstart. Ein Hub-Upload ist nicht erfolgt.
 
 ## Lokale Probe ohne echte Nextcloud
 
@@ -91,13 +173,8 @@ mit einem neu erzeugten Testschlüssel. Alle Konten und Inhalte sind
 vorübergehende Testdaten. Die Tests starten weder die LM-Studio-Oberfläche
 noch ein Sprachmodell.
 
-Wer das vorbereitete Prüfarchiv für Windows erhalten hat, entpackt es
-vollständig und öffnet **Start-Leseprobe.cmd**. Die acht Tests laufen
-im normalen WSL-Benutzerkonto. Node.js wird aus dem geprüften Archiv
-für Linux x64 vorübergehend nach `/tmp` entpackt. Die Probe benötigt
-Bash, tar, xz, sha256sum und Ausführungsrechte im temporären Verzeichnis.
-Bei normalem Ende entfernt sie das Testverzeichnis wieder.
-`NS_LMS_PROBE_OK` bestätigt nur diese lokale Prüfung.
+Die ältere Offline-Probe 01 mit `Start-Leseprobe.cmd` ist weiterhin
+ein separater Test. Für diesen Entwurf gilt der Plugin-Ordner oben.
 
 ## Aus dem Repository bauen
 
@@ -117,7 +194,13 @@ Der Build bettet die lokale Seite und den Helfer in `src/setup.generated.ts`
 ein. Im vorbereiteten Prüfarchiv sind diese Dateien bereits vorhanden.
 `npm test` prüft zusätzlich zur Offline-Probe die lokale Einrichtung, den
 Bestätigungslink, die Kontobindung und den erneuten Rechteabruf.
-Zum Nachbauen der optionalen Offline-Probe das [offizielle Linux-x64-Archiv
+Mit `NS_NODE_ARCHIVE` als absolutem Pfad zum Originalarchiv von Node.js
+22.23.5 für Linux x64 prüft `npm test` zusätzlich die lokale Bereitstellung,
+Wiederverwendung und Ablehnung einer veränderten Laufzeit ohne Netzabruf.
+Nach erfolgreichem Build erzeugt `python3 tools/build-plugin.py paket.zip`
+das Entwicklungsarchiv mit dem vorbereiteten Plugin-Ordner.
+
+Zum Nachbauen der separaten Offline-Probe das [offizielle Linux-x64-Archiv
 von Node.js 22.23.5](https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz)
 verwenden. Der Paketbau prüft die [veröffentlichte Prüfsumme](https://nodejs.org/en/blog/release/v22.23.5).
 
