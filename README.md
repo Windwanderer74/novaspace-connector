@@ -134,6 +134,10 @@ Live-Testreihe für Autosave, Sperre und Rücknahme besteht **3/3**.
 | Mindmaps | Entwicklungsgrundlagen strukturieren, Arbeitsschritte mit Deckkarten verbinden und Checklistenfortschritt abgleichen |
 | Planung | Kalender und Aufgaben lesen und bearbeiten, freie Zeitfenster ermitteln und einfache Terminserien sowie ausdrücklich beauftragte Einladungen verwalten |
 | Notizen und Kontakte | Inhalte pflegen und ausgewählte Text-, Kalender- und Kontaktdaten austauschen |
+| [Nextcloud Forms](docs/updates/forms-read-pilot.md) | Freigegebene Formulare finden, Eingänge auflisten und mit Ergebnisrechten einzelne Antworten lesen |
+| [Nextcloud Bookmarks](docs/updates/bookmarks-read-pilot.md) | Lesezeichen nach Text, Schlagwort oder Ordner suchen, ohne die Zielseiten aufzurufen |
+
+Der [Praxistest vom 8. Dezember 2026](docs/updates/wave2-live-evidence.md) zeigt, wie die beiden Lesefunktionen in der bestehenden ChatGPT-Verbindung geprüft wurden.
 
 Ein mögliches Arbeitsgespräch: „Finde die Unterlagen zu diesem Vorhaben, fasse den Stand zusammen und ergänze die nächsten vereinbarten Schritte auf der zugehörigen Deckkarte.“ Die Ausführung hängt von den tatsächlich eingeräumten Rechten und den unterstützten Werkzeugen ab.
 
@@ -195,7 +199,7 @@ Unter dem Namen **NovaSpace** entstehen Werkzeuge für die Arbeit mit Nextcloud 
 
 Entwicklung und praktische Erprobung finden in unserer eigenen Nextcloud-Arbeitsumgebung statt.
 
-Weitere Informationen: [novaspace.info](https://novaspace.info/).
+[NovaSpace im Web](https://novaspace.info/) · [Praxisbeispiele zur Arbeit mit Nextcloud und KI](https://novaspace.info/index.php/apps/novaspace_site/praxisbeispiele)
 
 ## Fragen und Rückmeldungen
 
@@ -205,7 +209,7 @@ Fragen zum Projekt, konkrete Anwendungsfälle und Rückmeldungen können über d
 
 Dieses Repository enthält die Projekt- und Entwicklungsübersicht sowie folgende Quellbereiche:
 
-- Das [zusammengeführte Quellpaket der nativen Plattform-App](components/nextcloud/platform/README.md) mit GitHub-Einbau, Tests, sicherer Beispielkonfiguration und reproduzierbarer Paketierung.
+- Das [zusammengeführte Quellpaket der nativen Plattform-App](components/nextcloud/platform/README.md) mit Tests, sicherer Beispielkonfiguration und reproduzierbarer Paketierung.
 - Den [öffentlichen Online-Connector-Quellstand](components/online/connector/README.md), einschließlich gemeinsamer Bibliotheken und bearbeitbarer Browser-Erweiterung1.6.2, Herkunft, Lizenzzuordnung, Fremdhinweisen und Bauanleitung. [English quick start](docs/online-connector-quick-start.en.md).
 - Den [persönlichen LM-Studio-Quellausschnitt 1.36.0-local.1 mit Themenauswahl 0.1.19](components/local/lmstudio/README.md), aufbereitet aus dem hashgeprüften ausgelieferten Paket. Der ältere externe Windows-DPAPI-Startweg bleibt eine benannte Voraussetzung.
 - Die [native Projekt-App 0.2.13](components/nextcloud/projects/README.md) mit vollständig zusammengeführtem Appbaum und isolierten Protokoll-/Adapterprüfungen.

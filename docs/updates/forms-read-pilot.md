@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # NovaSpace Connector – Forms read pilot
 
-This candidate adds the same read-only Forms workflow to the Online Connector and the personal MCP source. It is not a new release, a hosted deployment, or a live ChatGPT acceptance result.
+[Pull request #68](https://github.com/Windwanderer74/novaspace-connector/pull/68) integrated the read-only Forms workflow into the Online Connector and personal MCP source on 8 December 2026. The [live test report](wave2-live-evidence.md) records the separate check on the existing ChatGPT connection.
 
 1. Enable the Forms read permission for the chosen connection. In the personal MCP configuration, add `forms:read` explicitly and enable the **Formulare** topic in the client. Existing configurations do not acquire the new scope automatically.
 2. Use `forms_list` for owned or shared forms. The returned `resultsIndicated` is a listing hint. It may refer to a participant’s own submission only. No share token or question answers are returned at this stage.
@@ -22,4 +22,4 @@ On 7 December 2026 the read workflow passed 16 checks on a fresh, loopback-only 
 - After a native results grant, the personal MCP stdio adapter and the OAuth-authenticated Online MCP handler each returned the exact selected response. The personal summary omitted answer text.
 - Removing the individual tool permission blocked the next online call. Removing the native results role blocked both connections without replacing their credentials. The owner could still read the unchanged response.
 
-The standalone automated suite also covers the condensed-list edge case with a regression fixture. No Nextcloud installation or connection outside the lab was modified. The test did not use a remote ChatGPT client or the published personal launcher. Before rollout, align the candidate with the deployed connector, control app and personal package. Then verify tool availability and execute a call through the intended ChatGPT connection.
+The standalone automated suite also covers the condensed-list edge case with a regression fixture. No Nextcloud installation or connection outside the lab was modified. The test did not use a remote ChatGPT client or the published personal launcher. The live check on 8 December covered a shared form, the submission list and one complete response.

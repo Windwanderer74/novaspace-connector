@@ -1,3 +1,9 @@
+## Stand am 13. Dezember 2026 · Nextcloud Forms und Bookmarks
+
+Mit den passenden Leserechten kann der NovaSpace Connector Formulare und einzelne Antworten lesen sowie Lesezeichen suchen. Die gemeinsame [Änderung #68](https://github.com/Windwanderer74/novaspace-connector/pull/68) enthält beide Funktionen. Der [Praxistest vom 8. Dezember](docs/updates/wave2-live-evidence.md) dokumentiert die Ergebnisse für die bestehende ChatGPT-Verbindung. Weitere Arbeiten aus [Paket 2](https://github.com/Windwanderer74/novaspace-connector/issues/2) bleiben offen.
+
+Der Versuch, Nextcloud Deck mit GitHub Projects zu synchronisieren, ist beendet. Die früheren Einwegtests bleiben als [Projektverlauf](https://github.com/Windwanderer74/novaspace-connector/issues/4) dokumentiert.
+
 ## Abschluss 25. November 2026 · Prompt-Assistent und Projekt-Lesepilot
 
 Die erste benutzbare Stufe ist eingebaut und persönlich erprobt. Vier Aufgabenbereiche erzeugen eine Arbeitsanweisung mit Vorschau und Kopierfunktion. Die erste Erprobungsaufgabe und die anschließende Nachführung des Projektprofils sind einschließlich Auswertung abgeschlossen.
@@ -41,7 +47,7 @@ Native KI-Verbindungen mit Bereichs-/Einzelwahl ist eingebaut und im gezielten L
 Stand: **30. Oktober 2026 · Paket 1 abgeschlossen und gemeinsam abgenommen**.
 **Augmented Workspace** bezeichnet die Schnittstelle zwischen Mensch und KI.
 
-## Aktueller Stand
+## Abnahmestand vom 30. Oktober 2026
 
 **Paket 1: 32/32.** Fachliche Modellabnahme A01, Bedienungsabnahme A02 einschließlich
 Laufzeit sowie gemeinsame Schlussabnahme Z01 sind abgeschlossen. Der tatsächliche
@@ -56,7 +62,7 @@ Zufriedenheit sind belegt. Online bleibt **1.36.0**.
 | Produktweg | Paket 1 abgenommen; Einrichtung für neue Personen und allgemeine Produktabnahme bleiben offen | [Produktweg](https://github.com/Windwanderer74/novaspace-connector/issues/1) |
 | Drei Lieferpakete | **Paket 1 abgeschlossen**, Pakete 2 und 3 offen | [Lieferplan](https://github.com/Windwanderer74/novaspace-connector/issues/2) |
 | Alltag und Planung | **32/32, gemeinsam abgenommen** | [Paket 1](https://github.com/Windwanderer74/novaspace-connector/issues/3) |
-| Quell- und Entwicklungsweg | Öffentliche Dokumentation nachgeführt; Programmquellsnapshot behält den datierten Ausschnitt, weitere Quellen-/Synchronisationsarbeit bleibt getrennt | [Entwicklungsweg](https://github.com/Windwanderer74/novaspace-connector/issues/4) |
+| Quell- und Entwicklungsweg | Quellen, Lizenzen und Abnahmen weiter dokumentieren. Der Deck-GitHub-Abgleich ist beendet. | [Entwicklungsweg](https://github.com/Windwanderer74/novaspace-connector/issues/4) |
 
 ## Vorgemerkt für das nächste Update
 
@@ -73,10 +79,9 @@ keine weitere Rechnerhandlung und keine neue allgemeine Testserie erforderlich.
 
 ## Entwicklungsablauf und Lizenz
 
-Mindmap führt Ziele und Zusammenhänge, Deck die konkreten Bedingungen.
-GitHub zeigt den ausdrücklich ausgewählten öffentlichen Stand. Der Abgleich
-erfolgt auf Auftrag; eine durchgängige Hintergrundsynchronisation ist nicht
-insgesamt abgenommen. Eigene veröffentlichte Quellen stehen unter
+In der Mindmap halten wir Ziele und Zusammenhänge fest. In Deck prüfen wir die Abnahmekriterien. Auf GitHub veröffentlichen wir ausgewählte Änderungen und Nachweise. Zwischen Deck und GitHub findet kein automatischer Abgleich statt.
+
+Eigene veröffentlichte Quellen stehen unter
 AGPL-3.0-or-later, Fremdsoftware behält ihre Lizenzbedingungen.
 [Lizenzzuordnung](LICENSING.md) und [Quellübersicht](docs/SOURCE_STATUS.md)
 grenzen die Komponenten ab.
