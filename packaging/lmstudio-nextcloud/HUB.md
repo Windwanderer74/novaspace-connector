@@ -4,6 +4,8 @@
 
 Du kannst dein Modell bitten, einen geteilten Ordner zu zeigen, eine Textdatei zu lesen oder deine Deck-Boards aufzulisten. Du entscheidest in deiner Nextcloud, welche Funktionen der Connector verwenden darf. Du brauchst kein Konto bei NovaSpace.
 
+[Steuer-App und Tutorials auf NovaSpace](https://novaspace.info/index.php/apps/novaspace_site/anleitungen#eigene-nextcloud) · [Einrichtung und Freigaben](https://github.com/Windwanderer74/novaspace-connector/blob/main/packaging/lmstudio-nextcloud/README.md)
+
 ## Was du brauchst
 
 - Eine eigene Nextcloud mit der [Steuer-App NovaSpace KI Connector](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/steuer-app-0.6.3.md), ein separates Dienstkonto und die Zustimmung der Administration. Die Freigaben des Dienstkontos begrenzen, welche Daten verfügbar sind.
