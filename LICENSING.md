@@ -2,11 +2,11 @@
 
 Stand: **5. Dezember 2026**.
 
-Die Lizenz gilt jeweils für die ausdrücklich zugeordneten Dateien. Dieses Repository enthält die native GitHub-Brücke, das zusammengeführte native App-Quellpaket, bereinigte Online-/LM-Studio-Quellfassungen sowie die Projekt- und Entwicklungsdokumentation.
+Die Lizenz gilt jeweils für die ausdrücklich zugeordneten Dateien. Dieses Repository enthält das zusammengeführte native App-Quellpaket, bereinigte Online-/LM-Studio-Quellfassungen sowie die Projekt- und Entwicklungsdokumentation. Die separate GitHub-Brücke wurde mit [Änderung #7](https://github.com/Windwanderer74/novaspace-connector/pull/7) entfernt. Der Tabelleneintrag verweist seit dem 13. Dezember 2026 auf den archivierten Stand.
 
 | Veröffentlichter Bestandteil | Zuordnung | Lizenztext |
 |---|---|---|
-| Native GitHub-Brücke 0.1.0: PHP-Dateien unter `components/nextcloud/github-bridge/src/` und `components/nextcloud/github-bridge/tests/` | **AGPL-3.0-or-later** | [Vollständiger Lizenztext](components/nextcloud/github-bridge/LICENSE) |
+| Native GitHub-Brücke 0.1.0 (historisch) · PHP-Dateien unter `components/nextcloud/github-bridge/src/` und `components/nextcloud/github-bridge/tests/` | **AGPL-3.0-or-later** | [Lizenztext im archivierten Quellstand](https://github.com/Windwanderer74/novaspace-connector/blob/35dc6d96eff7b54cbabfcc90f89efa84973f39f6/components/nextcloud/github-bridge/LICENSE) |
 | Native Plattform-App: eigene Dateien unter `components/nextcloud/platform/`, einschließlich App-Quellen, Assets, Prüfhilfen und Dokumentation | **AGPL-3.0-or-later** | [Vollständiger Lizenztext](components/nextcloud/platform/LICENSE) |
 | Online-Connector 1.37.0: eigene Dateien unter `components/online/connector/`, einschließlich Browser-Integration, gemeinsamer Kerne, Bauhilfen und Dokumentation | **AGPL-3.0-or-later**; die Zuordnung jeder übernommenen Datei ist dokumentiert | [Lizenztext](components/online/connector/LICENSE) · [Dateiherkunft](components/online/connector/SOURCE_PROVENANCE.json) |
 | Persönlicher LM-Studio-Anschluss: eigene Quellen von Kern 1.36.0-local.1, Themenauswahl 0.1.19 und zugehörigen Hilfen unter `components/local/lmstudio/` | **AGPL-3.0-or-later** als konkrete eigene Nextcloud-Anbindung; kein neuer kommerzieller Lizenzvertrag | [Lizenztext](components/local/lmstudio/LICENSE) · [Dateiherkunft](components/local/lmstudio/SOURCE_PROVENANCE.json) |
