@@ -7,6 +7,14 @@
 
 Mit der Steuer-App entscheidest du in deiner Nextcloud, welche Verbindung aktiv ist und welche Funktionen du freigibst. Dafür brauchst du kein Konto auf novaspace.info. Die App heißt in der Oberfläche **NovaSpace KI Connector**, ihre technische Kennung ist `novaspace_platform`.
 
+## Was kann ich mit Version 0.6.3 nutzen?
+
+Für eine erste Probe kannst du mit dem [LM-Studio-Plugin 0.1.0](../packaging/lmstudio-nextcloud/README.md) einen freigegebenen Ordner auflisten, eine Textdatei lesen oder deine Deck-Boards anzeigen. Welche Inhalte erreichbar sind, hängt von den Rechten des Dienstkontos und den gewählten Funktionen ab.
+
+**Forms, Bookmarks und Mailentwürfe** sind in dieser Auslieferung für die eigene Nextcloud noch nicht enthalten. Das gilt sowohl für die einzeln geladene App als auch für die gleiche App im Komplettpaket `1.38.0-pilot.18.1`. Der [Praxistest vom 8. Dezember](updates/wave2-live-evidence.md) fand in einer bereits eingerichteten Online-Verbindung statt.
+
+Wenn dir diese Funktionen fehlen, hilft keine zusätzliche Schreibfreigabe. Die [Übersicht der Softwarestände](../ROADMAP.md#was-ist-verfügbar) erklärt, welche Versionen zusammengehören.
+
 ## Welchen Download brauche ich?
 
 - **Ich verwalte den Server.** Für die Installation der App genügt das kleine Archiv oben. Es enthält die unveränderte Steuer-App aus dem [Komplettpaket 1.38.0-pilot.18.1](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18.1). Wenn du das Paket schon hast, findest du dieselbe Datei im Ordner `app/`.

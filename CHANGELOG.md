@@ -35,18 +35,26 @@ Für größere Produktionsveröffentlichungen zusätzlich die
 [statische Prüfung des konkreten Kandidaten](docs/online-connector-static-analysis.md)
 vor der Freigabe durchführen.
 
-## 1.37.6-rc.1 – öffentlicher Quellkandidat, nicht veröffentlicht
+## 1.37.6-rc.2 · veröffentlichte Quellvorabversion
 
-- Aktualisierte Abhängigkeiten und ein neu erzeugtes Browser-Bündel übernehmen
-  die geprüften Korrekturen des öffentlichen Quellstands. Automatische Prüfungen
-  umfassen die Einheitstests und die OAuth-Metadaten des gebauten Workers.
-- Die Software meldet `1.37.6-rc.1`. Der bestehende Freigabekatalog und seine
-  Prüfsumme bleiben bytegenau erhalten. `1.37.0` im Katalog bezeichnet dessen
-  bisherigen Stand, nicht die Softwareversion dieses Kandidaten.
-- Die Quellvorabversion ersetzt nicht die laufende Online-Version `1.37.5`.
-  Der Start einer eigenen Installation setzt weiterhin die dokumentierte
-  Vertrauensgrenze der Anmeldung voraus. Es gibt noch keinen Tag, kein Release
-  und kein Deployment für diesen Kandidaten.
+[Quellarchiv und Prüfsumme](https://github.com/Windwanderer74/novaspace-connector/releases/tag/online-v1.37.6-rc.2) · [Änderung #77](https://github.com/Windwanderer74/novaspace-connector/pull/77)
+
+Die zweite Vorabversion aktualisiert das Lizenzinventar und ergänzt die
+Lizenzbeilagen für die eigenständige REUSE-Prüfung. Sie übernimmt die
+Aktualisierungen von `fast-xml-parser`, `webdav` und `minimatch` aus dem
+Hauptzweig. Der Funktionsumfang des Connectors bleibt gegenüber rc.1 gleich.
+
+## 1.37.6-rc.1 · veröffentlichte Quellvorabversion
+
+[Quellarchiv und Prüfsumme](https://github.com/Windwanderer74/novaspace-connector/releases/tag/online-v1.37.6-rc.1)
+
+Die erste Vorabversion aktualisiert Abhängigkeiten und das Browser-Bündel.
+Die Softwareversion lautet `1.37.6-rc.1`. Die Kennung `1.37.0` im damaligen
+Freigabekatalog bezeichnet dessen bisherigen Stand. Hinweise zur noch
+ausstehenden Veröffentlichung im Archiv stammen aus der Vorbereitung.
+
+Für beide Versionen gilt der Quellstand des jeweiligen Tags. Die tatsächliche
+Installation eines Dienstes wird separat nachgewiesen.
 
 ## 1.37.0 – 31. Oktober 2026
 

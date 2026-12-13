@@ -1,3 +1,25 @@
+# Welche Quellen gehören zu welchem Paket?
+
+**13. Dezember 2026** · [Übersicht der Installationswege](../ROADMAP.md#was-ist-verfügbar)
+
+| Bestandteil | Quelle und Abgrenzung |
+| --- | --- |
+| [Online Connector](../components/online/connector/README.md) | [rc.1](https://github.com/Windwanderer74/novaspace-connector/releases/tag/online-v1.37.6-rc.1) und [rc.2](https://github.com/Windwanderer74/novaspace-connector/releases/tag/online-v1.37.6-rc.2) sind datierte Quellarchive. Für den damaligen Betrieb gilt der [Praxistest](updates/wave2-live-evidence.md). |
+| [Persönlicher LM-Studio-Anschluss](../components/local/lmstudio/README.md) | Der lokale Kern und die Themenauswahl haben eigene Manifeste. Die folgenden Berichte über ältere persönliche Installationen behalten ihren jeweiligen Versionsstand. |
+| [Plugin 0.1.0 für die eigene Nextcloud](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.1.0) | Im ZIP liegen `Plugin/`, `Quellen/` und die zugehörigen Prüfberichte. Die [Bauanleitung](../packaging/lmstudio-nextcloud/README.md) nennt das Pilotarchiv als Quelle des MCP-Kerns. |
+| [Steuer-App 0.6.3](steuer-app-0.6.3.md) | Das Downloadarchiv stimmt mit der App in [pilot.18.1](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18.1) überein. Das Paketprogramm unter `components/nextcloud/platform` baut einen anderen Entwicklungsstand. |
+
+## Welche Werkzeuge unterscheiden sich?
+
+Der [Katalog im Hauptzweig](../components/nextcloud/platform/app/appinfo/connector-functions.json) enthält 214 Namen, das App-Archiv 0.6.3 und die gleichlautende Katalogdatei im Plugin-ZIP enthalten je 209. Von diesen Namen stimmen 203 überein.
+
+- **Nur im Hauptzweig dieses Vergleichs** stehen `forms_list`, `forms_list_submissions`, `forms_read_submission`, `bookmarks_search`, `mail_create_draft` und sechs GitHub-Funktionen.
+- **Nur in der Auslieferung für die eigene Nextcloud** stehen in diesem Vergleich `files_rag` und fünf Funktionen der Gruppe `mindmap_relocation_*`.
+
+Für eine Übernahme müssen die gewünschten Funktionen einzeln mit den zugehörigen Rechten und ihrem Verhalten nach Entzug geprüft werden. Der Austausch des gesamten Katalogs würde sechs vorhandene Einträge verdrängen. Die Zahlen beschreiben Kataloge. Welche Werkzeuge ein Konto nutzen kann, hängt von der konkreten Verbindung und den Freigaben ab.
+
+## Frühere Quellstände und Nachweise
+
 ## Persönlicher Lesepilot abgeschlossen · 25. November 2026
 
 Der [aktualisierte Prüfbericht zum Prompt-Assistenten](updates/prompt-assistent-2026-11-25.md) dokumentiert das eingebaute und persönlich verwendete **Profil 0.1.3** mit dem persönlichen **LM-Studio-Connector 0.1.31**. Im abschließenden einzelnen Projekt-Leseauftrag wurden Suche, Mindmap und aktuelle Deckkarte ohne nachgeschobene Kartenaufforderung aufgerufen. Die wesentlichen Angaben stimmen mit der Referenz überein; Formulierungs- und Quellenpfadgrenzen sind festgehalten. Die erste Erprobung und die begrenzte Editor-Nachführung sind mit Auswertung abgeschlossen.

@@ -13,7 +13,7 @@ python3 tests/test_coordinator.py
 
 Beide Teilpakete besitzen ein eigenes Lockfile. Für den Kern wurde das große erhaltene Online-Lockfile auf die benötigten direkten Abhängigkeiten reduziert; alle verbleibenden Versionen, Paketquellen und Integritätswerte stimmen mit dem Original überein. Für die Themenauswahl wird das erhaltene Entwicklungs-Lockfile verwendet. Dessen SDK-/Runtime-Versionen werden mit dem ursprünglichen vendorten Paketbestand verglichen. Ein SDK ist Apache-2.0 und wird nicht in eine eigene Lizenz umetikettiert.
 
-`npm run build` erzeugt zunächst den Kern und dessen 183 Werkzeugverträge ohne Kontozugang. Anschließend entsteht `plugin.cjs` mit externem `@lmstudio/sdk`, damit der LM-Studio-Bootstrap und die Konfigurationsschemata dieselbe SDK-Instanz verwenden. Die aktuelle Kern-Ausgabe wird als Kindprozess-Testfixture bereitgestellt. Dieser Ablauf liest keine vorhandene LM-Studio-Konfiguration und veröffentlicht nichts.
+`npm run build` erzeugt zunächst den Kern und dessen Werkzeugverträge ohne Kontozugang. Anschließend entsteht `plugin.cjs` mit externem `@lmstudio/sdk`, damit der LM-Studio-Bootstrap und die Konfigurationsschemata dieselbe SDK-Instanz verwenden. Die aktuelle Kern-Ausgabe wird als Kindprozess-Testfixture bereitgestellt. Dieser Ablauf liest keine vorhandene LM-Studio-Konfiguration und veröffentlicht nichts.
 
 Quellarchiv nach Prüfung erzeugen:
 
@@ -22,6 +22,10 @@ python3 tools/package.py --output /tmp/novaspace-lmstudio-source.tar.gz
 ```
 
 Das Archiv verwendet ausschließlich das geprüfte Dateimanifest; `node_modules`, generierte Bündel, temporäre Testdateien und lokale Konfiguration sind ausgeschlossen. Ein so erzeugtes Quellarchiv ist kein direkt in Windows installierbares Updatepaket.
+
+Der [Vergleich der Werkzeuglisten](README.md#funktionsumfang-der-quellen-am-13-dezember-2026)
+bezieht sich auf den Stand vom 13. Dezember 2026. Die folgenden älteren Prüfzahlen
+beschreiben jeweils die damals untersuchte Fassung.
 
 ## Historischer Windows-Startweg
 
@@ -46,10 +50,10 @@ gesondert offen.
 
 ## Fortschreibung 29. Oktober 2026
 
-Aktueller Beta-Quellstand: Online1.36.0, persönlich1.36.0-local.1, Themen0.1.19.
-Paket1:29/32; A01/A02/Z01 offen. Ältere Prüfzahlen oben sind historische
-Nachweise und werden nicht als aktuelle Wiederholung ausgegeben. Der aktuelle
-Prüfumfang steht in TEST_RESULTS.json und im [Update](../../../docs/updates/1.36.0.md).
+Am 29. Oktober waren beim damaligen Stand (Online 1.36.0, persönlich 1.36.0-local.1,
+Themen 0.1.19) noch drei der 32 Bedingungen offen. Die [damaligen Ergebnisse](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/updates/1.36.0.md)
+und die [Schlussabnahme am 30. Oktober mit 32 von 32 erfüllten Bedingungen](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/updates/0.1.26.md)
+gehören zu diesem persönlichen Einsatz.
 
 ## Themenauswahl 0.1.19
 

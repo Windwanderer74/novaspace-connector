@@ -1,12 +1,12 @@
 {
   "DEPLOYED_SOURCE_CHECK.json": "c94f3b04f046984eb3e5185afc8d972c3363b7d8ae24bebdc6ff3d56caabcfcd",
-  "INSTALL.md": "49cd27340892d222d9ac9b3c40a476936206506949239ec4e271023dd055a8b0",
+  "INSTALL.md": "48bbd0f0270924e6d0a0c74956aaf5bfd429dbf444a128644f3ba1cddb2f7555",
   "INTEGRATION_RESULTS.json": "cc22c53d1fdb3202b24090d5fa034da9cbab2ed316b5bfa30000f8f07fa60eba",
   "LICENSE": "41c454984ccb03e15b90fecd4ac64405dddb1b61e8aaba7e6aadb6e54a34456e",
   "LICENSES/AGPL-3.0-only.txt": "41c454984ccb03e15b90fecd4ac64405dddb1b61e8aaba7e6aadb6e54a34456e",
   "LIVE-TEST-0.5.0.md": "d1331027d5b8f21c69050dc43dbe9014f2c7c830fb493a0e38ac77e09068376d",
   "LIVE-TEST.md": "48378349bc1e23c8951bfbe0738cac1624dae58bc45991779b48e7c71e23894b",
-  "README.md": "40e417584cc148da9470e612618e6c1e59384f031eb5fbe44de3df72d66cc99c",
+  "README.md": "679868ebd4bd7cddb92b5eebe742a9919478e332f32b1f1cb811287ab9329873",
   "SOURCE_PROVENANCE.json": "5ab8e537a135248c584d297dad8fe2cf20228f54b8df643dafa1ca5560c85e14",
   "TEST_RESULTS.json": "be5ca1a96548743070e11680bd1a9442d988a7ccec3d7f3ff9772100b98aea4b",
   "THIRD_PARTY_NOTICES.md": "c1c39485955ae0c46ab2179f950efbb5949b89b9a15e16a5c911af05e9c8675a",
@@ -69,5 +69,6 @@
   "tests/platform-ui-native.php": "c9341550cbbd2bf802abbbc3871ef8dc9bc75dbaee8a16c21762bcadb0d5fd3b",
   "tests/publication-boundaries.php": "4f62122bba149d7fc210ec57613f962c5afeae7fd3f0e71fe254dfde71c75d2e",
   "tests/run.mjs": "c752a2bf9c79f9e5ed343bc496f5f9641649cef8f47e043c7eaff7a0af7f0e89",
-  "tools/package.py": "250c7e7ca8aeeb30b412f9d9986406933f34367de7e3a4c42d1a0c3ab290edc6"
+  "tests/test_package.py": "66e37124beb0e9ae9db7ce7e193d3fe4e2030d3011e2f11182eb13c899d2da6c",
+  "tools/package.py": "819fe48e36aa3e61c1721e52e9cb978de8492a0f929a481df810c3ca281bea91"
 }

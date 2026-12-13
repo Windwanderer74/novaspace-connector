@@ -1,8 +1,10 @@
-# Eigene Nextcloud mit dem NovaSpace MCP-Starter verbinden
+# Eigene Nextcloud mit dem NovaSpace MCP-Starter verbinden · 1.38.0-rc.3
 
 **Installationskandidat 1.38.0-rc.3** · Nextcloud-Steuer-App **0.6.2-projekt1** · RAG-Suchdienst **0.1.0-rc.1**
 
 **Deine Nextcloud bleibt deine Nextcloud.** Du brauchst kein Konto auf novaspace.info. Du installierst einmal die Steuer-App auf deiner eigenen Instanz und richtest ein privates Verbindungsprofil auf dem Rechner ein, auf dem der Connector läuft.
+
+Diese Anleitung verwendet die **im Starter enthaltene App 0.6.2-projekt1**. In der App-Liste erscheint sie als 0.6.2. Für das [LM-Studio-Plugin 0.1.0 mit Steuer-App 0.6.3](steuer-app-0.6.3.md) gibt es einen eigenen Installationsweg. Wenn die App schon läuft, kläre die vorhandene Version, bevor du ein Archiv entpackst.
 
 ## So greift der Connector auf deine Cloud zu
 

@@ -1,4 +1,6 @@
-# Eigene Nextcloud mit dem NovaSpace MCP-Starter verbinden
+# NovaSpace MCP-Starter 1.38.0-rc.1 · frühere Anleitung
+
+**Frühere Version für die Inhaltssuche.** Für eine neue Einrichtung mit einem lokalen MCP-Client verwende die [Anleitung zu 1.38.0-rc.3](mcp-starter-1.38.0-rc.3.md). Sie umfasst zusätzlich Deck und Mindmaps. Die folgenden Befehle und Prüfsummen gehören zu rc.1.
 
 **Installationskandidat 1.38.0-rc.1** · Nextcloud-Steuer-App **0.6.2 RC 1** · RAG-Suchdienst **0.1.0-rc.1**
 
