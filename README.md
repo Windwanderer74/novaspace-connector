@@ -40,7 +40,7 @@ Das OpenSSF-Abzeichen **Passing** gilt für den **NovaSpace Online Connector**. 
 
 ## Was ist NovaSpace?
 
-Mit **Augmented Workspace** meinen wir einen gemeinsamen Arbeitsraum für Menschen und KI. Die [Praxisgeschichte „Zwei Unterlagen, zwei Anschriften“](https://novaspace.info/index.php/apps/novaspace_site/praxisbeispiele) zeigt, wie du eine Auskunft der KI am Original überprüfen kannst.
+Mit **Augmented Workspace** meinen wir einen gemeinsamen Arbeitsraum für Menschen und KI. Die Geschichte „Der Name am Briefkasten“ zeigt im [Kapitel „Zwei Anschriften“](https://novaspace.info/index.php/apps/novaspace_site/praxisbeispiele/briefkasten#zwei-adressen), warum es sich lohnt, die Adressfelder zweier Schreiben zu vergleichen.
 
 ## Was kann ich damit machen?
 
@@ -105,7 +105,7 @@ Bei der [Suchprobe mit Nextcloud 34.0.2](docs/mcp-starter-1.38.0-rc.3.md#prüfst
 | Wo stehst du? | Dein nächster Schritt |
 | --- | --- |
 | **Noch keine Verbindung eingerichtet** | Die [Einbauanleitung für die eigene Nextcloud](docs/mcp-starter-1.38.0-rc.3.md) führt von der Steuer-App bis zur ersten Deckkarte. Dazu brauchst du Zugriff auf den App-Ordner und den Nextcloud-Befehl `occ` oder Hilfe von deinem Admin. |
-| **Profil schon gekoppelt, Linux-Client mit MCPB-Unterstützung** | Das [Linux-MCPB-Vorabpaket](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3) herunterladen und den vorhandenen Profilordner auswählen. Das Paket installiert nichts auf dem Server. |
+| **Profil schon gekoppelt, Linux-Client mit MCPB-Unterstützung** | Auf der [Release-Seite des Linux-MCPB-Vorabpakets](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3) die `.mcpb`-Datei herunterladen und den vorhandenen Profilordner auswählen. Das Paket installiert nichts auf dem Server. |
 | **LM Studio oder ein anderer lokaler Client mit stdio** | Den Connector aus dem Starter verwenden. Die [Anleitung zur Client-Konfiguration](docs/mcp-starter-1.38.0-rc.3.md#5-mcp-client-starten-und-ersten-treffer-prüfen) zeigt die Einstellungen für Linux und WSL. |
 
 </details>
@@ -163,7 +163,7 @@ Die Online- und lokalen Quellen enthalten inaktive Beispiele. Für den älteren 
 
 ### Vorabdownload 0.6.1 · Neuinstallation abgenommen
 
-Auf einer frisch eingerichteten Nextcloud 34.0.2 wurden AppAPI, HaRP, automatische OCR, Ordnersuche und der Entzug der Lesefreigabe geprüft. Das dabei verwendete App-Archiv 0.6.1 ist als Vorabdownload verfügbar. Das veröffentlichte Suchdienst-Image `0.1.0-rc.1` für Linux/AMD64 ist ohne Anmeldung abrufbar. [Einbauanleitung](docs/rag-einbau-0.6.1.md) · [Einbaupaket](downloads/novaspace-rag-einbau-0.6.1.zip). [App-Archiv herunterladen](downloads/novaspace-platform-app-0.6.1.tar.gz) · [Prüfsummen](downloads/SHA256SUMS.txt) · [Abnahmebericht](docs/updates/neuinstallation-0.6.1-2026-11-30.md)
+Auf einer frisch eingerichteten Nextcloud 34.0.2 wurden AppAPI, HaRP, automatische OCR, Ordnersuche und der Entzug der Lesefreigabe geprüft. Das dabei verwendete App-Archiv 0.6.1 ist als Vorabdownload verfügbar. Das veröffentlichte Suchdienst-Image `0.1.0-rc.1` für Linux/AMD64 ist ohne Anmeldung abrufbar. [Einbauanleitung](docs/rag-einbau-0.6.1.md) · [Einbaupaket](downloads/novaspace-rag-einbau-0.6.1.zip?raw=true). [App-Archiv herunterladen](downloads/novaspace-platform-app-0.6.1.tar.gz?raw=true) · [Prüfsummen](downloads/SHA256SUMS.txt) · [Abnahmebericht](docs/updates/neuinstallation-0.6.1-2026-11-30.md)
 
 ### Fortschritt 30. November 2026 · OCR und freigegebene Ordnersuche lokal abgenommen
 
@@ -185,7 +185,7 @@ In einer separaten **Nextcloud 34.0.2** wurde ein neu hochgeladener PDF-Scan aut
 
 Der [Prompteditor](https://novaspace.info/index.php/apps/novaspace_site/prompteditor) erstellt Arbeitsanweisungen. Eine solche Anweisung vergibt keine Zugriffsrechte. Version 0.1.7 ergänzt [Vorlagen für Formulare, Lesezeichen und Mailentwürfe](docs/updates/prompteditor-0.1.7/README.md).
 
-Am 25. November fand Gemma mit dem Profil **0.1.3** und dem persönlichen LM-Studio-Connector **0.1.31** die Projektdatei, las die Mindmap und anschließend die aktuelle Deckkarte. Der nächste Schritt stimmte wörtlich mit der Referenz überein. [Versuchsaufbau und Grenzen](docs/updates/prompt-assistent-2026-11-25.md) · [Prompteditor mit NovaSpace-Konto öffnen](https://novaspace.info/index.php/apps/novaspace_site/ki-einrichten)
+Am 25. November fand Gemma mit dem Profil **0.1.3** und dem persönlichen LM-Studio-Connector **0.1.31** die Projektdatei, las die Mindmap und anschließend die aktuelle Deckkarte. Der nächste Schritt stimmte wörtlich mit der Referenz überein. [Versuchsaufbau und Grenzen](docs/updates/prompt-assistent-2026-11-25.md) · [Prompteditor mit NovaSpace-Konto öffnen](https://novaspace.info/index.php/login?redirect_url=/index.php/apps/novaspace_site/ki-einrichten)
 
 </details>
 
@@ -209,15 +209,15 @@ Bei der [Prüfung des persönlichen Anschlusses](docs/updates/0.1.26.md) wurden 
 
 Die App 0.6.0 führte das automatische Speichern mit sichtbarem Status ein. Alle drei praktischen Tests für Speichern, Sperre und Rücknahme waren erfolgreich.
 
-[App 0.6.0 herunterladen](downloads/novaspace-platform-app-0.6.0.tar.gz) · [Prüfsummen](downloads/SHA256SUMS.txt) · [Live-Testbericht](components/nextcloud/platform/LIVE-TEST.md) · [Änderungen und Einbau](docs/updates/platform-0.6.0.md)
+[App 0.6.0 herunterladen](downloads/novaspace-platform-app-0.6.0.tar.gz?raw=true) · [Prüfsummen](downloads/SHA256SUMS.txt) · [Live-Testbericht](components/nextcloud/platform/LIVE-TEST.md) · [Änderungen und Einbau](docs/updates/platform-0.6.0.md)
 
 </details>
 
 ### Fragen und Rückmeldungen
 
-Wir entwickeln und erproben NovaSpace in unserer eigenen Nextcloud. Für Fragen oder Ideen kannst du [ein GitHub-Issue eröffnen](https://github.com/Windwanderer74/novaspace-connector/issues). Bitte melde mögliche Sicherheitslücken [vertraulich](SECURITY.md).
+Wir entwickeln und erproben NovaSpace in unserer eigenen Nextcloud. In den [GitHub-Issues](https://github.com/Windwanderer74/novaspace-connector/issues) kannst du nach bestehenden Fragen suchen oder ein neues Thema eröffnen. Bitte melde mögliche Sicherheitslücken [vertraulich](SECURITY.md).
 
-[NovaSpace im Web](https://novaspace.info/) · [Praxisbeispiele zur Arbeit mit Nextcloud und KI](https://novaspace.info/index.php/apps/novaspace_site/praxisbeispiele)
+[NovaSpace im Web](https://novaspace.info/index.php/apps/novaspace_site/) · [Praxisbeispiele zur Arbeit mit Nextcloud und KI](https://novaspace.info/index.php/apps/novaspace_site/praxisbeispiele)
 
 ---
 
