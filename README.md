@@ -1,20 +1,52 @@
+<p align="center">
+  <img src="https://novaspace.info/index.php/apps/novaspace_site/media/02-novaspace-vermittelt.webp" width="292" alt="Nova und Soul prüfen den Brückenentwurf am Bildschirm. Daneben steht ein Modell aus Holz.">
+</p>
+
 # NovaSpace KI Connector
 
-**Augmented Workspace – die Schnittstelle zwischen Mensch und KI.**
+Finde mit deiner KI eine Datei in Nextcloud, lies eine Projektnotiz oder rufe eine Karte aus Deck auf. Du entscheidest, welche Inhalte und Aktionen du freigibst.
+
+[Einrichtung](#wie-richte-ich-das-ein) · [Zugriffsrechte](#was-darf-die-ki) · [Funktionsumfang](#welche-funktionen-bekomme-ich-mit-meinem-paket) · [Downloads](https://novaspace.info/index.php/apps/novaspace_site/downloads) · [Technik](#technische-dokumentation-und-entwicklungsstand) · [English](docs/online-connector-quick-start.en.md)
+
+## Wie richte ich das ein?
+
+- **[LM Studio](packaging/lmstudio-nextcloud/README.md)** – Plugin für Linux oder Windows mit WSL. Zum Einstieg liest du einen Testordner aus.
+- **[Lokaler MCP-Client](docs/mcp-starter-1.38.0-rc.3.md)** – Starter für Linux oder WSL. Unterstützt dein Programm `stdio`, kannst du damit eine Testkarte in Deck aufrufen.
+- **[ChatGPT](docs/novaspace-stufe-1-installationsanleitung.md)** – Über HTTPS prüfen, ob nur das freigegebene Deck-Board lesbar ist. Die Anleitung ist eine Beta. Der vollständige Erstlauf mit ChatGPT steht noch aus.
+
+Auf deiner eigenen Nextcloud installiert die Administration einmalig die **Steuer-App**. Nutze die Version aus der jeweiligen Anleitung. Ein Konto auf novaspace.info brauchst du dafür nicht.
+
+**Erste Probe mit LM Studio** · Lege in Nextcloud einen Ordner „Test“ mit einer Beispieldatei an. Gib ihn für das Dienstkonto nur zum Lesen frei und frage deine KI.
+
+> Welche Dateien liegen im Ordner „Test“?
+
+Vergleiche die Liste mit dem Ordner in Nextcloud. Entziehe die Freigabe und wiederhole die Frage in einem neuen Chat. Prüfe, ob der Connector den Zugriff jetzt verweigert.
+
+## Was darf die KI?
+
+- **Was kann sie lesen?** In Nextcloud wählst du die Funktionen aus. Bei der Einrichtung mit einem Dienstkonto gibst du diesem Konto die benötigten Inhalte frei. Im allgemeinen Modus kann das Modell in LM Studio innerhalb dieser Rechte selbst Dateien auswählen. Das Feld „Testdatei“ begrenzt nur die Leseprobe.
+- **Kann sie etwas ändern?** Beim Plugin für die eigene Nextcloud sind alle Schalter anfangs aus. Für Schreibzugriffe brauchst du die passenden Rechte in Nextcloud und den aktivierten Schalter **Änderungen zulassen** in LM Studio. Das kann auch Löschen oder Teilen erlauben. Das Plugin fragt dabei nicht vor jeder Aktion erneut nach.
+- **Wohin gelangen meine Daten?** Abgerufene Inhalte gehen an das verwendete Modell und können im Chat bleiben. Nutzt du einen externen Anbieter, erhält auch dieser die abgerufenen Inhalte.
+- **Wie nehme ich eine Freigabe zurück?** Entziehe in Nextcloud das einzelne Recht oder die Freigabe für den Ordner. Lass die Datei erneut über den Connector abrufen und prüfe, ob der Zugriff gesperrt ist. Bereits im Chat enthaltene Texte werden dadurch nicht gelöscht.
+
+[Schalter und Datenwege im LM-Studio-Plugin](packaging/lmstudio-nextcloud/README.md#auswahl-in-lm-studio) · [Zugriff beim MCP-Starter entziehen und prüfen](docs/mcp-starter-1.38.0-rc.3.md#6-zugriff-entziehen-und-wirkung-prüfen) · [Sicherheitsproblem vertraulich melden](SECURITY.md)
+
+**Was wurde geprüft?** Bei der Leseprobe mit der Entwicklungsversion `dev.3` und einer echten Nextcloud blieb der Dateiinhalt nach dem Entzug gesperrt. Der Kurztest mit `0.1.0-dev.4` nutzte eine simulierte Nextcloud. Für das direkt aus dem Hub installierte Plugin 0.1.0 steht der Praxistest zum Rechteentzug noch aus. [Prüfbericht zum Plugin](packaging/lmstudio-nextcloud/PRUEFUNG.md)
+
+[![OpenSSF Best Practices – Passing für den NovaSpace Online Connector](https://www.bestpractices.dev/projects/17537/badge)](https://www.bestpractices.dev/en/projects/17537/passing)
+[![REUSE – Lizenzprüfung für das gesamte Repository](https://github.com/Windwanderer74/novaspace-connector/actions/workflows/novaspace-reuse.yml/badge.svg?branch=main&event=push)](https://github.com/Windwanderer74/novaspace-connector/actions/workflows/novaspace-reuse.yml?query=branch%3Amain+event%3Apush)
+
+Das OpenSSF-Abzeichen **Passing** gilt für den **NovaSpace Online Connector**. REUSE prüft die Angaben zu Lizenzen und Urheberschaft im gesamten Repository. Beide Abzeichen führen zum jeweiligen Nachweis.
 
 ## Was ist NovaSpace?
 
-Mit dem NovaSpace KI Connector kannst du **deine Nextcloud mit KI verbinden**. Du kannst zum Beispiel in LM Studio oder ChatGPT nach einer Datei fragen, den Stand eines Projekts nachlesen oder eine Aufgabe in Nextcloud Deck anlegen lassen. Welche Funktionen die KI nutzen darf, legst du in deiner Nextcloud fest.
-
-[Praxisbeispiele](https://novaspace.info/index.php/apps/novaspace_site/praxisbeispiele) · [Zugriffsrechte](#was-darf-die-ki) · [Einrichtung](#wie-richte-ich-das-ein) · [Technik und Prüfberichte](#technische-dokumentation-und-entwicklungsstand)
+Mit **Augmented Workspace** meinen wir einen gemeinsamen Arbeitsraum für Menschen und KI. Die [Praxisgeschichte „Zwei Unterlagen, zwei Anschriften“](https://novaspace.info/index.php/apps/novaspace_site/praxisbeispiele) zeigt, wie du eine Auskunft der KI am Original überprüfen kannst.
 
 ## Was kann ich damit machen?
 
 > „In meinen Unterlagen stehen zwei Anschriften. Welche steht in welchem Schreiben? Zeig mir die Fundstellen.“
 
-Die [Praxisgeschichte „Zwei Unterlagen, zwei Anschriften“](https://novaspace.info/index.php/apps/novaspace_site/praxisbeispiele) zeigt, warum diese Frage wichtig wurde. Wenn die Inhaltssuche für den Ordner eingerichtet ist, kannst du die Fundstellen im Original nachlesen und selbst beurteilen, was die Dokumente belegen.
-
-Für einen ersten Versuch reicht eine Textdatei. Welche weiteren Aufgaben möglich sind, hängt von den installierten Apps, der Verbindung und deinen Freigaben ab.
+Mit eingerichteter Inhaltssuche kannst du die Fundstellen in den freigegebenen Dokumenten aufrufen und mit dem Original vergleichen. Welche Aufgaben darüber hinaus möglich sind, hängt von den installierten Apps, deiner Verbindung und deinen Freigaben ab.
 
 | Aufgabe | So könntest du fragen |
 | --- | --- |
@@ -32,37 +64,11 @@ Für einen ersten Versuch reicht eine Textdatei. Welche weiteren Aufgaben mögli
 | --- | --- |
 | Bestehender NovaSpace-Onlinezugang mit ChatGPT | Im [Praxistest mit ChatGPT vom 8. Dezember 2026](docs/updates/wave2-live-evidence.md) wurden Antworten gelesen, Lesezeichen gesucht und ein Entwurf ohne Versand gespeichert. |
 | Persönlicher [LM-Studio-Anschluss](components/local/lmstudio/README.md) | Im Quellcode enthalten. Die Tests für diese Funktionen nutzten simulierte Nextcloud-Antworten. |
-| Eigene Nextcloud mit [Steuer-App 0.6.3](docs/steuer-app-0.6.3.md) | Diese fünf Werkzeuge fehlen im Katalog der App und im GitHub-Paket des LM-Studio-Plugins 0.1.0. Das gilt auch für das Komplettpaket `pilot.18.1`. |
+| Eigene Nextcloud mit [Steuer-App 0.6.3](docs/steuer-app-0.6.3.md) | Forms, Bookmarks und Mailentwürfe sind in dieser App-Version, im LM-Studio-Plugin 0.1.0 und im Komplettpaket `pilot.18.1` für die eigene Nextcloud noch nicht enthalten. |
 
 **Für die eigene Nextcloud** kannst du mit einer Ordnerliste, einer Textdatei oder deinen Deck-Boards beginnen. Zusätzliche Freigaben schalten nur Funktionen frei, die dein Paket enthält. [Pakete und Prüfstand vergleichen](ROADMAP.md#was-ist-verfügbar)
 
-## Was darf die KI?
-
-**Du entscheidest, worauf deine KI zugreifen darf.** Ein guter erster Test ist ein eigener Ordner mit einer Beispieldatei und ausschließlich Leserechten.
-
-- **Was kann sie lesen?** In Nextcloud wählst du die Funktionen aus. Bei der Einrichtung mit einem Dienstkonto gibst du diesem Konto die benötigten Inhalte frei. Im allgemeinen Modus kann das Modell in LM Studio innerhalb dieser Rechte selbst Dateien auswählen. Das Feld „Testdatei“ begrenzt nur die Leseprobe.
-- **Kann sie etwas ändern?** Beim Plugin für die eigene Nextcloud sind alle Schalter anfangs aus. Für Schreibzugriffe brauchst du die passenden Rechte in Nextcloud und den aktivierten Schalter **Änderungen zulassen** in LM Studio. Das kann auch Löschen oder Teilen erlauben. Das Plugin fragt dabei nicht vor jeder Aktion erneut nach.
-- **Wohin gelangen meine Daten?** Abgerufene Inhalte gehen an das verwendete Modell und können im Chat bleiben. Nutzt du einen externen Anbieter, erhält auch dieser die abgerufenen Inhalte.
-- **Wie nehme ich eine Freigabe zurück?** Entziehe in Nextcloud das einzelne Recht oder die Freigabe für den Ordner. Lass die Datei erneut über den Connector abrufen und prüfe, ob der Zugriff gesperrt ist. Bereits im Chat enthaltene Texte werden dadurch nicht gelöscht.
-
-[Schalter und Datenwege im LM-Studio-Plugin](packaging/lmstudio-nextcloud/README.md#auswahl-in-lm-studio) · [Zugriff beim MCP-Starter entziehen und prüfen](docs/mcp-starter-1.38.0-rc.3.md#6-zugriff-entziehen-und-wirkung-prüfen) · [Sicherheitsproblem vertraulich melden](SECURITY.md)
-
-**Was wurde geprüft?** Bei der Leseprobe mit der Entwicklungsversion `dev.3` und einer echten Nextcloud blieb der Dateiinhalt nach dem Entzug gesperrt. Der Kurztest mit `0.1.0-dev.4` nutzte eine simulierte Nextcloud. Für das direkt aus dem Hub installierte Plugin 0.1.0 steht der Praxistest zum Rechteentzug noch aus. [Prüfbericht zum Plugin](packaging/lmstudio-nextcloud/PRUEFUNG.md)
-
-[![OpenSSF Best Practices – Passing für den NovaSpace Online Connector](https://www.bestpractices.dev/projects/17537/badge)](https://www.bestpractices.dev/en/projects/17537/passing)
-[![REUSE – Lizenzprüfung für das gesamte Repository](https://github.com/Windwanderer74/novaspace-connector/actions/workflows/novaspace-reuse.yml/badge.svg?branch=main&event=push)](https://github.com/Windwanderer74/novaspace-connector/actions/workflows/novaspace-reuse.yml?query=branch%3Amain+event%3Apush)
-
-Das OpenSSF-Abzeichen **Passing** gilt für den **NovaSpace Online Connector**. REUSE prüft die Angaben zu Lizenzen und Urheberschaft im gesamten Repository. Beide Abzeichen führen zum jeweiligen Nachweis.
-
-## Wie richte ich das ein?
-
-Für die eigene Nextcloud brauchst du kein Konto auf novaspace.info. Die Administration installiert die Steuer-App auf dem Server. Wenn dein Hoster den Server verwaltet, schick ihm die [Voraussetzungen für die Installation](docs/steuer-app-0.6.3.md).
-
-| Ich möchte … | Damit fängst du an |
-| --- | --- |
-| **LM Studio** unter Linux oder Windows mit WSL nutzen | [Plugin im LM Studio Hub](https://lmstudio.ai/novaspace/nextcloud-connector) und [Schritt-für-Schritt-Anleitung](packaging/lmstudio-nextcloud/README.md) |
-| Einen **lokalen MCP-Client** über `stdio` verbinden | [MCP-Starter für Linux und WSL](docs/mcp-starter-1.38.0-rc.3.md) |
-| **ChatGPT** mit meiner Nextcloud verbinden | [Anleitung für den HTTPS-Zugang (Beta)](docs/novaspace-stufe-1-installationsanleitung.md). Der Connector muss für ChatGPT erreichbar sein. Die Anleitung beschreibt auch die Arbeitsschritte für die Administration. |
+## Pakete und Downloads
 
 [Tutorials für die eigene Nextcloud](https://novaspace.info/index.php/apps/novaspace_site/anleitungen#eigene-nextcloud) · [Downloads und Quellcode](https://novaspace.info/index.php/apps/novaspace_site/downloads) · [Prompteditor ausprobieren](https://novaspace.info/index.php/apps/novaspace_site/prompteditor)
 
