@@ -17,4 +17,4 @@ Die OCR-Probe und die Ordnersuche verwendeten getrennte Prüffälle. Die Gegenpr
 
 ## Nächster Meilenstein
 
-Für eine weitere Nextcloud werden die App-Quellen und der Suchdienst als Installationspaket und Container-Image zusammengestellt. Danach folgt eine Neuinstallation mit eigener AppAPI-/HaRP-Registrierung, eigenen Konten und einer eigenen Ordnerfreigabe. Der derzeitige öffentliche Download ist [App 0.6.0](../../downloads/novaspace-platform-app-0.6.0.tar.gz).
+Für eine weitere Nextcloud werden die App-Quellen und der Suchdienst als Installationspaket und Container-Image zusammengestellt. Danach folgt eine Neuinstallation mit eigener AppAPI-/HaRP-Registrierung, eigenen Konten und einer eigenen Ordnerfreigabe. [App 0.6.0 herunterladen](../../downloads/novaspace-platform-app-0.6.0.tar.gz?raw=true).

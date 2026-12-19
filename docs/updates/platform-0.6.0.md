@@ -27,8 +27,8 @@ Datenbanksicherung und unveränderten Daten aller sieben Plattformtabellen best�
 Die Probe betrifft eine bestehende Verbindung; weitere Installations-/
 Mehrbenutzerabläufe und sämtliche Fachwerkzeuge wurden damit nicht pauschal abgenommen.
 
-[App herunterladen](../../downloads/novaspace-platform-app-0.6.0.tar.gz) ·
-[Quellarchiv](../../downloads/novaspace-platform-source-0.6.0.tar.gz) ·
+[App herunterladen](../../downloads/novaspace-platform-app-0.6.0.tar.gz?raw=true) ·
+[Quellarchiv herunterladen](../../downloads/novaspace-platform-source-0.6.0.tar.gz?raw=true) ·
 [Prüfsummen](../../downloads/SHA256SUMS.txt) ·
 [App-Quellen und Einbauhinweise](../../components/nextcloud/platform/README.md).
 

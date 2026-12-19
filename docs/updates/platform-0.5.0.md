@@ -18,7 +18,7 @@ bestehenden Übertragungstickets durch.
 
 **3/3 bestanden.** [Vollständiger kurzer Testbericht](../../components/nextcloud/platform/LIVE-TEST-0.5.0.md).
 
-[App herunterladen](../../downloads/novaspace-platform-app-0.5.0.tar.gz) ·
+[App herunterladen](../../downloads/novaspace-platform-app-0.5.0.tar.gz?raw=true) ·
 [Prüfsummen](../../downloads/SHA256SUMS.txt) ·
 [App-Quellen und Einbauhinweise](../../components/nextcloud/platform/README.md).
 

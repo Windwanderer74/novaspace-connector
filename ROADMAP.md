@@ -12,7 +12,7 @@
 
 ## Wie wir Versionen unterscheiden
 
-Der [Download vom 31. Oktober](https://github.com/Windwanderer74/novaspace-connector/tree/cdc9fc46318a7fea89963154b551d354a55a454d/components/nextcloud/platform) und der heutige Entwicklungsstand der Plattform-App tragen intern beide die Version 0.6.0. Seit [#68](https://github.com/Windwanderer74/novaspace-connector/pull/68) unterscheiden sich der Funktionskatalog und zwei PHP-Dateien. Der [Paketbau](components/nextcloud/platform/README.md) kennzeichnet neue Testarchive daher mit `dev` und einer Kennung aus der Prüfsummenliste. Die frühere Veröffentlichung bleibt unverändert.
+Der [Quellstand vom 31. Oktober](https://github.com/Windwanderer74/novaspace-connector/tree/cdc9fc46318a7fea89963154b551d354a55a454d/components/nextcloud/platform) und der heutige Entwicklungsstand der Plattform-App tragen intern beide die Version 0.6.0. Seit [#68](https://github.com/Windwanderer74/novaspace-connector/pull/68) unterscheiden sich der Funktionskatalog und zwei PHP-Dateien. Der [Paketbau](components/nextcloud/platform/README.md) kennzeichnet neue Testarchive daher mit `dev` und einer Kennung aus der Prüfsummenliste. Die frühere Veröffentlichung bleibt unverändert.
 
 Für eine Freigabe halten wir fest, welche App, welcher Connector und welcher Client zusammen getestet wurden. Zum Paket gehören eine eindeutige Version, der Quellstand, Prüfsummen und die Ergebnisse für Einrichtung, Rechteentzug, Update und Rückweg.
 

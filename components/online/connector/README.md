@@ -15,7 +15,7 @@ Nextcloud gibt es [separate Pakete](https://github.com/Windwanderer74/novaspace-
 
 [Lokaler Aufbau und Prüfungen](BUILD.md)
 
-**Projektkontakt** · Arne Dammann – [novaspace.info](https://novaspace.info/).
+**Projektkontakt** · Arne Dammann – [Impressum und Kontakt](https://novaspace.info/index.php/apps/novaspace_legal/impressum).
 Der Urhebervermerk für die einzeln aufgeführten eigenen Dateien steht in
 [`REUSE.toml`](REUSE.toml). Die [Hinweise zu Fremdsoftware](THIRD_PARTY_NOTICES.md)
 bleiben unverändert.

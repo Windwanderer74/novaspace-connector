@@ -5,7 +5,7 @@ Vor Verwendung die SHA-256-Prüfsumme prüfen und außerhalb der Cloud entpacken
 Die enthaltene Gateway-Konfiguration ist inaktiv; eine vorhandene eigene
 `appinfo/trusted-gateway.json` installationsbezogen erhalten.
 
-**Geltungsbereich.** Die folgenden Schritte dokumentieren das frühere Update auf die [veröffentlichte App 0.6.0](https://github.com/Windwanderer74/novaspace-connector/blob/main/downloads/novaspace-platform-app-0.6.0.tar.gz). Die [Entwicklungsarchive](README.md#welches-paket-entsteht-hier) mit `dev` im Namen tragen dieselbe interne Versionsnummer und haben einen anderen Funktionsumfang. Für die eigene Nextcloud mit LM Studio verwende die [Anleitung zur Steuer-App 0.6.3](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/steuer-app-0.6.3.md).
+**Geltungsbereich.** Die folgenden Schritte dokumentieren das frühere Update auf die [veröffentlichte App 0.6.0 (Download)](https://github.com/Windwanderer74/novaspace-connector/blob/main/downloads/novaspace-platform-app-0.6.0.tar.gz?raw=true). Die [Entwicklungsarchive](README.md#welches-paket-entsteht-hier) mit `dev` im Namen tragen dieselbe interne Versionsnummer und haben einen anderen Funktionsumfang. Für die eigene Nextcloud mit LM Studio verwende die [Anleitung zur Steuer-App 0.6.3](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/steuer-app-0.6.3.md).
 
 ## Update einer vorhandenen App 0.5.0
 

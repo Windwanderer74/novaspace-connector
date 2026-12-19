@@ -34,8 +34,8 @@ Connectorrechte und native Objektgrenzen bleiben erhalten. Haupt- und
 Bereichsschalter begrenzen die Einzelwahl weiterhin. Der Online-Anschluss nutzt
 die bereits veröffentlichte Rechteauswertung **1.37.0**.
 
-- [App 0.6.0 herunterladen](https://github.com/Windwanderer74/novaspace-connector/blob/main/downloads/novaspace-platform-app-0.6.0.tar.gz)
-- [Vollständiges Quellarchiv](https://github.com/Windwanderer74/novaspace-connector/blob/main/downloads/novaspace-platform-source-0.6.0.tar.gz)
+- [App 0.6.0 herunterladen](https://github.com/Windwanderer74/novaspace-connector/blob/main/downloads/novaspace-platform-app-0.6.0.tar.gz?raw=true)
+- [Vollständiges Quellarchiv herunterladen](https://github.com/Windwanderer74/novaspace-connector/blob/main/downloads/novaspace-platform-source-0.6.0.tar.gz?raw=true)
 - [SHA-256-Prüfsummen](https://github.com/Windwanderer74/novaspace-connector/blob/main/downloads/SHA256SUMS.txt)
 - [Kleine Live-Testreihe:3/3 bestanden](LIVE-TEST.md)
 - [Änderungsübersicht](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/updates/platform-0.6.0.md)
