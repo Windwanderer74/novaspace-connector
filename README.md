@@ -85,6 +85,14 @@ Du brauchst [Node.js ab 22.13 unter Linux oder in WSL](packaging/lmstudio-nextcl
 
 Das ZIP enthält Plugin, Anleitung und Quellcode. Der persönliche Anschluss `novaspace/connector` ist ein separates Plugin.
 
+### KI-Verbindungen für die eigene Nextcloud · 0.6.6-rc.1
+
+**[Vorabversion herunterladen und einrichten](docs/steuer-app-0.6.6-rc.1.md)** · Nextcloud 34 und 35
+
+Wähle die Verbindung und suche direkt nach einer Funktion. Neue Verbindungen starten ausgeschaltet. Bestehende Freigaben bleiben beim vorbereiteten Update erhalten.
+
+**Schon auf 0.6.3?** [Sichere zuerst das öffentliche Profil](docs/steuer-app-0.6.6-rc.1.md#update-von-063). Ein einfacher Austausch des App-Ordners kann den KI-Zugang unterbrechen.
+
 ### Steuer-App 0.6.3 einzeln herunterladen
 
 [**NovaSpace KI Connector für die eigene Nextcloud (tar.gz, 101 KB)**](downloads/novaspace-platform-app-0.6.3.tar.gz?raw=true) · [SHA-256](downloads/novaspace-platform-app-0.6.3.tar.gz.sha256?raw=true) · [Installation und Voraussetzungen](docs/steuer-app-0.6.3.md)

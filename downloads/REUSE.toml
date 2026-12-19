@@ -10,6 +10,8 @@ path = [
   "SHA256SUMS.txt",
   "NovaSpace-LMStudio-Nextcloud-0.1.0.zip.sha256",
   "novaspace-platform-app-0.6.3.tar.gz.sha256",
+  "novaspace-platform-app-0.6.6-rc.1.tar.gz.sha256",
+  "prepare-063.php.sha256",
   "novaspace-mcp-starter-1.38.0-rc.1.zip.sha256",
   "novaspace-mcp-starter-1.38.0-rc.3.zip.sha256",
 ]
@@ -59,3 +61,9 @@ SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free S
 path = ["NovaSpace-LMStudio-Nextcloud-0.1.0.zip"]
 SPDX-License-Identifier = "AGPL-3.0-or-later AND Apache-2.0 AND MIT AND BSD-3-Clause AND ISC AND MPL-2.0 AND LicenseRef-MCP-Transition AND LicenseRef-FSF-Verbatim-License-Document"
 SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free Software Foundation, Inc. <http://fsf.org/>", "2025 Element Labs Inc", "2024-2025 Model Context Protocol a Series of LF Projects, LLC.", "2026 Nodable", "2026 Natural Intelligence", "2021 Natural Intelligence", "2020 Evan Wallace", "2017 Amit Kumar Gupta", "2014 Glayzzle", "2025 Colin McDonnell", "2012-2015 Tom de Grunt", "2011 Einar Otto Stangvik", "2011-2016 Heather Arthur", "2015 Dmitry Ivanov", "2018 Filip Skokan", "2018 Made With MOXY Lda", "2020 Stefan Terdell", "2026 Espen Hovlandsdal", "EventSource GitHub organisation", "Isaac Z. Schlueter and Contributors", "Kevin Mårtensson", "Sindre Sorhus"]
+
+# The UI assets in RC 1 are AGPL-3.0-only. Other files retain their own licenses.
+[[annotations]]
+path = ["novaspace-platform-app-0.6.6-rc.1.tar.gz"]
+SPDX-License-Identifier = "AGPL-3.0-only AND AGPL-3.0-or-later AND GPL-3.0-or-later AND LicenseRef-FSF-Verbatim-License-Document"
+SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free Software Foundation, Inc. <http://fsf.org/>", "2019 Nextcloud GmbH and Nextcloud contributors"]
