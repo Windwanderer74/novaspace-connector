@@ -11,15 +11,23 @@ Die [Versionshinweise](FREIGABE.md) erklären, was das Paket enthält.
 Der [Prüfbericht](PRUEFUNG.md) unterscheidet den Praxistest mit Nextcloud
 von den Tests mit Beispieldaten.
 
+## Welche Steuer-App verwendest du?
+
+- **[0.6.6-rc.1 für Nextcloud 34 und 35](../../docs/steuer-app-0.6.6-rc.1.md)** ist eine Vorabversion für eine separate Testinstanz. Die Administration bestätigt den öffentlichen Schlüssel im Browser.
+- **[0.6.3 aus dem Pilotpaket](../../docs/steuer-app-0.6.3.md)** nutzt die manuelle Bestätigung in Abschnitt 3. Du kannst diese Version weiterverwenden.
+
+> **Wechsel von 0.6.3 auf 0.6.6-rc.1**
+>
+> Sichere die Instanz einschließlich des bisherigen App-Ordners. Folge vor dem Austausch der [Anleitung zur Profilübernahme](../../docs/steuer-app-0.6.6-rc.1.md#update-von-063). Sonst kann die Verbindung gesperrt bleiben.
+
 ## Start mit einer vorbereiteten Nextcloud und geladenem Plugin
 
 1. Wähle **novaspace/nextcloud-connector** in LM Studio unter **Integrations**.
    Wenn mehrere Linux-Umgebungen vorhanden sind, zuerst die **WSL-Distribution**
    eintragen. Prüfe unten, ob Node.js bereitsteht.
 2. Schalte **Einrichtung im Browser öffnen** ein. Folge dem Assistenten und
-   prüfe das Dienstkonto. Für die Schlüsselübergabe in der Verwaltung ist
-   der separate Entwurf 0.6.4 nötig. Mit der veröffentlichten Vorabversion
-   0.6.3 gilt der manuelle Weg in Abschnitt 3.
+   prüfe das Dienstkonto. In Abschnitt 3 findest du die Schritte für die
+   installierte Version der Steuer-App.
 3. Genehmige die Verbindung persönlich in Nextcloud. Wähle den Bereich und
    die einzelnen Funktionen. Für den Einstieg reichen Leserechte. Gib dem
    Dienstkonto nur die dafür benötigten Inhalte frei.
@@ -66,8 +74,10 @@ Metadaten zurück. Die Textschnittstelle zeigt keine MCP-Bildanhänge.
 ## Vor dem ersten Start
 
 - Eine eigene Nextcloud mit der Steuer-App und einem separaten Dienstkonto.
-  Der Browserweg wurde mit Nextcloud 34.0.2 und dem internen App-Entwurf
-  0.6.4 geprüft. Die Abnahme unter Nextcloud 35 ist offen.
+  Der ursprüngliche Test des Plugins im Browser lief mit Nextcloud 34.0.2
+  und dem internen Entwurf 0.6.4. Die [Tests von 0.6.6-rc.1](../../docs/steuer-app-0.6.6-rc.1.md#was-wurde-geprüft)
+  umfassen die Steuer-App und die Kopplung mit Nextcloud 34 und 35.
+  Ein vollständiger Modellchat mit dieser Kombination steht noch aus.
 - Linux mit Standardbrowser und Node.js ab 22.13 oder Windows mit WSL
   und einem normalen Linux-Konto. Die Einrichtung setzt voraus, dass der
   Windows-Browser den lokalen WSL-Port erreichen kann.
@@ -126,13 +136,15 @@ Administration zur Verfügung stellen. Der private Schlüssel bleibt lokal.
 
 ### 3. Administration bestätigt das öffentliche Profil
 
-Für den Entwurf **0.6.4** das öffentliche Profil herunterladen. Mit
-**Verwaltung öffnen** gelangst du zur Sicherheit deiner Nextcloud.
-Unter **NovaSpace KI Connector** die Datei `trusted-gateway.json` auswählen,
-die Cloud-Adresse und den gesamten SHA-256-Fingerabdruck direkt vergleichen
-und bei Übereinstimmung bestätigen. Wenn jemand anderes die Cloud verwaltet,
-nur die öffentliche Datei weitergeben und den Fingerabdruck über einen
-vertrauten Weg vergleichen. Ein anderer vorhandener Schlüssel bleibt bestehen.
+**Steuer-App 0.6.6-rc.1** · Öffne als Administrator in Nextcloud
+**Verwaltung → Sicherheit → NovaSpace KI Connector**. Wähle bei der
+Ersteinrichtung nur die öffentliche Datei `trusted-gateway.json` aus.
+Vergleiche die Cloud-Adresse und den vollständigen SHA-256-Fingerabdruck
+mit den Angaben im Einrichtungsassistenten. Wenn jemand anderes die Cloud
+verwaltet, gib nur die öffentliche Datei weiter. Vergleicht den Fingerabdruck
+über einen unabhängigen, vertrauten Weg. Klicke nur bei
+Übereinstimmung auf **Angaben stimmen überein – Schlüssel bestätigen**.
+Ist bereits ein Profil vorhanden, prüfe zuerst die angezeigte Schlüsselkennung.
 Du kannst die Einrichtung schließen und später mit demselben Profil fortsetzen.
 
 Für die [Steuer-App 0.6.3](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/steuer-app-0.6.3.md)
@@ -143,9 +155,8 @@ Herkunft, Cloud und Fingerabdruck mit den eigenen Pfaden ausführen.
 python3 gateway-setup.py vertrauen /pfad/zu/novaspace_platform /pfad/zu/trusted-gateway.json
 ```
 
-Dieser ältere Installer akzeptiert 0.6.1 bis 0.6.3. Für 0.6.4 die Verwaltung
-im Browser verwenden. Der lokale Assistent selbst hat keine administrativen
-Schreibrechte.
+Dieser Befehl gilt nur für 0.6.1 bis 0.6.3. Der lokale Assistent selbst
+hat keine administrativen Schreibrechte.
 
 ### 4. Verbindung und Leserecht bestätigen
 
@@ -157,10 +168,22 @@ weder in den Chat noch in die Plugin-Einstellungen.
 Falls du gerade als Administrator angemeldet bist, melde dich in Nextcloud ab.
 Über **Nextcloud öffnen** mit dem persönlichen Konto die Kennung und das
 Dienstkonto vergleichen und die Verbindung genehmigen. Der Link gilt zehn
-Minuten. In der Steuer-App die Verbindung einschalten. Warte, bis die Seite
-vollständig geladen ist und **Gespeichert** anzeigt. Wähle die gewünschten Bereiche und Einzelfunktionen. Für eine erste
-Dateiübersicht z. B. **Arbeit → Dateien → Lesen** und **Nextcloud-Ordner lesen**.
-Warte auf **Gespeichert**. Beim Zurückwechseln in den Assistenten wird
+Minuten.
+
+Für eine erste Ordnerübersicht reicht ein Testordner, den das Dienstkonto
+lesen darf.
+
+- **0.6.6-rc.1** · Öffne **KI-Verbindungen** und wähle deine Verbindung.
+  Auf dem Handy öffnest du dazu **Menü**. Stelle unter **Arbeit → Dateien**
+  die Stufe **Lesen** ein. Wähle **Ordner lesen**. Du findest die Funktion
+  auch über das Suchfeld **Bereich oder Funktion**. Prüfe die übrigen
+  Freigaben, bevor du den Hauptschalter einschaltest. Neue Verbindungen
+  starten ausgeschaltet. Bei erneuter Bestätigung einer früheren Verbindung
+  können die bisherigen Rechte wieder gelten.
+- **0.6.3** · Schalte die Verbindung ein. Wähle **Arbeit → Dateien → Lesen**
+  und **Nextcloud-Ordner lesen**.
+
+Warte jeweils auf **Gespeichert**. Beim Zurückwechseln in den Assistenten wird
 die Auswahl erneut abgefragt. **Rechte erneut prüfen** aktualisiert die
 Anzeige ohne Dateiabruf. Zusätzliche App-Rechte einzelner Funktionen und
 die lokalen Schalter können die Liste weiter einschränken.
