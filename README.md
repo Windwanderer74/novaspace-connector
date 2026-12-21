@@ -34,9 +34,10 @@ Vergleiche die Liste mit dem Ordner in Nextcloud. Entziehe die Freigabe und wied
 **Was wurde geprüft?** Bei der Leseprobe mit der Entwicklungsversion `dev.3` und einer echten Nextcloud blieb der Dateiinhalt nach dem Entzug gesperrt. Der Kurztest mit `0.1.0-dev.4` nutzte eine simulierte Nextcloud. Für das direkt aus dem Hub installierte Plugin 0.1.0 steht der Praxistest zum Rechteentzug noch aus. [Prüfbericht zum Plugin](packaging/lmstudio-nextcloud/PRUEFUNG.md)
 
 [![OpenSSF Best Practices – Passing für den NovaSpace Online Connector](https://www.bestpractices.dev/projects/17537/badge)](https://www.bestpractices.dev/en/projects/17537/passing)
+[![Toolpulse-Siegel – Registereintrag des lokalen MCP-Starters](https://toolpulse.avanciq.com/seal/io-github-windwanderer74-novaspace-connector-fcfea6.svg)](https://toolpulse.avanciq.com/s/io-github-windwanderer74-novaspace-connector-fcfea6/#seal)
 [![REUSE – Lizenzprüfung für das gesamte Repository](https://github.com/Windwanderer74/novaspace-connector/actions/workflows/novaspace-reuse.yml/badge.svg?branch=main&event=push)](https://github.com/Windwanderer74/novaspace-connector/actions/workflows/novaspace-reuse.yml?query=branch%3Amain+event%3Apush)
 
-Das OpenSSF-Abzeichen **Passing** gilt für den **NovaSpace Online Connector**. REUSE prüft die Angaben zu Lizenzen und Urheberschaft im gesamten Repository. Beide Abzeichen führen zum jeweiligen Nachweis.
+OpenSSF **Passing** gilt für den **NovaSpace Online Connector**. Das Siegel von **Toolpulse by Avanciq** dokumentiert Änderungen am öffentlichen MCP-Registereintrag des **lokalen MCP-Starters**. **REUSE** prüft Lizenz- und Urheberrechtsangaben im gesamten Repository.
 
 ## Was ist NovaSpace?
 
