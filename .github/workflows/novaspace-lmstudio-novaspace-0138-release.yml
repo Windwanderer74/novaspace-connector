@@ -1,0 +1,77 @@
+# SPDX-FileCopyrightText: Arne Dammann <https://novaspace.info/>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: Release NovaSpace for LM Studio 0.1.38
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/novaspace-lmstudio-novaspace-0138-release.yml'
+
+permissions: {}
+
+jobs:
+  publish:
+    # Only the immediate successor of the reviewed 0.1.38 commit can publish it.
+    if: >-
+      github.repository == 'Windwanderer74/novaspace-connector' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.before == 'f7b972bceab25423ddbafe168d83d33218ccf38f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      TARGET: 'f7b972bceab25423ddbafe168d83d33218ccf38f'
+      RELEASE_TAG: 'lmstudio-novaspace-v0.1.38'
+      ARCHIVE: 'downloads/NovaSpace-LMStudio-0.1.38-Quellcode.zip'
+      NOTES: 'docs/updates/lmstudio-novaspace-0.1.38.md'
+    steps:
+      - name: Check out publication notes without persisting credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the reviewed commit, both assets and the bilingual text
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^1)" = "$TARGET"
+          test "$(git rev-parse "$TARGET^{tree}")" = '2aa0a16c7fac2442a14e6389884576abeca468d8'
+          git diff --exit-code "$TARGET" HEAD -- downloads/ components/local/lmstudio/connector/ LICENSES/
+          if git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            echo "Tag already exists. No changes made." >&2
+            exit 1
+          fi
+          echo "4469e6b0fd7e80b5b4867e103cb8c4043aac5fa2556a960179eda4d95ebea010  $ARCHIVE" | sha256sum --strict -c -
+          echo "00da5a725df961f3e7a691798698716b13b1cedc88d80f4025d6b2e3b964c489  $ARCHIVE.sha256" | sha256sum --strict -c -
+          tail -n +6 "$NOTES" > "$RUNNER_TEMP/notes.md"
+          echo "003fe7d9e6a972040e0ad40ddcb2d78a6d57f32244575077031244901024b1e6  $RUNNER_TEMP/notes.md" | sha256sum --strict -c -
+      - name: Publish only the plugin sources and SHA-256 file
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists. No changes made." >&2
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" "$ARCHIVE" "$ARCHIVE.sha256" \
+            --repo "$GITHUB_REPOSITORY" --target "$TARGET" \
+            --title "NovaSpace für LM Studio 0.1.38 · Persönliches Konto unter Windows (DE/EN)" --notes-file "$RUNNER_TEMP/notes.md" --latest=false
+      - name: Confirm the published tag and compare both downloads
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$RELEASE_TAG" --jq .sha)" = "$TARGET"
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json url,isDraft,isPrerelease,assets \
+            --jq '{url,isDraft,isPrerelease,assets:[.assets[].name]}'
+          check_dir=$(mktemp -d "$RUNNER_TEMP/ns-source.XXXXXXXX")
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir "$check_dir" \
+            --pattern "$(basename "$ARCHIVE")" --pattern "$(basename "$ARCHIVE").sha256"
+          cmp "$ARCHIVE" "$check_dir/$(basename "$ARCHIVE")"
+          cmp "$ARCHIVE.sha256" "$check_dir/$(basename "$ARCHIVE").sha256"
+          (cd "$check_dir" && sha256sum --strict -c "$(basename "$ARCHIVE").sha256")
