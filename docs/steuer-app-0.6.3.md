@@ -9,7 +9,7 @@ Mit der Steuer-App entscheidest du in deiner Nextcloud, welche Verbindung aktiv 
 
 ## Was kann ich mit Version 0.6.3 nutzen?
 
-Für eine erste Probe kannst du mit dem [LM-Studio-Plugin 0.1.0](../packaging/lmstudio-nextcloud/README.md) einen freigegebenen Ordner auflisten, eine Textdatei lesen oder deine Deck-Boards anzeigen. Welche Inhalte erreichbar sind, hängt von den Rechten des Dienstkontos und den gewählten Funktionen ab.
+Für eine erste Probe kannst du mit dem [LM-Studio-Plugin 0.2.0](../packaging/lmstudio-nextcloud/README.md) einen freigegebenen Ordner auflisten, eine Textdatei lesen oder deine Deck-Boards anzeigen. Welche Inhalte erreichbar sind, hängt von den Rechten des Dienstkontos und den gewählten Funktionen ab.
 
 **Forms, Bookmarks und Mailentwürfe** sind in dieser Auslieferung für die eigene Nextcloud noch nicht enthalten. Das gilt sowohl für die einzeln geladene App als auch für die gleiche App im Komplettpaket `1.38.0-pilot.18.1`. Der [Praxistest vom 8. Dezember](updates/wave2-live-evidence.md) fand in einer bereits eingerichteten Online-Verbindung statt.
 
@@ -21,7 +21,7 @@ Wenn dir diese Funktionen fehlen, hilft keine zusätzliche Schreibfreigabe. Die 
 - **Ich nutze eine verwaltete Nextcloud.** Schicke diese Seite an deine Administration oder deinen Hoster. Kläre zuerst, ob eigene Apps, ein separates Dienstkonto und die Einrichtung des Vertrauensprofils möglich sind.
 - **Ich möchte LM Studio verbinden.** Öffne das [Plugin für die eigene Nextcloud im LM Studio Hub](https://lmstudio.ai/novaspace/nextcloud-connector) und wähle **Run in LM Studio**. Das Plugin läuft auf deinem Rechner unter Linux oder Windows mit WSL. Die Steuer-App wird separat auf dem Server installiert.
 
-[Steuer-App und Tutorials auf NovaSpace](https://novaspace.info/index.php/apps/novaspace_site/anleitungen#eigene-nextcloud) · [Anleitung zum Plugin](../packaging/lmstudio-nextcloud/README.md) · [Prüfergebnisse und Grenzen](../packaging/lmstudio-nextcloud/PRUEFUNG.md)
+[Steuer-App und Tutorials auf NovaSpace](https://novaspace.info/index.php/apps/novaspace_site/anleitungen#eigene-nextcloud) · [Anleitung zum Plugin](../packaging/lmstudio-nextcloud/README.md) · [English quick start](../packaging/lmstudio-nextcloud/QUICKSTART.en.md) · [Prüfergebnisse und Grenzen](../packaging/lmstudio-nextcloud/PRUEFUNG.md)
 
 ## Erstinstallation auf dem Server
 
@@ -48,7 +48,7 @@ Die App wird ohne eingerichteten Vertrauenseintrag ausgeliefert. Im Pilot koppel
 
 ### Plugin aus dem LM Studio Hub
 
-Öffne in LM Studio die Einstellungen von `novaspace/nextcloud-connector` und aktiviere **Einrichtung im Browser öffnen**. Die [Anleitung zum Plugin](../packaging/lmstudio-nextcloud/README.md) führt durch die Kopplung. Mit der Steuer-App 0.6.3 bestätigt die Administration das öffentliche Profil **manuell**. Abschnitt 3 der Anleitung beschreibt diesen Schritt mit dem Linux-Pilotpaket. Der private Schlüssel bleibt auf deinem Rechner.
+Öffne in LM Studio die Einstellungen von `novaspace/nextcloud-connector` und wähle unter **Sprache / Language** Deutsch oder Englisch. Prüfe, ob Node.js unter Linux oder in WSL bereitsteht. Aktiviere **Einrichtung im Browser öffnen**. Die [Anleitung zum Plugin](../packaging/lmstudio-nextcloud/README.md) führt durch die Kopplung. Mit der Steuer-App 0.6.3 bestätigt die Administration das öffentliche Profil **manuell**. Abschnitt 3 der Anleitung beschreibt diesen Schritt mit dem Linux-Pilotpaket. Der private Schlüssel bleibt auf deinem Rechner.
 
 ### Manuelle Einrichtung mit dem Komplettpaket
 

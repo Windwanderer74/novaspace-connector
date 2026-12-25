@@ -11,7 +11,9 @@ import { promisify } from "node:util";
 import { absolutePath, command, RuntimeIssue } from "./launch";
 import { setupSource } from "./setup.generated";
 
-type Runtime = { distribution: string, binary: string, provision: boolean, signal: AbortSignal };
+import { StartupIssue, type StartupLanguage } from "./startup";
+
+type Runtime = { language?: StartupLanguage, distribution: string, binary: string, provision: boolean, signal: AbortSignal };
 
 async function helper<T>(runtime: Runtime, mode: "--serve" | "--locate" | "--grants",
     run: (exe: string, args: string[], env: NodeJS.ProcessEnv) => Promise<T>) {
@@ -26,7 +28,8 @@ async function helper<T>(runtime: Runtime, mode: "--serve" | "--locate" | "--gra
       if (process.env[key]) env[key] = process.env[key];
     }
     runtime.signal.throwIfAborted();
-    return await run(exe, args, env);
+    const launchArgs = mode === "--serve" && runtime.language === "en" ? [...args, "--language=en"] : args;
+    return await run(exe, launchArgs, env);
   } finally { await rm(dir, {recursive:true, force:true, maxRetries:3}); }
 }
 
@@ -41,7 +44,7 @@ export async function locate(runtime: Runtime): Promise<{profile:string, actor:s
     });
   } catch (error) {
     if (error instanceof RuntimeIssue) throw error;
-    throw new Error("Kein eingerichtetes Profil gefunden. Schalte „Einrichtung im Browser öffnen“ ein und bestätige die Verbindung.");
+    throw new StartupIssue("profileMissing");
   }
 }
 
@@ -55,7 +58,7 @@ export async function readGrants(runtime: Runtime, profile: string, actor: strin
     const data = JSON.parse(stdout);
     if (!Array.isArray(data.read) || !Array.isArray(data.write) || !data.apps ||
         ![...data.read, ...data.write].every(name => typeof name === "string" && /^[a-z][a-z0-9_]*$/.test(name))) {
-      throw new Error("Unbestätigte Freigabe.");
+      throw new StartupIssue("grantUnconfirmed");
     }
     return data;
   });
@@ -82,7 +85,7 @@ export async function awaitHelper(href: string, signal: AbortSignal) {
     await delay(200, undefined, {signal:until}).catch(() => {});
   }
   signal.throwIfAborted();
-  throw new RuntimeIssue("Die lokale Einrichtung ist noch nicht erreichbar. Prüfe die WSL-Distribution und schalte „Einrichtung im Browser öffnen“ aus und wieder ein.");
+  throw new RuntimeIssue("notReady");
 }
 
 export async function openBrowser(href: string, signal: AbortSignal) {
@@ -148,7 +151,7 @@ export async function startSetup(runtime: Runtime) {
   }).catch(error => {
     if (openingController.signal.aborted) return;
     if (error instanceof RuntimeIssue) throw error;
-    throw new Error("Die lokale Einrichtung konnte nicht starten. Prüfe dein Linux-Profil und den Standardbrowser.");
+    throw new StartupIssue("setupFailed");
   }).finally(() => { opening = undefined; pendingStart = undefined; });
   return opening;
 }

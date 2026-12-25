@@ -1,38 +1,48 @@
 # NovaSpace für die eigene Nextcloud in LM Studio
 
-**Version 0.1.0 · `novaspace/nextcloud-connector` · 13. Dezember 2026**
+**Version 0.2.0 · Deutsch und Englisch · `novaspace/nextcloud-connector`**
 
-Mit diesem Plugin kann dein Modell zum Beispiel einen Ordner auflisten, eine
-Datei lesen oder die Boards in Deck anzeigen. Welche Funktionen es erhält,
-bestimmst du in deiner Nextcloud und in LM Studio. Du brauchst ein eigenes
-Dienstkonto in der Nextcloud. Ein Konto bei NovaSpace ist dafür entbehrlich.
+[English quick start](QUICKSTART.en.md) · [Tool reference in English](TOOLS.en.md) · [Versionshinweise](FREIGABE.md) · [Prüfbericht](PRUEFUNG.md)
 
-Die [Versionshinweise](FREIGABE.md) erklären, was das Paket enthält.
-Der [Prüfbericht](PRUEFUNG.md) unterscheidet den Praxistest mit Nextcloud
-von den Tests mit Beispieldaten.
+Mit dem Plugin kannst du dein Modell eine freigegebene Textdatei lesen, einen Ordner auflisten oder deine Deck-Boards anzeigen lassen. Du legst die Rechte in deiner eigenen Nextcloud und in LM Studio fest. Ein separates Dienstkonto in deiner Nextcloud genügt. Du brauchst kein NovaSpace-Konto.
+
+## Über den LM Studio Hub installieren
+
+1. Öffne [NovaSpace für Nextcloud im LM Studio Hub](https://lmstudio.ai/novaspace/nextcloud-connector) und wähle **Run in LM Studio**. Prüfe die Kennung `novaspace/nextcloud-connector` und bestätige die Installation in LM Studio.
+2. Lade ein lokales Modell und öffne einen neuen Chat. Aktiviere unter **Integrations** den installierten Eintrag **novaspace/nextcloud-connector**. Lass eine parallel laufende **DEV**-Variante ausgeschaltet.
+3. Wähle die Sprache. Für einen ersten Versuch brauchst du eine vorbereitete Nextcloud und nur eine Lesefreigabe. Die [Leseprobe](#leseprobe-und-rechteentzug) zeigt, wie du sie anschließend wieder entziehst.
+
+Zum Installieren aus dem Hub brauchst du weder das ZIP noch das Startskript. Für einen [lokalen Test aus dem ZIP](#lokaler-test-aus-dem-zip) gibt es einen eigenen Startweg.
+
+## Sprache wählen
+
+Unter **Sprache / Language** wählst du Deutsch oder Englisch. Sobald LM Studio die Auswahl beim nächsten Aufruf übergibt, verwendet das Plugin diese Sprache für Meldungen, neue Einrichtungen und Dateitransfers. Im offenen Einrichtungsfenster gilt der Sprachwechsel sofort und nur für diesen Tab.
+
+Alle 13 Einstellungen bleiben zweisprachig sichtbar. Der englische Name steht unter dem deutschen. Im Browser findest du unter **Alle 13 Einstellungen in LM Studio** die Hilfen in der Sprache des Tabs. Die [englische Übersicht](TOOLS.en.md) erklärt die Werkzeuge. Die technischen Werkzeugnamen und die Anweisungen für das Modell bleiben unverändert.
 
 ## Welche Steuer-App verwendest du?
 
-- **[0.6.6-rc.1 für Nextcloud 34 und 35](../../docs/steuer-app-0.6.6-rc.1.md)** ist eine Vorabversion für eine separate Testinstanz. Die Administration bestätigt den öffentlichen Schlüssel im Browser.
-- **[0.6.3 aus dem Pilotpaket](../../docs/steuer-app-0.6.3.md)** nutzt die manuelle Bestätigung in Abschnitt 3. Du kannst diese Version weiterverwenden.
+- **[0.6.6-rc.1 für Nextcloud 34 und 35](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.6-rc.1.md)** ist eine Vorabversion für eine separate Testinstanz. Wenn die App den Browserimport anbietet, bestätigt die Administration dort den öffentlichen Schlüssel.
+- **[0.6.3 aus dem Pilotpaket](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.3.md)** nutzt die manuelle Bestätigung in Abschnitt 3. Die Leseprobe erfordert kein Update.
 
 > **Wechsel von 0.6.3 auf 0.6.6-rc.1**
 >
-> Sichere die Instanz einschließlich des bisherigen App-Ordners. Folge vor dem Austausch der [Anleitung zur Profilübernahme](../../docs/steuer-app-0.6.6-rc.1.md#update-von-063). Sonst kann die Verbindung gesperrt bleiben.
+> Sichere die Instanz einschließlich des bisherigen App-Ordners. Folge vor dem Austausch der [Anleitung zur Profilübernahme](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.6-rc.1.md#update-von-063). Sonst kann die Verbindung gesperrt bleiben.
 
 ## Start mit einer vorbereiteten Nextcloud und geladenem Plugin
 
 1. Wähle **novaspace/nextcloud-connector** in LM Studio unter **Integrations**.
-   Wenn mehrere Linux-Umgebungen vorhanden sind, zuerst die **WSL-Distribution**
-   eintragen. Prüfe unten, ob Node.js bereitsteht.
-2. Schalte **Einrichtung im Browser öffnen** ein. Folge dem Assistenten und
-   prüfe das Dienstkonto. In Abschnitt 3 findest du die Schritte für die
-   installierte Version der Steuer-App.
+   Unter Windows bei mehreren WSL-Umgebungen zuerst die **WSL-Distribution** eintragen.
+   Fehlt Node.js in WSL, schalte auf Windows x64 vor der Einrichtung **Node.js für WSL bereitstellen** ein. Lass dabei **Node.js in WSL (optional)** leer. [Mehr zu den drei Möglichkeiten](#2-einrichtung-auf-dem-eigenen-rechner).
+2. Schalte **Einrichtung im Browser öffnen** ein. Bleibt der Browser geschlossen, sende im neuen Chat eine kurze Nachricht wie „Hallo“. Damit ruft LM Studio das Plugin auf. Prüfe im Assistenten die Cloud-Adresse und das Dienstkonto. Bei einem passenden Profil wähle **Zugriff prüfen**. Für eine neue Verbindung mit der Steuer-App 0.6.3 gilt der manuelle Weg in Abschnitt 3.
+   Andere Fassungen können den Import in der Verwaltung anbieten.
 3. Genehmige die Verbindung persönlich in Nextcloud. Wähle den Bereich und
    die einzelnen Funktionen. Für den Einstieg reichen Leserechte. Gib dem
    Dienstkonto nur die dafür benötigten Inhalte frei.
 4. Schließe die Einrichtung ab. Schalte **Einrichtung im Browser öffnen** aus.
-   Schalte **Freigegebene Funktionen nutzen** ein. Die Leseprobe bleibt aus.
+   Für die Dateiübersicht **Freigegebene Funktionen nutzen** einschalten.
+   Für die Leseprobe diesen Schalter aus lassen, den TXT-Pfad eintragen und
+   nur **Leseprobe aktivieren** einschalten.
    Die Felder für Profil und Dienstkonto bleiben bei automatischer Einrichtung leer.
 
 ## Auswahl in LM Studio
@@ -44,7 +54,7 @@ von den Tests mit Beispieldaten.
 | Dateitransfer im Browser | Öffnet pro Auftrag eine lokale Bestätigung. Erfordert den passenden Transferdienst der eigenen Cloud. Uploads erfordern zusätzlich die Freigabe für Änderungen. |
 | Kontoinformationen erlauben | Ergänzt bei aktiven Freigaben Server- und Kontostatus. Für die Kontoprüfung verlangt der Kern Kalender-Lesezugriff. |
 | Werkzeuge einschränken | Eine Liste wie `files_list, files_read_text, list_boards` grenzt die Auswahl weiter ein. Leer lassen, um alle zulässigen Werkzeuge anzubieten. |
-| Leseprobe aktivieren | Bisheriger Einzeltest für eine fest gewählte TXT-Datei. Der allgemeine Modus muss aus sein. |
+| Leseprobe aktivieren | Liest eine fest gewählte TXT-Datei. Der allgemeine Modus muss aus sein. |
 
 Alle Schalter sind anfangs aus. Im allgemeinen Modus kann das Modell selbst
 Pfade im Rahmen der eingeräumten Rechte auswählen. Das Feld **Testdatei in
@@ -74,10 +84,6 @@ Metadaten zurück. Die Textschnittstelle zeigt keine MCP-Bildanhänge.
 ## Vor dem ersten Start
 
 - Eine eigene Nextcloud mit der Steuer-App und einem separaten Dienstkonto.
-  Der ursprüngliche Test des Plugins im Browser lief mit Nextcloud 34.0.2
-  und dem internen Entwurf 0.6.4. Die [Tests von 0.6.6-rc.1](../../docs/steuer-app-0.6.6-rc.1.md#was-wurde-geprüft)
-  umfassen die Steuer-App und die Kopplung mit Nextcloud 34 und 35.
-  Ein vollständiger Modellchat mit dieser Kombination steht noch aus.
 - Linux mit Standardbrowser und Node.js ab 22.13 oder Windows mit WSL
   und einem normalen Linux-Konto. Die Einrichtung setzt voraus, dass der
   Windows-Browser den lokalen WSL-Port erreichen kann.
@@ -136,18 +142,20 @@ Administration zur Verfügung stellen. Der private Schlüssel bleibt lokal.
 
 ### 3. Administration bestätigt das öffentliche Profil
 
-**Steuer-App 0.6.6-rc.1** · Öffne als Administrator in Nextcloud
-**Verwaltung → Sicherheit → NovaSpace KI Connector**. Wähle bei der
-Ersteinrichtung nur die öffentliche Datei `trusted-gateway.json` aus.
-Vergleiche die Cloud-Adresse und den vollständigen SHA-256-Fingerabdruck
-mit den Angaben im Einrichtungsassistenten. Wenn jemand anderes die Cloud
-verwaltet, gib nur die öffentliche Datei weiter. Vergleicht den Fingerabdruck
-über einen unabhängigen, vertrauten Weg. Klicke nur bei
-Übereinstimmung auf **Angaben stimmen überein – Schlüssel bestätigen**.
-Ist bereits ein Profil vorhanden, prüfe zuerst die angezeigte Schlüsselkennung.
+**Browserimport, falls verfügbar.** Die Administration prüft unter
+**Verwaltung → Sicherheit → NovaSpace KI Connector**, ob **Öffentliche Datei auswählen**
+angeboten wird. Das ist zum Beispiel in der Laborfassung der Steuer-App
+0.6.6-rc.1 der Fall. Der Assistent erkennt die genaue App-Version nicht.
+
+Nur die öffentliche Datei `trusted-gateway.json` auswählen. Der Schlüssel gilt
+für die gesamte Nextcloud. Cloud-Adresse und vollständigen SHA-256-Fingerabdruck
+über einen unabhängigen, vertrauten Weg vergleichen. Nur bei vollständiger
+Übereinstimmung **Angaben stimmen überein – Schlüssel bestätigen** wählen. Bei einem vorhandenen Profil Aussteller und
+Schlüsselkennung vergleichen, nichts ersetzen. Bei abweichenden Angaben,
+einer Sperre oder unklarem Installationsstand anhalten und die Administration fragen.
 Du kannst die Einrichtung schließen und später mit demselben Profil fortsetzen.
 
-Für die [Steuer-App 0.6.3](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/steuer-app-0.6.3.md)
+Für die [Steuer-App 0.6.3](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.3.md)
 bleibt der manuelle Weg im Linux-Pilotpaket erhalten. Nach dem Abgleich von
 Herkunft, Cloud und Fingerabdruck mit den eigenen Pfaden ausführen.
 
@@ -155,8 +163,9 @@ Herkunft, Cloud und Fingerabdruck mit den eigenen Pfaden ausführen.
 python3 gateway-setup.py vertrauen /pfad/zu/novaspace_platform /pfad/zu/trusted-gateway.json
 ```
 
-Dieser Befehl gilt nur für 0.6.1 bis 0.6.3. Der lokale Assistent selbst
-hat keine administrativen Schreibrechte.
+Dieser ältere Installer akzeptiert 0.6.1 bis 0.6.3. Bei anderen Versionen
+die zugehörige Anleitung prüfen. Der lokale Assistent selbst hat keine
+administrativen Schreibrechte.
 
 ### 4. Verbindung und Leserecht bestätigen
 
@@ -166,24 +175,16 @@ eingeben. Das persönliche Passwort, private Schlüssel und App-Passwörter geh�
 weder in den Chat noch in die Plugin-Einstellungen.
 
 Falls du gerade als Administrator angemeldet bist, melde dich in Nextcloud ab.
-Über **Nextcloud öffnen** mit dem persönlichen Konto die Kennung und das
-Dienstkonto vergleichen und die Verbindung genehmigen. Der Link gilt zehn
-Minuten.
+Über **Nextcloud öffnen** mit dem persönlichen Konto anmelden. Persönliches
+Konto, Dienstkonto und Verbindungskennung mit dem Assistenten vergleichen.
+Nur bei Übereinstimmung die Verbindung bestätigen. Der Link gilt zehn Minuten.
 
-Für eine erste Ordnerübersicht reicht ein Testordner, den das Dienstkonto
-lesen darf.
-
-- **0.6.6-rc.1** · Öffne **KI-Verbindungen** und wähle deine Verbindung.
-  Auf dem Handy öffnest du dazu **Menü**. Stelle unter **Arbeit → Dateien**
-  die Stufe **Lesen** ein. Wähle **Ordner lesen**. Du findest die Funktion
-  auch über das Suchfeld **Bereich oder Funktion**. Prüfe die übrigen
-  Freigaben, bevor du den Hauptschalter einschaltest. Neue Verbindungen
-  starten ausgeschaltet. Bei erneuter Bestätigung einer früheren Verbindung
-  können die bisherigen Rechte wieder gelten.
-- **0.6.3** · Schalte die Verbindung ein. Wähle **Arbeit → Dateien → Lesen**
-  und **Nextcloud-Ordner lesen**.
-
-Warte jeweils auf **Gespeichert**. Beim Zurückwechseln in den Assistenten wird
+Unter **KI-Verbindungen** die richtige Verbindung wählen. Bei 0.6.6-rc.1 erreichst du die Auswahl auf dem Handy über **Menü**. Über **Bereich oder Funktion** kannst du suchen. Prüfe alle Freigaben, denn bei der erneuten Bestätigung einer früheren Verbindung können ihre bisherigen Rechte wieder gelten. Nach jeder Änderung
+auf **Gespeichert** warten. Bei einer neuen Verbindung den Hauptschalter
+zunächst aus lassen. Für eine erste Dateiübersicht **Arbeit → Dateien → Lesen**
+wählen und unter **Einzelne Funktionen** nur **Ordner lesen** aktivieren.
+Für die Leseprobe stattdessen nur **Textdatei lesen** auswählen. Den Hauptschalter
+zuletzt einschalten. Beim Zurückwechseln in den Assistenten wird
 die Auswahl erneut abgefragt. **Rechte erneut prüfen** aktualisiert die
 Anzeige ohne Dateiabruf. Zusätzliche App-Rechte einzelner Funktionen und
 die lokalen Schalter können die Liste weiter einschränken.
@@ -213,15 +214,22 @@ sind nur für das Linux-Konto zugänglich (0700 und 0600, keine Verschlüsselung
 Bei falschen Profildaten, verlorenem Schlüssel oder Widerruf das Profil und die
 Zugänge mit der Administration klären. Der Assistent ersetzt sie nicht automatisch.
 
-## Vorbereiteter Plugin-Ordner
+## Leseprobe und Rechteentzug
 
-Im ZIP enthält der Ordner `Plugin` die Fassung mit SDK, Manifest und
-eingebettetem MCP-Kern. Ist der Connector bereits aus dem Hub geladen,
-genügt der Eintrag unter **Integrations**. Wer direkt mit dem ZIP arbeiten
-möchte, kann das entpackte Plugin in einem Terminal aus dem Ordner `Plugin`
-mit `lms dev` vorübergehend starten. Dabei erscheint der Zusatz **DEV**.
-Für das Beenden den Eintrag ausschalten und in diesem Terminal **Strg+C**
-drücken. Der Entwicklungsstart gilt nur für die laufende Sitzung.
+1. Teile eine kleine UTF-8-Textdatei mit dem Dienstkonto zum Lesen. Verwende einen unverfänglichen, eindeutigen Testsatz. Prüfe den Pfad aus Sicht des Dienstkontos.
+2. Gib in der Testverbindung ausschließlich **Textdatei lesen** frei. Schalte in LM Studio **Einrichtung im Browser öffnen** und **Freigegebene Funktionen nutzen** aus. Trage unter **Testdatei in der Nextcloud** den genauen Pfad ein. Aktiviere **Leseprobe aktivieren**. Änderungen, Transfers und Kontoinformationen bleiben aus.
+3. Bitte das Modell im neuen Chat, `files_read_text` genau einmal aufzurufen und den Satz wiederzugeben. Vergleiche das Werkzeugergebnis mit der Datei.
+4. Entferne **Textdatei lesen**, warte auf **Gespeichert** und ändere den Satz selbst in Nextcloud. Wiederhole die Anfrage in einem neuen Chat mit denselben Testeinstellungen. Prüfe, ob der Aufruf abgewiesen wird. Ein fehlendes Werkzeug oder eine alte Antwort allein belegt den Entzug noch nicht.
+5. Erscheint der neue Satz, deaktiviere die Verbindung und informiere die Administration. Schalte zum Abschluss den Hauptschalter der Testverbindung und die Leseprobe aus. Direkte Dateifreigaben und App-Passwörter verwaltest du getrennt.
+
+## Lokaler Test aus dem ZIP
+
+Dieser Weg startet das Plugin vorübergehend mit der LM-Studio-Befehlszeile `lms`. Die Schritte für die Einrichtung und die Freigaben bleiben gleich.
+
+1. Entpacke `NovaSpace-LMStudio-Nextcloud-0.2.0.zip` vollständig in einen eigenen Ordner und öffne LM Studio.
+2. Unter Windows doppelklicke im Ordner `NovaSpace-Nextcloud` auf `Start.cmd`. Alternativ öffne ein Terminal im Unterordner `Plugin` und starte `lms dev`. Lass das Fenster offen.
+3. Lade ein lokales Modell. Aktiviere in einem neuen Chat unter **Integrations** nur **novaspace/nextcloud-connector** mit dem Zusatz **DEV**. Der installierte Hub-Eintrag hat dieselbe Kennung. Beide Varianten können auf dasselbe Linux-Profil zugreifen.
+4. Zum Beenden deaktiviere den DEV-Eintrag und drücke im zugehörigen Terminal **Strg+C**.
 
 ## Lokale Probe ohne echte Nextcloud
 
@@ -232,11 +240,11 @@ mit einem neu erzeugten Testschlüssel. Alle Konten und Inhalte sind
 vorübergehende Testdaten. Die Tests starten weder die LM-Studio-Oberfläche
 noch ein Sprachmodell.
 
-## Aus dem Repository bauen
+## Aus dem Quellcode bauen
 
 Unter Linux Python ab 3.9, Node.js ab 22.13 und npm verwenden. Das Originalarchiv
 `novaspace-mcp-1.38.0-pilot.18.1.zip` aus dem oben verlinkten Release laden.
-Im Verzeichnis `packaging/lmstudio-nextcloud` ausführen und den Pfad anpassen.
+Für den passenden Quellstand im Verzeichnis `packaging/lmstudio-nextcloud` den Pfad anpassen. Beim Nachbau aus dem ZIP im Ordner `Quellen` direkt mit `npm ci` beginnen. Dort ist der Kern bereits vorbereitet.
 
 ```sh
 python3 tools/prepare.py /pfad/novaspace-mcp-1.38.0-pilot.18.1.zip
@@ -254,7 +262,7 @@ Mit `NS_NODE_ARCHIVE` als absolutem Pfad zum Originalarchiv von Node.js
 22.23.5 für Linux x64 prüft `npm test` zusätzlich die lokale Bereitstellung,
 Wiederverwendung und Ablehnung einer veränderten Laufzeit ohne Netzabruf.
 Nach erfolgreichem Build erzeugt `python3 tools/build-plugin.py paket.zip`
-das Versionsarchiv mit dem vorbereiteten Plugin-Ordner.
+das Versionsarchiv mit dem vorbereiteten Plugin-Ordner. Die gemeinsame Ansicht ist voreingestellt. Für einen separaten Vergleich kannst du mit `--labels de` oder `--labels en` einsprachige Feldtexte in einem eigenen Archiv erzeugen. Alle Varianten verwenden dieselbe Plugin-Kennung.
 
 Zum Nachbauen der separaten Offline-Probe das [offizielle Linux-x64-Archiv
 von Node.js 22.23.5](https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz)

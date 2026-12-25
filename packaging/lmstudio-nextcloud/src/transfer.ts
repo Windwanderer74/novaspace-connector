@@ -5,13 +5,22 @@ import { createServer, type IncomingMessage } from "node:http";
 import { pipeline } from "node:stream/promises";
 import { once } from "node:events";
 import type { Client } from "@modelcontextprotocol/client";
+import { feedback, denial } from "./feedback";
+import type { StartupLanguage } from "./startup";
 import { openBrowser } from "./setup";
 
 const maximum = 50 * 1024 * 1024;
 const hash = (v:string|Buffer) => createHash("sha256").update(v).digest("hex");
-const page = String.raw`
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NovaSpace · Datei übertragen</title>
+// Embed only the selected static UI strings. Account, path and origin arrive via /info.
+function transferPage(language: StartupLanguage) {
+  const lang = language === "en" ? "en" : "de";
+  const {dialog, denied} = feedback(lang);
+  const html = (s:string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  const script = JSON.stringify({dialog, denied}).replaceAll("<", "\\u003c");
+  return String.raw`
+<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${html(dialog.title)}</title>
 <style>
 *{box-sizing:border-box}body{background:#f1f6f7;color:#152f42;font:16px/1.5 system-ui;margin:0;padding:16px}
 main{background:white;margin:6vh auto;padding:clamp(18px,5vw,36px);max-width:560px;border:1px solid #d5e0e5;border-radius:20px}
@@ -19,47 +28,63 @@ b{color:#08685e}h1{font-size:25px}p,code{overflow-wrap:anywhere;white-space:pre-
 code{display:block;font:16px/1.5 monospace;padding:14px;background:#eef6f5;border-radius:10px}
 button,input{font:inherit;margin:12px 4px 0 0;max-width:100%}button{padding:10px 16px;border:0;border-radius:10px;background:#08685e;color:white;cursor:pointer}
 #cancel{background:#e2eeed;color:#085e54}button:disabled{opacity:.55}
-</style><main><b>NovaSpace · Nextcloud</b><h1 id="title">Dateiübertragung</h1>
-<p id="info"></p><code id="path"></code><p id="note">Übertragung wird geprüft.</p>
-<input type="file" id="file" hidden aria-label="Lokale Datei auswählen">
-<div><button id="submit" disabled>Bestätigen</button><button id="cancel">Abbrechen</button></div>
+</style><main><b>NovaSpace · Nextcloud</b><h1 id="title">${html(dialog.heading)}</h1>
+<p id="info"></p><code id="path"></code><p id="note">${html(dialog.checking)}</p>
+<input type="file" id="file" hidden aria-label="${html(dialog.fileLabel)}">
+<div><button id="submit" disabled>${html(dialog.confirm)}</button><button id="cancel" disabled>${html(dialog.cancel)}</button></div>
 <p role="status" id="status"></p></main>
 <script>
+const {dialog:text, denied}=${script};
 const $=id=>document.getElementById(id);
 const token=location.hash.slice(1);history.replaceState(null,"","/");
 const post=(path,body)=>fetch(path,{method:"POST",headers:{Authorization:"Bearer "+token},body});
 function end(msg){$("status").textContent=msg;$("submit").disabled=$("cancel").disabled=$("file").disabled=true;}
-const failure=()=>end("Übertragung nicht bestätigt. Bitte zuerst den Stand in Nextcloud prüfen.");
+const failure=()=>end(text.failure);
 (async()=>{
  const r=await post("/info");if(!r.ok)throw Error();
  const i=await r.json();
  $("info").textContent=i.cloud+" · "+i.actor;
  $("path").textContent=i.path;
- $("title").textContent=i.upload?"Neue Datei hochladen":"Datei herunterladen";
- $("note").textContent=i.upload?"Wähle die Datei für genau diesen Zielpfad aus. Maximal 50 MiB. Vorhandene Dateien bleiben erhalten.":"Prüfe die Adresse und den Dateipfad vor dem Download.";
+ $("title").textContent=i.upload?text.upload:text.download;
+ $("note").textContent=i.upload?text.uploadHint:text.downloadHint;
  $("file").hidden=!i.upload;
- $("submit").textContent=i.upload?"Datei jetzt hochladen":"Download starten";
+ $("submit").textContent=i.upload?text.startUpload:text.startDownload;
  $("submit").disabled=i.upload;
  $("file").onchange=()=>{
    const f=$("file").files[0];
    $("submit").disabled=!f||!f.size||f.size>52428800;
-   $("status").textContent=$("submit").disabled?"Wähle eine nicht leere Datei bis 50 MiB.":"";
+   $("status").textContent=$("submit").disabled?text.invalidSize:"";
  };
- $("cancel").onclick=async()=>{try{await post("/cancel");end("Abgebrochen. Du kannst diesen Tab schließen.");}catch{failure();}};
+ $("cancel").disabled=false;
+ $("cancel").onclick=async()=>{
+   end("");
+   try{
+     const response=await post("/cancel");
+     if(response.status!==204)throw Error();
+     end(text.cancelled);
+   }catch{failure();}
+ };
  $("submit").onclick=async()=>{
    const f=$("file").files[0];
-   end("Datei wird übertragen …");
+   end(text.sending);
    try{
-     const response=await post("/go",i.upload?f:undefined);if(!response.ok)throw Error();
+     const response=await post("/go",i.upload?f:undefined);
+     if(response.status===409){
+       const reason=await response.text();
+       end(Object.hasOwn(denied,reason)?denied[reason]:text.failure);
+       return;
+     }
+     if(response.status!==(i.upload?204:200))throw Error();
      if(!i.upload){
        const a=document.createElement("a");a.href=URL.createObjectURL(await response.blob());
        a.download=i.path.split("/").pop();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
      }
-     end(i.upload?"Upload bestätigt. Du kannst diesen Tab schließen.":"An den Browser übergeben. Prüfe deinen Download.");
+     end(i.upload?text.uploaded:text.delivered);
    }catch{failure();}
  };
 })().catch(failure);
 </script></html>`;
+}
 
 async function readFile(req:IncomingMessage) {
   const size=Number(req.headers["content-length"]);
@@ -80,10 +105,11 @@ let active = false;
 // Only a human picks the local bytes. A model can supply a cloud path, never a local path.
 // The single-use browser page sees neither the MCP ticket nor the account password.
 export async function transferFile(client:Client, name:string, args:Answer, cloud:string, actor:string,
-  parent:AbortSignal, launch=openBrowser):Promise<Answer> {
+  parent:AbortSignal, language:StartupLanguage, launch=openBrowser):Promise<Answer> {
+  const text=feedback(language);
   const upload=name==="files_prepare_upload", path=args.path;
-  const cancelled={ok:false, retryable:false, message:"Dateiübertragung nicht ausgeführt."};
-  const failure={ok:false, retryable:false, message:"Dateiübertragung nicht bestätigt. Ziel prüfen und nicht erneut ausführen."};
+  const cancelled={ok:false, retryable:false, message:text.cancelled};
+  const failure={ok:false, retryable:false, message:text.unconfirmed};
   if (active || parent.aborted || typeof path!=="string" || !path.startsWith("/") || path.endsWith("/") ||
       /[\x00-\x1f\\\u202a-\u202e\u2066-\u2069]/.test(path) || path.slice(1).split("/").some(v=>!v||v==="."||v==="..")) return cancelled;
   const target=new URL(cloud);
@@ -104,7 +130,7 @@ export async function transferFile(client:Client, name:string, args:Answer, clou
       res.writeHead(204,{"X-NovaSpace-Instance":hash(key)}).end();return;
     }
     if (req.url==="/" && req.method==="GET") {
-      res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"}).end(page);return;
+      res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"}).end(transferPage(language));return;
     }
     if (req.method!=="POST" || req.headers.origin!==origin || req.headers.authorization!=="Bearer "+key || consumed) {
       res.writeHead(403).end();return;
@@ -122,7 +148,15 @@ export async function transferFile(client:Client, name:string, args:Answer, clou
       const input=file?{path,size:file.length,sha256,mimeType}:args;
       const reply=await client.callTool({name,arguments:input},{signal,timeout:60000});
       const data=reply.structuredContent as Answer;
-      if (reply.isError || data?.account!==actor || data.path!==path) throw new Error();
+      if (reply.isError) {
+        const message=denial(text,data?.outcome);
+        if (!message || typeof data?.outcome!=="string") throw new Error();
+        // The browser looks up this allowed code locally. Never pass on the remote message.
+        res.writeHead(409,{"Content-Type":"text/plain; charset=utf-8"})
+          .end(data.outcome,()=>finish({...failure,message}));
+        return;
+      }
+      if (data?.account!==actor || data.path!==path) throw new Error();
       const ticket=(upload?data.transfer:data.workspaceDownload) as Answer;
       const url=cloud+"/novaspace-transfer/files-"+(upload?"upload":"download");
       if (ticket?.url!==url || typeof ticket.authorization!=="string" ||

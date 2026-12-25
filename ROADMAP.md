@@ -1,6 +1,6 @@
 # Entwicklungsübersicht · NovaSpace Connector
 
-**Stand 13. Dezember 2026** · [Einstieg und Downloads](README.md) · [Einrichtung für die eigene Nextcloud](docs/steuer-app-0.6.3.md) · [Offene Aufgaben](https://github.com/Windwanderer74/novaspace-connector/issues)
+**Stand 25. Dezember 2026** · [Einstieg und Downloads](README.md) · [Einrichtung für die eigene Nextcloud](docs/steuer-app-0.6.3.md) · [Offene Aufgaben](https://github.com/Windwanderer74/novaspace-connector/issues)
 
 **Paket 1 ist abgeschlossen.** Für Paket 2 unterscheiden wir den erprobten Online-Zugang, die persönlichen LM-Studio-Quellen und die Downloads für die eigene Nextcloud. [Funktionsvergleich](README.md#welche-funktionen-bekomme-ich-mit-meinem-paket)
 
@@ -23,11 +23,11 @@ Für eine Freigabe halten wir fest, welche App, welcher Connector und welcher Cl
 | NovaSpace Online Connector | [Quellen](https://github.com/Windwanderer74/novaspace-connector/tree/main/components/online/connector) · [Vorabversion rc.2](https://github.com/Windwanderer74/novaspace-connector/releases/tag/online-v1.37.6-rc.2) | Der [Online-Praxistest](docs/updates/wave2-live-evidence.md) bezieht sich auf die damals eingesetzte Verbindung. Die Versionsnummer des Quellarchivs beschreibt keinen laufenden Dienst. |
 | Persönlicher LM-Studio-Anschluss | [Kern 1.36.0-local.1 und Themenauswahl 0.1.19](components/local/lmstudio/README.md) | Forms, Bookmarks und Mailentwürfe sind in den Quellen enthalten. Erprobt mit simulierten Antworten. |
 | Eigene Nextcloud | [Steuer-App 0.6.3](docs/steuer-app-0.6.3.md) | Manuelle Schlüsselbestätigung. Der Katalog mit 209 Einträgen enthält keine Werkzeuge für Forms, Bookmarks oder Mailentwürfe. |
-| LM Studio mit eigener Nextcloud | [Plugin 0.1.0 im Hub](https://lmstudio.ai/novaspace/nextcloud-connector) · [GitHub-Release](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.1.0) · [Anleitung](packaging/lmstudio-nextcloud/README.md) | Für Linux und Windows mit WSL. Der vollständige Weg vom Hub bis zum Rechteentzug ist noch offen. |
+| LM Studio mit eigener Nextcloud | [Plugin 0.2.0 · DE/EN](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.2.0) · [Hub](https://lmstudio.ai/novaspace/nextcloud-connector) · [Anleitung](packaging/lmstudio-nextcloud/README.md) · [English](packaging/lmstudio-nextcloud/QUICKSTART.en.md) | Linux und Windows mit WSL. Leseprobe und Entzug mit 0.2.0-rc.1 bestanden. Der vollständige Weg vom Hub bis zum Rechteentzug im Chat ist noch offen. |
 | Lokaler MCP-Client | [MCP-Starter 1.38.0-rc.3](docs/mcp-starter-1.38.0-rc.3.md) | Mitgelieferte App 0.6.2-projekt1. Auf Nextcloud 34.0.2 wurden Projektzugriff, Inhaltssuche und Entzug der Freigaben geprüft. |
 | ChatGPT mit eigener Nextcloud | [HTTPS-Anleitung](docs/novaspace-stufe-1-installationsanleitung.md) · [Pilotpaket 1.38.0-pilot.18.1](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18.1) | Enthält dieselbe App 0.6.3 wie der Einzeldownload. Ein vollständiger Erstlauf nach dieser Beta-Anleitung steht aus. |
 
-**Welche Tests gelten für das LM-Studio-Plugin?** Die Leseprobe mit `dev.3` und dem App-Entwurf 0.6.4 lief mit einer echten Nextcloud. Nach dem Entzug des Leserechts kam kein Dateiinhalt mehr zurück. Der Kurztest mit `dev.4` verwendete eine simulierte Nextcloud. Der [Prüfbericht](packaging/lmstudio-nextcloud/PRUEFUNG.md) beschreibt beide Versuche. Das neue Plugin `novaspace/nextcloud-connector` ist vom früheren persönlichen Anschluss `novaspace/connector` getrennt.
+**Welche Tests gelten für das LM-Studio-Plugin?** Ein Testprogramm prüfte 0.2.0-rc.1 mit Nextcloud 35.0.4 und Steuer-App 0.6.6-rc.1. Es las die Testdatei auf Deutsch und Englisch. Nach dem Entzug der Lesefunktion und einer Änderung der Datei prüfte der Connector jeweils den Status und rief die Datei kein weiteres Mal ab. Der [Prüfbericht](packaging/lmstudio-nextcloud/PRUEFUNG.md) beschreibt den Umfang und die früheren Versuche mit `dev.3` und `dev.4`. Das Plugin `novaspace/nextcloud-connector` ist vom persönlichen Anschluss `novaspace/connector` getrennt.
 
 ## Wo stehen die drei Lieferpakete?
 

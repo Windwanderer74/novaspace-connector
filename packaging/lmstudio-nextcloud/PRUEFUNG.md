@@ -1,9 +1,46 @@
 <!-- SPDX-FileCopyrightText: Arne Dammann <https://novaspace.info/> -->
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 
-# Prüfergebnisse für den Nextcloud-Connector
+# NovaSpace für Nextcloud · Prüfbericht 0.2.0
 
-**13. Dezember 2026 · Version 0.1.0**
+**25. Dezember 2026** · [Änderungen / Release notes](FREIGABE.md) · [English quick start](QUICKSTART.en.md)
+
+## Was wurde geprüft?
+
+| Umgebung | Ergebnis | Aussage |
+| --- | --- | --- |
+| Windows, WSL und LM Studio 0.4.32 Build 3 | DEV-Eintrag der 0.2.0-rc.1 registriert. Browserassistent auf Englisch geöffnet und im selben Tab auf Deutsch umgestellt. | Sichtprüfung der Bedienung. |
+| Isolierte Nextcloud 35.0.4 Apache, Steuer-App 0.6.6-rc.1 | Leseprobe und Entzug mit dem gepackten Plugin 0.2.0-rc.1 auf Deutsch und Englisch bestanden. | Vier Prüfungen mit echten Datei- und Rechteabfragen über einen Testtreiber. |
+| Linux x64, Node.js 22.23.5 und 24.24.0, SDK 2.1.0 | Je 105 automatisierte Tests der 0.2.0 bestanden. Beide Builds lieferten identische ZIP-Dateien. | Lokale Testdienste und simulierte Konten. Kein Zugriff auf produktive Dateien. |
+| Chromium, Offline-Vorschau | Zehn Beispiele je bei 320 und 720 Pixel Breite, jeweils Deutsch → Englisch → Deutsch. | Alle 13 Feldhilfen erhalten, keine externen Anfragen und kein horizontales Überlaufen. |
+
+### Lesen und Entzug mit einer echten Testcloud
+
+Der Testtreiber rief das verpackte Plugin für jede Sprache auf. Ein Dienstkonto durfte eine Testdatei lesen. In beiden Sprachen stimmte der frisch abgerufene Text. Anschließend wurde die Berechtigung für `files_read_text` entzogen und der Text geändert. Beide laufenden Sitzungen fragten den Status ab. Ab dem Entzug wurde die Datei in keiner Sprache erneut abgerufen. Der Test meldete den erfolgreichen Rückbau der temporären Umgebung.
+
+Der Test mit der Cloud galt für den Release-Kandidaten. Der Vergleich der ausgelieferten Datei `Plugin/connector.cjs` zeigte genau eine Änderung, die Versionsangabe des MCP-Clients von `0.2.0-rc.1` auf `0.2.0`. Der SHA-256-Wert des endgültigen Programms lautet `0212831b6d8ed4df3e299ac57caadfe24a8bac9156e99f12fa098256b07b6c2c`.
+
+Die 207 möglichen Werkzeugdefinitionen wurden im Test mit vollständiger simulierter Freigabe gegen den bisherigen Katalog geprüft. Ein vollständiger Modellchat mit dieser Testcloud, 207 reale Vorgänge und eine Installation der 0.2.0 aus dem Hub sind durch diese Prüfungen nicht belegt.
+
+### Reproduzieren
+
+Im entpackten Hauptordner unter Linux mit `sha256sum -c SHA256SUMS.txt` alle Einträge prüfen. Für einen Neubau aus dem Paket in `Quellen/` wechseln und mit freiem Ausgabepfad ausführen.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
+python3 tools/build-plugin.py ../neubau.zip
+```
+
+Beim Start aus dem Git-Repository zuerst den in der [Anleitung](README.md) beschriebenen MCP-Kern vorbereiten. Für einen Vergleich die Inhalte und ihre Prüfsummen verwenden. Je nach Kompressionsbibliothek kann sich die ZIP-Datei trotz gleicher Inhalte unterscheiden.
+
+## English summary
+
+The 0.2.0 release candidate passed a read and a revocation test in each language against a temporary Nextcloud 35.0.4 instance. After revocation both sessions checked the permission status and made zero further file requests. A test driver invoked the plugin. LM Studio registration and the browser language switch were checked separately on Windows. The final connector bundle differs only in the reported client version. All 105 automated tests passed on each of two Node.js versions. This evidence does not cover installation from the Hub or live execution of every tool.
+
+---
+
+# Historischer Prüfbericht · 13. Dezember 2026 · Version 0.1.0
 
 Der geprüfte Funktionsstand ist `0.1.0-dev.4`. Für 0.1.0 wurden die Versionskennung in den Paketdaten und in der MCP-Clientmeldung sowie die Dokumentation aktualisiert. Der Funktionsumfang bleibt gleich.
 

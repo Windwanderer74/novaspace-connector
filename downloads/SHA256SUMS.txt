@@ -8,3 +8,4 @@ b157348d707901aa5b3b6fff3c6c7d8b54e5280e26e3c62191daef289196a0b4  novaspace-plat
 f583922ca3e93bb3db4bcd4cf8f9e64adb8c7325ddef21b7e2be6eb2bf9302fb  NovaSpace-LMStudio-Nextcloud-0.1.0.zip
 0e978b2067d1ea924214e974aa2e129a26d3067a1183cee7336289537d7db26d  novaspace-platform-app-0.6.6-rc.1.tar.gz
 0328cf177b6298feb3c8e20e8cfa1b1c8be6f84ff68aae0e68e1e0ceeffda62f  prepare-063.php
+ef407128a975348584337b7ceee64a2a46cab3f7d47ce40807d047fdfae0b657  NovaSpace-LMStudio-Nextcloud-0.2.0.zip

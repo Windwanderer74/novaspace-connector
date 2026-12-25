@@ -11,7 +11,12 @@ if (createHash("sha256").update(catalogue).digest("hex") !==
   throw new Error("Katalog passt nicht zum geprüften Kern.");
 }
 const page = read("setup/view.html");
-const source = read("setup/entry.cjs");
+const words = JSON.parse(read("setup/messages.json"));
+const placeholder = 'require("./messages.json")';
+const entry = read("setup/entry.cjs");
+if (entry.split(placeholder).length !== 2 || page.split("/* i18n */{}").length !== 2)
+  throw new Error("Missing or repeated language marker");
+const source = entry.replace(placeholder, () => JSON.stringify(words));
 const marker = /^const PAGE = \/\* embed \*\/ .*;$/m;
 const access = read("setup/access.cjs")
   .replace('require("../fixtures/catalogue.json")', () => JSON.stringify(JSON.parse(catalogue)))
