@@ -8,11 +8,13 @@ on:
     branches: [main]
     paths:
       - 'components/local/lmstudio/**'
+      - 'downloads/NovaSpace-LMStudio-0.1.38-Quellcode.zip*'
       - '.github/workflows/novaspace-lmstudio-ci.yml'
   push:
     branches: [main]
     paths:
       - 'components/local/lmstudio/**'
+      - 'downloads/NovaSpace-LMStudio-0.1.38-Quellcode.zip*'
       - '.github/workflows/novaspace-lmstudio-ci.yml'
   workflow_dispatch: {}
 
@@ -62,3 +64,20 @@ jobs:
           python3 tools/package.py --output "$ns_package_dir/first.tar.gz"
           python3 tools/package.py --output "$ns_package_dir/second.tar.gz"
           cmp "$ns_package_dir/first.tar.gz" "$ns_package_dir/second.tar.gz"
+      - name: Check the personal NovaSpace source ZIP and its checksum
+        working-directory: components/local/lmstudio/connector
+        run: |
+          set -euo pipefail
+          archive="NovaSpace-LMStudio-0.1.38-Quellcode.zip"
+          python3 package-source.py "$RUNNER_TEMP/$archive"
+          cmp "$RUNNER_TEMP/$archive" "../../../../downloads/$archive"
+          (cd ../../../../downloads && sha256sum --strict -c "$archive.sha256")
+      - name: Build and test the personal NovaSpace plugin
+        working-directory: components/local/lmstudio/connector
+        run: |
+          set -euo pipefail
+          for dir in . plugin plugin/build/toolchain plugin/build/context-build-deps plugin/build/work-lm24
+          do
+            (cd "$dir" && npm ci --no-audit --ignore-scripts --no-fund)
+          done
+          npm test

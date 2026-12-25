@@ -1,0 +1,14 @@
+{
+  "name": "novaspace-lmstudio-connector-source",
+  "version": "0.1.38",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "dependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --test"
+  }
+}

@@ -1,0 +1,111 @@
+version = 1
+
+[[annotations]]
+path = [
+  "build.mjs",
+  "plugin/THIRD_PARTY_NOTICES.md",
+  "plugin/build.mjs",
+  "plugin/build/tests/fake-core.cjs",
+  "plugin/build/tests/integration.test.cjs",
+  "plugin/build/tests/language.test.cjs",
+  "plugin/source/cardEdits.ts",
+  "plugin/source/cardPosition.ts",
+  "plugin/source/cardReading.ts",
+  "plugin/source/config.ts",
+  "plugin/source/leserechte.cjs",
+  "plugin/source/modelResult.ts",
+  "plugin/source/nameSelection.ts",
+  "plugin/source/readReferences.ts",
+  "plugin/source/toolsProvider.ts",
+  "plugin/src/index.ts",
+  "plugin/text-build.mjs",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+
+[[annotations]]
+path = [
+  ".gitignore",
+  "Feldhilfe.md",
+  "README.md",
+  "package.json",
+  "plugin/build/context-build-deps/package.json",
+  "plugin/build/toolchain/package.json",
+  "plugin/build/work-lm24-r33/source/textPassages.cjs",
+  "plugin/build/work-lm24/package.json",
+  "plugin/manifest.json",
+  "plugin/package.json",
+  "plugin/source/calendarMeetingInput.ts",
+  "plugin/source/imageDisplay.ts",
+  "plugin/source/index.ts",
+  "plugin/source/localMcp.ts",
+  "plugin/source/nativeChecklist/mindmap-core.ts",
+  "plugin/source/nativeChecklist/mindmap-deck-core.ts",
+  "plugin/source/nativeChecklist/mindmap-workflow-core.ts",
+  "plugin/source/nativeChecklist/shared-task-content.ts",
+  "plugin/source/nativeChecklist/text-file-limits.ts",
+  "plugin/source/selection.ts",
+  "plugin/tsconfig.json",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+[[annotations]]
+path = [
+  "package-lock.json",
+  "plugin/build/context-build-deps/package-lock.json",
+  "plugin/build/toolchain/package-lock.json",
+  "plugin/build/work-lm24/package-lock.json",
+  "plugin/package-lock.json",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "NONE"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+[[annotations]]
+path = [
+  "plugin/third-party/@modelcontextprotocol--client--LICENSE",
+  "plugin/third-party/@modelcontextprotocol--core--LICENSE",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2024-2025 Model Context Protocol a Series of LF Projects, LLC."
+SPDX-License-Identifier = "LicenseRef-MCP-Transition"
+
+[[annotations]]
+path = [
+  "plugin/third-party/isexe--LICENSE",
+  "plugin/third-party/which--LICENSE",
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "ISC"
+
+[[annotations]]
+path = [
+  "plugin/third-party/entities--LICENSE",
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "BSD-2-Clause"
+
+[[annotations]]
+path = [
+  "plugin/third-party/pkce-challenge--LICENSE",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "NOASSERTION"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+  "plugin/third-party/cross-spawn--LICENSE",
+  "plugin/third-party/eventsource--LICENSE",
+  "plugin/third-party/eventsource-parser--LICENSE",
+  "plugin/third-party/jose--LICENSE.md",
+  "plugin/third-party/parse5--LICENSE",
+  "plugin/third-party/path-key--license",
+  "plugin/third-party/shebang-command--license",
+  "plugin/third-party/shebang-regex--license",
+  "plugin/third-party/zod--LICENSE",
+]
+precedence = "aggregate"
+SPDX-License-Identifier = "MIT"
