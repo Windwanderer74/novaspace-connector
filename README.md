@@ -10,7 +10,8 @@ Finde mit deiner KI eine Datei in Nextcloud, lies eine Projektnotiz oder rufe ei
 
 ## Wie richte ich das ein?
 
-- **[LM Studio](packaging/lmstudio-nextcloud/README.md)** – Plugin 0.2.0 für Linux oder Windows mit WSL. Wähle Deutsch oder Englisch und lass dir einen Testordner anzeigen.
+- **[LM Studio mit deinem NovaSpace-Konto](components/local/lmstudio/connector/README.md)** – Öffne in NovaSpace **KI einrichten → In LM Studio installieren**. Für eingeladene Nutzer unter Windows.
+- **[LM Studio mit deiner eigenen Nextcloud](packaging/lmstudio-nextcloud/README.md)** – Plugin 0.2.0 für Linux oder Windows mit WSL. Wähle Deutsch oder Englisch und lass dir einen Testordner anzeigen.
 - **[Lokaler MCP-Client](docs/mcp-starter-1.38.0-rc.3.md)** – Starter für Linux oder WSL. Unterstützt dein Programm `stdio`, kannst du damit eine Testkarte in Deck aufrufen.
 - **[ChatGPT](docs/novaspace-stufe-1-installationsanleitung.md)** – Über HTTPS prüfen, ob nur das freigegebene Deck-Board lesbar ist. Die Anleitung ist eine Beta. Der vollständige Erstlauf mit ChatGPT steht noch aus.
 
@@ -64,7 +65,7 @@ Mit eingerichteter Inhaltssuche kannst du die Fundstellen in den freigegebenen D
 | Verbindung | Forms, Bookmarks und Mailentwürfe |
 | --- | --- |
 | Bestehender NovaSpace-Onlinezugang mit ChatGPT | Im [Praxistest mit ChatGPT vom 8. Dezember 2026](docs/updates/wave2-live-evidence.md) wurden Antworten gelesen, Lesezeichen gesucht und ein Entwurf ohne Versand gespeichert. |
-| Persönlicher [LM-Studio-Anschluss](components/local/lmstudio/README.md) | Im Quellcode enthalten. Die Tests für diese Funktionen nutzten simulierte Nextcloud-Antworten. |
+| Persönlicher [LM-Studio-Anschluss](components/local/lmstudio/connector/README.md) | Im Quellcode enthalten. Die Tests für diese Funktionen nutzten simulierte Nextcloud-Antworten. |
 | Eigene Nextcloud mit [Steuer-App 0.6.3](docs/steuer-app-0.6.3.md) | Forms, Bookmarks und Mailentwürfe sind in dieser App-Version, im LM-Studio-Plugin 0.2.0 und im Komplettpaket `pilot.18.1` für die eigene Nextcloud noch nicht enthalten. |
 
 **Für die eigene Nextcloud** kannst du mit einer Ordnerliste, einer Textdatei oder deinen Deck-Boards beginnen. Zusätzliche Freigaben schalten nur Funktionen frei, die dein Paket enthält. [Pakete und Prüfstand vergleichen](ROADMAP.md#was-ist-verfügbar)
@@ -72,6 +73,12 @@ Mit eingerichteter Inhaltssuche kannst du die Fundstellen in den freigegebenen D
 ## Pakete und Downloads
 
 [Tutorials für die eigene Nextcloud](https://novaspace.info/index.php/apps/novaspace_site/anleitungen#eigene-nextcloud) · [Downloads und Quellcode](https://novaspace.info/index.php/apps/novaspace_site/downloads) · [Prompteditor ausprobieren](https://novaspace.info/index.php/apps/novaspace_site/prompteditor)
+
+### Dein NovaSpace-Konto in LM Studio · Quellcode 0.1.38
+
+[Anleitung für Windows](https://novaspace.info/index.php/apps/novaspace_site/anleitungen?kapitel=lm-studio-installieren) · [Deutsch / English](components/local/lmstudio/connector/README.md) · [24 Feldhilfen](components/local/lmstudio/connector/Feldhilfe.md) · [Quellcode (ZIP)](downloads/NovaSpace-LMStudio-0.1.38-Quellcode.zip?raw=true) · [SHA-256](downloads/NovaSpace-LMStudio-0.1.38-Quellcode.zip.sha256?raw=true)
+
+Unter **Sprache / Language** wählst du die Sprache für Meldungen und neue Rückfragen. Die Feldhilfen zeigen beide Sprachen. Die persönliche Einrichtung mit dem passenden lokalen Kern bekommst du über NovaSpace. Die dort angebotene Version kann vom Quellcode hier abweichen.
 
 ### LM Studio mit der eigenen Nextcloud verbinden · Plugin 0.2.0
 
@@ -153,7 +160,8 @@ Die [Entwicklungsübersicht](ROADMAP.md) verbindet den dokumentierten Stand mit 
 - [Steuer-App für Nextcloud](components/nextcloud/platform/README.md) mit Beispielkonfiguration, Tests und Bauanleitung
 - [Online Connector](components/online/connector/README.md) mit gemeinsamen Bibliotheken und Browser-Erweiterung 1.6.2
 - [LM-Studio-Plugin für die eigene Nextcloud](packaging/lmstudio-nextcloud/README.md) mit Bauanleitung und [Prüfbericht](packaging/lmstudio-nextcloud/PRUEFUNG.md)
-- [Persönlicher LM-Studio-Anschluss 1.36.0-local.1](components/local/lmstudio/README.md) mit [Nachweis zur Themenauswahl 0.1.19](docs/PUBLICATION_TOPICS_0_1_19.json)
+- [NovaSpace-Konto in LM Studio · Plugin 0.1.38](components/local/lmstudio/connector/README.md) mit [24 Feldhilfen auf Deutsch und Englisch](components/local/lmstudio/connector/Feldhilfe.md). Persönliche Einrichtung über NovaSpace unter „KI einrichten“.
+- [Früherer persönlicher LM-Studio-Anschluss 1.36.0-local.1](components/local/lmstudio/README.md) mit [Nachweis zur Themenauswahl 0.1.19](docs/PUBLICATION_TOPICS_0_1_19.json)
 - [Projekt-App 0.2.13 für Nextcloud](components/nextcloud/projects/README.md) mit Tests für Protokoll und Adapter
 
 Die [Quellübersicht](docs/SOURCE_STATUS.md) und die [Lizenzzuordnung](LICENSING.md) unterscheiden die eigenen Dateien unter **AGPL-3.0-or-later** von übernommenen Komponenten und deren Lizenzhinweisen.

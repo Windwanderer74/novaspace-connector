@@ -1,0 +1,4 @@
+node_modules/
+/plugin/plugin.cjs
+/plugin/plugin.cjs.LEGAL.txt
+/plugin/source/textPassages.cjs

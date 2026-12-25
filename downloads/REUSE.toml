@@ -8,6 +8,7 @@ version = 1
 [[annotations]]
 path = [
   "SHA256SUMS.txt",
+  "NovaSpace-LMStudio-0.1.38-Quellcode.zip.sha256",
   "NovaSpace-LMStudio-Nextcloud-0.1.0.zip.sha256",
   "NovaSpace-LMStudio-Nextcloud-0.2.0.zip.sha256",
   "novaspace-platform-app-0.6.3.tar.gz.sha256",
@@ -71,3 +72,9 @@ SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free S
 path = ["novaspace-platform-app-0.6.6-rc.1.tar.gz"]
 SPDX-License-Identifier = "AGPL-3.0-only AND AGPL-3.0-or-later AND GPL-3.0-or-later AND LicenseRef-FSF-Verbatim-License-Document"
 SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free Software Foundation, Inc. <http://fsf.org/>", "2019 Nextcloud GmbH and Nextcloud contributors"]
+
+# Personal Windows plugin sources with upstream notices and the AGPL text.
+[[annotations]]
+path = ["NovaSpace-LMStudio-0.1.38-Quellcode.zip"]
+SPDX-License-Identifier = "AGPL-3.0-or-later AND MIT AND BSD-2-Clause AND ISC AND LicenseRef-MCP-Transition AND LicenseRef-FSF-Verbatim-License-Document"
+SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free Software Foundation, Inc. <http://fsf.org/>", "2024-2025 Model Context Protocol a Series of LF Projects, LLC.", "2018 Made With MOXY Lda", "Felix Böhm", "EventSource GitHub organisation", "2026 Espen Hovlandsdal", "Isaac Z. Schlueter and Contributors", "2018 Filip Skokan", "2013-2019 Ivan Nikulin", "Sindre Sorhus", "Kevin Mårtensson", "2025 Colin McDonnell"]

@@ -1,0 +1,12 @@
+{
+  "name": "novaspace-connector",
+  "version": "0.1.38",
+  "private": true,
+  "main": "plugin.cjs",
+  "dependencies": {
+    "@lmstudio/sdk": "1.5.0"
+  },
+  "license": "AGPL-3.0-or-later",
+  "displayName": "NovaSpace Connector",
+  "description": "Augmented Workspace – die Schnittstelle zwischen Mensch und KI."
+}
