@@ -2,9 +2,13 @@
 
 **NovaSpace for Nextcloud · Version 0.2.0 · English quick start**
 
-[Deutsche Anleitung](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/packaging/lmstudio-nextcloud/README.md) · [Tool reference](TOOLS.en.md)
+[Deutsche Anleitung](https://github.com/Windwanderer74/novaspace-connector/blob/main/packaging/lmstudio-nextcloud/README.md) · [Tool reference](TOOLS.en.md)
 
-Read a harmless test phrase, remove access and check that the model can no longer read the file. You need your own Nextcloud and a separate service account. No NovaSpace account is required.
+Read a harmless test phrase, remove access and check that the model can no longer read the file.
+
+**The [NovaSpace control app](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.3.md) is required on your Nextcloud server.** Ask your administrator to install it and create a separate service account without admin rights. The Hub plugin runs on your computer under Linux or Windows with WSL. You do not need a NovaSpace account or the separate MCP Starter.
+
+To connect an account on novaspace.info, use the [NovaSpace account guide for Windows](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-novaspace-v0.1.38/components/local/lmstudio/connector/README.md#english).
 
 ## Install from the LM Studio Hub
 
@@ -16,7 +20,7 @@ Set **Sprache / Language** to **English**. Your choice applies to messages, new 
 ## Prepare a private test
 
 - Use a separate test connection and service account. Share only one small UTF-8 text file with it, read-only. Add a unique, harmless phrase. Check the path as the service account sees it, e.g. `/Probe/Grüße 1.txt`. Use a local model. The chat can retain the text.
-- Ask your administrator to check the [control app](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.3.md). Use Linux with Node.js 22.13 or later, or Windows with WSL and Node.js in a regular Linux account.
+- Use Linux with Node.js 22.13 or later, or Windows with WSL and Node.js in a regular Linux account.
 - **Control app 0.6.3** supports manual approval. You can keep it for this test. If your administrator already runs [0.6.6-rc.1 on a separate test instance](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.6-rc.1.md), use the browser import when available. Setup cannot identify the exact app version.
 
 ## 1. Connect

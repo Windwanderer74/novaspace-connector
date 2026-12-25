@@ -1,10 +1,14 @@
-# NovaSpace für die eigene Nextcloud in LM Studio
+# LM Studio mit deiner eigenen Nextcloud
 
 **Version 0.2.0 · Deutsch und Englisch · `novaspace/nextcloud-connector`**
 
 [English quick start](QUICKSTART.en.md) · [Tool reference in English](TOOLS.en.md) · [Versionshinweise](FREIGABE.md) · [Prüfbericht](PRUEFUNG.md)
 
-Mit dem Plugin kannst du dein Modell eine freigegebene Textdatei lesen, einen Ordner auflisten oder deine Deck-Boards anzeigen lassen. Du legst die Rechte in deiner eigenen Nextcloud und in LM Studio fest. Ein separates Dienstkonto in deiner Nextcloud genügt. Du brauchst kein NovaSpace-Konto.
+Mit dem Plugin kannst du dein Modell eine freigegebene Textdatei lesen, einen Ordner auflisten oder deine Deck-Boards anzeigen lassen. Du legst die Rechte in deiner eigenen Nextcloud und in LM Studio fest.
+
+**Die [NovaSpace-Steuer-App](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.3.md) auf deinem Nextcloud-Server ist erforderlich.** Deine Administration installiert sie einmalig und richtet ein separates Dienstkonto ohne Adminrechte ein. Das Plugin aus dem Hub läuft auf deinem Rechner unter Linux oder Windows mit WSL. Du brauchst dafür weder ein Konto auf novaspace.info noch den zusätzlichen MCP-Starter.
+
+Möchtest du dein Konto auf novaspace.info verbinden? Dann folge der [Anleitung für dein NovaSpace-Konto](https://novaspace.info/index.php/apps/novaspace_site/anleitungen?kapitel=lm-studio-installieren).
 
 ## Über den LM Studio Hub installieren
 
@@ -22,8 +26,8 @@ Alle 13 Einstellungen bleiben zweisprachig sichtbar. Der englische Name steht un
 
 ## Welche Steuer-App verwendest du?
 
-- **[0.6.6-rc.1 für Nextcloud 34 und 35](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.6-rc.1.md)** ist eine Vorabversion für eine separate Testinstanz. Wenn die App den Browserimport anbietet, bestätigt die Administration dort den öffentlichen Schlüssel.
 - **[0.6.3 aus dem Pilotpaket](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.3.md)** nutzt die manuelle Bestätigung in Abschnitt 3. Die Leseprobe erfordert kein Update.
+- **[0.6.6-rc.1 für Nextcloud 34 und 35](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.6-rc.1.md)** ist eine Vorabversion für eine separate Testinstanz. Wenn die App den Browserimport anbietet, bestätigt die Administration dort den öffentlichen Schlüssel.
 
 > **Wechsel von 0.6.3 auf 0.6.6-rc.1**
 >
