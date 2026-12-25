@@ -6,11 +6,11 @@
 
 Finde mit deiner KI eine Datei in Nextcloud, lies eine Projektnotiz oder rufe eine Karte aus Deck auf. Du entscheidest, welche Inhalte und Aktionen du freigibst.
 
-[Einrichtung](#wie-richte-ich-das-ein) · [Zugriffsrechte](#was-darf-die-ki) · [Funktionsumfang](#welche-funktionen-bekomme-ich-mit-meinem-paket) · [Downloads](https://novaspace.info/index.php/apps/novaspace_site/downloads) · [Technik](#technische-dokumentation-und-entwicklungsstand) · [English](docs/online-connector-quick-start.en.md)
+[Einrichtung](#wie-richte-ich-das-ein) · [Zugriffsrechte](#was-darf-die-ki) · [Funktionsumfang](#welche-funktionen-bekomme-ich-mit-meinem-paket) · [Downloads](https://novaspace.info/index.php/apps/novaspace_site/downloads) · [Technik](#technische-dokumentation-und-entwicklungsstand) · [English · LM Studio](packaging/lmstudio-nextcloud/QUICKSTART.en.md) · [English · Online Connector](docs/online-connector-quick-start.en.md)
 
 ## Wie richte ich das ein?
 
-- **[LM Studio](packaging/lmstudio-nextcloud/README.md)** – Plugin für Linux oder Windows mit WSL. Zum Einstieg liest du einen Testordner aus.
+- **[LM Studio](packaging/lmstudio-nextcloud/README.md)** – Plugin 0.2.0 für Linux oder Windows mit WSL. Wähle Deutsch oder Englisch und lass dir einen Testordner anzeigen.
 - **[Lokaler MCP-Client](docs/mcp-starter-1.38.0-rc.3.md)** – Starter für Linux oder WSL. Unterstützt dein Programm `stdio`, kannst du damit eine Testkarte in Deck aufrufen.
 - **[ChatGPT](docs/novaspace-stufe-1-installationsanleitung.md)** – Über HTTPS prüfen, ob nur das freigegebene Deck-Board lesbar ist. Die Anleitung ist eine Beta. Der vollständige Erstlauf mit ChatGPT steht noch aus.
 
@@ -31,7 +31,7 @@ Vergleiche die Liste mit dem Ordner in Nextcloud. Entziehe die Freigabe und wied
 
 [Schalter und Datenwege im LM-Studio-Plugin](packaging/lmstudio-nextcloud/README.md#auswahl-in-lm-studio) · [Zugriff beim MCP-Starter entziehen und prüfen](docs/mcp-starter-1.38.0-rc.3.md#6-zugriff-entziehen-und-wirkung-prüfen) · [Sicherheitsproblem vertraulich melden](SECURITY.md)
 
-**Was wurde geprüft?** Bei der Leseprobe mit der Entwicklungsversion `dev.3` und einer echten Nextcloud blieb der Dateiinhalt nach dem Entzug gesperrt. Der Kurztest mit `0.1.0-dev.4` nutzte eine simulierte Nextcloud. Für das direkt aus dem Hub installierte Plugin 0.1.0 steht der Praxistest zum Rechteentzug noch aus. [Prüfbericht zum Plugin](packaging/lmstudio-nextcloud/PRUEFUNG.md)
+**Was wurde geprüft?** Ein automatisierter Test mit Plugin 0.2.0-rc.1 und Nextcloud 35.0.4 las die freigegebene Testdatei auf Deutsch und Englisch. Nach Entzug der Lesefunktion gab es in beiden Sprachen keinen weiteren Dateiabruf. Der vollständige Test im Modellchat mit der Hub-Installation steht aus. [Prüfbericht zum Plugin, einschließlich früherer Tests](packaging/lmstudio-nextcloud/PRUEFUNG.md)
 
 [![OpenSSF Best Practices – Passing für den NovaSpace Online Connector](https://www.bestpractices.dev/projects/17537/badge)](https://www.bestpractices.dev/en/projects/17537/passing)
 [![Toolpulse-Siegel – Registereintrag des lokalen MCP-Starters](https://toolpulse.avanciq.com/seal/io-github-windwanderer74-novaspace-connector-fcfea6.svg)](https://toolpulse.avanciq.com/s/io-github-windwanderer74-novaspace-connector-fcfea6/#seal)
@@ -65,7 +65,7 @@ Mit eingerichteter Inhaltssuche kannst du die Fundstellen in den freigegebenen D
 | --- | --- |
 | Bestehender NovaSpace-Onlinezugang mit ChatGPT | Im [Praxistest mit ChatGPT vom 8. Dezember 2026](docs/updates/wave2-live-evidence.md) wurden Antworten gelesen, Lesezeichen gesucht und ein Entwurf ohne Versand gespeichert. |
 | Persönlicher [LM-Studio-Anschluss](components/local/lmstudio/README.md) | Im Quellcode enthalten. Die Tests für diese Funktionen nutzten simulierte Nextcloud-Antworten. |
-| Eigene Nextcloud mit [Steuer-App 0.6.3](docs/steuer-app-0.6.3.md) | Forms, Bookmarks und Mailentwürfe sind in dieser App-Version, im LM-Studio-Plugin 0.1.0 und im Komplettpaket `pilot.18.1` für die eigene Nextcloud noch nicht enthalten. |
+| Eigene Nextcloud mit [Steuer-App 0.6.3](docs/steuer-app-0.6.3.md) | Forms, Bookmarks und Mailentwürfe sind in dieser App-Version, im LM-Studio-Plugin 0.2.0 und im Komplettpaket `pilot.18.1` für die eigene Nextcloud noch nicht enthalten. |
 
 **Für die eigene Nextcloud** kannst du mit einer Ordnerliste, einer Textdatei oder deinen Deck-Boards beginnen. Zusätzliche Freigaben schalten nur Funktionen frei, die dein Paket enthält. [Pakete und Prüfstand vergleichen](ROADMAP.md#was-ist-verfügbar)
 
@@ -73,18 +73,20 @@ Mit eingerichteter Inhaltssuche kannst du die Fundstellen in den freigegebenen D
 
 [Tutorials für die eigene Nextcloud](https://novaspace.info/index.php/apps/novaspace_site/anleitungen#eigene-nextcloud) · [Downloads und Quellcode](https://novaspace.info/index.php/apps/novaspace_site/downloads) · [Prompteditor ausprobieren](https://novaspace.info/index.php/apps/novaspace_site/prompteditor)
 
-### LM Studio mit der eigenen Nextcloud verbinden · Plugin 0.1.0
+### LM Studio mit der eigenen Nextcloud verbinden · Plugin 0.2.0
 
-[**Plugin im LM Studio Hub öffnen**](https://lmstudio.ai/novaspace/nextcloud-connector) · [Plugin und Quellcode herunterladen (ZIP, 3 MB)](downloads/NovaSpace-LMStudio-Nextcloud-0.1.0.zip?raw=true) · [SHA-256](downloads/NovaSpace-LMStudio-Nextcloud-0.1.0.zip.sha256?raw=true) · [Einrichtung](packaging/lmstudio-nextcloud/README.md) · [Prüfergebnisse](packaging/lmstudio-nextcloud/PRUEFUNG.md)
+[**Plugin im LM Studio Hub öffnen**](https://lmstudio.ai/novaspace/nextcloud-connector) · [Plugin und Quellcode herunterladen (ZIP, 3,2 MB)](downloads/NovaSpace-LMStudio-Nextcloud-0.2.0.zip?raw=true) · [SHA-256](downloads/NovaSpace-LMStudio-Nextcloud-0.2.0.zip.sha256?raw=true) · [Versionshinweise](packaging/lmstudio-nextcloud/FREIGABE.md) · [Prüfergebnisse](packaging/lmstudio-nextcloud/PRUEFUNG.md)
 
-Du brauchst [Node.js ab 22.13 unter Linux oder in WSL](packaging/lmstudio-nextcloud/README.md#vor-dem-ersten-start).
+[Einrichtung auf Deutsch](packaging/lmstudio-nextcloud/README.md) · [English quick start](packaging/lmstudio-nextcloud/QUICKSTART.en.md) · [Tool reference in English](packaging/lmstudio-nextcloud/TOOLS.en.md)
+
+Unter **Sprache / Language** wählst du die Sprache für Meldungen, Einrichtung und Dateitransfers ab dem nächsten Aufruf. Die 13 Einstellungen zeigen weiterhin beide Sprachen. Im geöffneten Assistenten gilt die Auswahl sofort für diesen Tab.
 
 1. Richte mit deiner Administration die [Steuer-App 0.6.3](docs/steuer-app-0.6.3.md) und ein eigenes Dienstkonto ohne Adminrechte ein.
-2. Wähle im Hub **Run in LM Studio**. Öffne in LM Studio unter **Integrations** das Plugin `novaspace/nextcloud-connector` und schalte **Einrichtung im Browser öffnen** ein.
+2. Wähle im Hub **Run in LM Studio** und unter **Integrations** den Eintrag `novaspace/nextcloud-connector`. Prüfe, ob [Node.js ab 22.13 unter Linux oder in WSL](packaging/lmstudio-nextcloud/README.md#vor-dem-ersten-start) verfügbar ist. Unter Windows x64 kannst du bei Bedarf **Node.js für WSL bereitstellen** einschalten. Aktiviere **Einrichtung im Browser öffnen**. Öffnet sich kein Fenster, sende in einem neuen Chat mit geladenem Modell eine kurze Nachricht.
 3. Bei Version 0.6.3 bestätigt die Administration [das öffentliche Profil manuell](packaging/lmstudio-nextcloud/README.md#3-administration-bestätigt-das-öffentliche-profil). Genehmige anschließend die Verbindung in Nextcloud und wähle für die erste Ordnerübersicht **Arbeit → Dateien → Lesen** und **Nextcloud-Ordner lesen**. Warte auf **Gespeichert**.
 4. Schließe die Einrichtung ab. Schalte **Einrichtung im Browser öffnen** aus und **Freigegebene Funktionen nutzen** ein. Gib den Ordner „Test“ für das Dienstkonto frei und frage „Welche Dateien liegen im Ordner Test?“
 
-Das ZIP enthält Plugin, Anleitung und Quellcode. Der persönliche Anschluss `novaspace/connector` ist ein separates Plugin.
+Das ZIP enthält Plugin, Anleitungen und Quellcode. Mit `Start.cmd` startest du unter Windows eine lokale DEV-Sitzung. Für die Hub-Installation brauchst du das ZIP nicht. Der persönliche Anschluss `novaspace/connector` ist ein separates Plugin.
 
 ### KI-Verbindungen für die eigene Nextcloud · 0.6.6-rc.1
 

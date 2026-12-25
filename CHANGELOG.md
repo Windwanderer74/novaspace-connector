@@ -5,6 +5,8 @@ Diese Datei dokumentiert die öffentlichen Quellstände unter
 für das separate MCP-Pilotpaket und die übrigen Komponenten des Repositorys.
 Die Versionsangaben sind Quellstände, keine Ankündigung eines Live-Deployments.
 
+Das [LM-Studio-Plugin für die eigene Nextcloud](packaging/lmstudio-nextcloud/FREIGABE.md) hat eigene Versionshinweise.
+
 ## So werden öffentliche Releases versioniert
 
 Für künftige öffentliche Releases des Online-Connectors gilt

@@ -1,12 +1,12 @@
 # Welche Quellen gehören zu welchem Paket?
 
-**13. Dezember 2026** · [Übersicht der Installationswege](../ROADMAP.md#was-ist-verfügbar)
+**25. Dezember 2026** · [Übersicht der Installationswege](../ROADMAP.md#was-ist-verfügbar)
 
 | Bestandteil | Quelle und Abgrenzung |
 | --- | --- |
 | [Online Connector](../components/online/connector/README.md) | [rc.1](https://github.com/Windwanderer74/novaspace-connector/releases/tag/online-v1.37.6-rc.1) und [rc.2](https://github.com/Windwanderer74/novaspace-connector/releases/tag/online-v1.37.6-rc.2) sind datierte Quellarchive. Für den damaligen Betrieb gilt der [Praxistest](updates/wave2-live-evidence.md). |
 | [Persönlicher LM-Studio-Anschluss](../components/local/lmstudio/README.md) | Der lokale Kern und die Themenauswahl haben eigene Manifeste. Die folgenden Berichte über ältere persönliche Installationen behalten ihren jeweiligen Versionsstand. |
-| [Plugin 0.1.0 für die eigene Nextcloud](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.1.0) | Im ZIP liegen `Plugin/`, `Quellen/` und die zugehörigen Prüfberichte. Die [Bauanleitung](../packaging/lmstudio-nextcloud/README.md) nennt das Pilotarchiv als Quelle des MCP-Kerns. |
+| [Plugin 0.2.0 für die eigene Nextcloud](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.2.0) | Das [ZIP](../downloads/NovaSpace-LMStudio-Nextcloud-0.2.0.zip?raw=true) enthält `Plugin/`, `Quellen/`, die Anleitungen auf Deutsch und Englisch sowie den [Prüfbericht](../packaging/lmstudio-nextcloud/PRUEFUNG.md). Die [Bauanleitung](../packaging/lmstudio-nextcloud/README.md) beschreibt die Übernahme des MCP-Kerns aus `1.38.0-pilot.18.1`. Das [Vorgängerpaket 0.1.0](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.1.0) bleibt verfügbar. |
 | [Steuer-App 0.6.3](steuer-app-0.6.3.md) | Das Downloadarchiv stimmt mit der App in [pilot.18.1](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18.1) überein. Das Paketprogramm unter `components/nextcloud/platform` baut einen anderen Entwicklungsstand. |
 
 ## Welche Werkzeuge unterscheiden sich?
@@ -16,7 +16,7 @@ Der [Katalog im Hauptzweig](../components/nextcloud/platform/app/appinfo/connect
 - **Nur im Hauptzweig dieses Vergleichs** stehen `forms_list`, `forms_list_submissions`, `forms_read_submission`, `bookmarks_search`, `mail_create_draft` und sechs GitHub-Funktionen.
 - **Nur in der Auslieferung für die eigene Nextcloud** stehen in diesem Vergleich `files_rag` und fünf Funktionen der Gruppe `mindmap_relocation_*`.
 
-Für eine Übernahme müssen die gewünschten Funktionen einzeln mit den zugehörigen Rechten und ihrem Verhalten nach Entzug geprüft werden. Der Austausch des gesamten Katalogs würde sechs vorhandene Einträge verdrängen. Die Zahlen beschreiben Kataloge. Welche Werkzeuge ein Konto nutzen kann, hängt von der konkreten Verbindung und den Freigaben ab.
+Für eine Übernahme müssen die gewünschten Funktionen einzeln mit den zugehörigen Rechten und ihrem Verhalten nach Entzug geprüft werden. Der Austausch des gesamten Katalogs würde sechs vorhandene Einträge verdrängen. Die Zahlen beschreiben Katalogeinträge. Die [englische Übersicht](../packaging/lmstudio-nextcloud/TOOLS.en.md) beschreibt die 207 Werkzeuge, die das Plugin 0.2.0 je nach Einstellungen anbieten kann. Welche Werkzeuge ein Konto nutzen kann, hängt von der Verbindung und den Freigaben ab.
 
 ## Frühere Quellstände und Nachweise
 

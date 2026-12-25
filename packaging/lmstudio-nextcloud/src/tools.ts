@@ -2,20 +2,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { rawFunctionTool, type Tool } from "@lmstudio/sdk";
 import type { Client } from "@modelcontextprotocol/client";
+import { feedback, denial } from "./feedback";
+import type { StartupLanguage } from "./startup";
 import { transferFile } from "./transfer";
 import type { Grants } from "./setup";
 
 type Definition = Awaited<ReturnType<Client["listTools"]>>["tools"][number];
-type Options = { actor:string; changes:boolean; transfers:boolean; connectionInfo:boolean; filter:string; signal:AbortSignal };
+type Options = { language:StartupLanguage; actor:string; changes:boolean; transfers:boolean; connectionInfo:boolean; filter:string; signal:AbortSignal };
 type Args = Record<string, unknown>;
 
 // The two transfer operations include bearer credentials for a separate client.
 // No secret-bearing hand-off via model text. The core retains the native paths.
 const transfer = new Set(["files_prepare_upload", "files_download"]);
-const stopped = {ok:false, message:"Kein bestätigtes Ergebnis. Freigabe und Verbindung prüfen.", retryable:false};
-const uncertain = {ok:false, outcome:"write_status_unconfirmed", retryable:false,
-  message:"Änderung nicht bestätigt. Ziel neu lesen. Den Auftrag nicht automatisch wiederholen."};
-const invalid = {ok:false, message:"Die Eingaben passen nicht zur freigegebenen Funktion.",retryable:false};
 const writeScopes = new Set(["write","organize","share","trash","schedule","manage"]);
 const viewScopes = new Set(["read","download","pdfread"]);
 
@@ -60,6 +58,10 @@ function output(value: Record<string,unknown>) {
 }
 
 export function grantedTools(client:Client, listed:Definition[], grants:Grants, opts:Options): Tool[] {
+  const text = feedback(opts.language);
+  const stopped = {ok:false, message:text.stopped, retryable:false};
+  const uncertain = {ok:false, outcome:"write_status_unconfirmed", retryable:false, message:text.uncertain};
+  const invalid = {ok:false, message:text.invalid, retryable:false};
   const selected = filterNames(opts.filter);
   const read = new Set(grants.read);
   const write = new Set(opts.changes ? grants.write : []);
@@ -111,17 +113,15 @@ export function grantedTools(client:Client, listed:Definition[], grants:Grants, 
         const signal = AbortSignal.any([opts.signal, ctx.signal]);
         try {
           if (transfer.has(name)) {
-            ctx.status?.("Übertragung im Browser bestätigen oder abbrechen.");
-            return await transferFile(client, name, args, grants.cloud, opts.actor, signal);
+            ctx.status?.(text.confirmTransfer);
+            return await transferFile(client, name, args, grants.cloud, opts.actor, signal, opts.language);
           }
           const reply = await client.callTool({ name, arguments:args }, {signal, timeout:60000});
           signal.throwIfAborted();
           const data = reply.structuredContent as Record<string,unknown> | undefined;
           if (!data || reply.isError) {
-            if (data && typeof data.outcome === "string" &&
-                /^(function_access_disabled|function_area_disabled|function_write_disabled|connection_disabled|connection_unavailable|app_access_disabled|app_write_disabled|connection_changed)$/.test(data.outcome)) {
-              return {...stopped, outcome:data.outcome};
-            }
+            const message = denial(text, data?.outcome);
+            if (message && data) return {...stopped, message, outcome:data.outcome};
             return ro ? stopped : uncertain;
           }
           if (name === "nextcloud_account" && data.uid !== opts.actor) return stopped;

@@ -8,17 +8,29 @@ const { homedir } = require("node:os");
 const { join } = require("node:path");
 const { selection } = require("./access.cjs");
 const PAGE = /* embed */ require("node:fs").readFileSync(join(__dirname, "view.html"), "utf8");
+const messages = require("./messages.json");
+const html = PAGE.replace("/* i18n */{}", () => JSON.stringify(messages).replace(/</g,"\\u003c"));
 const root = join(homedir(), ".novaspace-lmstudio");
 const profile = join(root, "profile");
 const registry = "/ocs/v2.php/apps/novaspace_platform/api/v1/registry";
 const random = () => crypto.randomBytes(32).toString("hex");
 const id = /^[a-f0-9]{64}$/;
 const pass = /^[\x21-\x7e]{1,512}$/;
-const conflict = "Das lokale Profil ist unvollständig oder nicht privat. Bitte das vorhandene Profil prüfen.";
-class Problem extends Error {}
+const conflict = "error.profile";
+// Only fixed codes leave this helper. Keep the German error for existing clients.
+function failure(code) {
+  const errorCode = Object.hasOwn(messages.de, code) && code.startsWith("error.") ? code : "error.failed";
+  return {errorCode, error: messages.de[errorCode]};
+}
+class Problem extends Error {
+  constructor(code) {
+    super(failure(code).error);
+    this.code = code;
+  }
+}
 function check(ok, message = conflict) { if (!ok) throw new Problem(message); }
 function cloudUrl(value) {
-  const hint = "Bitte die HTTPS-Adresse der Nextcloud ohne Anmeldedaten oder Zusätze eingeben.";
+  const hint = "error.url";
   check(typeof value === "string" && value.length < 2048 &&
     /^https?:\/\/[^/?#@\\\s]+(?:\/[a-zA-Z0-9_~.-]+)*\/?$/.test(value) &&
     !value.split("/").some(part => part === "." || part === ".."), hint);
@@ -27,14 +39,14 @@ function cloudUrl(value) {
   check(/^[a-z0-9.-]+$/.test(u.hostname) || u.hostname === "[::1]", hint);
   check(u.protocol === "https:" || ["127.0.0.1", "[::1]"].includes(u.hostname), hint);
   const cloud = u.href.replace(/\/$/, "");
-  check(cloud.length <= 255, "Die Cloud-Adresse ist für die Steuer-App zu lang.");
+  check(cloud.length <= 255, "error.urlLength");
   return cloud;
 }
 function identities({cloud, owner, actor}) {
   for (const uid of [owner, actor]) check(typeof uid === "string" && uid.length &&
     uid === uid.trim() && Buffer.byteLength(uid) <= 255 && !/[:\x00-\x1f\x7f]/.test(uid),
-    "Bitte die beiden Nextcloud-Kennungen prüfen.");
-  check(owner.toLowerCase() !== actor.toLowerCase(), "Das Dienstkonto muss ein eigenes Konto sein.");
+    "error.ids");
+  check(owner.toLowerCase() !== actor.toLowerCase(), "error.separate");
   return { cloud: cloudUrl(cloud), owner, actor };
 }
 function publicPart(cloud, key) {
@@ -84,7 +96,7 @@ function prepare(input) {
   const lock = join(root, ".creating");
   fs.mkdirSync(lock, {mode: 0o700});
   try {
-    check(!read(), "Ein Profil ist bereits vorhanden. Bitte die Einrichtung erneut öffnen.");
+    check(!read(), "error.exists");
     const {privateKey} = crypto.generateKeyPairSync("rsa", {modulusLength: 3072});
     const state = {...input, subject: random(), client: random()};
     const dir = join(lock, "profile");
@@ -102,38 +114,38 @@ async function json(url, headers = {}, signal, kind = "signed") {
     response = await fetch(url, { headers: { Accept: "application/json", ...headers },
       redirect: "error", signal: AbortSignal.any([signal, AbortSignal.timeout(20000)]) });
   } catch {
-    throw new Problem("Die Cloud ist nicht direkt erreichbar. Prüfe Adresse, HTTPS und den Netzwerkzugang. Weiterleitungen werden nicht verfolgt.");
+    throw new Problem("error.network");
   }
   if (response.status === 404 && kind !== "cloud") {
     await response.body?.cancel();
-    throw new Problem("Die Steuer-App ist unter dieser Adresse nicht erreichbar. Prüfe den Cloud-Pfad und ob „NovaSpace KI Connector“ installiert und aktiviert ist.");
+    throw new Problem("error.missingApp");
   }
   if (response.status !== (kind === "preflight" ? 401 : 200) || !response.body) {
     await response.body?.cancel();
-    if (kind === "cloud") throw new Problem("Der Nextcloud-Status ist nicht erreichbar. Gib die Basisadresse deiner Cloud ein.");
-    if (kind === "preflight") throw new Problem("Der Anmeldedienst der Steuer-App antwortet anders als erwartet. Prüfe die App und den direkten Zugriff auf die Nextcloud-API.");
-    if (response.status === 401) throw new Problem("Die Anmeldung wurde abgelehnt. Prüfe die Kennung und das App-Passwort des Dienstkontos.");
-    if (response.status === 403) throw new Problem("Die Cloud hat den Zugriff verweigert. Prüfe das bestätigte Schlüsselprofil und die Rechte des Dienstkontos.");
-    throw new Problem("Die Steuer-App hat die Verbindung nicht bestätigt. Prüfe Dienstkonto und Vertrauensprofil.");
+    if (kind === "cloud") throw new Problem("error.status");
+    if (kind === "preflight") throw new Problem("error.preflight");
+    if (response.status === 401) throw new Problem("error.login");
+    if (response.status === 403) throw new Problem("error.denied");
+    throw new Problem("error.trust");
   }
   const parts = [];
   let size = 0;
   for await (const chunk of response.body) {
-    check((size += chunk.length) <= 1024 * 1024, "Die Antwort der Nextcloud ist zu groß.");
+    check((size += chunk.length) <= 1024 * 1024, "error.responseSize");
     parts.push(chunk);
   }
   try { return JSON.parse(Buffer.concat(parts).toString()); }
-  catch { throw new Problem("Die Cloud liefert keine lesbare API-Antwort. Prüfe die Basisadresse und die Steuer-App."); }
+  catch { throw new Problem("error.json"); }
 }
 async function ready(cloud, signal) {
   const nc = await json(cloud + "/status.php", {}, signal, "cloud");
-  check(nc?.productname === "Nextcloud" && nc.installed === true, "Unter dieser Adresse wurde keine eingerichtete Nextcloud gefunden.");
-  check(nc.maintenance === false && !nc.needsDbUpgrade, "Die Nextcloud wird gewartet oder aktualisiert. Probiere es danach erneut.");
-  check(typeof nc.version === "string" && /^(34|35)\./.test(nc.version), "Der Entwurf unterstützt Nextcloud 34 und 35.");
+  check(nc?.productname === "Nextcloud" && nc.installed === true, "error.noCloud");
+  check(nc.maintenance === false && !nc.needsDbUpgrade, "error.maintenance");
+  check(typeof nc.version === "string" && /^(34|35)\./.test(nc.version), "error.version");
   // A protected registry requires a login. Never send credentials to discover it.
   const result = await json(cloud + registry + "/status?format=json", {"OCS-APIRequest":"true"}, signal, "preflight");
   check(result?.ocs?.meta?.status === "failure" && result.ocs.meta.statuscode === 997,
-    "Die Cloud hat den erwarteten Anmeldeschritt nicht bestätigt. Prüfe die Steuer-App und die Adresse.");
+    "error.signIn");
 }
 async function rpc(p, password, purpose, signal) {
   const {state, key, trust} = p;
@@ -147,11 +159,11 @@ async function rpc(p, password, purpose, signal) {
   const {ocs} = await json(url + "?format=json", {"OCS-APIRequest": "true", "X-NovaSpace-Client": token,
     Authorization: "Basic " + Buffer.from(state.actor + ":" + password).toString("base64")}, signal);
   check(ocs?.meta?.status === "ok" && [100, 200].includes(ocs.meta.statuscode) &&
-    ocs.data?.registryVersion === "0.2.0", "Die Steuer-App hat die Verbindung nicht bestätigt.");
+    ocs.data?.registryVersion === "0.2.0", "error.registry");
   return ocs.data;
 }
 function approval(state, result) {
-  const msg = "Nextcloud hat keinen gültigen Bestätigungslink für diese Cloud geliefert.";
+  const msg = "error.ticket";
   check(result.requiresWebApproval === true && result.registeredByThisCall === false &&
     result.clientDisplay === state.client.slice(0, 12) && result.expiresIn === 600, msg);
   const link = result.setupUrl;
@@ -176,39 +188,39 @@ function session(signal) {
       return summary(p);
     }
     if (input.action === "create") {
-      check(!p, "Ein Profil ist schon vorhanden. Es bleibt unverändert.");
+      check(!p, "error.existing");
       const base = identities(input);
       await ready(base.cloud, signal);
       signal.throwIfAborted();
       return summary(prepare(base));
     }
-    check(p, "Bitte zuerst die Cloud einrichten.");
+    check(p, "error.first");
     const {state, trust} = p;
     const connecting = input.action === "connect";
     if (connecting) {
       pending = undefined;
       check(!p.password && input.confirmed === true && input.kid === trust.kid &&
         typeof input.password === "string" && pass.test(input.password),
-        "Vertrauensprofil bestätigen und das App-Passwort des Dienstkontos eingeben.");
-    } else check(input.action === "check", "Unbekannte Aktion.");
+        "error.confirm");
+    } else check(input.action === "check", "error.unknown");
     const password = p.password ?? (connecting ? input.password :
       (pending?.kid === trust.kid && pending.expires > Date.now() ? pending.password : undefined));
-    check(password, "Bitte die Verbindung mit dem App-Passwort erneut beginnen.");
+    check(password, "error.retry");
     if (connecting) await ready(state.cloud, signal);
     const data = await rpc(p, password, "status", signal);
     const c = data.connection;
-    check(data.nativeUid === state.actor && c, "Das Dienstkonto stimmt nicht überein.");
+    check(data.nativeUid === state.actor && c, "error.account");
     if (c.active !== true) {
       check(c.registered === false && c.reason === "not_registered" && !p.password,
-        "Verbindung in Nextcloud gesperrt oder widerrufen. Bitte dort prüfen.");
-      check(connecting, "Die Bestätigung in Nextcloud steht noch aus.");
+        "error.revoked");
+      check(connecting, "error.pending");
       const link = approval(state, await rpc(p, password, "setup", signal));
       pending = {kid: trust.kid, password, expires: Date.now() + 600000};
       return {step: "approve", owner: state.owner, actor: state.actor, link,
         client: state.client.slice(0, 12), ticketUntil: pending.expires};
     }
     check(c.registered === true && c.connection?.ownerUid === state.owner &&
-      c.connection.nativeUid === state.actor, "Die Bestätigung gehört zu einem anderen Konto.");
+      c.connection.nativeUid === state.actor, "error.other");
     signal.throwIfAborted();
     if (!p.password) {
       const current = read();
@@ -223,7 +235,8 @@ function session(signal) {
       textRead: grants.read.includes("files_read_text"), actor: state.actor, cloud: state.cloud};
   };
 }
-function serve() {
+function serve(language = "de") {
+  const page = language === "en" ? html.replace('<html lang="de">', '<html lang="en">') : html;
   const secret = random(), ctl = new AbortController();
   const act = session(ctl.signal);
   const instance = crypto.createHash("sha256").update(secret).digest("hex");
@@ -251,19 +264,19 @@ function serve() {
     }
     if (req.method === "GET" && req.url === "/") {
       res.writeHead(200, {"Content-Type": "text/html; charset=utf-8"});
-      return res.end(PAGE);
+      return res.end(page);
     }
     if (req.method !== "POST" || req.url !== "/api" || req.headers.origin !== origin ||
         req.headers.authorization !== "Bearer " + secret ||
         req.headers["content-type"] !== "application/json") return send(403, {});
-    if (busy) return send(409, {error: "Bitte die laufende Prüfung abwarten."});
+    if (busy) return send(409, failure("error.busy"));
     busy = true;
     try {
       let body = "";
       req.setEncoding("utf8");
       for await (const chunk of req) {
         body += chunk;
-        check(body.length <= 8192, "Eingabe zu lang.");
+        check(body.length <= 8192, "error.size");
       }
       const input = JSON.parse(body);
       if (ctl.signal.aborted || Date.now() >= deadline) return stop();
@@ -279,8 +292,7 @@ function serve() {
       res.setHeader("X-NovaSpace-Until", String(deadline));
       send(200, data);
     } catch (e) {
-      send(400, {error: e instanceof Problem ? e.message :
-        "Einrichtung unterbrochen. Lokales Profil und direkte Erreichbarkeit der Cloud prüfen."});
+      send(400, failure(e instanceof Problem ? e.code : "error.failed"));
     } finally { busy = false; }
   });
   extend();
@@ -315,7 +327,7 @@ if (require.main === module) {
     const [major, minor] = process.versions.node.split(".").map(Number);
     check(process.platform === "linux" && (major > 22 || major === 22 && minor >= 13));
     process.umask(0o077);
-    if (process.argv[2] === "--serve") serve();
+    if (process.argv[2] === "--serve") serve(process.argv[3] === "--language=en" ? "en" : "de");
     else if (process.argv[2] === "--grants") {
       grants(process.argv[3], process.argv[4]).catch(() => { process.exitCode = 1; });
     } else {

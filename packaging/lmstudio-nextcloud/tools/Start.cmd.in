@@ -1,0 +1,31 @@
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+title NovaSpace - Nextcloud - LM Studio - DEV
+cd /d "%~dp0Plugin" || goto missing
+if not exist "manifest.json" goto missing
+if not exist "connector.cjs" goto missing
+if not exist "src\index.ts" goto missing
+if not exist "node_modules\@lmstudio\sdk\package.json" goto missing
+set "LMS=%USERPROFILE%\.lmstudio\bin\lms.exe"
+if not exist "%LMS%" for %%F in (lms.exe) do set "LMS=%%~$PATH:F"
+if not defined LMS goto nocli
+if not exist "%LMS%" goto nocli
+echo NovaSpace Nextcloud @VERSION@   ^|   SDK @SDK@   ^|   DEV
+echo LM Studio bitte oeffnen. / Please open LM Studio.
+echo Nur den DEV-Eintrag in einem neuen Testchat verwenden.
+echo Only use the DEV entry in a new test chat.
+echo Dieses Fenster offen lassen. / Keep this window open.
+echo Beenden / Stop: Ctrl+C
+powershell.exe -NoLogo -NoProfile -NonInteractive -Command "$p=Get-Process -Name 'LM Studio' -ErrorAction SilentlyContinue | Select-Object -First 1; if ($p -and $p.Path) { $v=[Diagnostics.FileVersionInfo]::GetVersionInfo($p.Path); Write-Output ('LM Studio - ProductVersion '+$v.ProductVersion+' - FileVersion '+$v.FileVersion) }"
+"%LMS%" dev
+if errorlevel 1 goto failed
+exit /b 0
+:missing
+echo Paket komplett entpacken. / Extract the entire ZIP first.
+goto failed
+:nocli
+echo LM Studio CLI nicht gefunden. / LM Studio CLI not found.
+:failed
+echo Bitte letzte Meldung beachten. / Check the last message.
+pause
+exit /b 1

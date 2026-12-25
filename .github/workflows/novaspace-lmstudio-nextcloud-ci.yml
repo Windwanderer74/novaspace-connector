@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-FileCopyrightText: NONE
+name: Public Nextcloud plugin for LM Studio
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'packaging/lmstudio-nextcloud/**'
+      - '.github/workflows/novaspace-lmstudio-nextcloud-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packaging/lmstudio-nextcloud/**'
+      - '.github/workflows/novaspace-lmstudio-nextcloud-ci.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  public-plugin:
+    name: Nextcloud plugin on Node ${{ matrix.node }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.23.5', '24.24.0']
+    defaults:
+      run:
+        shell: bash
+        working-directory: packaging/lmstudio-nextcloud
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: Fetch and verify the pinned pilot archive
+        run: |
+          curl --fail --silent --show-error --location --retry 2 --max-time 120 \
+            https://github.com/Windwanderer74/novaspace-connector/releases/download/mcp-1.38.0-pilot.18.1/novaspace-mcp-1.38.0-pilot.18.1.zip \
+            --output "$RUNNER_TEMP/pilot.zip"
+          echo "69d5370d4202b3e77263f661101dfff778272ee0ba5e6c534a9db35e56d4e3fe  $RUNNER_TEMP/pilot.zip" | sha256sum -c -
+          python3 tools/prepare.py "$RUNNER_TEMP/pilot.zip"
+      - name: Install locked dependencies and test in isolation
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+      - name: Check both builds and every file in the release ZIP
+        run: |
+          python3 tools/build-plugin.py "$RUNNER_TEMP/first.zip"
+          python3 tools/build-plugin.py "$RUNNER_TEMP/second.zip"
+          cmp "$RUNNER_TEMP/first.zip" "$RUNNER_TEMP/second.zip"
+          python3 -m zipfile -e "$RUNNER_TEMP/first.zip" "$RUNNER_TEMP/checked"
+          cd "$RUNNER_TEMP/checked/NovaSpace-Nextcloud"
+          sha256sum --quiet -c SHA256SUMS.txt
+      - name: Load the packaged connector with only the locked Hub dependencies
+        run: |
+          cd "$RUNNER_TEMP/checked/NovaSpace-Nextcloud/Plugin"
+          npm ci --ignore-scripts --no-audit --no-fund
+          node <<'JS'
+          const assert = require("node:assert/strict");
+          const plugin = require("./connector.cjs");
+          const host = {
+            withConfigSchematics(s) { this.chat = s; return this },
+            withGlobalConfigSchematics(s) { this.global = s; return this },
+            withToolsProvider(p) { this.provider = p; return this }
+          };
+          (async () => {
+            await plugin.main(host);
+            assert.equal(host.chat.serialize().fields.length, 13);
+            for (const language of ["de", "en"]) {
+              const tools = await host.provider({
+                abortSignal: new AbortController().signal,
+                getGlobalPluginConfig: s => s.parse(s.buildPartialConfig({language})),
+                getPluginConfig: s => s.parse(s.buildPartialConfig({}))
+              });
+              assert.deepEqual(tools, []);
+            }
+          })().catch(err => { console.error(err); process.exitCode = 1; });
+          JS

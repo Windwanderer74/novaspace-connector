@@ -4,12 +4,14 @@ import { createHash } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import { dirname, join, posix } from "node:path";
 
-export class RuntimeIssue extends Error {}
+import { StartupIssue, type StartupKey } from "./startup";
+
+export class RuntimeIssue extends StartupIssue {}
 
 const archive = "node-v22.23.5-linux-x64.tar.xz";
 const expected = "cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8";
 const bytes = 31062912;
-type Run = (args:string[], message:string) => Promise<Buffer>;
+type Run = (args:string[], message:StartupKey) => Promise<Buffer>;
 
 // Fixed script only. No shell is built from user settings or model inputs.
 const provision = String.raw`set -eu
@@ -52,7 +54,7 @@ printf '%s\n' "$dest/bin/node"
 `;
 
 async function download(signal: AbortSignal) {
-  const hint = "Der geprüfte Node-Download von nodejs.org ist fehlgeschlagen. Prüfe den Internetzugang oder gib deine eigene Node-Datei in WSL an.";
+  const hint = "nodeDownload";
   try {
     const response = await fetch("https://nodejs.org/dist/v22.23.5/" + archive, {
       signal:AbortSignal.any([signal, AbortSignal.timeout(120000)]), redirect:"error", credentials:"omit",
@@ -82,10 +84,10 @@ export async function managedNode(file:string, path:string, flags:string[], allo
   const script = "runtime.sh";
   await writeFile(join(local,script),provision,{mode:0o600,flag:"wx"});
   const args = [...flags,"/bin/sh",posix.join(linux,script)];
-  const hint = "Die lokale Node-Laufzeit benötigt WSL auf x64 mit tar, xz, einem normalen Linux-Konto und einem intakten Laufzeitordner. Vorhandene Dateien bleiben erhalten.";
+  const hint = "runtimeRequirements";
   let result = (await run(args,hint)).toString().trimEnd();
   if (result === "MISSING") {
-    if (!allowInstall) throw new RuntimeIssue("Öffne zuerst die Einrichtung im Browser, um Node.js im WSL-Konto bereitzustellen.");
+    if (!allowInstall) throw new RuntimeIssue("setupFirst");
     const body = await download(signal);
     signal.throwIfAborted();
     await writeFile(join(local,archive),body,{mode:0o600,flag:"wx"});

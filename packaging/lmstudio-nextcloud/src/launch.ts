@@ -8,6 +8,7 @@ import { join, win32 } from "node:path";
 import { promisify } from "node:util";
 import { core } from "./core.generated";
 import { managedNode, RuntimeIssue } from "./runtime";
+import { StartupIssue, type StartupKey } from "./startup";
 export { RuntimeIssue };
 
 const digest = "fc2c18f312737c871a3be6d89cf196ff6fec429e67188893286db26bc1936d74";
@@ -20,7 +21,7 @@ export function absolutePath(path: string) {
 
 export function wslArgs(distribution: string) {
   if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(distribution)) {
-    throw new Error("Namen der WSL-Distribution prüfen.");
+    throw new StartupIssue("distributionName");
   }
   return ["--distribution", distribution, "--exec"];
 }
@@ -28,7 +29,7 @@ export function wslArgs(distribution: string) {
 export function wslNode(value: string) {
   if (!value) return "node";
   if (!absolutePath(value) || !value.endsWith("/node")) {
-    throw new RuntimeIssue("Absoluten Linux-Pfad zur Node.js-Datei prüfen.");
+    throw new RuntimeIssue("nodePath");
   }
   return value;
 }
@@ -36,7 +37,7 @@ export function wslNode(value: string) {
 export function checkNode(version: string) {
   const match = /^v?(\d+)\.(\d+)\.\d+$/.exec(version);
   if (!match || +match[1] < 22 || (+match[1] === 22 && +match[2] < 13)) {
-    throw new RuntimeIssue("Die Leseprobe braucht Node.js ab 22.13 in der Linux-Umgebung.");
+    throw new RuntimeIssue("nodeVersion");
   }
 }
 
@@ -47,12 +48,12 @@ export function selectDistribution(raw: Buffer, selected: string) {
     !/^(?:docker-desktop(?:-data)?|rancher-desktop(?:-data)?)$/i.test(x));
   if (selected) {
     const actual = supported.find(x => x.toLowerCase() === selected.toLowerCase());
-    if (!actual) throw new RuntimeIssue("Die eingetragene WSL-Distribution ist nicht verfügbar. Prüfe ihren Namen in den Plugin-Einstellungen.");
+    if (!actual) throw new RuntimeIssue("distributionMissing");
     return actual;
   }
-  if (supported.length === 0) throw new RuntimeIssue("Keine passende WSL-Distribution gefunden. Die Windows-Version braucht ein eigenes Linux in WSL.");
+  if (supported.length === 0) throw new RuntimeIssue("noDistribution");
   if (supported.length !== 1 || names.some(x => !supported.includes(x) && !/^(?:docker-desktop|rancher-desktop)(?:-data)?$/i.test(x))) {
-    throw new RuntimeIssue("Mehrere oder nicht eindeutig erkennbare WSL-Umgebungen. Trage unter „WSL-Distribution“ den Namen deiner Linux-Umgebung ein.");
+    throw new RuntimeIssue("selectDistribution");
   }
   return supported[0];
 }
@@ -63,11 +64,11 @@ export async function command(file: string, profile: string, distribution: strin
     checkNode(process.versions.node);
     return { command: process.execPath, args: [file, profile] };
   }
-  if (process.platform !== "win32") throw new RuntimeIssue("Linux oder Windows mit WSL erforderlich.");
+  if (process.platform !== "win32") throw new RuntimeIssue("platform");
   const root = process.env.SystemRoot;
-  if (!root || !/^[a-z]:\\/i.test(root)) throw new RuntimeIssue("Windows-Systempfad fehlt.");
+  if (!root || !/^[a-z]:\\/i.test(root)) throw new RuntimeIssue("systemPath");
   const wsl = win32.join(root, "System32", "wsl.exe");
-  async function run(args:string[], message:string) {
+  async function run(args:string[], message:StartupKey) {
     try {
       const {stdout} = await promisify(execFile)(wsl,args,{signal,windowsHide:true,timeout:args.includes("/bin/sh") ? 90000 : 20000,
         encoding:"buffer",maxBuffer:16384,env:{ SystemRoot:root, WINDIR:root }});
@@ -77,20 +78,20 @@ export async function command(file: string, profile: string, distribution: strin
       throw new RuntimeIssue(message);
     }
   }
-  const names = await run(["--list","--quiet"], "WSL ist nicht erreichbar. Prüfe, ob Windows eine Linux-Umgebung bereitstellt.");
+  const names = await run(["--list","--quiet"], "wslUnavailable");
   const flags = wslArgs(selectDistribution(names, distribution));
-  if (provision && binary) throw new RuntimeIssue("Wähle die verwaltete Node-Laufzeit oder einen eigenen Node-Pfad in WSL.");
+  if (provision && binary) throw new RuntimeIssue("nodeConflict");
   let node = wslNode(binary);
-  const uid = await run([...flags,"/usr/bin/id","-u"], "Das Linux-Konto konnte nicht starten. Prüfe deine WSL-Distribution.");
+  const uid = await run([...flags,"/usr/bin/id","-u"], "accountUnavailable");
   if (!/^[1-9]\d*$/.test(uid.toString().trim())) {
-    throw new RuntimeIssue("Für die Einrichtung ist ein normales Linux-Konto in WSL erforderlich. Prüfe den Standardbenutzer.");
+    throw new RuntimeIssue("accountRequired");
   }
   const output = await run([...flags, "/usr/bin/wslpath", "-a", "-u", file],
-    "Der temporäre Windows-Ordner ist für WSL nicht erreichbar.");
+    "tempFolder");
   const path = output.toString().replace(/\r?\n$/, "");
-  if (!absolutePath(path) || !path.endsWith("/" + win32.basename(file))) throw new RuntimeIssue("WSL-Pfad ungültig.");
+  if (!absolutePath(path) || !path.endsWith("/" + win32.basename(file))) throw new RuntimeIssue("wslPath");
   if (provision) node = wslNode(await managedNode(file,path,flags,profile === "--serve",signal,run));
-  const version = await run([...flags,node,"--version"], "Node.js startet im WSL-Konto nicht. Aktiviere „Node.js für WSL bereitstellen“ oder prüfe den eigenen Node-Pfad.");
+  const version = await run([...flags,node,"--version"], "nodeUnavailable");
   checkNode(version.toString().trim());
   return { command: wsl, args: [...flags, node, path, profile] };
 }
@@ -98,7 +99,7 @@ export async function command(file: string, profile: string, distribution: strin
 export async function stage(profile: string, distribution: string, binary: string, signal: AbortSignal, provision = false) {
   signal.throwIfAborted();
   if (!absolutePath(profile) || createHash("sha256").update(core).digest("hex") !== digest) {
-    throw new Error("Profil oder Connector ungültig.");
+    throw new StartupIssue("invalidProfile");
   }
   const dir = await mkdtemp(join(tmpdir(), "novaspace-lms-"));
   const file = join(dir, "connector.cjs");

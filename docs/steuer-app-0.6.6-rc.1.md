@@ -28,7 +28,7 @@ sha256sum -c novaspace-platform-app-0.6.6-rc.1.tar.gz.sha256 &&
   php "$NC_ROOT/occ" app:enable novaspace_platform
 ```
 
-1. Richte auf dem Connector-Rechner ein Profil für deine Cloud ein. Mit dem [Einrichtungsassistenten](../packaging/lmstudio-nextcloud/README.md) verwendest du für diesen Kandidaten den Weg über die Browser-Verwaltung. Der ältere Befehl `gateway-setup.py vertrauen` ist für frühere App-Versionen vorgesehen.
+1. Richte auf dem Connector-Rechner ein Profil für deine Cloud ein. Beim [LM-Studio-Plugin 0.2.0](../packaging/lmstudio-nextcloud/README.md) bestätigt die Administration das öffentliche Profil für diese App-Version im Browser. Die [englische Kurzanleitung](../packaging/lmstudio-nextcloud/QUICKSTART.en.md) beschreibt die Leseprobe. Der ältere Befehl `gateway-setup.py vertrauen` ist für frühere App-Versionen vorgesehen.
 2. Öffne als Administrator **Verwaltung → Sicherheit → NovaSpace KI Connector**. Wähle ausschließlich die öffentliche `trusted-gateway.json`. Prüfe Adresse und vollständigen Fingerabdruck über einen unabhängigen, vertrauten Weg. Bestätige erst bei Übereinstimmung. Der private Schlüssel und das App-Passwort bleiben auf dem Connector-Rechner.
 3. Öffne den Einrichtungslink des Connectors in deinem persönlichen Konto. Prüfe den technischen Zugang und bestätige die Verbindung. Neue Verbindungen starten mit ausgeschaltetem Hauptschalter, ausgeschalteten Bereichen und leeren Einzelschaltern.
 
