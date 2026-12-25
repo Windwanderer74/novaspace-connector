@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: Arne Dammann <https://novaspace.info/>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: Release LM Studio Nextcloud 0.2.0
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/novaspace-lmstudio-nextcloud-020-release.yml'
+
+permissions: {}
+
+jobs:
+  publish:
+    # Only the immediate successor of the reviewed 0.2.0 commit can publish it.
+    if: >-
+      github.repository == 'Windwanderer74/novaspace-connector' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.before == '1c90991057bd1c6716164e9edc73a57e98dcedb3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      TARGET: '1c90991057bd1c6716164e9edc73a57e98dcedb3'
+      RELEASE_TAG: 'lmstudio-nextcloud-v0.2.0'
+      ARCHIVE: 'downloads/NovaSpace-LMStudio-Nextcloud-0.2.0.zip'
+      NOTES: 'docs/updates/lmstudio-nextcloud-0.2.0.md'
+    steps:
+      - name: Check out publication notes without persisting credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the reviewed commit, both assets and the bilingual text
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^1)" = "$TARGET"
+          test "$(git rev-parse "$TARGET^{tree}")" = 'e27b12cd073c385401c62a8da30d69e98db86969'
+          git diff --exit-code "$TARGET" HEAD -- downloads/ packaging/lmstudio-nextcloud/
+          if git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            echo "Tag already exists. No changes made." >&2
+            exit 1
+          fi
+          echo "ef407128a975348584337b7ceee64a2a46cab3f7d47ce40807d047fdfae0b657  $ARCHIVE" | sha256sum --strict -c -
+          echo "d07952e9bbeddf9d129b0ddf8d97aa351acea40e06b3604bb2cb5f47ecaa7e31  $ARCHIVE.sha256" | sha256sum --strict -c -
+          tail -n +6 "$NOTES" > "$RUNNER_TEMP/notes.md"
+          echo "d0eea9dd7cbaf3d4863e4b3d39c18c319bbd02082fdecf57ec516e872e3c1af9  $RUNNER_TEMP/notes.md" | sha256sum --strict -c -
+      - name: Publish only the connector and its SHA-256 file
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists. No changes made." >&2
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" "$ARCHIVE" "$ARCHIVE.sha256" \
+            --repo "$GITHUB_REPOSITORY" --target "$TARGET" \
+            --title "NovaSpace für die eigene Nextcloud in LM Studio 0.2.0" --notes-file "$RUNNER_TEMP/notes.md" --latest
