@@ -1,0 +1,97 @@
+# SPDX-FileCopyrightText: 2026 Arne Dammann <https://novaspace.info/>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: NovaSpace AIO Beta 4 · Quellen und Prüfsummen im Entwurf
+'on':
+  push:
+    branches: [aio-beta4-attachments]
+    paths: ['.github/workflows/aio-beta4-attachments.yml']
+permissions: {}
+concurrency: aio-beta4-draft
+jobs:
+  assets:
+    if: >-
+      github.repository == 'Windwanderer74/novaspace-connector' &&
+      github.ref == 'refs/heads/aio-beta4-attachments' &&
+      github.event.before == 'fbfa823e26e66147c715f151ecd3ffa5ff20c3b0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      WINDOWS: NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip
+      SOURCES: NovaSpace-Lokal-11-R16-Beta4-Quellen.zip
+      SUMS: NovaSpace-Lokal-11-R16-Beta4-SHA256SUMS.txt
+      DRAFT: repos/Windwanderer74/novaspace-connector/releases/498642643
+    steps:
+      - name: Read only the existing Windows asset from the AIO draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > check.jq <<'JQ'
+          .id == 498642643 and .draft and .prerelease and
+          .tag_name == "aio-v0.11.16-beta.4" and .target_commitish == "main" and
+          .name == "NovaSpace All-in-One Windows Beta 4" and
+          ([.assets[] | select(.id==947551540 and .name==env.WINDOWS and
+            .state=="uploaded" and .size==935858213 and
+            .digest=="sha256:bc3707293879be196d242e153feac4f4beabe8d445bf00c1059a734ada31e619")] | length)==1
+          JQ
+          gh api "$DRAFT" | jq -e -f check.jq
+          gh api -H 'Accept: application/octet-stream' repos/Windwanderer74/novaspace-connector/releases/assets/947551540 > "$WINDOWS"
+      - name: Repack Unterlagen without executing any downloaded files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PYTHON'
+          # SPDX-FileCopyrightText: 2026 Arne Dammann <https://novaspace.info/>
+          # SPDX-License-Identifier: AGPL-3.0-or-later
+          import hashlib, zipfile
+          from pathlib import Path
+          w=Path('NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip')
+          s=Path('NovaSpace-Lokal-11-R16-Beta4-Quellen.zip')
+          t=Path('NovaSpace-Lokal-11-R16-Beta4-SHA256SUMS.txt')
+          def digest(f):
+              with f.open('rb') as stream:
+                  return hashlib.file_digest(stream, "sha256").hexdigest()
+          def check(test):
+              if not test:
+                  raise SystemExit('Unexpected release content, no upload.')
+          check(w.stat().st_size==935858213 and digest(w)=='bc3707293879be196d242e153feac4f4beabe8d445bf00c1059a734ada31e619')
+          with zipfile.ZipFile(w) as bundle, zipfile.ZipFile(s, 'w') as archive:
+              names=sorted(p.removeprefix('Unterlagen/') for p in bundle.namelist()
+                           if p.startswith('Unterlagen/') and p!='Unterlagen/SHA256SUMS')
+              check(len(set(names))==len(names)==457)
+              for k in names:
+                  zi=zipfile.ZipInfo(k,(2026,12,26,0,0,0))
+                  zi.create_system=3
+                  zi.external_attr=(0o100755 if k.endswith(('.sh','.cmd','.py','.exe')) else 0o100644)<<16
+                  archive.writestr(zi,bundle.read('Unterlagen/'+k),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+              extras=bundle.read('Unterlagen/Technik/Ergaenzende-Quellen.txt').decode('ascii')
+          print(digest(s),s)
+          check(digest(s)=='9173fa0e11b190536c1a896aaca06463ec828f21b2489395a203c6e6b67a173e')
+          t.write_bytes((''.join(digest(f)+'  '+f.name+'\n' for f in (w,s))+extras).encode('ascii'))
+          print(digest(t),t)
+          check(digest(t)=='4cd1cfac001168ffc39da92199787eeaad78e690e36a8f0764341ea373537ebf')
+          PYTHON
+      - name: Add only verified files, never publish or replace an asset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for file in "$SOURCES" "$SUMS"; do
+            gh api "$DRAFT" > draft.json
+            jq -e -f check.jq draft.json
+            expected="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            if jq -e --arg n "$file" 'any(.assets[]; .name==$n)' draft.json >/dev/null; then
+              jq -e --arg n "$file" --arg d "$expected" 'any(.assets[]; .name==$n and .state=="uploaded" and .digest==$d)' draft.json
+              continue
+            fi
+            mime=application/zip
+            if [[ "$file" == "$SUMS" ]]; then mime=text/plain; fi
+            curl -fsS --proto '=https' -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: $mime" --data-binary "@$file" \
+              "https://uploads.github.com/$DRAFT/assets?name=$file" > receipt.json
+            jq -e --arg n "$file" --arg d "$expected" '.name==$n and .state=="uploaded" and .digest==$d' receipt.json
+          done
+          gh api "$DRAFT" | jq -e -f check.jq
