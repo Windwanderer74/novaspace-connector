@@ -27,7 +27,7 @@ Der persönliche Windows-Starter verbindet `novaspace/connector` mit deinem Kont
 
 ### Andere KI-Programme mit deiner eigenen Nextcloud
 
-- **[NovaSpace ULC · Universal Local Connector](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns73-ulc)** für KI-Programme, die einen lokalen MCP-Server über `stdio` starten. Das ZIP enthält eine eigene Steuer-App für eine frische Testinstallation. Ersetze keine bestehende App.
+- **[NovaSpace ULC · Universal Local Connector](docs/ulc.md)** für KI-Programme, die einen lokalen MCP-Server über `stdio` starten. Das ZIP enthält eine eigene Steuer-App für eine frische Testinstallation. Ersetze keine bestehende App.
 - **[ChatGPT über HTTPS](docs/novaspace-stufe-1-installationsanleitung.md)** benötigt einen erreichbaren Serverdienst und eine persönliche Anmeldung. Die Anleitung ist eine Beta. Der vollständige Erstlauf anhand dieser Anleitung steht aus.
 
 ### NovaSpace All-in-One · In Entwicklung
@@ -152,7 +152,7 @@ Wähle die Verbindung und suche direkt nach einer Funktion. Neue Verbindungen st
 
 Der ULC findet freigegebene Dateien und liest Mindmaps und Deckkarten. Er bietet drei Lesewerkzeuge. Linux oder Windows mit WSL und ein lokaler MCP-Client mit `stdio` sind erforderlich. Die LM-Studio-Plugins und der ChatGPT-Zugang funktionieren unabhängig vom ULC.
 
-[ULC 1.38.0-rc.3.1 mit Prüfsumme und Einrichtungshinweisen](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns73-ulc) · [Bisherige Praxistests](docs/mcp-starter-1.38.0-rc.3.md#prüfstand-von-rc-3)
+[ZIP oder Linux-MCPB auswählen](docs/ulc.md) · [ULC-ZIP 1.38.0-rc.3.1 und Prüfsumme](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns73-ulc) · [Bisherige Praxistests](docs/mcp-starter-1.38.0-rc.3.md#prüfstand-von-rc-3)
 
 Für eine neue Testinstanz enthält das ZIP die Steuer-App **0.6.2-projekt1**. Die Administration installiert sie manuell. Das Werkzeug zum Hinterlegen des Vertrauensprofils akzeptiert die App 0.6.3 nicht. Behalte deine vorhandene App und ihr Profil.
 

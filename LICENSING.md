@@ -1,6 +1,6 @@
 # Lizenzzuordnung
 
-**Stand 25. Dezember 2026**
+**Stand 26. Dezember 2026**
 
 Die Lizenz gilt jeweils für die ausdrücklich zugeordneten Dateien. Dieses Repository enthält das zusammengeführte native App-Quellpaket, bereinigte Online-/LM-Studio-Quellfassungen sowie die Projekt- und Entwicklungsdokumentation. Die separate GitHub-Brücke wurde mit [Änderung #7](https://github.com/Windwanderer74/novaspace-connector/pull/7) entfernt. Der Tabelleneintrag verweist seit dem 13. Dezember 2026 auf den archivierten Stand.
 
@@ -21,6 +21,10 @@ Die Lizenz gilt jeweils für die ausdrücklich zugeordneten Dateien. Dieses Repo
 Für weitere AGPL-gebundene beziehungsweise entsprechend eingebundene Nextcloud-Bestandteile ist ebenfalls eine AGPL-konforme Veröffentlichung vorgesehen. Die Online-/Browser-Quellen und der konkrete persönliche Nextcloud-Anschluss werden als eigene zusammengehörige Projektteile unter AGPL veröffentlicht. Das ist die gewählte Zuordnung; die bloße Nutzung einer Nextcloud-API oder eines SDK wird damit nicht als allgemeine gesetzliche Lizenzpflicht ausgegeben. Weitere native Komponenten bleiben eigene Quelllieferungen. Die externe Python-Grundlage `nextcloud-mcp-connector` 0.1.13 ist inzwischen am dokumentierten Installationscommit mit AGPL-3.0-or-later nachgewiesen; [Herkunft und Abhängigkeiten](docs/LEGACY_STARTUP_SOURCE.md) sind gesondert erfasst. Sie wird hier nicht gebündelt oder neu lizenziert. Der zusätzliche persönliche Windows-DPAPI-Wrapper und die tatsächlich installierte Python-Umgebung bleiben als Quellen-/Inventurprüfung offen.
 
 Fremdsoftware behält ihre eigenen Lizenzbedingungen. Die [Quellübersicht](docs/SOURCE_STATUS.md) beschreibt den bisherigen Bestand und die noch offenen Prüfungen. Die Dokumentation oder eine geplante Zuordnung erteilt keine pauschale Nutzungslizenz für unveröffentlichten Connector-Code.
+
+## NovaSpace ULC · ZIP und Linux-MCPB
+
+Das [ULC-ZIP und die Linux-Erweiterung 1.38.0-rc.3.1](docs/ulc.md) enthalten den MIT-Lizenztext für `@nodable/entities` 3.1.0 (Copyright 2026 Nodable) unter `licenses/@nodable/entities/LICENSE`. Diese Datei fehlte im Starter-ZIP und im Linux-MCPB 1.38.0-rc.3. Der ausführbare Connector ist unverändert. Für die eigenen Quellen gilt AGPL-3.0-or-later. Die Lizenztexte der Abhängigkeiten und die Hinweise in der separaten Nextcloud-App bleiben erhalten. Siehe [Archivzuordnung](downloads/REUSE.toml) und [Bauanleitung für das MCPB](packaging/mcpb/README.md).
 
 ## Fremdhinweise im LM-Studio-Plugin 0.2.0
 

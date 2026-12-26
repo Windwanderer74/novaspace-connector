@@ -1,9 +1,9 @@
 {
   "manifest_version": "0.3",
   "name": "novaspace-mcp-connector",
-  "display_name": "NovaSpace MCP Connector",
-  "version": "1.38.0-rc.3",
-  "description": "Search files and read mindmaps and Deck cards in your own Nextcloud from an MCP client. The connector uses the permissions you grant to an existing NovaSpace gateway profile.",
+  "display_name": "NovaSpace ULC",
+  "version": "1.38.0-rc.3.1",
+  "description": "Search files and read mind maps and Deck cards in your own Nextcloud. This read-only Linux extension requires Node.js 22+ and an existing paired NovaSpace gateway profile. Install the server app separately.",
   "author": {
     "name": "Arne Dammann",
     "url": "https://novaspace.info/"
@@ -12,8 +12,8 @@
     "type": "git",
     "url": "https://github.com/Windwanderer74/novaspace-connector.git"
   },
-  "homepage": "https://novaspace.info/",
-  "documentation": "https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/mcp-starter-1.38.0-rc.3.md",
+  "homepage": "https://novaspace.info/index.php/apps/novaspace_site/downloads#ns73-ulc",
+  "documentation": "https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/ulc.md",
   "license": "AGPL-3.0-or-later",
   "server": {
     "type": "node",
