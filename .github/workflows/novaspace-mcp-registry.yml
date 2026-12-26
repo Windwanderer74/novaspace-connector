@@ -26,7 +26,7 @@ jobs:
     env:
       REGISTRY: https://registry.modelcontextprotocol.io
       MCP_SERVER: io.github.Windwanderer74/novaspace-connector
-      MCP_VERSION: 1.38.0-rc.3
+      MCP_VERSION: 1.38.0-rc.3.1
       MCP_PUBLISHER_VERSION: v1.8.26
       MCP_PUBLISHER_SHA256: 0236fbded8db89b856ac1497158895350e29343e57d6106647ee30cd570af2e6
     steps:
@@ -101,9 +101,9 @@ jobs:
           curl --fail --silent --show-error --proto '=https' --max-time 30 \
             --retry 4 --retry-delay 4 --retry-all-errors --output "$RUNNER_TEMP/registry-after.json" "$ENTRY"
           jq -e --slurpfile expected server.json '
-            (.server | {name, version, websiteUrl, packages: [.packages[] |
+            (.server | {name, title, description, version, websiteUrl, packages: [.packages[] |
               {identifier, registryType, fileSha256, transport: {type: .transport.type}}]}) ==
-            ($expected[0] | {name, version, websiteUrl, packages})
+            ($expected[0] | {name, title, description, version, websiteUrl, packages})
             and ((.server.remotes // []) | length == 0)
           ' "$RUNNER_TEMP/registry-after.json" >/dev/null
           printf 'Public MCP Registry entry verified: %s\n' "$ENTRY"

@@ -1,19 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Windwanderer74/novaspace-connector",
-  "title": "NovaSpace MCP Connector",
-  "description": "Search files and read mindmaps and Deck cards in your own Nextcloud. Linux pilot, Node.js 22+.",
-  "version": "1.38.0-rc.3",
+  "title": "NovaSpace ULC · Universal Local Connector",
+  "description": "Search files and read mind maps and Deck cards in Nextcloud. Linux MCPB needs a paired ULC profile.",
+  "version": "1.38.0-rc.3.1",
   "repository": {
     "url": "https://github.com/Windwanderer74/novaspace-connector",
     "source": "github"
   },
-  "websiteUrl": "https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/mcp-starter-1.38.0-rc.3.md",
+  "websiteUrl": "https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/ulc.md",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/Windwanderer74/novaspace-connector/releases/download/mcpb-1.38.0-rc.3/novaspace-mcp-connector-1.38.0-rc.3.mcpb",
-      "fileSha256": "fa44d5bd34d2f3cbb367b3799914fe5c5d502f3bc94685dbcc09721edacc4ad0",
+      "identifier": "https://github.com/Windwanderer74/novaspace-connector/releases/download/mcpb-1.38.0-rc.3.1/novaspace-mcp-connector-1.38.0-rc.3.1.mcpb",
+      "fileSha256": "24d5c56d75e5129eb52efe3643d45b92d50a739ce77eae0117a02bab5fc2e32b",
       "transport": {
         "type": "stdio"
       }
