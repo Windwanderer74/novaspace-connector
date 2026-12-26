@@ -15,7 +15,7 @@ Verbinde LM Studio mit deiner eigenen Nextcloud oder mit deinem NovaSpace-Konto.
 | **Ich habe eine eigene Nextcloud.** | Nextcloud-Connector für LM Studio **0.2.0** auf Linux oder Windows mit WSL. **Die Steuer-App auf dem Server ist erforderlich.** | [Anleitung](packaging/lmstudio-nextcloud/README.md) · [Plugin im Hub](https://lmstudio.ai/novaspace/nextcloud-connector) |
 | **Ich habe ein NovaSpace-Konto.** | NovaSpace-Connector für LM Studio **0.1.38** unter Windows. Die App ist schon eingerichtet. | [Anmelden und persönlichen Starter laden](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns619-account) |
 | **Ich verwalte den Nextcloud-Server.** | NovaSpace-Connector-App **0.6.3** als Vorabversion für das LM-Studio-Plugin der eigenen Nextcloud. Ein separates Dienstkonto braucht keine Adminrechte. | [Server-App installieren](docs/steuer-app-0.6.3.md) · [Archiv](downloads/novaspace-platform-app-0.6.3.tar.gz?raw=true) |
-| **Ich möchte eine neue Cloud einrichten.** | NovaSpace All-in-One · Windows 11 x64 · Beta 4. Docker Desktop erforderlich. | [Windows-ZIP · 935,86 MB](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip) · [Hinweise und Quellen](https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.4) |
+| **Ich möchte eine neue Cloud einrichten.** | NovaSpace All-in-One · Windows 11 x64 · Beta 4. Docker Desktop erforderlich. | [Kurzanleitung](docs/aio-beta4-windows.de.md) · [Windows-ZIP · 935,86 MB](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip) · [Hinweise und Quellen](https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.4) |
 
 ### LM Studio mit deiner eigenen Nextcloud
 
@@ -34,13 +34,13 @@ Der persönliche Windows-Starter verbindet `novaspace/connector` mit deinem Kont
 
 Richte eine eigene Nextcloud mit Dateien, Deck, Mindmap, Kalender, Kontakten, Notizen, Collabora Office, Texterkennung und Volltextsuche ein. LM Studio kannst du auf Wunsch lokal verbinden.
 
-**Windows 11 x64 mit Docker Desktop und Linux-Containern.** Lade nur die Windows-ZIP herunter, entpacke sie vollständig und öffne `Start.html`. Der Installer lädt bei Bedarf Collabora CODE nach (rund 285 MB).
+**Voraussetzungen für Windows 11 x64** · [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) separat installieren und mit Linux-Containern starten. NovaSpace prüft beim Start, ob Docker läuft. Entpacke die Windows-ZIP vollständig und öffne `Start.html`. Der Installer lädt bei Bedarf Collabora CODE nach (rund 285 MB).
 
 **Admin-Zugang** findest du im Installer unter **Adminpasswort zeigen**. Links siehst du den Benutzernamen `nsadmin`, rechts für bis zu 90 Sekunden das Erstpasswort.
 
 Diese unsignierte Beta ist für Neuinstallationen bis einschließlich **5. Februar 2027** vorgesehen. Verwende nur entbehrliche Testdaten in einer separaten Docker-Umgebung. Die Wiederherstellung wurde noch nicht geprüft.
 
-[**Windows-ZIP · 935,86 MB**](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip) · [SHA-256](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-SHA256SUMS.txt) · [AIO-Quellcode](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Quellen.zip) · [Vorabversion und weitere Quellen](https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.4)
+[**Kurzanleitung**](docs/aio-beta4-windows.de.md) · [**Windows-ZIP · 935,86 MB**](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip) · [SHA-256](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-SHA256SUMS.txt) · [AIO-Quellcode](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Quellen.zip) · [Vorabversion und weitere Quellen](https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.4)
 
 <details>
 <summary>Erste Leseprobe mit LM Studio und deiner eigenen Nextcloud</summary>
