@@ -1,0 +1,106 @@
+# SPDX-FileCopyrightText: 2026 Arne Dammann <https://novaspace.info/>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: NovaSpace AIO Beta 4 · Ergänzende Quellen
+'on':
+  push:
+    branches: [aio-beta4-attachments]
+    paths: ['.github/workflows/aio-beta4-sources.yml']
+permissions: {}
+concurrency: aio-beta4-draft
+jobs:
+  sources:
+    if: >-
+      github.repository == 'Windwanderer74/novaspace-connector' &&
+      github.ref == 'refs/heads/aio-beta4-attachments' &&
+      github.event.before == 'bc24e14d5542f54c195b4dbf285a654b6cbcb965'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - file: NovaSpace-B4-Systemquellen-01.zip
+            digest: "bfd183f89fdc9ea244255a66e066b5e1cde13e553f35123c3be3311a691d15ac"
+            bytes: 471523239
+          - file: NovaSpace-B4-Systemquellen-02.zip
+            digest: "54d6b01d29ca3b26a6fa122540941ba8369f42a45425a4e7b6aa5907ef8a8309"
+            bytes: 338982616
+          - file: NovaSpace-B4-Systemquellen-03.zip
+            digest: "9b6537c7a98751d023b843ae6a1a09671d13172c4c37bdd632167ef46850e59e"
+            bytes: 459200688
+          - file: NovaSpace-B4-Systemquellen-04.zip
+            digest: "0059ee3c6b9ad0e46fbc6850c2df6678e7b224396dff9ea8bae0509377f7b400"
+            bytes: 450544658
+          - file: NovaSpace-B4-Systemquellen-05.zip
+            digest: "f1a55983d02d672b0963b25d9ce1e957508f5ee815e9f17554c3b3ffd1789964"
+            bytes: 386616148
+          - file: NovaSpace-B4-Laufzeiten.zip
+            digest: "aeb52e5d72f985deed89058c6bbcfcde7f35c986bf0761f7b4ca10d03e2b4924"
+            bytes: 332718823
+          - file: NovaSpace-B4-Nextcloud-Quellen.zip
+            digest: "766d4e89a180274c006618e00320334d3a68017a5bfca1daf16cbacb879da16a"
+            bytes: 372814888
+    name: ${{ matrix.file }}
+    env:
+      FILE: ${{ matrix.file }}
+      EXPECTED: ${{ matrix.digest }}
+      BYTES: ${{ matrix.bytes }}
+      DRAFT: repos/Windwanderer74/novaspace-connector/releases/498642643
+    steps:
+      - name: Confirm the draft and previously verified attachments
+        id: state
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          cat > check.jq <<'JQ'
+          def pinned($id; $sha):
+            any(.assets[]; .id == $id and .state == "uploaded" and .digest == ("sha256:" + $sha));
+          .id == 498642643 and .draft and .prerelease and
+          .tag_name == "aio-v0.11.16-beta.4" and .target_commitish == "main" and
+          .name == "NovaSpace All-in-One Windows Beta 4" and
+          pinned(947551540; "bc3707293879be196d242e153feac4f4beabe8d445bf00c1059a734ada31e619") and
+          pinned(947603937; "9173fa0e11b190536c1a896aaca06463ec828f21b2489395a203c6e6b67a173e") and
+          pinned(947604066; "4cd1cfac001168ffc39da92199787eeaad78e690e36a8f0764341ea373537ebf")
+          JQ
+          gh api "$DRAFT" > draft.json
+          jq -e -f check.jq draft.json
+          if jq -e 'any(.assets[]; .name==env.FILE)' draft.json > /dev/null; then
+            jq -e 'any(.assets[]; .name==env.FILE and .state=="uploaded" and .digest==("sha256:"+env.EXPECTED) and .size==(env.BYTES|tonumber))' draft.json
+            echo "existing=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Read the pinned source lists without saving credentials
+        if: steps.state.outputs.existing != 'yes'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: packaging/aio-beta4-sources
+      - name: Assemble and compare with the original archive
+        if: steps.state.outputs.existing != 'yes'
+        working-directory: packaging/aio-beta4-sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '512e40d8b958f698c4d6290870c1182242d0660433a2e6a104bd1902a2a3ecda  rebuild.py' | sha256sum --strict -c -
+          echo 'b4c7f77ad69a8bbf479ed9a3358ae8a6a581b204d3c359fd428584aadff96c03  manifest.json' | sha256sum --strict -c -
+          python3 -IB rebuild.py "$FILE" "$RUNNER_TEMP"
+          echo "$EXPECTED  $RUNNER_TEMP/$FILE" | sha256sum --strict -c -
+      - name: Append the missing asset to this draft only
+        if: steps.state.outputs.existing != 'yes'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "$DRAFT" > draft.json
+          jq -e -f check.jq draft.json
+          jq -e 'all(.assets[]; .name!=env.FILE)' draft.json
+          curl -q --proto '=https' -fsS -X POST -T "$FILE" -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Content-Type: application/zip' "https://uploads.github.com/$DRAFT/assets?name=$FILE" > receipt.json
+          jq -e '.name==env.FILE and .state=="uploaded" and .digest==("sha256:"+env.EXPECTED) and .size==(env.BYTES|tonumber)' receipt.json
