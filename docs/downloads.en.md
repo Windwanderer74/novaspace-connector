@@ -23,6 +23,8 @@ For the **LM Studio plugin for your own Nextcloud**, install the NovaSpace contr
 
 [Control app](../downloads/novaspace-platform-app-0.6.3.tar.gz?raw=true) · [SHA-256](../downloads/novaspace-platform-app-0.6.3.tar.gz.sha256?raw=true) · [Installation guide in German](steuer-app-0.6.3.md)
 
+**For a separate test instance** · [Control app 0.6.6-rc.3 with the built-in prompt editor](steuer-app-0.6.6-rc.3.md#english). Choose from eight tasks, generate instructions in English or German and edit the text before copying it into your AI client. This grants no permissions. Read the upgrade instructions before replacing an existing app directory.
+
 ## I want to set up a new cloud
 
 [NovaSpace All-in-One for Windows](https://novaspace.info/index.php/apps/novaspace_site/downloads?downloads_lang=en#ns71-aio) is in development. It will bring together cloud storage, AI connectivity, document search, text recognition, office tools and project management. There is no installer yet.

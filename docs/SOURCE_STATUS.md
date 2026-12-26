@@ -1,6 +1,6 @@
 # Welche Quellen gehören zu welchem Paket?
 
-**25. Dezember 2026** · [Übersicht der Installationswege](../ROADMAP.md#was-ist-verfügbar)
+**26. Dezember 2026** · [Übersicht der Installationswege](../ROADMAP.md#was-ist-verfügbar)
 
 | Bestandteil | Quelle und Abgrenzung |
 | --- | --- |
@@ -9,6 +9,7 @@
 | [Frühere persönliche LM-Studio-Quellen](../components/local/lmstudio/README.md) | Der lokale Kern und die Themenauswahl haben eigene Manifeste. Die folgenden Berichte über ältere persönliche Installationen behalten ihren jeweiligen Versionsstand. |
 | [Plugin 0.2.0 für die eigene Nextcloud](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.2.0) | Das [ZIP](../downloads/NovaSpace-LMStudio-Nextcloud-0.2.0.zip?raw=true) enthält `Plugin/`, `Quellen/`, die Anleitungen auf Deutsch und Englisch sowie den [Prüfbericht](../packaging/lmstudio-nextcloud/PRUEFUNG.md). Die [Bauanleitung](../packaging/lmstudio-nextcloud/README.md) beschreibt die Übernahme des MCP-Kerns aus `1.38.0-pilot.18.1`. Das [Vorgängerpaket 0.1.0](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.1.0) bleibt verfügbar. |
 | [Steuer-App 0.6.3](steuer-app-0.6.3.md) | Das Downloadarchiv stimmt mit der App in [pilot.18.1](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18.1) überein. Das Paketprogramm unter `components/nextcloud/platform` baut einen anderen Entwicklungsstand. |
+| [Steuer-App 0.6.6-rc.3](steuer-app-0.6.6-rc.3.md) | [App und vollständiger Quellstand](../downloads/novaspace-platform-app-0.6.6-rc.3.tar.gz?raw=true) für eine separate Testinstanz. Der eingebaute Prompteditor nutzt acht Vorlagen. Der Portal-Editor und die persönlichen Verbindungen auf novaspace.info sind davon unabhängig. |
 
 ## Welche Werkzeuge unterscheiden sich?
 
