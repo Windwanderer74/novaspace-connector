@@ -29,7 +29,7 @@ For the **LM Studio plugin for your own Nextcloud**, install the NovaSpace contr
 
 ## Other AI applications
 
-- [NovaSpace ULC · Universal Local Connector](https://novaspace.info/index.php/apps/novaspace_site/downloads?downloads_lang=en#ns73-ulc) lets an AI app launch a local MCP server via `stdio` on Linux or Windows with WSL. It offers three read-only tools for file search, mind maps and Deck cards. Use the bundled control app 0.6.2-projekt1 on a fresh test instance only. Never replace an existing 0.6.3 installation with it.
+- [NovaSpace ULC · Universal Local Connector](ulc.md#english) lets an AI app launch a local MCP server via `stdio` on Linux or Windows with WSL. It offers three read-only tools for file search, mind maps and Deck cards. Use the bundled control app 0.6.2-projekt1 on a fresh test instance only. Never replace an existing 0.6.3 installation with it.
 - [ChatGPT and the Online Connector](online-connector-quick-start.en.md) use a separate HTTPS service. The [self-hosted setup guide in German](novaspace-stufe-1-installationsanleitung.md) is in beta.
 
 ## What do the switches control?

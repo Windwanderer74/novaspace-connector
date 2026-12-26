@@ -16,6 +16,7 @@ path = [
   "prepare-063.php.sha256",
   "novaspace-mcp-starter-1.38.0-rc.1.zip.sha256",
   "novaspace-mcp-starter-1.38.0-rc.3.zip.sha256",
+  "novaspace-ulc-1.38.0-rc.3.1.zip.sha256",
 ]
 SPDX-License-Identifier = "CC0-1.0"
 SPDX-FileCopyrightText = "NONE"
@@ -56,6 +57,12 @@ path = [
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later AND GPL-3.0-or-later AND MIT AND BSD-3-Clause AND LicenseRef-MCP-Transition AND LicenseRef-FSF-Verbatim-License-Document"
 SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free Software Foundation, Inc. <http://fsf.org/>", "2019 Nextcloud GmbH and Nextcloud contributors", "2024-2025 Model Context Protocol a Series of LF Projects, LLC.", "2026 Natural Intelligence", "2021 Natural Intelligence", "2020 Evan Wallace", "2017 Amit Kumar Gupta", "2014 Glayzzle", "2025 Colin McDonnell", "2015 Douglas Christopher Wilson"]
+
+# ULC also includes the MIT notice for @nodable/entities 3.1.0.
+[[annotations]]
+path = ["novaspace-ulc-1.38.0-rc.3.1.zip"]
+SPDX-License-Identifier = "AGPL-3.0-or-later AND GPL-3.0-or-later AND MIT AND BSD-3-Clause AND LicenseRef-MCP-Transition AND LicenseRef-FSF-Verbatim-License-Document"
+SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free Software Foundation, Inc. <http://fsf.org/>", "2019 Nextcloud GmbH and Nextcloud contributors", "2024-2025 Model Context Protocol a Series of LF Projects, LLC.", "2026 Natural Intelligence", "2021 Natural Intelligence", "2020 Evan Wallace", "2017 Amit Kumar Gupta", "2014 Glayzzle", "2025 Colin McDonnell", "2015 Douglas Christopher Wilson", "2026 Nodable"]
 
 # LM Studio plugin, bundled SDK, client libraries and the MCP core.
 # See the individual license and copyright notices in Plugin/notices.

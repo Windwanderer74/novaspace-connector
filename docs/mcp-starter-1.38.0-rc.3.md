@@ -1,5 +1,9 @@
 # Eigene Nextcloud mit dem NovaSpace MCP-Starter verbinden · 1.38.0-rc.3
 
+> **Der MCP-Starter heißt jetzt [NovaSpace ULC](ulc.md).** Für neue Installationen findest du dort das ZIP und das Linux-MCPB 1.38.0-rc.3.1 mit ergänztem Lizenzhinweis. Für [LM Studio](../README.md#wie-richte-ich-das-ein) gibt es eigene Plugins.
+>
+> **Looking for the MCP Starter?** Use [NovaSpace ULC · setup and downloads](ulc.md#english) for the updated packages. This page documents the earlier 1.38.0-rc.3 tests.
+
 **Installationskandidat 1.38.0-rc.3** · Nextcloud-Steuer-App **0.6.2-projekt1** · RAG-Suchdienst **0.1.0-rc.1**
 
 **Deine Nextcloud bleibt deine Nextcloud.** Du brauchst kein Konto auf novaspace.info. Du installierst einmal die Steuer-App auf deiner eigenen Instanz und richtest ein privates Verbindungsprofil auf dem Rechner ein, auf dem der Connector läuft.
@@ -38,7 +42,7 @@ Das **Starter-ZIP** enthält die Steuer-App und den lokalen Connector. Die **`.m
 
 ## 1. Paket herunterladen
 
-[App und MCP-Starter herunterladen (ZIP)](../downloads/novaspace-mcp-starter-1.38.0-rc.3.zip?raw=true) · [SHA-256-Datei](../downloads/novaspace-mcp-starter-1.38.0-rc.3.zip.sha256?raw=true)
+[Archivstand 1.38.0-rc.3 (ZIP)](../downloads/novaspace-mcp-starter-1.38.0-rc.3.zip?raw=true) · [SHA-256-Datei](../downloads/novaspace-mcp-starter-1.38.0-rc.3.zip.sha256?raw=true)
 
 Lege das ZIP und die zugehörige SHA-256-Datei gemeinsam in einem frischen Verzeichnis ab. Führe dort aus:
 

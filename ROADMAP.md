@@ -1,6 +1,6 @@
 # Entwicklungsübersicht · NovaSpace Connector
 
-**Stand 25. Dezember 2026** · [Einstieg und Downloads](README.md) · [Einrichtung für die eigene Nextcloud](docs/steuer-app-0.6.3.md) · [Offene Aufgaben](https://github.com/Windwanderer74/novaspace-connector/issues)
+**Stand 26. Dezember 2026** · [Einstieg und Downloads](README.md) · [Einrichtung für die eigene Nextcloud](docs/steuer-app-0.6.3.md) · [Offene Aufgaben](https://github.com/Windwanderer74/novaspace-connector/issues)
 
 **Paket 1 ist abgeschlossen.** Für Paket 2 unterscheiden wir den erprobten Online-Zugang, die persönlichen LM-Studio-Quellen und die Downloads für die eigene Nextcloud. [Funktionsvergleich](README.md#welche-funktionen-bekomme-ich-mit-meinem-paket)
 
@@ -24,7 +24,7 @@ Für eine Freigabe halten wir fest, welche App, welcher Connector und welcher Cl
 | Persönlicher LM-Studio-Anschluss | [Plugin 0.1.38 · DE/EN](components/local/lmstudio/connector/README.md) · [Früherer Stand](components/local/lmstudio/README.md) | Quellcode für Windows. Mit dem Entwicklungsstand in LM Studio 0.4.32 wurden Dateien und Deck gelesen und zwei Kartenaufrufe im Chat bestätigt. Die persönliche Installation erfolgt über NovaSpace. |
 | Eigene Nextcloud | [Steuer-App 0.6.3](docs/steuer-app-0.6.3.md) | Manuelle Schlüsselbestätigung. Der Katalog mit 209 Einträgen enthält keine Werkzeuge für Forms, Bookmarks oder Mailentwürfe. |
 | LM Studio mit eigener Nextcloud | [Plugin 0.2.0 · DE/EN](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.2.0) · [Hub](https://lmstudio.ai/novaspace/nextcloud-connector) · [Anleitung](packaging/lmstudio-nextcloud/README.md) · [English](packaging/lmstudio-nextcloud/QUICKSTART.en.md) | Linux und Windows mit WSL. Leseprobe und Entzug mit 0.2.0-rc.1 bestanden. Der vollständige Weg vom Hub bis zum Rechteentzug im Chat ist noch offen. |
-| Lokaler MCP-Client | [MCP-Starter 1.38.0-rc.3](docs/mcp-starter-1.38.0-rc.3.md) | Mitgelieferte App 0.6.2-projekt1. Auf Nextcloud 34.0.2 wurden Projektzugriff, Inhaltssuche und Entzug der Freigaben geprüft. |
+| Lokaler MCP-Client | [NovaSpace ULC 1.38.0-rc.3.1](docs/ulc.md) | Drei Lesewerkzeuge für Dateisuche, Mindmaps und Deckkarten. ZIP mit App 0.6.2-projekt1 für eine frische Testinstanz. Linux-MCPB für bereits gekoppelte Profile. [Praxistests des unveränderten Lesekerns](docs/mcp-starter-1.38.0-rc.3.md#prüfstand-von-rc-3). |
 | ChatGPT mit eigener Nextcloud | [HTTPS-Anleitung](docs/novaspace-stufe-1-installationsanleitung.md) · [Pilotpaket 1.38.0-pilot.18.1](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18.1) | Enthält dieselbe App 0.6.3 wie der Einzeldownload. Ein vollständiger Erstlauf nach dieser Beta-Anleitung steht aus. |
 
 **Welche Tests gelten für das LM-Studio-Plugin?** Ein Testprogramm prüfte 0.2.0-rc.1 mit Nextcloud 35.0.4 und Steuer-App 0.6.6-rc.1. Es las die Testdatei auf Deutsch und Englisch. Nach dem Entzug der Lesefunktion und einer Änderung der Datei prüfte der Connector jeweils den Status und rief die Datei kein weiteres Mal ab. Der [Prüfbericht](packaging/lmstudio-nextcloud/PRUEFUNG.md) beschreibt den Umfang und die früheren Versuche mit `dev.3` und `dev.4`. Das Plugin `novaspace/nextcloud-connector` ist vom persönlichen Anschluss `novaspace/connector` getrennt.

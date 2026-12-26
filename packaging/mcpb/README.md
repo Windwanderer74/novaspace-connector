@@ -1,49 +1,62 @@
 <!-- SPDX-FileCopyrightText: Arne Dammann <https://novaspace.info/> -->
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 
-# NovaSpace MCP Connector Bundle
+# NovaSpace ULC · Universal Local Connector
 
-Dieses MCPB-Paket startet den lokalen NovaSpace-Connector per stdio in einer
-Linux-Umgebung mit Node.js 22 oder neuer. Es verwendet das unveränderte
-Starter-Programm **1.38.0-rc.3**. Nextcloud, die native Steuer-App und das
-private Gateway-Profil sind nicht Teil des Bundles.
+**Linux MCPB · 1.38.0-rc.3.1 · Node.js 22+** · [Downloads](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns73-ulc) · [Anleitung / Setup](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/ulc.md)
 
-## Einrichten
+## Deutsch
 
-1. Richte App, Dienstkonto und Gateway-Profil nach der
-   [Anleitung zum Starter 1.38.0-rc.3](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/mcp-starter-1.38.0-rc.3.md)
-   ein. Ein schon gekoppeltes Profil kannst du weiterverwenden.
-2. Öffne das Bundle in einem Client mit MCPB-Unterstützung auf Linux und
-   wähle den Ordner des Profils. Der Prozess muss unter dem Linux-Nutzer
-   laufen, dem die privaten Profildateien gehören.
+Mit dieser Erweiterung kann dein lokales KI-Programm in deiner eigenen Nextcloud
+Dateien suchen, Mindmaps lesen und Deckkarten öffnen. Es gelten die vorhandenen
+Leserechte. Der Client muss MCPB unter Linux unterstützen und Node.js ab Version 22
+starten können.
 
-Der Ordnerpfad wird lokal übergeben. Weder App-Passwort noch Schlüssel sind
-Teil des Bundles. Die freigegebenen Werkzeuge hängen unverändert von Profil
-und Nextcloud-Rechten ab. Dieses Paket ersetzt keinen Windows-Installer und
-ist keine Aussage über native MCPB-Unterstützung in LM Studio. Für LM Studio
-gilt der dokumentierte stdio- beziehungsweise WSL-Weg.
+1. **Erste Einrichtung** · Die Server-App und das private Verbindungsprofil sind
+   im MCPB nicht enthalten. Für eine frische Testinstanz nutze das ULC-ZIP und
+   die [Anleitung](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/ulc.md).
+   Installiere die enthaltene App 0.6.2-projekt1 niemals über eine vorhandene App.
+2. **Profil bereits gekoppelt** · Lade die Datei mit der Endung `.mcpb` und ihre
+   `.sha256`-Datei in denselben Ordner. Prüfe die Datei mit dem Befehl unten.
+   Öffne sie anschließend im Client und wähle den lokalen Profilordner.
+3. **Zugriff prüfen** · Der Client muss den Prozess unter dem Linux-Konto starten,
+   dem das Profil gehört. Teile eine Testkarte über ein eigenes Testboard nur
+   zum Lesen. Prüfe den Titel und entziehe die Boardfreigabe. Ein erneuter
+   Abruf im selben Prozess muss jetzt scheitern.
 
-## Bauen und prüfen
+## English
 
-Vom Repository-Hauptverzeichnis aus. Für den Prüflauf werden Python 3.10+
-und Node.js 22+ benötigt.
+Use a Linux MCPB client with Node.js 22 or later to search files and read mind
+maps and Deck cards in your own Nextcloud. Access is read-only and follows
+your existing permissions.
+
+1. **First setup** · The MCPB omits the server app and private gateway profile.
+   For a fresh test instance, use the ULC ZIP and follow the
+   [setup guide](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/ulc.md).
+   Never install its bundled app over an existing installation.
+2. **Already paired** · Download the `.mcpb` and its `.sha256` file into the same
+   directory. Verify the download with the command below. Open it in your client
+   and select your existing private profile directory. The Linux user running
+   the connector must own that directory.
+3. **Check access** · Share a private test board for reading only. Read one card,
+   remove the board share and repeat the same call. The second call must fail.
+
+## Prüfsumme / Checksum
+
+```sh
+sha256sum -c novaspace-mcp-connector-1.38.0-rc.3.1.mcpb.sha256
+```
+
+## Build and verification
+
+From the repository root, use Python 3.10+ and Node.js 22+.
 
 ```sh
 python3 packaging/mcpb/build.py \
-  --output dist/novaspace-mcp-connector-1.38.0-rc.3.mcpb --smoke
-npx --yes @anthropic-ai/mcpb@2.1.2 validate packaging/mcpb/manifest.json
+  --output dist/novaspace-mcp-connector-1.38.0-rc.3.1.mcpb --smoke
 ```
 
-Der Build akzeptiert nur den geprüften ZIP-Stand aus `downloads/` und erzeugt
-eine separate SHA-256-Datei. Der lokale Test entpackt das Bundle und nutzt
-den im Manifest eingetragenen Programmaufruf. Er prüft ein fehlendes Profil,
-Dateisuche, Mindmap, Deck und die Kombination mit simuliertem RAG. Die
-Prüfprofile sind temporär. Es wird keine echte NovaSpace-Instanz kontaktiert.
-
-## Veröffentlichung
-
-Vor der öffentlichen Freigabe den Import in einem tatsächlichen
-MCPB-fähigen Linux-Client prüfen. Danach das geprüfte Artefakt samt
-Prüfsumme an ein GitHub-Release hängen. Für das offizielle MCP Registry
-erst dann die tatsächliche Release-URL und SHA-256 in `server.json`
-übernehmen und die Einreichung separat durchführen.
+The build verifies the ULC ZIP, the unchanged 1.38.0-rc.3 executable and the
+MIT notice for `@nodable/entities` 3.1.0. The smoke test runs the packaged
+executable over `stdio` with temporary profiles and simulated Nextcloud
+responses. It does not test graphical import into a desktop client.

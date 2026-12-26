@@ -10,3 +10,4 @@ f583922ca3e93bb3db4bcd4cf8f9e64adb8c7325ddef21b7e2be6eb2bf9302fb  NovaSpace-LMSt
 0328cf177b6298feb3c8e20e8cfa1b1c8be6f84ff68aae0e68e1e0ceeffda62f  prepare-063.php
 ef407128a975348584337b7ceee64a2a46cab3f7d47ce40807d047fdfae0b657  NovaSpace-LMStudio-Nextcloud-0.2.0.zip
 4469e6b0fd7e80b5b4867e103cb8c4043aac5fa2556a960179eda4d95ebea010  NovaSpace-LMStudio-0.1.38-Quellcode.zip
+97a5f913b1cdb3e7f1c4aa0897deeca768a87a6f67719dcc5421a5bc7aa21a5a  novaspace-ulc-1.38.0-rc.3.1.zip

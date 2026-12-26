@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: Arne Dammann <https://novaspace.info/>
 # SPDX-License-Identifier: AGPL-3.0-or-later
-name: NovaSpace MCPB Linux prerelease
+name: NovaSpace ULC and Linux MCPB prerelease
 
 'on':
   push:
@@ -11,7 +11,7 @@ name: NovaSpace MCPB Linux prerelease
 
 permissions: {}
 concurrency:
-  group: novaspace-mcpb-1-38-0-rc3-release
+  group: novaspace-mcpb-1-38-0-rc3-1-release
   cancel-in-progress: false
 
 jobs:
@@ -22,35 +22,45 @@ jobs:
     permissions:
       contents: write
     env:
-      RELEASE_TAG: mcpb-1.38.0-rc.3
-      BUNDLE_SHA256: fa44d5bd34d2f3cbb367b3799914fe5c5d502f3bc94685dbcc09721edacc4ad0
-      BUNDLE: dist/novaspace-mcp-connector-1.38.0-rc.3.mcpb
+      RELEASE_TAG: mcpb-1.38.0-rc.3.1
+      ARCHIVE: downloads/novaspace-ulc-1.38.0-rc.3.1.zip
+      BUNDLE: dist/novaspace-mcp-connector-1.38.0-rc.3.1.mcpb
+      NOTES: packaging/mcpb/RELEASE-1.38.0-rc.3.1.md
+      ARCHIVE_SHA256: 97a5f913b1cdb3e7f1c4aa0897deeca768a87a6f67719dcc5421a5bc7aa21a5a
+      BUNDLE_SHA256: 24d5c56d75e5129eb52efe3643d45b92d50a739ce77eae0117a02bab5fc2e32b
     steps:
       - name: Check out the release commit
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24'
-      - name: Rebuild, test and verify the exact Linux bundle
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Verify the ULC ZIP and rebuild the Linux extension
         shell: bash
         run: |
-          python3 packaging/mcpb/build.py --output "$BUNDLE" --smoke
+          set -euo pipefail
+          printf '%s  %s\n' "$ARCHIVE_SHA256" "$ARCHIVE" | sha256sum --strict --check
+          printf '%s  %s\n' "$ARCHIVE_SHA256" "${ARCHIVE##*/}" | cmp - "$ARCHIVE.sha256"
+          echo "233fdb0a2e30cdd125e929405707e6b8c602ae710c248ada3d96a433aa19d2e6  $NOTES" | sha256sum --strict --check
+          python3 packaging/mcpb/build.py --starter-zip "$ARCHIVE" --output "$BUNDLE" --smoke
           printf '%s  %s\n' "$BUNDLE_SHA256" "$BUNDLE" | sha256sum --strict --check
-      - name: Publish the Linux prerelease
+          printf '%s  %s\n' "$BUNDLE_SHA256" "${BUNDLE##*/}" | cmp - "$BUNDLE.sha256"
+      - name: Publish both ULC packages and checksums as a single prerelease
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           if git show-ref --verify --quiet "refs/tags/$RELEASE_TAG" ||
             gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo 'The release or tag already exists; refusing to replace it.' >&2
             exit 1
           fi
-          gh release create "$RELEASE_TAG" "$BUNDLE" "$BUNDLE.sha256" \
+          gh release create "$RELEASE_TAG" "$ARCHIVE" "$ARCHIVE.sha256" "$BUNDLE" "$BUNDLE.sha256" \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "NovaSpace MCPB 1.38.0-rc.3 · Linux pilot" \
-            --notes-file packaging/mcpb/RELEASE-1.38.0-rc.3.md --prerelease --latest=false
+            --title "NovaSpace ULC 1.38.0-rc.3.1 · Universal Local Connector · ZIP + Linux MCPB" \
+            --notes-file "$NOTES" --prerelease --latest=false

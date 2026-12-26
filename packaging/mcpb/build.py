@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: Arne Dammann <https://novaspace.info/>
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Repackage the published local starter, without changing its code or rights."""
+"""Build the Linux MCPB from the checked ULC ZIP and preserve the reader and notices."""
 
 import argparse
 import hashlib
@@ -12,10 +12,12 @@ from pathlib import Path, PurePosixPath
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 HERE = Path(__file__).resolve().parent
-VERSION = "1.38.0-rc.3"
-STARTER = f"novaspace-mcp-starter-{VERSION}"
-ARCHIVE_SHA256 = "b4905a564b103941efa263889221462abdd52b8a7801155398a66c3ae814b2d2"
+VERSION = "1.38.0-rc.3.1"
+STARTER = f"novaspace-ulc-{VERSION}"
+ARCHIVE_SHA256 = "97a5f913b1cdb3e7f1c4aa0897deeca768a87a6f67719dcc5421a5bc7aa21a5a"
 CONNECTOR_SHA256 = "da29cce01654ea349718992d5a255c14cb95cb4c97a5ce9ded8c129d66cad273"
+NODABLE_NOTICE = "licenses/@nodable/entities/LICENSE"
+NODABLE_SHA256 = "750cb3fb6362804957ef52caaf9b5c824015be44d494637330d7cd8834d31d40"
 ROOT_FILES = {
     "connector.cjs", "connector.cjs.LEGAL.txt", "LICENSE",
     "BUILD.cjs", "package.json", "package-lock.json",
@@ -29,7 +31,7 @@ def sha256(data):
 def load_starter(path):
     archive = path.read_bytes()
     if sha256(archive) != ARCHIVE_SHA256:
-        raise SystemExit("Starter ZIP does not match the published SHA-256.")
+        raise SystemExit("ULC ZIP does not match the expected SHA-256.")
     payload = {}
     with ZipFile(io.BytesIO(archive)) as starter:
         for info in starter.infolist():
@@ -47,17 +49,20 @@ def load_starter(path):
     if not ROOT_FILES <= payload.keys() or not all(
         required in payload for required in ("src/stdio.ts", "src/lib/connection-functions.json")
     ) or not any(name.startswith("licenses/") for name in payload):
-        raise SystemExit("Starter package is incomplete.")
+        raise SystemExit("ULC package is incomplete.")
     if sha256(payload["connector.cjs"]) != CONNECTOR_SHA256:
         raise SystemExit("Connector does not match the published SHA-256.")
+    if sha256(payload.get(NODABLE_NOTICE, b"")) != NODABLE_SHA256:
+        raise SystemExit("Missing or modified MIT notice for @nodable/entities.")
     return payload, fixture
 
 
 def build(payload, output):
     manifest = (HERE / "manifest.json").read_bytes()
     spec = json.loads(manifest)
-    if spec["version"] != VERSION or spec["server"]["entry_point"] not in payload:
-        raise SystemExit("Manifest does not match the starter version or executable.")
+    if (spec["name"] != "novaspace-mcp-connector" or spec["version"] != VERSION
+            or spec["server"]["entry_point"] != "connector.cjs"):
+        raise SystemExit("Manifest does not match the ULC identity, version or executable.")
     files = {**payload, "manifest.json": manifest,
              "manifest.json.license": (HERE / "manifest.json.license").read_bytes(),
              "README.md": (HERE / "README.md").read_bytes()}
@@ -86,6 +91,8 @@ def smoke(bundle, fixture):
         with ZipFile(bundle) as archive:
             if archive.testzip() is not None:
                 raise SystemExit("MCPB archive failed its integrity check.")
+            if sha256(archive.read(NODABLE_NOTICE)) != NODABLE_SHA256:
+                raise SystemExit("The MCPB does not contain the expected Nodable notice.")
             archive.extractall(stage)
         spec = json.loads((stage / "manifest.json").read_bytes())
         cfg = spec["server"]["mcp_config"]
