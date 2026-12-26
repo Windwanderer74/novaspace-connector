@@ -1,0 +1,69 @@
+# SPDX-FileCopyrightText: 2026 Arne Dammann <https://novaspace.info/>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: NovaSpace AIO Beta 4 · Kurzanleitungen in den Versionshinweisen verlinken
+'on':
+  push:
+    branches: [aio-beta4-attachments]
+    paths: ['.github/workflows/aio-beta4-quickstart.yml']
+permissions: {}
+concurrency: aio-beta4-draft
+jobs:
+  notes:
+    if: >-
+      github.repository == 'Windwanderer74/novaspace-connector' &&
+      github.ref == 'refs/heads/aio-beta4-attachments' &&
+      github.event.before == '788c12f0c2fd59585723999cbc542569d35a4651'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Update only the description of the Windows Beta 4 prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          API: repos/Windwanderer74/novaspace-connector
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          for lang in de en; do
+            gh api "$API/contents/docs/aio-beta4-windows.$lang.md?ref=main" --jq .sha | grep -Eq '^[0-9a-f]{40}$'
+          done
+          gh api "$API/releases/498642643" > original.json
+          cat > notes.md <<'END_NOTES'
+          [**Windows 11 x64 · ZIP · 935,86 MB**](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip)
+          
+          [**Kurzanleitung**](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/aio-beta4-windows.de.md) · [**Quick start**](https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/aio-beta4-windows.en.md)
+          
+          ## Deutsch
+          
+          Deine eigene Nextcloud mit Dateien, Deck, Mindmap, Kalender, Kontakten, Notizen, Office, Texterkennung und Volltextsuche. LM Studio ist optional.
+          
+          **Voraussetzungen für Windows 11 x64** · Docker Desktop separat installieren und mit Linux-Containern starten. Nur die Windows-ZIP laden, vollständig entpacken und Start.html öffnen. Bei der Einrichtung lädt der Installer bei Bedarf Collabora CODE nach (285 MB). Unter „Adminpasswort zeigen“ erscheinen nsadmin und das Erstpasswort.
+          
+          Unsignierte Beta für entbehrliche Testdaten in einer separaten Docker-Umgebung. Neuinstallation bis 05.02.2027. Wiederherstellung noch ungeprüft.
+          
+          ## English
+          
+          Your own Nextcloud with files, Deck, mind maps, calendars, contacts, notes, Office, OCR and full-text search. LM Studio is optional.
+          
+          **Windows 11 x64 requirements** · Install Docker Desktop separately and start it with Linux containers. Extract the entire Windows ZIP and open Start.html. Setup downloads Collabora CODE if needed (285 MB). Select “Show admin password” for the nsadmin account and initial password.
+          
+          Unsigned beta for disposable test data in an isolated Docker environment. New installations through 5 February 2027. Restore has not been verified.
+          
+          **SHA-256 · Windows ZIP**
+          `bc3707293879be196d242e153feac4f4beabe8d445bf00c1059a734ada31e619`
+          END_NOTES
+          python3 -I - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          rel = json.loads(Path("original.json").read_text())
+          assert rel["id"] == 498642643 and rel["tag_name"] == "aio-v0.11.16-beta.4"
+          assert rel["prerelease"] and not rel["draft"] and len(rel["assets"]) == 10
+          assert hashlib.sha256(rel["body"].replace("\r\n","\n").strip().encode()).hexdigest() == "d6f6a2dadfec22c59613752587285faf9c732527074173123537de1688cb9d06"
+          body = Path("notes.md").read_text().strip()
+          assert hashlib.sha256(body.encode()).hexdigest() == "ccf1abd7c4e7d320977398b77fa4e77ca1e5b7c0c73e52a504ccd3b4e8d50d85"
+          Path("patch.json").write_text(json.dumps({"body": body}))
+          PY
+          gh api --method PATCH "$API/releases/498642643" --input patch.json > updated.json
+          jq -e --slurpfile request patch.json '.id == 498642643 and .prerelease and (.draft|not) and (.assets|length == 10) and ((.body | gsub("\r";"")) == $request[0].body)' updated.json
