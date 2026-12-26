@@ -4,35 +4,35 @@
 
 # NovaSpace KI Connector
 
-Finde mit deiner KI eine Datei in Nextcloud, lies eine Projektnotiz oder rufe eine Karte aus Deck auf. Du entscheidest, welche Inhalte und Aktionen du freigibst.
+Verbinde LM Studio mit deiner eigenen Nextcloud oder mit deinem NovaSpace-Konto. Gib deiner KI zum Beispiel eine Textdatei zum Lesen oder lass sie eine Deckkarte finden. In deiner Cloud entscheidest du für jede Verbindung, welche Funktionen erlaubt sind.
 
-[Einrichtung](#wie-richte-ich-das-ein) · [Zugriffsrechte](#was-darf-die-ki) · [Funktionsumfang](#welche-funktionen-bekomme-ich-mit-meinem-paket) · [Downloads](https://novaspace.info/index.php/apps/novaspace_site/downloads) · [Technik](#technische-dokumentation-und-entwicklungsstand) · [English · Your own Nextcloud](packaging/lmstudio-nextcloud/QUICKSTART.en.md) · [English · NovaSpace account](components/local/lmstudio/connector/README.md#english) · [English · Online Connector](docs/online-connector-quick-start.en.md)
+[English · Choose your setup](docs/downloads.en.md) · [Downloads auf NovaSpace](https://novaspace.info/index.php/apps/novaspace_site/downloads) · [Freigaben](#was-darf-die-ki) · [Funktionsumfang](#welche-funktionen-bekomme-ich-mit-meinem-paket) · [Technik](#technische-dokumentation-und-entwicklungsstand)
 
 ## Wie richte ich das ein?
 
+| Was hast du vor? | Was brauchst du? | Wo fängst du an? |
+| --- | --- | --- |
+| **Ich habe eine eigene Nextcloud.** | Nextcloud-Connector für LM Studio **0.2.0** auf Linux oder Windows mit WSL. **Die Steuer-App auf dem Server ist erforderlich.** | [Anleitung](packaging/lmstudio-nextcloud/README.md) · [Plugin im Hub](https://lmstudio.ai/novaspace/nextcloud-connector) |
+| **Ich habe ein NovaSpace-Konto.** | NovaSpace-Connector für LM Studio **0.1.38** unter Windows. Die App ist schon eingerichtet. | [Anmelden und persönlichen Starter laden](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns619-account) |
+| **Ich verwalte den Nextcloud-Server.** | NovaSpace-Connector-App **0.6.3** als Vorabversion für das LM-Studio-Plugin der eigenen Nextcloud. Ein separates Dienstkonto braucht keine Adminrechte. | [Server-App installieren](docs/steuer-app-0.6.3.md) · [Archiv](downloads/novaspace-platform-app-0.6.3.tar.gz?raw=true) |
+| **Ich möchte eine neue Cloud einrichten.** | NovaSpace All-in-One für Windows ist in Vorbereitung. | [Vorschau](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns71-aio) |
+
 ### LM Studio mit deiner eigenen Nextcloud
 
-**Du brauchst die [NovaSpace-Steuer-App](docs/steuer-app-0.6.3.md) auf deinem Nextcloud-Server.** Deine Administration installiert sie einmalig und richtet ein separates Dienstkonto ohne Adminrechte ein. Ein Konto auf novaspace.info brauchst du dafür nicht.
-
-Dann installierst du auf deinem Rechner das [Plugin für die eigene Nextcloud](packaging/lmstudio-nextcloud/README.md) (`novaspace/nextcloud-connector`, 0.2.0). Es läuft unter Linux oder Windows mit WSL. Den MCP-Starter brauchst du dafür nicht.
+Die Administration installiert zuerst die [Steuer-App](docs/steuer-app-0.6.3.md) und richtet das Dienstkonto ein. Dann öffnest du [`novaspace/nextcloud-connector`](https://lmstudio.ai/novaspace/nextcloud-connector) in LM Studio. Dafür brauchst du kein NovaSpace-Konto. [Deutsch](packaging/lmstudio-nextcloud/README.md) · [English](packaging/lmstudio-nextcloud/QUICKSTART.en.md)
 
 ### LM Studio mit deinem NovaSpace-Konto
 
-Du hast eine Einladung zu NovaSpace und nutzt Windows? Melde dich auf [NovaSpace](https://novaspace.info/) an und wähle **KI einrichten → In LM Studio installieren**. Du brauchst keine eigene Server-App. Die [Windows-Anleitung](https://novaspace.info/index.php/apps/novaspace_site/anleitungen?kapitel=lm-studio-installieren) führt dich durch die Einrichtung von `novaspace/connector` (0.1.38).
+Der persönliche Windows-Starter verbindet `novaspace/connector` mit deinem Konto. Nur angemeldete Mitglieder können ihn auf NovaSpace herunterladen. Auf GitHub steht der [Quellcode](components/local/lmstudio/connector/README.md). [Windows-Anleitung](https://novaspace.info/index.php/apps/novaspace_site/anleitungen?kapitel=lm-studio-installieren)
+
+### Andere KI-Programme mit deiner eigenen Nextcloud
+
+- **[NovaSpace ULC · Universal Local Connector](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns73-ulc)** für KI-Programme, die einen lokalen MCP-Server über `stdio` starten. Das ZIP enthält eine eigene Steuer-App für eine frische Testinstallation. Ersetze keine bestehende App.
+- **[ChatGPT über HTTPS](docs/novaspace-stufe-1-installationsanleitung.md)** benötigt einen erreichbaren Serverdienst und eine persönliche Anmeldung. Die Anleitung ist eine Beta. Der vollständige Erstlauf anhand dieser Anleitung steht aus.
 
 ### NovaSpace All-in-One · In Entwicklung
 
-Du möchtest eine neue lokale NovaSpace-Umgebung einrichten? All-in-One soll die Steuer-App und die KI-Anbindung gemeinsam vorbereiten. Es gibt noch keinen öffentlichen Download.
-
-<details>
-<summary>Weitere KI-Programme mit der eigenen Nextcloud verbinden</summary>
-
-- **[Lokaler MCP-Client](docs/mcp-starter-1.38.0-rc.3.md)** – Starter für Linux oder WSL. Unterstützt dein Programm `stdio`, kannst du damit eine Testkarte in Deck aufrufen.
-- **[ChatGPT](docs/novaspace-stufe-1-installationsanleitung.md)** – Über HTTPS prüfen, ob nur das freigegebene Deck-Board lesbar ist. Die Anleitung ist eine Beta. Der vollständige Erstlauf mit ChatGPT steht noch aus.
-
-Nutze die Steuer-App aus der jeweiligen Anleitung. Der MCP-Starter bringt eine eigene App-Version mit.
-
-</details>
+Das Windows-Paket soll die eigene Cloud, KI-Anbindung, Dokumentensuche, Texterkennung, Office und Projektverwaltung zusammen einrichten. Es gibt noch keinen Download.
 
 <details>
 <summary>Erste Leseprobe mit LM Studio und deiner eigenen Nextcloud</summary>
@@ -52,15 +52,15 @@ Vergleiche die Liste mit dem Ordner in Nextcloud. Entziehe die Freigabe und wied
 - **Wohin gelangen meine Daten?** Abgerufene Inhalte gehen an das verwendete Modell und können im Chat bleiben. Nutzt du einen externen Anbieter, erhält auch dieser die abgerufenen Inhalte.
 - **Wie nehme ich eine Freigabe zurück?** Entziehe in Nextcloud das einzelne Recht oder die Freigabe für den Ordner. Lass die Datei erneut über den Connector abrufen und prüfe, ob der Zugriff gesperrt ist. Bereits im Chat enthaltene Texte werden dadurch nicht gelöscht.
 
-[Schalter und Datenwege im LM-Studio-Plugin](packaging/lmstudio-nextcloud/README.md#auswahl-in-lm-studio) · [Zugriff beim MCP-Starter entziehen und prüfen](docs/mcp-starter-1.38.0-rc.3.md#6-zugriff-entziehen-und-wirkung-prüfen) · [Sicherheitsproblem vertraulich melden](SECURITY.md)
+[Schalter und Datenwege im LM-Studio-Plugin](packaging/lmstudio-nextcloud/README.md#auswahl-in-lm-studio) · [Zugriff beim lokalen Connector entziehen und prüfen](docs/mcp-starter-1.38.0-rc.3.md#6-zugriff-entziehen-und-wirkung-prüfen) · [Sicherheitsproblem vertraulich melden](SECURITY.md)
 
 **Was wurde geprüft?** Ein automatisierter Test mit Plugin 0.2.0-rc.1 und Nextcloud 35.0.4 las die freigegebene Testdatei auf Deutsch und Englisch. Nach Entzug der Lesefunktion gab es in beiden Sprachen keinen weiteren Dateiabruf. Der vollständige Test im Modellchat mit der Hub-Installation steht aus. [Prüfbericht zum Plugin, einschließlich früherer Tests](packaging/lmstudio-nextcloud/PRUEFUNG.md)
 
 [![OpenSSF Best Practices – Passing für den NovaSpace Online Connector](https://www.bestpractices.dev/projects/17537/badge)](https://www.bestpractices.dev/en/projects/17537/passing)
-[![Toolpulse-Siegel – Registereintrag des lokalen MCP-Starters](https://toolpulse.avanciq.com/seal/io-github-windwanderer74-novaspace-connector-fcfea6.svg)](https://toolpulse.avanciq.com/s/io-github-windwanderer74-novaspace-connector-fcfea6/#seal)
+[![Toolpulse-Siegel – Registereintrag des lokalen MCP-Connectors](https://toolpulse.avanciq.com/seal/io-github-windwanderer74-novaspace-connector-fcfea6.svg)](https://toolpulse.avanciq.com/s/io-github-windwanderer74-novaspace-connector-fcfea6/#seal)
 [![REUSE – Lizenzprüfung für das gesamte Repository](https://github.com/Windwanderer74/novaspace-connector/actions/workflows/novaspace-reuse.yml/badge.svg?branch=main&event=push)](https://github.com/Windwanderer74/novaspace-connector/actions/workflows/novaspace-reuse.yml?query=branch%3Amain+event%3Apush)
 
-OpenSSF **Passing** gilt für den **NovaSpace Online Connector**. Das Siegel von **Toolpulse by Avanciq** dokumentiert Änderungen am öffentlichen MCP-Registereintrag des **lokalen MCP-Starters**. **REUSE** prüft Lizenz- und Urheberrechtsangaben im gesamten Repository.
+OpenSSF **Passing** gilt für den **NovaSpace Online Connector**. Das Siegel von **Toolpulse by Avanciq** dokumentiert Änderungen am öffentlichen MCP-Registereintrag des **lokalen MCP-Connectors**. **REUSE** prüft Lizenz- und Urheberrechtsangaben im gesamten Repository.
 
 ## Was ist NovaSpace?
 
@@ -86,6 +86,7 @@ Mit eingerichteter Inhaltssuche kannst du die Fundstellen in den freigegebenen D
 
 | Verbindung | Forms, Bookmarks und Mailentwürfe |
 | --- | --- |
+| [NovaSpace ULC](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns73-ulc) | Nur Dateisuche, Mindmaps und Deckkarten. Keine Schreibwerkzeuge. |
 | Bestehender NovaSpace-Onlinezugang mit ChatGPT | Im [Praxistest mit ChatGPT vom 8. Dezember 2026](docs/updates/wave2-live-evidence.md) wurden Antworten gelesen, Lesezeichen gesucht und ein Entwurf ohne Versand gespeichert. |
 | Persönlicher [LM-Studio-Anschluss](components/local/lmstudio/connector/README.md) | Im Quellcode enthalten. Die Tests für diese Funktionen nutzten simulierte Nextcloud-Antworten. |
 | Eigene Nextcloud mit [Steuer-App 0.6.3](docs/steuer-app-0.6.3.md) | Forms, Bookmarks und Mailentwürfe sind in dieser App-Version, im LM-Studio-Plugin 0.2.0 und im MCP-Pilotpaket `pilot.18.1` für die eigene Nextcloud noch nicht enthalten. |
@@ -115,7 +116,7 @@ Das ZIP enthält Plugin, Anleitungen und Quellcode. Mit `Start.cmd` startest du 
 
 ### Dein NovaSpace-Konto in LM Studio · Quellcode 0.1.38
 
-**Deinen persönlichen Windows-Starter** erhältst du nach der Anmeldung unter **KI einrichten → In LM Studio installieren**. Das ZIP auf GitHub enthält den Quellcode.
+**Deinen persönlichen Windows-Starter** erhältst du nach der Anmeldung auf der [NovaSpace-Downloadseite](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns619-account). Das ZIP auf GitHub enthält den Quellcode.
 
 [Anleitung für Windows](https://novaspace.info/index.php/apps/novaspace_site/anleitungen?kapitel=lm-studio-installieren) · [Deutsch / English](components/local/lmstudio/connector/README.md) · [24 Feldhilfen](components/local/lmstudio/connector/Feldhilfe.md) · [Quellcode (ZIP)](downloads/NovaSpace-LMStudio-0.1.38-Quellcode.zip?raw=true) · [SHA-256](downloads/NovaSpace-LMStudio-0.1.38-Quellcode.zip.sha256?raw=true)
 
@@ -129,6 +130,9 @@ Unter **Sprache / Language** wählst du die Sprache für Meldungen und neue Rüc
 
 Diese Vorabversion ist auch im [MCP-Pilotpaket 1.38.0-pilot.18.1](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18.1) enthalten.
 
+<details>
+<summary>Für Testinstanzen · Steuer-App 0.6.6-rc.1 und Profilübernahme</summary>
+
 ### KI-Verbindungen für die eigene Nextcloud · 0.6.6-rc.1
 
 **Nur für eine separate Testinstanz** · [Vorabversion für Nextcloud 34 und 35](docs/steuer-app-0.6.6-rc.1.md). Für den Einstieg mit dem Plugin 0.2.0 kannst du bei 0.6.3 bleiben.
@@ -137,29 +141,20 @@ Wähle die Verbindung und suche direkt nach einer Funktion. Neue Verbindungen st
 
 **Du möchtest von 0.6.3 wechseln?** [Sichere zuerst das öffentliche Profil](docs/steuer-app-0.6.6-rc.1.md#update-von-063). Ein einfacher Austausch des App-Ordners kann den KI-Zugang unterbrechen.
 
-<details>
-<summary>Andere KI-Programme und besondere Installationswege</summary>
-
-### Einstieg mit dem MCP-Starter 1.38.0-rc.3
-
-Für lokale KI-Programme mit `stdio`. Dieser Starter enthält die Steuer-App 0.6.2-projekt1. Wenn du das LM-Studio-Plugin 0.2.0 verwendest, folge der [Anleitung für die eigene Nextcloud](packaging/lmstudio-nextcloud/README.md).
-
-[Steuer-App und lokalen Starter herunterladen (ZIP)](downloads/novaspace-mcp-starter-1.38.0-rc.3.zip?raw=true) · [SHA-256 für das Starter-ZIP](downloads/novaspace-mcp-starter-1.38.0-rc.3.zip.sha256?raw=true)
-
-**Für den Anfang reicht eine Testkarte in Deck.** Eine Mindmap, OCR und der Suchdienst sind dafür nicht nötig. Inhaltssuche in freigegebenen Dokumenten ist ein eigener, optionaler Schritt.
-
-Bei der [Suchprobe mit Nextcloud 34.0.2](docs/mcp-starter-1.38.0-rc.3.md#prüfstand-von-rc-3) führte „Gartenlaterne“ zu Seite 1 von `Testseite.pdf`. Nach Entzug der Freigabe lieferte dieselbe Sitzung keine Fundstelle mehr.
-
-<details>
-<summary>Anleitungen für neue und bereits gekoppelte MCP-Profile</summary>
-
-| Wo stehst du? | Dein nächster Schritt |
-| --- | --- |
-| **Noch keine Verbindung eingerichtet** | Die [Einbauanleitung für die eigene Nextcloud](docs/mcp-starter-1.38.0-rc.3.md) führt von der Steuer-App bis zur ersten Deckkarte. Dazu brauchst du Zugriff auf den App-Ordner und den Nextcloud-Befehl `occ` oder Hilfe von deinem Admin. |
-| **Profil schon gekoppelt, Linux-Client mit MCPB-Unterstützung** | Auf der [Release-Seite des Linux-MCPB-Vorabpakets](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3) die `.mcpb`-Datei herunterladen und den vorhandenen Profilordner auswählen. Das Paket installiert nichts auf dem Server. |
-| **LM Studio oder ein anderer lokaler Client mit stdio** | Den Connector aus dem Starter verwenden. Die [Anleitung zur Client-Konfiguration](docs/mcp-starter-1.38.0-rc.3.md#5-mcp-client-starten-und-ersten-treffer-prüfen) zeigt die Einstellungen für Linux und WSL. |
-
 </details>
+
+<details>
+<summary>Weitere Anschlüsse und technische Testpakete</summary>
+
+<a name="einstieg-mit-dem-mcp-starter-1380-rc3"></a>
+
+### NovaSpace ULC · Universal Local Connector
+
+Der ULC findet freigegebene Dateien und liest Mindmaps und Deckkarten. Er bietet drei Lesewerkzeuge. Linux oder Windows mit WSL und ein lokaler MCP-Client mit `stdio` sind erforderlich. Die LM-Studio-Plugins und der ChatGPT-Zugang funktionieren unabhängig vom ULC.
+
+[ULC 1.38.0-rc.3.1 mit Prüfsumme und Einrichtungshinweisen](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns73-ulc) · [Bisherige Praxistests](docs/mcp-starter-1.38.0-rc.3.md#prüfstand-von-rc-3)
+
+Für eine neue Testinstanz enthält das ZIP die Steuer-App **0.6.2-projekt1**. Die Administration installiert sie manuell. Das Werkzeug zum Hinterlegen des Vertrauensprofils akzeptiert die App 0.6.3 nicht. Behalte deine vorhandene App und ihr Profil.
 
 <a name="vollständigen-connector-für-nextcloud-34-herunterladen"></a>
 
