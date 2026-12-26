@@ -1,0 +1,291 @@
+{
+  "format": 1,
+  "stand": "2026-12-26",
+  "bereich": "NovaSpace · Aktuelle Vertriebswege und ausgewählte interne Vergleichsstände",
+  "repository": "https://github.com/Windwanderer74/novaspace-connector",
+  "commit": "d5164db9842471de3e588eccfc64614e70018f72",
+  "produktgeneration": null,
+  "grundlage": "https://github.com/Windwanderer74/novaspace-connector/blob/d5164db9842471de3e588eccfc64614e70018f72/docs/SOURCE_STATUS.md",
+  "pakete": [
+    {
+      "id": "aio-windows",
+      "produkt": "NovaSpace All-in-One für Windows",
+      "version": "0.11.16-beta.4",
+      "tag": "aio-v0.11.16-beta.4",
+      "github_vorabversion": true,
+      "verteilung": "Öffentliche Windows-Beta",
+      "beleg": "https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.4",
+      "quelle": "Quellen-ZIP → VERSION und Technik/Komponenten.json",
+      "interner_stand": "10",
+      "windows_dateiversion": "0.11.16.4",
+      "manifest_ist": "0.11.16.1",
+      "exe_sha256": "c878e3273696d256ec43907038ad591db35ff85b1fd5c519a167caee117e7c21",
+      "voraussetzungen": "Windows 11 x64, Docker Desktop mit Linux-Containern, Compose ab Version 2. LM Studio optional.",
+      "komponenten": {
+        "novaspace_platform": "0.6.6.20",
+        "novaspace_documents": "0.2.3",
+        "novaspace_capsules": "0.2.20",
+        "mcp_projekte": "1.38.0-aio.16",
+        "mcp_quellstand": "1.38.0-pilot.18.1",
+        "nextcloud_office": "12.0.4",
+        "collabora_code_nachladen": "26.4.603"
+      },
+      "dateien": [
+        {
+          "name": "NovaSpace-B4-Laufzeiten.zip",
+          "sha256": "aeb52e5d72f985deed89058c6bbcfcde7f35c986bf0761f7b4ca10d03e2b4924"
+        },
+        {
+          "name": "NovaSpace-B4-Nextcloud-Quellen.zip",
+          "sha256": "766d4e89a180274c006618e00320334d3a68017a5bfca1daf16cbacb879da16a"
+        },
+        {
+          "name": "NovaSpace-B4-Systemquellen-01.zip",
+          "sha256": "bfd183f89fdc9ea244255a66e066b5e1cde13e553f35123c3be3311a691d15ac"
+        },
+        {
+          "name": "NovaSpace-B4-Systemquellen-02.zip",
+          "sha256": "54d6b01d29ca3b26a6fa122540941ba8369f42a45425a4e7b6aa5907ef8a8309"
+        },
+        {
+          "name": "NovaSpace-B4-Systemquellen-03.zip",
+          "sha256": "9b6537c7a98751d023b843ae6a1a09671d13172c4c37bdd632167ef46850e59e"
+        },
+        {
+          "name": "NovaSpace-B4-Systemquellen-04.zip",
+          "sha256": "0059ee3c6b9ad0e46fbc6850c2df6678e7b224396dff9ea8bae0509377f7b400"
+        },
+        {
+          "name": "NovaSpace-B4-Systemquellen-05.zip",
+          "sha256": "f1a55983d02d672b0963b25d9ce1e957508f5ee815e9f17554c3b3ffd1789964"
+        },
+        {
+          "name": "NovaSpace-Lokal-11-R16-Beta4-Quellen.zip",
+          "sha256": "9173fa0e11b190536c1a896aaca06463ec828f21b2489395a203c6e6b67a173e"
+        },
+        {
+          "name": "NovaSpace-Lokal-11-R16-Beta4-SHA256SUMS.txt",
+          "sha256": "4cd1cfac001168ffc39da92199787eeaad78e690e36a8f0764341ea373537ebf"
+        },
+        {
+          "name": "NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip",
+          "sha256": "bc3707293879be196d242e153feac4f4beabe8d445bf00c1059a734ada31e619"
+        }
+      ]
+    },
+    {
+      "id": "lm-konto",
+      "produkt": "NovaSpace für LM Studio · NovaSpace-Konto",
+      "version": "0.1.38",
+      "tag": "lmstudio-novaspace-v0.1.38",
+      "github_vorabversion": false,
+      "verteilung": "Quellcode auf GitHub, persönlicher Start über NovaSpace",
+      "beleg": "https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-novaspace-v0.1.38",
+      "quelle": "components/local/lmstudio/connector/plugin/package.json",
+      "plugin": "novaspace/connector",
+      "revision": 38,
+      "voraussetzungen": "Windows, LM Studio, freigeschaltetes NovaSpace-Konto",
+      "kern_laut_dokumentation": "1.37.3-local.2",
+      "dateien": [
+        {
+          "name": "NovaSpace-LMStudio-0.1.38-Quellcode.zip",
+          "sha256": "4469e6b0fd7e80b5b4867e103cb8c4043aac5fa2556a960179eda4d95ebea010"
+        }
+      ]
+    },
+    {
+      "id": "lm-nextcloud",
+      "produkt": "NovaSpace für LM Studio · Eigene Nextcloud",
+      "version": "0.2.0",
+      "tag": "lmstudio-nextcloud-v0.2.0",
+      "github_vorabversion": false,
+      "verteilung": "Öffentlicher Plugin-Download",
+      "beleg": "https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.2.0",
+      "quelle": "packaging/lmstudio-nextcloud/package.json",
+      "plugin": "novaspace/nextcloud-connector",
+      "revision": 1,
+      "voraussetzungen": "Eigene Nextcloud mit Steuer-App und LM Studio. Linux oder Windows mit WSL.",
+      "kern_laut_dokumentation": "1.38.0-pilot.18.1",
+      "dateien": [
+        {
+          "name": "NovaSpace-LMStudio-Nextcloud-0.2.0.zip",
+          "sha256": "ef407128a975348584337b7ceee64a2a46cab3f7d47ce40807d047fdfae0b657"
+        }
+      ]
+    },
+    {
+      "id": "steuer-app",
+      "produkt": "Steuer-App für eigene Nextcloud",
+      "version": "0.6.3",
+      "tag": "platform-app-v0.6.3",
+      "github_vorabversion": true,
+      "verteilung": "Öffentliche Vorabversion trotz Versionsnummer ohne Zusatz",
+      "beleg": "https://github.com/Windwanderer74/novaspace-connector/releases/tag/platform-app-v0.6.3",
+      "quelle": "downloads/novaspace-platform-app-0.6.3.tar.gz",
+      "app_id": "novaspace_platform",
+      "voraussetzungen": "Nextcloud-Administration und Bestätigung des Profils. Siehe docs/steuer-app-0.6.3.md.",
+      "dateien": [
+        {
+          "name": "novaspace-platform-app-0.6.3.tar.gz",
+          "sha256": "b157348d707901aa5b3b6fff3c6c7d8b54e5280e26e3c62191daef289196a0b4"
+        }
+      ],
+      "nextcloud": {
+        "min": "34",
+        "max": "35"
+      }
+    },
+    {
+      "id": "steuer-app-test",
+      "produkt": "Steuer-App mit Prompteditor",
+      "version": "0.6.6-rc.3",
+      "tag": null,
+      "github_vorabversion": null,
+      "verteilung": "Testpaket im Repository, kein eigener GitHub-Release belegt",
+      "beleg": "https://github.com/Windwanderer74/novaspace-connector/blob/d5164db9842471de3e588eccfc64614e70018f72/docs/steuer-app-0.6.6-rc.3.md",
+      "quelle": "docs/steuer-app-0.6.6-rc.3.md",
+      "app_id": "novaspace_platform",
+      "dateien": [
+        {
+          "name": "novaspace-platform-app-0.6.6-rc.3.tar.gz",
+          "sha256": "c57e2f6aabdd815c29bb13f2bb8cdeed5ba9a8c579116fc9499b356f7c41bf14"
+        }
+      ],
+      "voraussetzungen": "Separate Testinstanz. Übernahme des Profils gemäß Anleitung.",
+      "nextcloud": {
+        "min": "34",
+        "max": "35"
+      }
+    },
+    {
+      "id": "ulc",
+      "produkt": "NovaSpace Universal Local Connector",
+      "version": "1.38.0-rc.3.1",
+      "tag": "mcpb-1.38.0-rc.3.1",
+      "github_vorabversion": true,
+      "verteilung": "Vorabversion als ZIP und MCPB",
+      "beleg": "https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3.1",
+      "quelle": "packaging/mcpb/manifest.json",
+      "register": "server.json",
+      "voraussetzungen": "Eigene frische Testinstanz mit der im ZIP enthaltenen Steuer-App. Linux-MCPB mit Node.js 22+ und gekoppeltem ULC-Profil.",
+      "komponenten": {
+        "novaspace_platform": "0.6.2-projekt1"
+      },
+      "dateien": [
+        {
+          "name": "novaspace-mcp-connector-1.38.0-rc.3.1.mcpb",
+          "sha256": "24d5c56d75e5129eb52efe3643d45b92d50a739ce77eae0117a02bab5fc2e32b"
+        },
+        {
+          "name": "novaspace-ulc-1.38.0-rc.3.1.zip",
+          "sha256": "97a5f913b1cdb3e7f1c4aa0897deeca768a87a6f67719dcc5421a5bc7aa21a5a"
+        }
+      ],
+      "steuer_app": {
+        "app_id": "novaspace_platform",
+        "version": "0.6.2",
+        "nextcloud": {
+          "min": "34",
+          "max": "35"
+        },
+        "sha256": "e0c6ca7602bb24194c69b7c1f1c4fe3f9430bec399fef82a44ef1761838fd139",
+        "gateway_unterstuetzt": [
+          "0.6.1",
+          "0.6.2"
+        ]
+      }
+    },
+    {
+      "id": "online-quelle",
+      "produkt": "NovaSpace Online Connector",
+      "version": "1.37.6-rc.2",
+      "tag": "online-v1.37.6-rc.2",
+      "github_vorabversion": true,
+      "verteilung": "Öffentliches Quellarchiv. Keine Aussage über die aktuell laufende Installation.",
+      "beleg": "https://github.com/Windwanderer74/novaspace-connector/releases/tag/online-v1.37.6-rc.2",
+      "quelle": "components/online/connector/package.json am Release-Tag",
+      "katalog": "1.37.0",
+      "dateien": [
+        {
+          "name": "novaspace-online-1.37.6-rc.2-source.tar.gz",
+          "sha256": "85074e26b74d283567626b0d5339b330af08f6a6a432ca87cdf84058d5234b1e"
+        }
+      ]
+    },
+    {
+      "id": "mcp-pilot",
+      "produkt": "MCP-Pilot",
+      "version": "1.38.0-pilot.18.1",
+      "tag": "mcp-1.38.0-pilot.18.1",
+      "github_vorabversion": true,
+      "verteilung": "Vorabversion und dokumentierte Grundlage für den lokalen MCP-Kern",
+      "beleg": "https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18.1",
+      "quelle": "docs/SOURCE_STATUS.md",
+      "komponenten": {
+        "novaspace_platform": "0.6.3"
+      },
+      "dateien": [
+        {
+          "name": "novaspace-mcp-1.38.0-pilot.18.1.zip",
+          "sha256": "69d5370d4202b3e77263f661101dfff778272ee0ba5e6c534a9db35e56d4e3fe"
+        },
+        {
+          "name": "NovaSpace-Stufe-1-Installationsanleitung.md",
+          "sha256": "5f821b56eac163b64e66eecf0f55814ef9531a5208aea3568473bd7756ff4c35"
+        }
+      ]
+    }
+  ],
+  "quellstaende": [
+    {
+      "id": "steuer-entwicklung",
+      "version": "0.6.0",
+      "quelle": "components/nextcloud/platform/app/appinfo/info.xml",
+      "hinweis": "Entwicklungsbaum, eigener Funktionsumfang. Nicht als Version des Downloadarchivs verwenden.",
+      "app_id": "novaspace_platform",
+      "nextcloud": {
+        "min": "34",
+        "max": "35"
+      }
+    },
+    {
+      "id": "online-main",
+      "version": "1.37.6-rc.1",
+      "quelle": "components/online/connector/package.json",
+      "katalog": "1.37.0",
+      "hinweis": "Online-Quellstand auf main zum angegebenen Commit. Das gesonderte rc.2-Archiv und der laufende Dienst sind getrennt zu behandeln."
+    }
+  ],
+  "beziehungen": [
+    [
+      "lm-nextcloud",
+      "steuer-app",
+      "Dokumentierter Einstieg mit 0.6.3 und manueller Profilbestätigung. Keine automatische Aussage über andere Paare."
+    ],
+    [
+      "lm-nextcloud",
+      "mcp-pilot",
+      "Dokumentierte Kernübernahme laut packaging/lmstudio-nextcloud/FREIGABE.md."
+    ],
+    [
+      "aio-windows",
+      "mcp-pilot",
+      "Abgeleiteter Server für Projekte. Abweichende eigene Serverkennung."
+    ],
+    [
+      "ulc",
+      "steuer-app",
+      "Das enthaltene Testpaket 0.6.2-projekt1 ist kein Update für 0.6.3."
+    ],
+    [
+      "steuer-app-test",
+      "steuer-app",
+      "Separater Testweg. 0.6.3 bleibt für den dokumentierten Einstieg gültig."
+    ]
+  ],
+  "hinweise": [
+    "Eine leere Produktgeneration bedeutet, dass noch keine gemeinsame Produktnummer vergeben ist.",
+    "Ein Quellarchiv belegt keinen laufenden Dienst. Ein Eintrag beschreibt die genannte Ausgabe, keine Freigabe beliebiger anderer Kombinationen.",
+    "Die Versionswerte beziehen sich nur auf das jeweilige Produkt. Die laufende Portalinstallation und der LM-Studio-Hub sind getrennt nachzuweisen."
+  ]
+}

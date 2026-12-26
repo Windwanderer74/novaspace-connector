@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: Arne Dammann <https://novaspace.info/>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: NovaSpace version register
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/novaspace-versions.yml'
+      - 'tools/repo_check.py'
+      - 'tools/versions.json*'
+      - 'server.json'
+      - 'packaging/mcpb/manifest.json'
+      - 'packaging/lmstudio-nextcloud/manifest.json'
+      - 'packaging/lmstudio-nextcloud/package.json'
+      - 'components/local/lmstudio/connector/plugin/manifest.json'
+      - 'components/local/lmstudio/connector/plugin/package.json'
+      - 'components/online/connector/package.json'
+      - 'components/online/connector/lib/connector-version.ts'
+      - 'components/nextcloud/platform/app/appinfo/info.xml'
+      - 'downloads/SHA256SUMS.txt'
+      - 'downloads/novaspace-platform-app-*.tar.gz'
+      - 'downloads/novaspace-ulc-*.zip'
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    name: Check NovaSpace component versions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check manifests and bundled app versions
+        run: python3 -I -B tools/repo_check.py --repo .
