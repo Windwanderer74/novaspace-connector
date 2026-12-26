@@ -131,15 +131,15 @@ Unter **Sprache / Language** wählst du die Sprache für Meldungen und neue Rüc
 Diese Vorabversion ist auch im [MCP-Pilotpaket 1.38.0-pilot.18.1](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcp-1.38.0-pilot.18.1) enthalten.
 
 <details>
-<summary>Für Testinstanzen · Steuer-App 0.6.6-rc.1 und Profilübernahme</summary>
+<summary>Für Testinstanzen · Steuer-App 0.6.6-rc.3 mit Prompteditor auf Deutsch und Englisch</summary>
 
-### KI-Verbindungen für die eigene Nextcloud · 0.6.6-rc.1
+### KI-Verbindungen für die eigene Nextcloud · 0.6.6-rc.3
 
-**Nur für eine separate Testinstanz** · [Vorabversion für Nextcloud 34 und 35](docs/steuer-app-0.6.6-rc.1.md). Für den Einstieg mit dem Plugin 0.2.0 kannst du bei 0.6.3 bleiben.
+**Nur für eine separate Testinstanz.** Die Vorabversion bringt den Prompteditor direkt in die Steuer-App. Unter **KI-Verbindungen → Prompteditor** wählst du eine von acht Aufgaben, passt den Text an und kopierst ihn in deinen KI-Client. Das geht schon vor der ersten Verbindung. Der Editor ändert keine Freigaben.
 
-Wähle die Verbindung und suche direkt nach einer Funktion. Neue Verbindungen starten ausgeschaltet. Bestehende Freigaben bleiben beim vorbereiteten Update erhalten.
+[Anleitung Deutsch](docs/steuer-app-0.6.6-rc.3.md#deutsch) · [English guide](docs/steuer-app-0.6.6-rc.3.md#english) · [App mit Quellcode](downloads/novaspace-platform-app-0.6.6-rc.3.tar.gz?raw=true) · [SHA-256](downloads/novaspace-platform-app-0.6.6-rc.3.tar.gz.sha256?raw=true)
 
-**Du möchtest von 0.6.3 wechseln?** [Sichere zuerst das öffentliche Profil](docs/steuer-app-0.6.6-rc.1.md#update-von-063). Ein einfacher Austausch des App-Ordners kann den KI-Zugang unterbrechen.
+**Vor dem Austausch des App-Ordners** bitte die Anleitung für [0.6.3](docs/steuer-app-0.6.6-rc.3.md#update-von-063) oder [0.6.6-rc.1](docs/steuer-app-0.6.6-rc.3.md#update-von-066-rc1) lesen und das Profil sichern. Für das Plugin 0.2.0 kannst du bei 0.6.3 bleiben.
 
 </details>
 
