@@ -1,0 +1,74 @@
+# SPDX-FileCopyrightText: 2026 Arne Dammann <https://novaspace.info/>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: NovaSpace AIO · Windows Beta 4 veröffentlichen
+'on':
+  push:
+    branches: [aio-beta4-attachments]
+    paths: ['.github/workflows/aio-beta4-publish.yml']
+permissions: {}
+concurrency: aio-beta4-draft
+jobs:
+  publish:
+    if: >-
+      github.repository == 'Windwanderer74/novaspace-connector' &&
+      github.ref == 'refs/heads/aio-beta4-attachments' &&
+      github.event.before == '1d898d6310029f76bea62c941c41d042989ec6bb'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      REPO: repos/Windwanderer74/novaspace-connector
+      TAG: aio-v0.11.16-beta.4
+    steps:
+      - name: Publish only draft 498642643 as a prerelease after matching all ten assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          test "$(gh api "$REPO/releases/latest" --jq .tag_name)" = "lmstudio-nextcloud-v0.2.0"
+          test "$(gh api "$REPO/git/ref/heads/main" --jq .object.sha)" = "fbfa823e26e66147c715f151ecd3ffa5ff20c3b0"
+          test "$(gh api "$REPO/git/matching-refs/tags/$TAG" --jq length)" = 0
+          gh api "$REPO/releases/498642643" > draft.json
+          python3 -I - <<'PY'
+          import hashlib, json
+          with open('draft.json') as fh:
+              draft = json.load(fh)
+          assert draft["id"] == 498642643 and draft["draft"] and draft["prerelease"]
+          assert draft["name"] == "NovaSpace All-in-One Windows Beta 4"
+          assert draft["tag_name"] == "aio-v0.11.16-beta.4" and draft["target_commitish"] == "main"
+          body = draft["body"].replace("\r\n", "\n").strip() + "\n"
+          assert hashlib.sha256(body.encode()).hexdigest() == "10c3068b95baacd436b558a02783c895240a7857f940d851bcaff13b7acd1931"
+          expected = [
+              ["NovaSpace-B4-Laufzeiten.zip",947648194,332718823,"sha256:aeb52e5d72f985deed89058c6bbcfcde7f35c986bf0761f7b4ca10d03e2b4924"],
+              ["NovaSpace-B4-Nextcloud-Quellen.zip",947649696,372814888,"sha256:766d4e89a180274c006618e00320334d3a68017a5bfca1daf16cbacb879da16a"],
+              ["NovaSpace-B4-Systemquellen-01.zip",947643853,471523239,"sha256:bfd183f89fdc9ea244255a66e066b5e1cde13e553f35123c3be3311a691d15ac"],
+              ["NovaSpace-B4-Systemquellen-02.zip",947643823,338982616,"sha256:54d6b01d29ca3b26a6fa122540941ba8369f42a45425a4e7b6aa5907ef8a8309"],
+              ["NovaSpace-B4-Systemquellen-03.zip",947643625,459200688,"sha256:9b6537c7a98751d023b843ae6a1a09671d13172c4c37bdd632167ef46850e59e"],
+              ["NovaSpace-B4-Systemquellen-04.zip",947645405,450544658,"sha256:0059ee3c6b9ad0e46fbc6850c2df6678e7b224396dff9ea8bae0509377f7b400"],
+              ["NovaSpace-B4-Systemquellen-05.zip",947646115,386616148,"sha256:f1a55983d02d672b0963b25d9ce1e957508f5ee815e9f17554c3b3ffd1789964"],
+              ["NovaSpace-Lokal-11-R16-Beta4-Quellen.zip",947603937,3897405,"sha256:9173fa0e11b190536c1a896aaca06463ec828f21b2489395a203c6e6b67a173e"],
+              ["NovaSpace-Lokal-11-R16-Beta4-SHA256SUMS.txt",947604066,913,"sha256:4cd1cfac001168ffc39da92199787eeaad78e690e36a8f0764341ea373537ebf"],
+              ["NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip",947551540,935858213,"sha256:bc3707293879be196d242e153feac4f4beabe8d445bf00c1059a734ada31e619"],
+          ]
+          assert all(a["state"] == "uploaded" for a in draft["assets"])
+          assert sorted([a["name"], a["id"], a["size"], a["digest"]] for a in draft["assets"]) == sorted(expected)
+          print("Title, tag, body and all ten uploaded assets match.")
+          PY
+          gh api --method PATCH "$REPO/releases/498642643" -F draft=false -F prerelease=true -f make_latest=false > published.json
+          jq -e '.id==498642643 and .tag_name==env.TAG and .draft==false and .prerelease==true and (.assets|length)==10' published.json
+          jq -r .html_url published.json
+          test "$(gh api "$REPO/releases/latest" --jq .tag_name)" = "lmstudio-nextcloud-v0.2.0"
+      - name: Verify the public download and checksums without signing in
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          url="https://github.com/Windwanderer74/novaspace-connector/releases/download/$TAG"
+          curl -fsSL --retry 4 --retry-all-errors --max-time 25 "$url/NovaSpace-Lokal-11-R16-Beta4-SHA256SUMS.txt" -o hashes.txt
+          echo '4cd1cfac001168ffc39da92199787eeaad78e690e36a8f0764341ea373537ebf  hashes.txt' | sha256sum --strict -c -
+          curl -fsSL --retry 3 --retry-all-errors --max-time 25 --range 0-3 --max-filesize 4 "$url/NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip" -o zip-header
+          printf 'PK\003\004' | cmp - zip-header
+          echo "Windows ZIP and checksums accessible without authentication."
