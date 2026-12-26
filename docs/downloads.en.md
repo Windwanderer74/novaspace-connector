@@ -29,13 +29,13 @@ For the **LM Studio plugin for your own Nextcloud**, install the NovaSpace contr
 
 **NovaSpace All-in-One for Windows · Beta 4** sets up your own Nextcloud with files, Deck, mind maps, calendars, contacts, notes, Collabora Office, OCR and full-text search. You can optionally connect LM Studio locally.
 
-**Windows 11 x64 with Docker Desktop and Linux containers.** Download only the Windows ZIP, extract it completely and open `Start.html`. Setup downloads Collabora CODE if needed (about 285 MB).
+**Windows 11 x64 requirements** · Install [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) separately and start it with Linux containers. NovaSpace checks that Docker is running. Extract the entire Windows ZIP and open `Start.html`. Setup downloads Collabora CODE if needed (about 285 MB).
 
 For **administrator access**, select **Show admin password** in the installer. The username `nsadmin` appears on the left and the initial password appears on the right for up to 90 seconds.
 
 This unsigned beta supports new installations through **5 February 2027**. Use only disposable test data in an isolated Docker environment. Backup restoration has yet to be verified.
 
-[**Windows ZIP · 935.86 MB**](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip) · [SHA-256](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-SHA256SUMS.txt) · [AIO source code](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Quellen.zip) · [Prerelease and additional sources](https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.4)
+[**Quick start**](aio-beta4-windows.en.md) · [**Windows ZIP · 935.86 MB**](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip) · [SHA-256](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-SHA256SUMS.txt) · [AIO source code](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Quellen.zip) · [Prerelease and additional sources](https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.4)
 
 ## Other AI applications
 
