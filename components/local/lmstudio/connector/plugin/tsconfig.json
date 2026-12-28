@@ -9,6 +9,7 @@
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
+    "resolveJsonModule": true,
     "esModuleInterop": true,
     "paths": {
       "@modelcontextprotocol/client": [

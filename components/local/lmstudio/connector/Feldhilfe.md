@@ -1,10 +1,20 @@
 # NovaSpace in LM Studio · Deutsch und Englisch
 
-NovaSpace Connector 0.1.38 · Windows · `novaspace/connector`
+NovaSpace Connector 0.3.0 · Windows · `novaspace/connector`
 
 **Sprache / Language** bestimmt die Meldungen und neuen Rückfragen ab dem nächsten Aufruf durch LM Studio. Deutsch ist voreingestellt. Unter jedem deutschen Feldnamen stehen der englische Name und beide Hilfen. Ohne gewählte Themen und ohne zusätzliche Werkzeuge öffnet das Plugin keine Sitzung. Eine Lesefreigabe bleibt beim Ausschalten eines Themas gespeichert. Bei „Nein“ kommen keine neuen Rechte hinzu. Prüfe die angebotenen Werkzeuge, da der Schalter in LM Studio noch aktiv aussehen kann. Die Schalter erteilen keine Schreibrechte.
 
 **Sprache / Language** sets the language of messages and new prompts the next time LM Studio calls the plugin. German is the default. Each German field name has an English title and bilingual help below it. With all topics off and no additional tools, the plugin opens no session. Turning off a topic keeps its saved read permission. Choosing No adds no permissions. Check the available tools as the switch may still look active. Switches do not grant write access.
+
+## So liest du den Werkzeugstatus · Reading the tool status
+
+**NovaSpace-Konto · Connector 0.3.0 · Kern 1.37.3-local.2 · Steuer-App-Version unbekannt**
+
+Die Spracheinstellung zeigt den benötigten Kern. Beim Werkzeugaufruf nennt der Status den geprüften lokalen Kern und das Werkzeugangebot deiner Sitzung. „Kalender 1, Basis 1“ bedeutet ein Kalenderwerkzeug und ein Basiswerkzeug. Eine bestehende Auswahl kann nach dem Rechteentzug noch sichtbar sein. Wenn der Kern die ausgeschaltete Verbindung meldet, erscheint „Zugriff verweigert“. Lade danach die Werkzeugliste erneut.
+
+**NovaSpace account · Connector 0.3.0 · Core 1.37.3-local.2 · Control app version unknown**
+
+The language setting shows the required core. During a tool call, the status shows the verified local core and the tools offered in your session. “Calendar 1, Basic 1” means one calendar tool and one basic tool. An earlier selection may still be visible after access is revoked. When the core reports a disabled connection, you see “Access denied”. Refresh the tool list afterwards.
 
 | Einstellung und Schlüssel | Deutsch | English |
 |---|---|---|

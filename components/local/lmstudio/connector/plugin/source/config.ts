@@ -2,6 +2,7 @@
 import {createConfigSchematics} from '@lmstudio/sdk';
 import {homedir} from 'node:os';
 import type {Topic} from './selection';
+import {accessLabel} from './status';
 
 // LM Studio registers field metadata before the first host configuration read.
 // Preserve the installation-specific prefix, types, order and defaults. Keep the two list titles short.
@@ -14,7 +15,7 @@ export const globalFields=createConfigSchematics()
   .field('language','select',{
     displayName:'Sprache / Language',
     options:[{value:'de',displayName:'Deutsch'},{value:'en',displayName:'English'}],
-    subtitle:'Meldungen und neue Rückfragen ab dem nächsten Aufruf. Feldhilfen bleiben zweisprachig. / Messages and new prompts from the next call. Field hints stay bilingual.',
+    subtitle:accessLabel('de')+' · Sprache ab dem nächsten Aufruf. / '+accessLabel('en')+' · Language applies from the next call.',
   },'de')
   .build();
 

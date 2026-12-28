@@ -2,13 +2,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Build the standalone, reproducible NovaSpace plugin source ZIP with Python 3.11+."""
 import argparse
+import json
+import re
 from pathlib import Path
 import tomllib
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-PREFIX = "NovaSpace-LMStudio-0.1.38-Quellcode/"
-REPO = "https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-novaspace-v0.1.38/"
+VERSION = json.loads((ROOT / "plugin/package.json").read_text(encoding="utf-8"))["version"]
+if not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", VERSION):
+    raise ValueError("Invalid connector version")
+PREFIX = f"NovaSpace-LMStudio-{VERSION}-Quellcode/"
+REPO = f"https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-novaspace-v{VERSION}/"
 LICENSES = ("AGPL-3.0-or-later", "BSD-2-Clause", "ISC", "LicenseRef-MCP-Transition", "MIT")
 
 
@@ -45,7 +50,7 @@ def main():
     files = sources()
     with zipfile.ZipFile(args.output, "x", compression=zipfile.ZIP_STORED) as archive:
         for path, data in sorted(files.items()):
-            info = zipfile.ZipInfo(PREFIX + path, (2026, 12, 25, 0, 0, 0))
+            info = zipfile.ZipInfo(PREFIX + path, (2026, 12, 26, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data)

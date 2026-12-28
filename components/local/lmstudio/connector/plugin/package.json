@@ -1,6 +1,7 @@
 {
   "name": "novaspace-connector",
-  "version": "0.1.38",
+  "version": "0.3.0",
+  "novaSpaceCore": "1.37.3-local.2",
   "private": true,
   "main": "plugin.cjs",
   "dependencies": {

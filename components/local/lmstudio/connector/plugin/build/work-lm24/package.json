@@ -1,6 +1,5 @@
 {
   "name": "novaspace-text-passages-build",
-  "version": "0.1.38",
   "private": true,
   "dependencies": {
     "parse5": "7.3.0",

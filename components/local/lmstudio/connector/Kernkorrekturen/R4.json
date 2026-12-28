@@ -1,0 +1,12 @@
+{
+  "coreBefore": "e7ad549b8469e103bed4a34f18dc18f739423163540914966ce001582ca13f7d",
+  "coreAfter": "5974f98f80b6d303a64daeadee088617fa08bc15d13f1aa4a4337b5064b512b3",
+  "starterBefore": "af350d9b41779e963a353d0782a9ff6ddab8df4717e1cdc5f435d8a5c0e4a313",
+  "starterAfter": "2b172f0352630056bc0538ba699e71f2d00df04b70c63f9a635ed11223babe08",
+  "patches": [
+    [
+      "  const headers = { Destination: davDestination(trashHome(a) + \"restore/\" + encodeURIComponent(input3.trashId)), Overwrite: \"F\" };",
+      "  const headers = { Destination: davDestination(trashHome(a) + \"restore/\" + encodeURIComponent(input3.trashId)) };"
+    ]
+  ]
+}

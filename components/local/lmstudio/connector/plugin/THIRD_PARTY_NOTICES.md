@@ -9,4 +9,4 @@ The original SDK runtime remains a separately pinned npm dependency, `@lmstudio/
 
 The pkce-challenge notice retains the year supplied by upstream. One trailing space was removed from its copyright line.
 
-The MCP client and core carry their upstream transition notice covering MIT and Apache-2.0 contributions. See the [original license terms](../../../../../LICENSES/LicenseRef-MCP-Transition.txt). Both files match that notice byte for byte. The SDK and build dependencies are fetched separately from the npm registry.
+The MCP client and core carry their upstream transition notice covering MIT and Apache-2.0 contributions. See the [original license terms](../LICENSES/LicenseRef-MCP-Transition.txt). Both files match that notice byte for byte. The SDK and build dependencies are fetched separately from the npm registry.

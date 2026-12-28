@@ -17,6 +17,7 @@ path = [
   "plugin/source/nameSelection.ts",
   "plugin/source/readReferences.ts",
   "plugin/source/toolsProvider.ts",
+  "plugin/source/status.ts",
   "plugin/src/index.ts",
   "plugin/text-build.mjs",
 ]
@@ -109,3 +110,9 @@ path = [
 ]
 precedence = "aggregate"
 SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["Kernkorrekturen/README.md", "Kernkorrekturen/R1.json", "Kernkorrekturen/R2.json", "Kernkorrekturen/R3.json", "Kernkorrekturen/R4.json"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Arne Dammann <https://novaspace.info/>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"

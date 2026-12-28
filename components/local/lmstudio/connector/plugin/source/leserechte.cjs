@@ -5,6 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const {isDeepStrictEqual} = require('node:util');
 const {execFile} = require('node:child_process');
+const REQUIRED_CORE_VERSION = '1.37.3-local.2';
 const areas = Object.freeze({
   files: ['Dateien', ['files'], ['files:read']],
   deck: ['Deck (Boards und Karten)', ['deck'], ['deck:read']],
@@ -97,7 +98,7 @@ function verifyProfile(source,instance) {
   check(path.isAbsolute(cwd) && args.length===2 && args[0]==='-u' && args[1]===path.join(cwd,'start_local.py'));
   plain(cwd,true);
   const rec=small(path.join(cwd,'installation.json'));
-  check(rec.expectedUser===source.expectedUser && rec.topicInstance===instance && rec.version==='1.37.3-local.2'
+  check(rec.expectedUser===source.expectedUser && rec.topicInstance===instance && rec.version===REQUIRED_CORE_VERSION
     && rec.installedEntry.command===command && isDeepStrictEqual(rec.installedEntry.args,args));
   const filename=path.join(cwd,'local.json'), local=small(filename);
   check(isDeepStrictEqual(local, settings(rec.expectedUser,instance,local.ns619?.granted)));
@@ -299,4 +300,4 @@ async function authorize(source, instance, sel, catalog, signal, language='de') 
     throw new ReadGrantError(error instanceof DialogFailure,language);
   }
 }
-module.exports={profileKey,authorize,ReadGrantError};
+module.exports={profileKey,authorize,ReadGrantError,REQUIRED_CORE_VERSION};
