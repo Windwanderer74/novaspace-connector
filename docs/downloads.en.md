@@ -25,6 +25,12 @@ Sign in to NovaSpace for the **NovaSpace connector for LM Studio 0.3.0 (R4)** on
 
 ## I manage a Nextcloud server
 
+**Public control app beta 0.8.0-beta.3 for separate Nextcloud 34/35 test instances.** Registered file action origins, LC/GW, independent journal and optional Activity integration; existing DE/EN and permission controls retained. 63 PHP syntax checks and 66 isolated functional fixtures passed. Independent full installation/upgrade acceptance is still open.
+
+[**Control app and source code**](../downloads/novaspace-platform-app-0.8.0-beta.3.tar.gz?raw=true) · [SHA-256](../downloads/novaspace-platform-app-0.8.0-beta.3.tar.gz.sha256?raw=true) · [English installation guide](steuer-app-0.8.0-beta.3.md#english)
+
+### Earlier control app previews
+
 For the **LM Studio plugin for your own Nextcloud**, install the NovaSpace control app **0.6.3** once. This preview requires manual approval of the connection profile. Users grant or revoke access under **KI-Verbindungen** (AI connections). Check the existing configuration before updating.
 
 [Control app](../downloads/novaspace-platform-app-0.6.3.tar.gz?raw=true) · [SHA-256](../downloads/novaspace-platform-app-0.6.3.tar.gz.sha256?raw=true) · [Installation guide in German](steuer-app-0.6.3.md)

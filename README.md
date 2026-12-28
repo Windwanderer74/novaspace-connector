@@ -14,7 +14,7 @@ Verbinde deine KI mit deiner eigenen Nextcloud: mit dem Nextcloud-Connector für
 | --- | --- | --- |
 | **Eigene Nextcloud · LM Studio** | Nextcloud-Connector für LM Studio **0.3.0** auf Linux oder Windows mit WSL. **Die Steuer-App auf dem Server ist erforderlich.** | [Anleitung](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.3.0/packaging/lmstudio-nextcloud/README.md) · [Plugin im Hub](https://lmstudio.ai/novaspace/nextcloud-connector) · [ZIP](https://github.com/Windwanderer74/novaspace-connector/releases/download/lmstudio-nextcloud-v0.3.0/NovaSpace-LMStudio-Nextcloud-0.3.0.zip) |
 | **Eigene Nextcloud · andere lokale KI-Programme** | NovaSpace ULC **1.38.0-rc.3.1**, Linux oder Windows mit WSL, MCP über `stdio`. Drei Lesewerkzeuge; Vorabversion für eine separate Testinstanz. | [Anleitung](docs/ulc.md) · [GitHub-Release](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3.1) |
-| **Ich verwalte den Nextcloud-Server.** | NovaSpace-Connector-App **0.6.3** als Vorabversion für das LM-Studio-Plugin der eigenen Nextcloud. Ein separates Dienstkonto braucht keine Adminrechte. | [Server-App installieren](docs/steuer-app-0.6.3.md) · [Archiv](downloads/novaspace-platform-app-0.6.3.tar.gz?raw=true) |
+| **Ich verwalte den Nextcloud-Server.** | NovaSpace-Connector-App **0.8.0-beta.3** für separate Testinstanzen (Nextcloud 34/35); Herkunft von Dateiaktionen, DE/EN, persönliche Freigaben. | [Server-App installieren](docs/steuer-app-0.8.0-beta.3.md#deutsch) · [Archiv](downloads/novaspace-platform-app-0.8.0-beta.3.tar.gz?raw=true) · [0.6.3 (bisheriger Stand)](docs/steuer-app-0.6.3.md) |
 | **Ich möchte eine neue Cloud einrichten.** | NovaSpace All-in-One · Windows 11 x64 · Beta 4. Docker Desktop erforderlich. | [Kurzanleitung](docs/aio-beta4-windows.de.md) · [Windows-ZIP · 935,86 MB](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip) · [Hinweise und Quellen](https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.4) |
 
 **Gehostetes NovaSpace-Konto:** Der persönliche NovaSpace-Connector für LM Studio **0.3.0 (R4)** unter Windows wird im eigenen NovaSpace-Konto über **KI einrichten → In LM Studio installieren** eingerichtet. Melde dich auf [NovaSpace](https://novaspace.info/) an. Auf GitHub steht der [Quellcode](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-novaspace-v0.3.0), kein persönlicher Installer.
@@ -131,7 +131,13 @@ Melde dich bei deinem [NovaSpace-Konto](https://novaspace.info/) an und wähle *
 
 Unter **Sprache / Language** wählst du die Sprache für Meldungen und neue Rückfragen. Die Feldhilfen zeigen beide Sprachen. Der Starter richtet auch den passenden lokalen Kern ein. Die Version im Portal kann vom Quellstand hier abweichen.
 
-### Steuer-App 0.6.3 einzeln herunterladen
+### Steuer-App 0.8.0-beta.3 · öffentliche Beta
+
+**Für separate Nextcloud-34-/35-Testinstanzen.** Herkunft von Dateiaktionen, LC/GW, optionale Activity-Ergänzung und unabhängiges Journal. 63 PHP-Syntaxprüfungen und 66 isolierte Funktionsprüfungen bestanden; vollständige unabhängige Installations-/Upgrade-Abnahme noch offen.
+
+[**App und Quellcode (tar.gz)**](downloads/novaspace-platform-app-0.8.0-beta.3.tar.gz?raw=true) · [SHA-256](downloads/novaspace-platform-app-0.8.0-beta.3.tar.gz.sha256?raw=true) · [Deutsch](docs/steuer-app-0.8.0-beta.3.md#deutsch) · [English](docs/steuer-app-0.8.0-beta.3.md#english)
+
+### Steuer-App 0.6.3 einzeln herunterladen (bisheriger Stand)
 
 **Für die Administration einer eigenen Nextcloud.** Die App heißt in Nextcloud **NovaSpace KI Connector**. Unter **KI-Verbindungen** legen die Nutzer fest, welche Funktionen ihre KI verwenden darf.
 
