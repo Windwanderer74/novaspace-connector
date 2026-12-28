@@ -6,7 +6,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const read = file => fs.readFileSync(path.join(__dirname, "..",file),"utf8");
-const catalogue = require("../setup/messages.json");
+const catalogue = require("../setup/info.cjs");
 const source = read("setup/view.html");
 function fixture(preview=false,servedPage) {
   const page = servedPage ?? (preview ? require("../tools/preview.cjs") : source.replace("/* i18n */{}",()=>JSON.stringify(catalogue).replace(/</g,"\\u003c")));

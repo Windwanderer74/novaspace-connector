@@ -4,7 +4,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "..");
-const words = require("../setup/messages.json");
+const words = require("../setup/info.cjs");
 const source = fs.readFileSync(path.join(root,"setup","view.html"),"utf8");
 const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">`;
 const extra = `

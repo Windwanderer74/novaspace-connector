@@ -22,7 +22,8 @@ if (manifest["owner"], manifest["name"]) != ("novaspace", "nextcloud-connector")
 if pkg["version"] != lock["version"] or pkg["version"] != lock["packages"][""]["version"]:
     raise ValueError("Version mismatch between package and lock")
 client = f'name: "{pkg["name"]}", version: "{pkg["version"]}"'
-if client not in (root / "dist/index.cjs").read_text(encoding="utf-8"):
+bundle = (root / "dist/index.cjs").read_text(encoding="utf-8")
+if client not in bundle or f'coreVersion = "{pkg["novaSpaceCore"]}"' not in bundle:
     raise ValueError("Rebuild before packaging: client version does not match package")
 files = {}
 
@@ -68,6 +69,7 @@ def plugin():
                      if not entry.get("peerDependenciesMeta", {}).get(dep, {}).get("optional"))
         include_tree("Plugin/" + name, root / name)
     unit = {k: pkg[k] for k in ("name", "version", "displayName", "description", "private", "license")}
+    unit["novaSpaceCore"] = pkg["novaSpaceCore"]
     unit["dependencies"] = {"@lmstudio/sdk": pkg["dependencies"]["@lmstudio/sdk"]}
     document("Plugin/package.json", unit)
     document("Plugin/package-lock.json", {
@@ -114,16 +116,16 @@ for name in ("README.md", "QUICKSTART.en.md", "TOOLS.en.md", "tests/quickstart.t
              "PRUEFUNG.md", "HUB.md", "FREIGABE.md", "manifest.json",
              "src/tools.ts", "src/feedback.ts", "src/transfer.ts", "setup/access.cjs", "tests/grants.test.cjs", "tests/transfer.test.cjs", "package.json", "package-lock.json", "tsconfig.json",
              "REUSE.toml", ".gitignore", "src/index.ts", "src/fields.ts", "tests/fields.test.cjs", "src/launch.ts", "src/setup.ts", "src/startup.ts", "src/core.generated.ts",
-             "src/setup.generated.ts", "src/runtime.ts", "setup/entry.cjs", "setup/view.html",
+             "src/setup.generated.ts", "src/build.generated.ts", "setup/info.cjs", "tests/access-display.test.cjs", "src/runtime.ts", "setup/entry.cjs", "setup/view.html",
              "setup/messages.json", "tools/preview.cjs", "tests/i18n-fixture.cjs", "tests/i18n.test.cjs", "tests/service.test.cjs", "tests/startup.test.cjs", "tests/feedback.test.cjs", "tools/embed.cjs",
-             "tools/prepare.py", "tools/probe-linux.sh", "tools/package.py", "tools/build-plugin.py", "tests/fixture.cjs",
+             "tools/prepare.py", "tools/core-r2-r4.json", "tools/probe-linux.sh", "tools/package.py", "tools/build-plugin.py", "tests/fixture.cjs",
              "tests/setup.test.cjs", "tests/runtime.test.cjs", "tests/session.test.cjs", "fixtures/catalogue.json"):
     add("Quellen/" + name, root / name)
 include_tree("Quellen/notices", root / "notices")
 add("SHA256SUMS.txt", "".join(hashlib.sha256(v).hexdigest() + "  " + k + "\n" for k,v in sorted(files.items())))
 with zipfile.ZipFile(output, "x") as archive:
     for name, value in sorted(files.items()):
-        member = zipfile.ZipInfo("NovaSpace-Nextcloud/" + name, (2026, 12, 25, 0, 0, 0))
+        member = zipfile.ZipInfo("NovaSpace-Nextcloud/" + name, (2026, 12, 26, 0, 0, 0))
         member.external_attr = (0o100755 if name.endswith(".sh") else 0o100644) << 16
         archive.writestr(member, value, compress_type=zipfile.ZIP_DEFLATED)
 print(output.name, len(files), output.stat().st_size, hashlib.sha256(output.read_bytes()).hexdigest())

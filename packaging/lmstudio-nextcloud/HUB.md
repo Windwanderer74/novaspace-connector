@@ -1,12 +1,14 @@
 # NovaSpace für Nextcloud · Deutsch / English
 
-**Version 0.2.0 · `novaspace/nextcloud-connector`**
+**Version 0.3.0 · `novaspace/nextcloud-connector`**
 
 Lass dein Modell in LM Studio einen freigegebenen Ordner deiner eigenen Nextcloud auflisten. Du bestimmst, welche Inhalte und Funktionen das Modell verwenden darf. Du brauchst kein NovaSpace-Konto.
 
 Ask your model in LM Studio to list a shared folder in your own Nextcloud. You choose the content and tools it can use. No NovaSpace account is required.
 
-[Deutsche Anleitung](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/packaging/lmstudio-nextcloud/README.md) · [English quick start](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/packaging/lmstudio-nextcloud/QUICKSTART.en.md) · [207 tools explained](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/packaging/lmstudio-nextcloud/TOOLS.en.md)
+ZIP 0.3.0 · Revision 4. Prüfe die angebotene Version im Hub. Check the version available in the Hub.
+
+Anleitungen zur 0.2.0 / Earlier guides for 0.2.0 · [Deutsche Anleitung](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/packaging/lmstudio-nextcloud/README.md) · [English quick start](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/packaging/lmstudio-nextcloud/QUICKSTART.en.md) · [207 tools explained](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/packaging/lmstudio-nextcloud/TOOLS.en.md)
 
 ## Deutsch
 

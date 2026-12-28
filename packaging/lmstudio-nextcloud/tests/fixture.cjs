@@ -104,6 +104,15 @@ async function fixture(t) {
     if (req.method==="GET" && ["/portal/index.php/apps/deck/api/v1.0/boards","/portal/index.php/apps/deck/api/v1.1/boards"].includes(req.url)) {
       return res.writeHead(200,{"content-type":"application/json"}).end(JSON.stringify([{id:88,title:"TESTBOARD88",color:"123456"}]));
     }
+    const boardPath = "/portal/index.php/apps/deck/api/v1.0/boards/88";
+    if (req.method === "GET" && req.url.startsWith(boardPath)) {
+      const row = {
+        "": {id:88,title:"TESTBOARD88",color:"123456"},
+        "/stacks": [{id:9,boardId:88,title:"Test"}],
+        "/stacks/9/cards/713": {id:713,stackId:9,title:"DEMO-CARD",description:"Read only"}
+      }[req.url.slice(boardPath.length)];
+      if (row) return res.writeHead(200,{"content-type":"application/json"}).end(JSON.stringify(row));
+    }
     if(req.method==="PROPFIND" && req.url===dav+"files/"+actor+"/Probe/") {
       return res.writeHead(207,{"content-type":"application/xml"}).end(multistatus(fileUrl,'<d:resourcetype/><d:displayname>Grüße 1.txt</d:displayname><d:getetag>"v1"</d:getetag><oc:fileid>72</oc:fileid><oc:permissions>RG</oc:permissions>'));
     }
@@ -119,6 +128,12 @@ async function fixture(t) {
       return res.writeHead(207,{"content-type":"application/xml"}).end(multistatus(req.url,prop));
     }
     if (req.url === fileUrl && state.hidden) return res.writeHead(404).end();
+    if (req.method === "PROPFIND" && req.url === dav + "calendars/" + actor + "/") {
+      const props = '<d:resourcetype><d:collection/><c:calendar/></d:resourcetype>' +
+        '<d:displayname>DEMO-CALENDAR</d:displayname><d:current-user-privilege-set>' +
+        '<d:privilege><d:read/></d:privilege></d:current-user-privilege-set>';
+      return res.writeHead(207, {"content-type":"application/xml"}).end(multistatus(req.url+"demo/", props));
+    }
     if (req.method === "PROPFIND") {
       let props;
       if (req.url === dav) props = "<d:current-user-principal><d:href>" + principal + "</d:href></d:current-user-principal>";

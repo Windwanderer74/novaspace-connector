@@ -1,0 +1,18 @@
+{
+  "before": "fc2c18f312737c871a3be6d89cf196ff6fec429e67188893286db26bc1936d74",
+  "after": "d169877b96c848026c7ad4561732c4696f65bb8f617e2321a52d9cbd0e0f90f9",
+  "patches": [
+    [
+      "async function homeSnapshot(a, path28, deep) {",
+      "// NS030 R2: Nextcloud serializes the ordinary home mount type as an explicit empty element.\nfunction nsHomeRow(a,p) {\n  const mount=p['mount-type'];\n  // An absent or unknown type is not an explicitly empty type.\n  const home=Object.hasOwn(p,'mount-type') && (mount==='' || mount==='home');\n  if(scalar(p['owner-id'])!==a.uid || !home || scalar(p['is-mount-root'])!=='false')\n    throw new Error(\"Nur eigene Objekte im pers\\xF6nlichen Heimspeicher; keine Freigabe-/Mountwurzeln oder externen Speicher l\\xF6schen.\");\n}\nasync function nsHomeAncestors(a,path28) {\n  // A nested path cannot be treated as home merely because its own mount type is empty.\n  // Reject every non-home or mount-root ancestor; the native user-root itself is excluded.\n  const parts=path28.split('/').slice(1,-1);\n  let parent='';\n  for(const part of parts) {\n    parent+='/'+part;\n    const target=filePath(a.filesHome,parent);\n    const rows=await rows2(a,target,'0');\n    if(!rows || rows.length!==1 || canonical(rows[0].href,a.filesHome)!==canonical(target,a.filesHome) || !own2(rows[0].props.resourcetype,'collection'))\n      throw new Error('Uebergeordneter Speicherpfad nicht eindeutig bestaetigt. Keine Loeschung.');\n    nsHomeRow(a,rows[0].props);\n  }\n}\n\nasync function homeSnapshot(a, path28, deep) {\n  await nsHomeAncestors(a,path28);"
+    ],
+    [
+      "      if (scalar(p[\"owner-id\"]) !== a.uid || scalar(p[\"mount-type\"]) !== \"home\" || scalar(p[\"is-mount-root\"]) !== \"false\") throw new Error(\"Nur eigene Objekte im pers\\xF6nlichen Heimspeicher; keine Freigabe-/Mountwurzeln oder externen Speicher l\\xF6schen.\");",
+      "      nsHomeRow(a,p);"
+    ],
+    [
+      "  const headers = { Destination: davDestination(trashHome(a) + \"restore/\" + encodeURIComponent(input5.trashId)), Overwrite: \"F\" };",
+      "  const headers = { Destination: davDestination(trashHome(a) + \"restore/\" + encodeURIComponent(input5.trashId)) };"
+    ]
+  ]
+}

@@ -12,7 +12,7 @@ const grant={...sample,step:"paired",allowed:true,reads:1,writes:2,write:true};
 const slots=text=>[...text.matchAll(/\{[a-z]+\}/g)].map(m=>m[0]).sort();
 test("Catalogue parity, placeholders and references in markup",()=>{
   assert.deepEqual(keys.sort(),Object.keys(catalogue.en).sort());
-  assert.equal(keys.length,149);
+  assert.equal(keys.length,154);
   assert.equal(keys.filter(k=>k.startsWith("field.")).length,26);
   for(const key of keys){
     const de=catalogue.de[key], en=catalogue.en[key];

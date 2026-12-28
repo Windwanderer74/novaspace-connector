@@ -8,7 +8,7 @@ const { homedir } = require("node:os");
 const { join } = require("node:path");
 const { selection } = require("./access.cjs");
 const PAGE = /* embed */ require("node:fs").readFileSync(join(__dirname, "view.html"), "utf8");
-const messages = require("./messages.json");
+const messages = require("./info.cjs");
 const html = PAGE.replace("/* i18n */{}", () => JSON.stringify(messages).replace(/</g,"\\u003c"));
 const root = join(homedir(), ".novaspace-lmstudio");
 const profile = join(root, "profile");
@@ -232,6 +232,7 @@ function session(signal) {
     const grants = selection(c.accessPolicy);
     return {step: "paired", allowed: !!(grants.read.length || grants.write.length),
       write: grants.write.length > 0, reads: grants.read.length, writes: grants.write.length,
+      readNames: grants.read, writeNames: grants.write,
       textRead: grants.read.includes("files_read_text"), actor: state.actor, cloud: state.cloud};
   };
 }

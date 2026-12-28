@@ -1,7 +1,21 @@
 <!-- SPDX-FileCopyrightText: Arne Dammann <https://novaspace.info/> -->
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 
-# NovaSpace für Nextcloud · Prüfbericht 0.2.0
+# NovaSpace für Nextcloud · Prüfbericht 0.3.0
+
+**28. Dezember 2026 · R4:** Regulärer Quellbuild (Node.js 24.24.0, TypeScript und esbuild aus dem Lockfile) erfolgreich. 109 automatisierte Prüfungen am R4-Quellbuild bestanden, einschließlich Sprachwechsel, lokale Filter, Schreibfreigabe und Widerruf. Anschließend die Kennung auf Revision 4 und Kernableitung 1.38.0-pilot.18.1+ns030.r4 geändert und erneut gebaut. Vorherige Server-/LM-Studio-Praxisprüfungen unten betreffen ältere Builds; die erfolgreiche persönliche LC-R4-Praxisprobe ist kein Live-Test des allgemeinen Connectors.
+
+**26. Dezember 2026** · ZIP, Revision 3 · [Versionshinweise](FREIGABE.md)
+
+Die lokalen Tests prüfen unter anderem die Anzeige in Deutsch und Englisch, 13 Einstellungen, leere Freigaben, Textdatei, Deck-Boards, `deck_read_card`, Kalender, lokale Filter und Entzug. Ein Fehler der Statusanzeige darf den Werkzeugaufruf nicht verändern. Der Testtreiber nutzt den eingebetteten MCP-Kern mit lokal simulierten Diensten. Je 109 Prüfungen mit Node.js 22.23.5 und 24.24.0 bestanden nach Begrenzung auf zwei parallele Testdateien. Beim ersten parallelen Durchlauf traten Abbrüche und abweichende Antworten auf. 15 Prüfungen am entpackten Plugin bestanden.
+
+### Integration von 0.3.0
+
+Getrennte lokale Nextcloud-Instanzen 35.0.4 mit SQLite, Steuer-App 0.6.6-rc.3, PHP 8.5.14, Node.js 24.24.0 und SDK 2.1.0. Der erste Lauf kam bis zur Kopplung, die erste Leseprobe scheiterte. Im getrennten Lauf mit aktivem PHP-Opcode-Cache am Testserver bestanden Deutsch und Englisch mit demselben Plugin-Code. Die Ursache des ersten Abbruchs ist nicht abschließend geklärt.
+
+Nach Kopplung waren die Freigaben aus. In beiden Sprachen wurden die feste TXT-Probe und der reguläre Zugriff geprüft. Je Modus und Sprache waren beide Lesevorgänge erfolgreich. Nach Entzug des Leserechts und nach Widerruf der Verbindung gab es jeweils eine Statusabfrage und keinen Dateiabruf. Ein Testtreiber rief das verpackte Plugin auf, mit dem SHA-256-Wert `9d200c7819a6d1d9e62b6b5718dc217adf3b0887e820451bbc8ea8c861800849` für `Plugin/connector.cjs`. Die Anzeige im echten LM-Studio-Fenster und ein Modellchat über den Hub sind damit noch offen.
+
+## Historischer Prüfbericht 0.2.0
 
 **25. Dezember 2026** · [Änderungen / Release notes](FREIGABE.md) · [English quick start](QUICKSTART.en.md)
 

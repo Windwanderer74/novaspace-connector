@@ -1,10 +1,22 @@
-# NovaSpace für die eigene Nextcloud in LM Studio
+# LM Studio mit deiner eigenen Nextcloud
 
-**Version 0.2.0 · Deutsch und Englisch · `novaspace/nextcloud-connector`**
+**Version 0.3.0 · Deutsch und Englisch · `novaspace/nextcloud-connector`**
 
 [English quick start](QUICKSTART.en.md) · [Tool reference in English](TOOLS.en.md) · [Versionshinweise](FREIGABE.md) · [Prüfbericht](PRUEFUNG.md)
 
-Mit dem Plugin kannst du dein Modell eine freigegebene Textdatei lesen, einen Ordner auflisten oder deine Deck-Boards anzeigen lassen. Du legst die Rechte in deiner eigenen Nextcloud und in LM Studio fest. Ein separates Dienstkonto in deiner Nextcloud genügt. Du brauchst kein NovaSpace-Konto.
+Mit dem Plugin kannst du dein Modell eine freigegebene Textdatei lesen, einen Ordner auflisten oder deine Deck-Boards anzeigen lassen. Du legst die Rechte in deiner eigenen Nextcloud und in LM Studio fest.
+
+**Die [NovaSpace-Steuer-App](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.3.md) auf deinem Nextcloud-Server ist erforderlich.** Deine Administration installiert sie einmalig und richtet ein separates Dienstkonto ohne Adminrechte ein. Das Plugin aus dem Hub läuft auf deinem Rechner unter Linux oder Windows mit WSL. Du brauchst dafür weder ein Konto auf novaspace.info noch den zusätzlichen MCP-Starter.
+
+Möchtest du dein Konto auf novaspace.info verbinden? Dann folge der [Anleitung für dein NovaSpace-Konto](https://novaspace.info/index.php/apps/novaspace_site/anleitungen?kapitel=lm-studio-installieren).
+
+## Version und Zugriffe prüfen
+
+Diese Anleitung gilt für das ZIP 0.3.0 (Revision 4). Prüfe im Hub vor dem Installieren die angebotene Version. Für den lokalen Teststart liegt dem ZIP die Datei `Start.cmd` für Windows bei.
+
+Unter **Sprache / Language** und im Browserassistenten siehst du den Zugang **Eigene Nextcloud**, die Connector-Version und den MCP-Kern 1.38.0-pilot.18.1+ns030.r4. Die Steuer-App meldet hier keine verlässlich bestimmbare Version. Ihre installierte Version kann die Administration in Nextcloud nachsehen.
+
+Öffne nach dem Prüfen im Assistenten die Liste der freigegebenen Werkzeuge für Lesen und Ändern. Deine lokalen Einstellungen können die Liste weiter einschränken. In LM Studio siehst du beim Aufruf eines regulären Werkzeugs im Status, wie viele Werkzeuge beim Verbinden nach den lokalen Filtern übrig waren. Leseprobe und Dateiübertragungen haben eigene Meldungen. Bei jedem Aufruf prüft der Kern den Zugriff erneut. Nach Änderungen verbinde das Plugin erneut, um die Liste zu aktualisieren.
 
 ## Über den LM Studio Hub installieren
 
@@ -22,8 +34,8 @@ Alle 13 Einstellungen bleiben zweisprachig sichtbar. Der englische Name steht un
 
 ## Welche Steuer-App verwendest du?
 
-- **[0.6.6-rc.1 für Nextcloud 34 und 35](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.6-rc.1.md)** ist eine Vorabversion für eine separate Testinstanz. Wenn die App den Browserimport anbietet, bestätigt die Administration dort den öffentlichen Schlüssel.
 - **[0.6.3 aus dem Pilotpaket](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.3.md)** nutzt die manuelle Bestätigung in Abschnitt 3. Die Leseprobe erfordert kein Update.
+- **[0.6.6-rc.1 für Nextcloud 34 und 35](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.6-rc.1.md)** ist eine Vorabversion für eine separate Testinstanz. Wenn die App den Browserimport anbietet, bestätigt die Administration dort den öffentlichen Schlüssel.
 
 > **Wechsel von 0.6.3 auf 0.6.6-rc.1**
 >
@@ -226,7 +238,7 @@ Zugänge mit der Administration klären. Der Assistent ersetzt sie nicht automat
 
 Dieser Weg startet das Plugin vorübergehend mit der LM-Studio-Befehlszeile `lms`. Die Schritte für die Einrichtung und die Freigaben bleiben gleich.
 
-1. Entpacke `NovaSpace-LMStudio-Nextcloud-0.2.0.zip` vollständig in einen eigenen Ordner und öffne LM Studio.
+1. Entpacke `NovaSpace-LMStudio-Nextcloud-0.3.0.zip` vollständig in einen eigenen Ordner und öffne LM Studio.
 2. Unter Windows doppelklicke im Ordner `NovaSpace-Nextcloud` auf `Start.cmd`. Alternativ öffne ein Terminal im Unterordner `Plugin` und starte `lms dev`. Lass das Fenster offen.
 3. Lade ein lokales Modell. Aktiviere in einem neuen Chat unter **Integrations** nur **novaspace/nextcloud-connector** mit dem Zusatz **DEV**. Der installierte Hub-Eintrag hat dieselbe Kennung. Beide Varianten können auf dasselbe Linux-Profil zugreifen.
 4. Zum Beenden deaktiviere den DEV-Eintrag und drücke im zugehörigen Terminal **Strg+C**.

@@ -148,7 +148,12 @@
     "field.profile": "Eigenes Linux-Profil (optional)",
     "field.profile.hint": "Nach Einrichtung leer lassen. Sonst absoluter Linux-Pfad.",
     "field.actor": "Dienstkonto (nur bei eigenem Profil)",
-    "field.actor.hint": "Nach der geführten Einrichtung leer lassen. Bei eigenem Profil die Kennung des Dienstkontos eintragen."
+    "field.actor.hint": "Nach der geführten Einrichtung leer lassen. Bei eigenem Profil die Kennung des Dienstkontos eintragen.",
+    "buildInfo": "Eigene Nextcloud · Connector {version} · MCP-Kern {core} · Steuer-App unbekannt",
+    "selectionTitle": "Auswahl in Nextcloud",
+    "selectedRead": "Lesen",
+    "selectedWrite": "Ändern",
+    "localScope": "Während der Einrichtung erhält das Modell keine Werkzeuge. Nach dem Verbinden zeigt LM Studio unter „Tools“ die lokal gefilterte Auswahl. Bei jedem Aufruf prüft der Kern die Freigabe erneut."
   },
   "en": {
     "error.profile": "Check your local profile. It is incomplete or its file permissions are too broad.",
@@ -299,6 +304,11 @@
     "field.profile": "Custom Linux profile (optional)",
     "field.profile.hint": "Leave blank after setup. Otherwise use an absolute Linux path.",
     "field.actor": "Service account (custom profile only)",
-    "field.actor.hint": "Leave blank after guided setup. For a custom profile, enter the service account ID."
+    "field.actor.hint": "Leave blank after guided setup. For a custom profile, enter the service account ID.",
+    "buildInfo": "Your Nextcloud · Connector {version} · MCP core {core} · Control app unknown",
+    "selectionTitle": "Selection in Nextcloud",
+    "selectedRead": "Read",
+    "selectedWrite": "Change",
+    "localScope": "The model receives no tools during setup. Once connected, open Tools in LM Studio to see the locally filtered list. The core checks permissions again on every call."
   }
 }

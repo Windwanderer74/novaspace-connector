@@ -1,6 +1,6 @@
 # What each NovaSpace tool can do
 
-**LM Studio · novaspace/nextcloud-connector 0.2.0 · Nextcloud control app 0.6.3**
+**LM Studio · novaspace/nextcloud-connector 0.3.0 · Installed control app version unknown**
 
 [Read one test file](QUICKSTART.en.md) · [Plugin in the LM Studio Hub](https://lmstudio.ai/novaspace/nextcloud-connector)
 

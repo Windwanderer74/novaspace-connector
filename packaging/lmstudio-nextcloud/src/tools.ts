@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { rawFunctionTool, type Tool } from "@lmstudio/sdk";
 import type { Client } from "@modelcontextprotocol/client";
-import { feedback, denial } from "./feedback";
+import { feedback, denial, reportStatus } from "./feedback";
 import type { StartupLanguage } from "./startup";
 import { transferFile } from "./transfer";
 import type { Grants } from "./setup";
@@ -10,6 +10,18 @@ import type { Grants } from "./setup";
 type Definition = Awaited<ReturnType<Client["listTools"]>>["tools"][number];
 type Options = { language:StartupLanguage; actor:string; changes:boolean; transfers:boolean; connectionInfo:boolean; filter:string; signal:AbortSignal };
 type Args = Record<string, unknown>;
+
+// NS030 R3: normalize only an exactly copied 32-hex file ETag.
+function normalizeFileEtags(name: string,args: Args) {
+  if (!name.startsWith('files_') || !args || typeof args !== 'object' || Array.isArray(args)) return args;
+  let normalized = args;
+  for (const key of ['etag','expectedEtag']) {
+    const value = args[key];
+    if (Object.hasOwn(args,key) && typeof value === 'string' && /^[a-fA-F0-9]{32}$/.test(value)) normalized = {...normalized,[key]:'"'+value+'"'};
+  }
+  return normalized;
+}
+
 
 // The two transfer operations include bearer credentials for a separate client.
 // No secret-bearing hand-off via model text. The core retains the native paths.
@@ -73,6 +85,7 @@ export function grantedTools(client:Client, listed:Definition[], grants:Grants, 
   }
   const modes = searchModes(read);
   const result:Tool[] = [];
+  let readCount = 0, changeCount = 0;
   const seen = new Set<string>();
   for (const def of listed) {
     const name = def.name;
@@ -109,14 +122,19 @@ export function grantedTools(client:Client, listed:Definition[], grants:Grants, 
         if (!args || typeof args !== "object" || Array.isArray(args) ||
             Object.keys(args).some(k => !Object.hasOwn(schema.properties!, k))) return invalid;
         if (search && !modes.has(String(args.mode ?? "name"))) return invalid;
-        try { tool.checkParameters(args); } catch { return invalid; }
+        const nativeArgs = normalizeFileEtags(name,args);
+        try { tool.checkParameters(nativeArgs); } catch { return invalid; }
         const signal = AbortSignal.any([opts.signal, ctx.signal]);
         try {
           if (transfer.has(name)) {
-            ctx.status?.(text.confirmTransfer);
-            return await transferFile(client, name, args, grants.cloud, opts.actor, signal, opts.language);
+            reportStatus(ctx, text.confirmTransfer);
+            return await transferFile(client, name, nativeArgs, grants.cloud, opts.actor, signal, opts.language);
           }
-          const reply = await client.callTool({ name, arguments:args }, {signal, timeout:60000});
+          // This is the filtered list at registration, never proof of current access.
+          reportStatus(ctx, opts.language === "en"
+            ? `At connection · Read ${readCount} · Change ${changeCount} · Checking ${name}`
+            : `Beim Verbinden · Lesen ${readCount} · Ändern ${changeCount} · Prüfe ${name}`);
+          const reply = await client.callTool({ name, arguments:nativeArgs }, {signal, timeout:60000});
           signal.throwIfAborted();
           const data = reply.structuredContent as Record<string,unknown> | undefined;
           if (!data || reply.isError) {
@@ -138,6 +156,7 @@ export function grantedTools(client:Client, listed:Definition[], grants:Grants, 
         } catch { return ro ? stopped : uncertain; }
       }
     });
+    if (ro) readCount++; else changeCount++;
     result.push(tool);
   }
   return result;

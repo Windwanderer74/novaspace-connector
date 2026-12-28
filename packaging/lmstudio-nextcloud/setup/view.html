@@ -64,6 +64,10 @@ footer{display:flex;margin:14px 4px 0}
 .steps{padding:0 0 0 1.4em;margin:12px 0 20px;list-style:decimal}
 .steps li{display:list-item;white-space:normal;margin:7px 0;color:var(--muted);font-size:15px}
 .steps li:after{display:none}
+#buildInfo{display:block;color:var(--muted);font-size:14px;overflow-wrap:anywhere;margin:0 0 16px}
+#selection{margin:0 0 16px;color:var(--teal)}
+#selection summary{cursor:pointer;font-weight:600}
+#selection code{display:block;white-space:pre-wrap;max-height:12em;overflow:auto}
 #grant{background:#fff5df;color:#654608}
 #paired [data-action=close]{margin-top:6px}
 #time{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -108,6 +112,7 @@ details.labels{background:#fff;border:1px solid #d5e0e5;border-radius:14px;margi
 <label class="languages"><span lang="de">Sprache</span> / <span lang="en">Language</span>
 <select id="locale" autocomplete="off"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select></label>
 </header>
+<small id="buildInfo" data-t="buildInfo"></small>
 <article>
 <ol data-label="steps">
 <li><span>1</span><b data-t="stepCloud"></b></li><li><span>2</span><b data-t="stepTrust"></b></li>
@@ -166,6 +171,12 @@ details.labels{background:#fff;border:1px solid #d5e0e5;border-radius:14px;margi
 <section id="paired" hidden>
 <h1 id="result"></h1>
 <p id="rights"></p>
+<details id="selection" hidden>
+<summary data-t="selectionTitle"></summary>
+<div id="readGroup"><b data-t="selectedRead"></b><code id="readNames" dir="ltr"></code></div>
+<div id="writeGroup"><b data-t="selectedWrite"></b><code id="writeNames" dir="ltr"></code></div>
+</details>
+<p data-t="localScope"></p>
 <aside id="grant" hidden></aside>
 <div id="handover" hidden>
 <aside><b data-t="visible"></b><strong id="reader" dir="auto"></strong> · <span data-t="privacy"></span></aside>
@@ -249,6 +260,17 @@ function toolCount(type, n) {
   return t(type + "." + new Intl.PluralRules(language).select(n),
     {count:new Intl.NumberFormat(language).format(n)});
 }
+function selectionDetails(d) {
+  $("selection").hidden = true;
+  for (const kind of ["read","write"]) {
+    const names = d?.[kind+"Names"];
+    const show = d?.allowed === true && Array.isArray(names) && names.length > 0 &&
+      names.length === d[kind+"s"] && names.every(n => typeof n === "string" && /^[a-z][a-z0-9_]*$/.test(n));
+    $(kind+"Group").hidden = !show;
+    $(kind+"Names").textContent = show ? names.join("\n") : "";
+    if (show) $("selection").hidden = false;
+  }
+}
 function renderAccess() {
   if (current !== "paired") return;
   // Only a confirmed, single text-read grant gets the fixed-file instructions.
@@ -256,6 +278,7 @@ function renderAccess() {
   $("testPath").hidden = $("testOn").hidden = !probe;
   $("generalOn").hidden = $("generalWrite").hidden = probe;
   if (!access) {
+    selectionDetails(null);
     $("result").textContent = t("unclear");
     $("rights").textContent = t("unverified");
     $("grant").textContent = "";
@@ -329,6 +352,7 @@ function show(d) {
   const wasReady = d.step === "closed" && current === "paired" && access?.allowed === true && !$("handover").hidden;
   const wasProbe = access?.probe === true;
   current = d.step;
+  selectionDetails(current === "paired" ? d : null);
   returning = false;
   $("leave").hidden = current === "paired" && d.allowed;
   statusText("");

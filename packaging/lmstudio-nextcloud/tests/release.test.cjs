@@ -16,7 +16,9 @@ test("One connector version across sources, release notes, lock and packaged cli
     assert.ok(read(f).includes(pkg.version), f);
   }
   const client = 'name: "' + pkg.name + '", version: "' + pkg.version + '"';
-  for (const f of ["src/index.ts","dist/index.cjs"]) assert.ok(read(f).includes(client), f);
+  for (const f of ["src/build.generated.ts","dist/index.cjs"]) assert.ok(read(f).includes(client), f);
+  assert.ok(read("src/index.ts").includes("new Client(clientInfo)"));
+  assert.ok(read("dist/index.cjs").includes(pkg.novaSpaceCore));
   const sdk = pkg.dependencies["@lmstudio/sdk"];
   assert.equal(sdk, lock.packages["node_modules/@lmstudio/sdk"].version);
   assert.equal(sdk, JSON.parse(read("node_modules/@lmstudio/sdk/package.json")).version);

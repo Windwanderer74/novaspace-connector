@@ -1,10 +1,20 @@
 # Read one test file in LM Studio
 
-**NovaSpace for Nextcloud · Version 0.2.0 · English quick start**
+**NovaSpace for Nextcloud · Version 0.3.0 · English quick start**
 
-[Deutsche Anleitung](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/packaging/lmstudio-nextcloud/README.md) · [Tool reference](TOOLS.en.md)
+[Deutsche Anleitung](https://github.com/Windwanderer74/novaspace-connector/blob/main/packaging/lmstudio-nextcloud/README.md) · [Tool reference](TOOLS.en.md)
 
-Read a harmless test phrase, remove access and check that the model can no longer read the file. You need your own Nextcloud and a separate service account. No NovaSpace account is required.
+Read a harmless test phrase, remove access and check that the model can no longer read the file.
+
+**The [NovaSpace control app](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.3.md) is required on your Nextcloud server.** Ask your administrator to install it and create a separate service account without admin rights. The Hub plugin runs on your computer under Linux or Windows with WSL. You do not need a NovaSpace account or the separate MCP Starter.
+
+To connect an account on novaspace.info, use the [NovaSpace account guide for Windows](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-novaspace-v0.1.38/components/local/lmstudio/connector/README.md#english).
+
+## Check the version and access
+
+This guide covers the 0.3.0 ZIP (revision 4). Check the version available in the Hub before installing. The **Sprache / Language** setting and setup window identify **Your Nextcloud**, the connector version and MCP core 1.38.0-pilot.18.1+ns030.r4. The control app version remains unknown here. Your administrator can check it in Nextcloud.
+
+After checking access in setup, expand the list of read and change tools granted by the server. Your local settings can narrow the list further. During a regular tool call, the LM Studio status shows the counts after local filtering at connection time. The one-file test and transfers have separate messages. The core rechecks access for each call. Reconnect after changes to refresh the list.
 
 ## Install from the LM Studio Hub
 
@@ -16,7 +26,7 @@ Set **Sprache / Language** to **English**. Your choice applies to messages, new 
 ## Prepare a private test
 
 - Use a separate test connection and service account. Share only one small UTF-8 text file with it, read-only. Add a unique, harmless phrase. Check the path as the service account sees it, e.g. `/Probe/Grüße 1.txt`. Use a local model. The chat can retain the text.
-- Ask your administrator to check the [control app](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.3.md). Use Linux with Node.js 22.13 or later, or Windows with WSL and Node.js in a regular Linux account.
+- Use Linux with Node.js 22.13 or later, or Windows with WSL and Node.js in a regular Linux account.
 - **Control app 0.6.3** supports manual approval. You can keep it for this test. If your administrator already runs [0.6.6-rc.1 on a separate test instance](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.2.0/docs/steuer-app-0.6.6-rc.1.md), use the browser import when available. Setup cannot identify the exact app version.
 
 ## 1. Connect
@@ -84,4 +94,4 @@ If the new phrase appears, disable the connection and alert your administrator. 
 
 ## Optional local test from the ZIP
 
-Extract `NovaSpace-LMStudio-Nextcloud-0.2.0.zip` into a separate folder. Open LM Studio. On Windows, run `Start.cmd` in `NovaSpace-Nextcloud`. Alternatively, run `lms dev` in the extracted `Plugin` folder. This requires the LM Studio command-line tool. Leave the terminal open. Load a local model. In a new chat, enable only the **DEV** copy of **novaspace/nextcloud-connector**. The Hub and DEV copies can use the same Linux profile. Follow the language and connection steps above. To stop, disable the DEV copy and press **Ctrl+C** in its terminal.
+Extract `NovaSpace-LMStudio-Nextcloud-0.3.0.zip` into a separate folder. Open LM Studio. On Windows, run `Start.cmd` in `NovaSpace-Nextcloud`. Alternatively, run `lms dev` in the extracted `Plugin` folder. This requires the LM Studio command-line tool. Leave the terminal open. Load a local model. In a new chat, enable only the **DEV** copy of **novaspace/nextcloud-connector**. The Hub and DEV copies can use the same Linux profile. Follow the language and connection steps above. To stop, disable the DEV copy and press **Ctrl+C** in its terminal.

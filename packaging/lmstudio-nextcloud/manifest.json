@@ -3,5 +3,5 @@
   "runner": "node",
   "owner": "novaspace",
   "name": "nextcloud-connector",
-  "revision": 1
+  "revision": 4
 }

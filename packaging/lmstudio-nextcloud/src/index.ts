@@ -2,12 +2,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { createConfigSchematics, rawFunctionTool, type PluginContext,
   type Tool, type ToolsProviderController } from "@lmstudio/sdk";
+import { clientInfo, coreVersion } from "./build.generated";
 import { buildFields } from "./fields";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { absolutePath, stage, RuntimeIssue } from "./launch";
 import { readGrants, locate, startSetup, stopSetup } from "./setup";
-import { feedback, denial } from "./feedback";
+import { feedback, denial, reportStatus } from "./feedback";
 import { grantedTools } from "./tools";
 import { StartupIssue, type StartupLanguage } from "./startup";
 export { wslArgs, wslNode, selectDistribution, checkNode } from "./launch";
@@ -15,7 +16,8 @@ export { wslArgs, wslNode, selectDistribution, checkNode } from "./launch";
 const globalFields = createConfigSchematics().field("language", "select", {
   displayName: "Sprache / Language",
   options: [{value: "de", displayName: "Deutsch"}, {value: "en", displayName: "English"}],
-  subtitle: "Ab dem nächsten Aufruf für Meldungen, Einrichtung und Transfers. Feldnamen bleiben gleich. / Applies to messages, setup and transfers on the next call. Labels stay fixed."
+  subtitle: `Eigene Nextcloud / Your Nextcloud · Connector ${clientInfo.version} · MCP ${coreVersion} · Steuer-App unbekannt / Control app unknown. ` +
+    "Ab dem nächsten Aufruf für Meldungen, Einrichtung und Transfers. Feldnamen bleiben gleich. / Applies to messages, setup and transfers on the next call. Labels stay fixed."
 }, "de").build();
 
 export const configSchematics = buildFields("both");
@@ -66,7 +68,7 @@ async function provide(ctl: ToolsProviderController, language: StartupLanguage, 
       typeof actor !== "string" || !actor.trim() || /[:\x00-\x1f\x7f]/.test(actor)) {
     throw new StartupIssue("profileFields");
   }
-  const client = new Client({ name: "novaspace-nextcloud-connector", version: "0.2.0" });
+  const client = new Client(clientInfo);
   let cleanup: (() => Promise<void>) | undefined;
   let closing: Promise<void> | undefined;
   const close = () => {
@@ -106,6 +108,7 @@ async function provide(ctl: ToolsProviderController, language: StartupLanguage, 
         const request = AbortSignal.any([signal, ctx.signal]);
         try {
           request.throwIfAborted();
+          reportStatus(ctx, language === "en" ? "Test read · Checking access to one TXT file" : "Leseprobe · Zugriff auf eine TXT-Datei wird geprüft");
           const result = await client.callTool({ name, arguments: { path: file } },
             { signal: request, timeout: 60000 });
           request.throwIfAborted();

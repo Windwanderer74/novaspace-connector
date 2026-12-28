@@ -11,7 +11,7 @@ import { managedNode, RuntimeIssue } from "./runtime";
 import { StartupIssue, type StartupKey } from "./startup";
 export { RuntimeIssue };
 
-const digest = "fc2c18f312737c871a3be6d89cf196ff6fec429e67188893286db26bc1936d74";
+const digest = "d169877b96c848026c7ad4561732c4696f65bb8f617e2321a52d9cbd0e0f90f9";
 
 export function absolutePath(path: string) {
   return path.startsWith("/") && path.length <= 2048 &&

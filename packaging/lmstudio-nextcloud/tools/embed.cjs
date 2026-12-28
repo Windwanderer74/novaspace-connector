@@ -11,8 +11,19 @@ if (createHash("sha256").update(catalogue).digest("hex") !==
   throw new Error("Katalog passt nicht zum geprüften Kern.");
 }
 const page = read("setup/view.html");
-const words = JSON.parse(read("setup/messages.json"));
-const placeholder = 'require("./messages.json")';
+const words = require("../setup/info.cjs");
+const pkg = require("../package.json");
+const raw = read("src/core.generated.ts").match(/^export const core: string = (.+);\s*$/);
+if (!raw || createHash("sha256").update(JSON.parse(raw[1])).digest("hex") !==
+    "d169877b96c848026c7ad4561732c4696f65bb8f617e2321a52d9cbd0e0f90f9" ||
+    pkg.novaSpaceCore !== "1.38.0-pilot.18.1+ns030.r4" || pkg.novaSpaceCoreBase !== "1.38.0-pilot.18.1") throw new Error("Unbekannter MCP-Kern.");
+const build = [
+  ...readFileSync(__filename, "utf8").split(/\r?\n/, 2),
+  `export const clientInfo = { name: ${JSON.stringify(pkg.name)}, version: ${JSON.stringify(pkg.version)} };`,
+  `export const coreVersion = ${JSON.stringify(pkg.novaSpaceCore)};`, ""
+];
+writeFileSync(file("src/build.generated.ts"), build.join("\n"));
+const placeholder = 'require("./info.cjs")';
 const entry = read("setup/entry.cjs");
 if (entry.split(placeholder).length !== 2 || page.split("/* i18n */{}").length !== 2)
   throw new Error("Missing or repeated language marker");

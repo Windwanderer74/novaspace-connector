@@ -96,3 +96,10 @@ export function denial(text: Feedback, outcome: unknown): string | undefined {
   if (typeof outcome !== "string" || !Object.hasOwn(text.denied, outcome)) return undefined;
   return text.denied[outcome as keyof Feedback["denied"]];
 }
+
+// Status messages are optional. A host display error must never change a tool result.
+export function reportStatus(ctx: {status?: (text:string) => unknown}, message:string) {
+  try {
+    void Promise.resolve(ctx.status?.(message)).catch(() => {});
+  } catch { /* Older hosts can reject a status update synchronously. */ }
+}
