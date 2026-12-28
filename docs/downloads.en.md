@@ -5,17 +5,23 @@
 
 [Deutsch](../README.md#wie-richte-ich-das-ein) · [Downloads and setup](https://novaspace.info/index.php/apps/novaspace_site/downloads?downloads_lang=en)
 
-## I have my own Nextcloud
+## I have my own Nextcloud · LM Studio
 
-Use the **Nextcloud connector for LM Studio 0.2.0** on Linux or on Windows with WSL. Ask your administrator to install the **required NovaSpace control app** on your server and create a dedicated service account without admin privileges. You do not need a NovaSpace account.
+Use the **Nextcloud connector for LM Studio 0.3.0** on Linux or on Windows with WSL. Ask your administrator to install the **required NovaSpace control app** on your server and create a dedicated service account without admin privileges. You do not need a NovaSpace account.
 
-[English quick start](../packaging/lmstudio-nextcloud/QUICKSTART.en.md) · [Open the plugin in LM Studio Hub](https://lmstudio.ai/novaspace/nextcloud-connector) · [Download the plugin ZIP](../downloads/NovaSpace-LMStudio-Nextcloud-0.2.0.zip?raw=true) · [SHA-256](../downloads/NovaSpace-LMStudio-Nextcloud-0.2.0.zip.sha256?raw=true)
+[English quick start](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.3.0/packaging/lmstudio-nextcloud/QUICKSTART.en.md) · [Open the plugin in LM Studio Hub](https://lmstudio.ai/novaspace/nextcloud-connector) · [Download the plugin ZIP](https://github.com/Windwanderer74/novaspace-connector/releases/download/lmstudio-nextcloud-v0.3.0/NovaSpace-LMStudio-Nextcloud-0.3.0.zip) · [SHA-256](https://github.com/Windwanderer74/novaspace-connector/releases/download/lmstudio-nextcloud-v0.3.0/NovaSpace-LMStudio-Nextcloud-0.3.0.zip.sha256)
 
-## I have a NovaSpace account
+## I have my own Nextcloud · other local AI apps
 
-Sign in to NovaSpace for the **NovaSpace connector for LM Studio 0.1.38** on Windows. The server app is already installed. Keep the personal starter private. The GitHub archive contains source code.
+**NovaSpace ULC · Universal Local Connector 1.38.0-rc.3.1** is an independent public connector for local MCP clients using `stdio` on Linux or Windows with WSL. It offers three read-only tools for file search, mind maps and Deck cards. Use the bundled control app 0.6.2-projekt1 on a fresh test instance only. Never replace an existing 0.6.3 installation with it.
 
-[Get your personal starter](https://novaspace.info/index.php/apps/novaspace_site/downloads?downloads_lang=en#ns619-account) · [Windows guide](../components/local/lmstudio/connector/README.md#english)
+[ULC guide](ulc.md#english) · [GitHub release](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3.1) · [NovaSpace downloads](https://novaspace.info/index.php/apps/novaspace_site/downloads?downloads_lang=en#ns73-ulc)
+
+## I have a hosted NovaSpace account
+
+Sign in to NovaSpace for the **NovaSpace connector for LM Studio 0.3.0 (R4)** on Windows. The server app is already installed. Keep the personal starter private. After signing in, use **KI einrichten → In LM Studio installieren** in your NovaSpace account. The [GitHub source release](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-novaspace-v0.3.0) is not a personal installer.
+
+[Sign in to NovaSpace](https://novaspace.info/) · [Windows guide](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-novaspace-v0.3.0/components/local/lmstudio/connector/README.md#english)
 
 ## I manage a Nextcloud server
 
@@ -37,10 +43,9 @@ This unsigned beta supports new installations through **5 February 2027**. Use o
 
 [**Quick start**](aio-beta4-windows.en.md) · [**Windows ZIP · 935.86 MB**](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip) · [SHA-256](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-SHA256SUMS.txt) · [AIO source code](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Quellen.zip) · [Prerelease and additional sources](https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.4)
 
-## Other AI applications
+## Cloud AI via HTTPS
 
-- [NovaSpace ULC · Universal Local Connector](ulc.md#english) lets an AI app launch a local MCP server via `stdio` on Linux or Windows with WSL. It offers three read-only tools for file search, mind maps and Deck cards. Use the bundled control app 0.6.2-projekt1 on a fresh test instance only. Never replace an existing 0.6.3 installation with it.
-- [ChatGPT and the Online Connector](online-connector-quick-start.en.md) use a separate HTTPS service. The [self-hosted setup guide in German](novaspace-stufe-1-installationsanleitung.md) is in beta.
+[ChatGPT and the Online Connector](online-connector-quick-start.en.md) use a separate HTTPS service. The [self-hosted setup guide in German](novaspace-stufe-1-installationsanleitung.md) is in beta.
 
 ## What do the switches control?
 
