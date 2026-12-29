@@ -38,5 +38,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Check manifests and bundled app versions
-        run: python3 -I -B tools/repo_check.py --repo .
+      - name: Fetch immutable public ULC beta assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ulc-release-assets"
+          base="https://github.com/Windwanderer74/novaspace-connector/releases/download/ulc-v0.3.0-beta.1"
+          for name in novaspace-ulc-0.3.0-beta.1.zip novaspace-ulc-0.3.0-beta.1.zip.sha256 novaspace-mcp-connector-0.3.0-beta.1.mcpb novaspace-mcp-connector-0.3.0-beta.1.mcpb.sha256; do
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 60 --max-filesize 67108864 --output "$RUNNER_TEMP/ulc-release-assets/$name" "$base/$name"
+          done
+      - name: Check manifests, legacy archives and current ULC beta assets
+        run: python3 -I -B tools/repo_check.py --repo . --release-assets "$RUNNER_TEMP/ulc-release-assets"

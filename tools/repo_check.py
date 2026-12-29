@@ -147,7 +147,7 @@ def check(root, reg):
         compare(key + " Dateiliste", [f["name"] for f in d["dateien"]], [name])
         check_app(key, app_xml(download(d, name)), d)
 
-    d = items["ulc"]
+    d = items["ulc-registry-archive"]
     server = read(root / "server.json")
     compare("ULC im Register", server["version"], d["version"])
     compare("ULC im Manifest", read(root / "packaging/mcpb/manifest.json")["version"], d["version"])
@@ -169,20 +169,89 @@ def check(root, reg):
     return errors
 
 
+def check_ulc_release(root, reg, assets):
+    """Prüfe veröffentlichte Pakete und die separat installierte App; führe nichts aus."""
+    entry = one((d for d in reg["pakete"] if d["id"] == "ulc"), "Aktueller ULC")
+    errors = []
+
+    def compare(field, actual, expected):
+        if type(actual) != type(expected) or actual != expected:
+            errors.append(f"{field}: {actual!r} statt {expected!r}")
+
+    def verify_asset(item):
+        name = item["name"]
+        if Path(name).name != name:
+            raise ValueError("Ungültiger ULC-Archivname")
+        path = assets / name
+        if path.stat().st_size > MAX_BYTES:
+            raise ValueError("ULC-Archiv zu groß")
+        data = path.read_bytes()
+        digest = sha(data)
+        compare(name + " SHA-256", digest, item["sha256"])
+        sidecar = (assets / (name + ".sha256")).read_text(encoding="utf-8").splitlines()
+        compare(name + " Prüfsummendatei", sidecar, [digest + "  " + name])
+        return data
+
+    compare("ULC Reifegrad", entry["github_vorabversion"], True)
+    compare("ULC Versionstag", entry["tag"], "ulc-v" + entry["version"])
+    prefix = "novaspace-ulc-" + entry["version"]
+    zipitem = one((x for x in entry["dateien"] if x["name"] == prefix + ".zip"), "ULC ZIP")
+    mcpbitem = one((x for x in entry["dateien"] if x["name"] == "novaspace-mcp-connector-" + entry["version"] + ".mcpb"), "ULC MCPB")
+    compare("ULC Paketanzahl", len(entry["dateien"]), 2)
+    files = ulc_contents(verify_asset(zipitem), prefix + "/")
+    bundle = ulc_contents(verify_asset(mcpbitem), "")
+    compare("ULC ZIP Manifest", json.loads(files["manifest.json"])["version"], entry["version"])
+    compare("ULC MCPB Manifest", json.loads(bundle["manifest.json"])["version"], entry["version"])
+    compare("ULC MCPB Transport", json.loads(bundle["manifest.json"])["server"]["mcp_config"]["command"], "node")
+    for label, contents in [("ZIP", files), ("MCPB", bundle)]:
+        compare("ULC " + label + " Kern", sha(contents["connector.cjs"]), entry["kern_sha256"])
+        compare("ULC " + label + " keine mitgelieferte App",
+                [p for p in contents if p.startswith("app/") or p.endswith(".tar.gz") and "novaspace-platform" in p], [])
+        compare("ULC " + label + " Gateway-Versionen", gateway_versions(contents["gateway-setup.py"]),
+                sorted(entry["steuer_app"]["gateway_unterstuetzt"]))
+    compare("ULC Paketinhalt ZIP/MCPB", {p: sha(b) for p, b in files.items()},
+            {p: sha(b) for p, b in bundle.items()})
+    compare("ULC App separat", entry["komponenten"]["steuer_app_enthalten"], False)
+    app = entry["steuer_app"]
+    compare("ULC App-Abhängigkeit", entry["komponenten"]["novaspace_platform"], app["version"])
+    compare("ULC Gateway unterstützt App", app["version"] in app["gateway_unterstuetzt"], True)
+    name = app["datei"]
+    if Path(name).name != name:
+        raise ValueError("Ungültiger App-Archivname")
+    path = root / "downloads" / name
+    if path.stat().st_size > MAX_BYTES:
+        raise ValueError("App-Archiv zu groß")
+    appdata = path.read_bytes()
+    compare("ULC separate App SHA-256", sha(appdata), app["sha256"])
+    compare("ULC separate App Prüfsummendatei",
+            (root / "downloads" / (name + ".sha256")).read_text(encoding="utf-8").splitlines(),
+            [sha(appdata) + "  " + name])
+    info = ET.fromstring(app_xml(appdata))
+    compare("ULC separate App ID", info.findtext("id"), app["app_id"])
+    compare("ULC separate App Version", info.findtext("version"), app["version"])
+    nc = one(info.findall("dependencies/nextcloud"), "Nextcloud-Abhängigkeit")
+    for bound in ("min", "max"):
+        compare("ULC separate App Nextcloud " + bound, nc.get(bound + "-version"), app["nextcloud"][bound])
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--register", type=Path, default=Path(__file__).with_name("versions.json"))
+    parser.add_argument("--release-assets", type=Path, help="Ordner mit den vier unveränderlichen ULC-Release-Assets (Standard: downloads/)")
     args = parser.parse_args()
     try:
-        problems = check(args.repo, read(args.register))
+        reg = read(args.register)
+        problems = check(args.repo, reg)
+        problems += check_ulc_release(args.repo, reg, args.release_assets or args.repo / "downloads")
     except (OSError, EOFError, ValueError, TypeError, KeyError, AttributeError, IndexError,
             SyntaxError, tarfile.TarError, zipfile.BadZipFile, zlib.error, RuntimeError) as err:
         print("Nicht prüfbar:", err, file=sys.stderr)
         return 2
     for problem in problems:
         print("ABWEICHUNG:", problem)
-    print("LM Studio (beide Plugins), ULC (ZIP, App, Gateway, MCPB-Verweis), Online-Quellstand, "
+    print("LM Studio (beide Plugins), ULC (Archiv und aktuelle Release-Assets, separate App), Online-Quellstand, "
           f"Steuer-App (Entwicklung und zwei Archive): {len(problems)} Abweichung(en).")
     return int(bool(problems))
 

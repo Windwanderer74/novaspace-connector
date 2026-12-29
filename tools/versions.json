@@ -160,10 +160,50 @@
     {
       "id": "ulc",
       "produkt": "NovaSpace Universal Local Connector",
+      "version": "0.3.0-beta.1",
+      "tag": "ulc-v0.3.0-beta.1",
+      "github_vorabversion": true,
+      "verteilung": "Öffentliche Beta als GitHub-Release (ZIP und Linux-MCPB), NovaSpace DE/EN",
+      "beleg": "https://github.com/Windwanderer74/novaspace-connector/releases/tag/ulc-v0.3.0-beta.1",
+      "quelle": "manifest.json im unveränderlichen Release-Archiv",
+      "voraussetzungen": "Eigene Nextcloud-Testinstanz mit separat installierter KI Connector-App 0.8.0-beta.3; Linux/WSL für ZIP, Linux-MCPB mit Node.js 22+ und gekoppeltem ULC-Profil.",
+      "komponenten": {
+        "novaspace_platform": "0.8.0-beta.3",
+        "steuer_app_enthalten": false
+      },
+      "dateien": [
+        {
+          "name": "novaspace-mcp-connector-0.3.0-beta.1.mcpb",
+          "sha256": "72cb97ecd7ff5f08b91d547761b7ffd88d057dc6989864af2fcf41c33ad39747"
+        },
+        {
+          "name": "novaspace-ulc-0.3.0-beta.1.zip",
+          "sha256": "3be4980164aacac0c5bb7aec107ae4f63375506d357c15ab7b4ebf721ef5cfb2"
+        }
+      ],
+      "steuer_app": {
+        "app_id": "novaspace_platform",
+        "version": "0.8.0-beta.3",
+        "nextcloud": {
+          "min": "34",
+          "max": "35"
+        },
+        "sha256": "5e771ac5c6418bf941d46c8f2692e05d1da9e8687db4eb9d6234514e93970fe3",
+        "gateway_unterstuetzt": [
+          "0.8.0-beta.3"
+        ],
+        "datei": "novaspace-platform-app-0.8.0-beta.3.tar.gz"
+      },
+      "kern_sha256": "a331add86f27d18094234c3de6f05b52c222875e226734d0a199753ea914d3de",
+      "praxisprobe": "29.12.2026 · Nextcloud 34.0.2, WSL2, LM Studio 0.4.32 generisches MCP/stdio, Gemma 4 e4b: Kopplung, Freigabe und Dateinamensuche. Andere Clients und MCPB-Import nicht praktisch geprüft."
+    },
+    {
+      "id": "ulc-registry-archive",
+      "produkt": "NovaSpace Universal Local Connector",
       "version": "1.38.0-rc.3.1",
       "tag": "mcpb-1.38.0-rc.3.1",
       "github_vorabversion": true,
-      "verteilung": "Vorabversion als ZIP und MCPB",
+      "verteilung": "Historische Vorabversion; server.json und alter MCP-Registry-Publisher bleiben auf diesem Stand.",
       "beleg": "https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3.1",
       "quelle": "packaging/mcpb/manifest.json",
       "register": "server.json",
@@ -273,7 +313,7 @@
       "Abgeleiteter Server für Projekte. Abweichende eigene Serverkennung."
     ],
     [
-      "ulc",
+      "ulc-registry-archive",
       "steuer-app",
       "Das enthaltene Testpaket 0.6.2-projekt1 ist kein Update für 0.6.3."
     ],
@@ -286,6 +326,7 @@
   "hinweise": [
     "Eine leere Produktgeneration bedeutet, dass noch keine gemeinsame Produktnummer vergeben ist.",
     "Ein Quellarchiv belegt keinen laufenden Dienst. Ein Eintrag beschreibt die genannte Ausgabe, keine Freigabe beliebiger anderer Kombinationen.",
-    "Die Versionswerte beziehen sich nur auf das jeweilige Produkt. Die laufende Portalinstallation und der LM-Studio-Hub sind getrennt nachzuweisen."
+    "Die Versionswerte beziehen sich nur auf das jeweilige Produkt. Die laufende Portalinstallation und der LM-Studio-Hub sind getrennt nachzuweisen.",
+    "Ergänzung 29.12.2026: ULC 0.3.0-beta.1 ist der aktuelle öffentliche ULC. Die separat verfügbare App 0.8.0-beta.3 ist dafür erforderlich. Der frühere Registry- und Quellstand 1.38.0-rc.3.1 bleibt als eigener Archiveintrag erhalten. Die übrigen Einträge bilden weiterhin den erfassten 26.12.2026-Stand ab; kein automatischer Abgleich mit neueren LM-Studio-Releases."
   ]
 }
