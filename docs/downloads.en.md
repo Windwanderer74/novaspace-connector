@@ -13,9 +13,9 @@ Use the **Nextcloud connector for LM Studio 0.3.0** on Linux or on Windows with 
 
 ## I have my own Nextcloud · other local AI apps
 
-**NovaSpace ULC · Universal Local Connector 1.38.0-rc.3.1** is an independent public connector for local MCP clients using `stdio` on Linux or Windows with WSL. It offers three read-only tools for file search, mind maps and Deck cards. Use the bundled control app 0.6.2-projekt1 on a fresh test instance only. Never replace an existing 0.6.3 installation with it.
+**NovaSpace ULC · Universal Local Connector 0.3.0-beta.1** is an independent public connector for local MCP clients using `stdio` on Linux or Windows with WSL. It offers three default read-only tools for file search, mind maps and Deck cards; optional extended modes require explicit grants. Install the [required control app 0.8.0-beta.3](steuer-app-0.8.0-beta.3.md#english) separately on a test instance. The server app is not bundled. Live test: pairing, approval and filename search via generic MCP/stdio in LM Studio 0.4.32 with Gemma 4 e4b and Nextcloud 34.0.2 passed on 29 December 2026. Other clients and MCPB import have not been live-tested.
 
-[ULC guide](ulc.md#english) · [GitHub release](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3.1) · [NovaSpace downloads](https://novaspace.info/index.php/apps/novaspace_site/downloads?downloads_lang=en#ns73-ulc)
+[ULC guide](ulc.md#english) · [GitHub prerelease](https://github.com/Windwanderer74/novaspace-connector/releases/tag/ulc-v0.3.0-beta.1) · [ZIP](https://github.com/Windwanderer74/novaspace-connector/releases/download/ulc-v0.3.0-beta.1/novaspace-ulc-0.3.0-beta.1.zip) · [SHA-256](https://github.com/Windwanderer74/novaspace-connector/releases/download/ulc-v0.3.0-beta.1/novaspace-ulc-0.3.0-beta.1.zip.sha256) · [Linux MCPB](https://github.com/Windwanderer74/novaspace-connector/releases/download/ulc-v0.3.0-beta.1/novaspace-mcp-connector-0.3.0-beta.1.mcpb) · [NovaSpace downloads](https://novaspace.info/index.php/apps/novaspace_site/downloads?downloads_lang=en#ns73-ulc)
 
 ## I have a hosted NovaSpace account
 

@@ -13,7 +13,7 @@ Verbinde deine KI mit deiner eigenen Nextcloud: mit dem Nextcloud-Connector für
 | Was hast du vor? | Was brauchst du? | Wo fängst du an? |
 | --- | --- | --- |
 | **Eigene Nextcloud · LM Studio** | Nextcloud-Connector für LM Studio **0.3.0** auf Linux oder Windows mit WSL. **Die Steuer-App auf dem Server ist erforderlich.** | [Anleitung](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.3.0/packaging/lmstudio-nextcloud/README.md) · [Plugin im Hub](https://lmstudio.ai/novaspace/nextcloud-connector) · [ZIP](https://github.com/Windwanderer74/novaspace-connector/releases/download/lmstudio-nextcloud-v0.3.0/NovaSpace-LMStudio-Nextcloud-0.3.0.zip) |
-| **Eigene Nextcloud · andere lokale KI-Programme** | NovaSpace ULC **1.38.0-rc.3.1**, Linux oder Windows mit WSL, MCP über `stdio`. Drei Lesewerkzeuge; Vorabversion für eine separate Testinstanz. | [Anleitung](docs/ulc.md) · [GitHub-Release](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3.1) |
+| **Eigene Nextcloud · andere lokale KI-Programme** | NovaSpace ULC **0.3.0-beta.1**, Linux oder Windows mit WSL, MCP über `stdio`. Standardmäßig drei Lesewerkzeuge; separate Testinstanz. App 0.8.0-beta.3 erforderlich. | [Anleitung](docs/ulc.md) · [GitHub-Release](https://github.com/Windwanderer74/novaspace-connector/releases/tag/ulc-v0.3.0-beta.1) |
 | **Ich verwalte den Nextcloud-Server.** | NovaSpace-Connector-App **0.8.0-beta.3** für separate Testinstanzen (Nextcloud 34/35); Herkunft von Dateiaktionen, DE/EN, persönliche Freigaben. | [Server-App installieren](docs/steuer-app-0.8.0-beta.3.md#deutsch) · [Archiv](downloads/novaspace-platform-app-0.8.0-beta.3.tar.gz?raw=true) · [0.6.3 (bisheriger Stand)](docs/steuer-app-0.6.3.md) |
 | **Ich möchte eine neue Cloud einrichten.** | NovaSpace All-in-One · Windows 11 x64 · Beta 4. Docker Desktop erforderlich. | [Kurzanleitung](docs/aio-beta4-windows.de.md) · [Windows-ZIP · 935,86 MB](https://github.com/Windwanderer74/novaspace-connector/releases/download/aio-v0.11.16-beta.4/NovaSpace-Lokal-11-R16-Beta4-Windows-x64.zip) · [Hinweise und Quellen](https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.4) |
 
@@ -25,7 +25,7 @@ Die Administration installiert zuerst die [Steuer-App](docs/steuer-app-0.6.3.md)
 
 ### Andere lokale KI-Programme mit deiner eigenen Nextcloud
 
-**[NovaSpace ULC · Universal Local Connector](docs/ulc.md)** ist ein eigenständiger öffentlicher Connector für KI-Programme, die einen lokalen MCP-Server über `stdio` starten. Das [Release](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3.1) bietet ZIP und Linux-MCPB. Das ZIP enthält die Steuer-App 0.6.2-projekt1 für eine frische Testinstallation. Ersetze keine bestehende App.
+**[NovaSpace ULC · Universal Local Connector](docs/ulc.md)** ist ein eigenständiger öffentlicher Connector für KI-Programme, die einen lokalen MCP-Server über `stdio` starten. Das [Release](https://github.com/Windwanderer74/novaspace-connector/releases/tag/ulc-v0.3.0-beta.1) bietet ZIP und Linux-MCPB. Die [KI Connector-App 0.8.0-beta.3](docs/steuer-app-0.8.0-beta.3.md#deutsch) wird separat installiert.
 
 ### Cloud-KI über HTTPS
 
@@ -95,7 +95,7 @@ Mit eingerichteter Inhaltssuche kannst du die Fundstellen in den freigegebenen D
 
 | Verbindung | Forms, Bookmarks und Mailentwürfe |
 | --- | --- |
-| [NovaSpace ULC](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns73-ulc) | Nur Dateisuche, Mindmaps und Deckkarten. Keine Schreibwerkzeuge. |
+| [NovaSpace ULC](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns73-ulc) | Standardmäßig Dateisuche, Mindmaps und Deckkarten (lesend); erweiterte Modi nur mit ausdrücklicher Freigabe. |
 | Bestehender NovaSpace-Onlinezugang mit ChatGPT | Im [Praxistest mit ChatGPT vom 8. Dezember 2026](docs/updates/wave2-live-evidence.md) wurden Antworten gelesen, Lesezeichen gesucht und ein Entwurf ohne Versand gespeichert. |
 | Persönlicher [LM-Studio-Anschluss](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-novaspace-v0.3.0/components/local/lmstudio/connector/README.md) | Im Quellcode enthalten. Die Tests für diese Funktionen nutzten simulierte Nextcloud-Antworten. |
 | Eigene Nextcloud mit [Steuer-App 0.6.3](docs/steuer-app-0.6.3.md) | Forms, Bookmarks und Mailentwürfe waren im Prüfstand mit App 0.6.3, LM-Studio-Plugin 0.2.0 und MCP-Pilotpaket `pilot.18.1` noch nicht enthalten. Für 0.3.0 gilt das konkrete Werkzeugangebot der eingerichteten Verbindung. |
@@ -165,11 +165,11 @@ Diese Vorabversion ist auch im [MCP-Pilotpaket 1.38.0-pilot.18.1](https://github
 
 ### NovaSpace ULC · Universal Local Connector
 
-Der ULC findet freigegebene Dateien und liest Mindmaps und Deckkarten. Er bietet drei Lesewerkzeuge. Linux oder Windows mit WSL und ein lokaler MCP-Client mit `stdio` sind erforderlich. Die LM-Studio-Plugins und der ChatGPT-Zugang funktionieren unabhängig vom ULC.
+Der ULC 0.3.0-beta.1 findet freigegebene Dateien und liest Mindmaps und Deckkarten. Standardmäßig bietet er drei Lesewerkzeuge; optionale erweiterte Modi erfordern ausdrücklich erteilte Rechte. Linux oder Windows mit WSL und ein lokaler MCP-Client mit `stdio` sind erforderlich. Die LM-Studio-Plugins und der ChatGPT-Zugang funktionieren unabhängig vom ULC.
 
-[ZIP oder Linux-MCPB auswählen](docs/ulc.md) · [GitHub-Release](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3.1) · [ULC-ZIP 1.38.0-rc.3.1 und Prüfsumme](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns73-ulc) · [Bisherige Praxistests](docs/mcp-starter-1.38.0-rc.3.md#prüfstand-von-rc-3)
+[ZIP oder Linux-MCPB auswählen](docs/ulc.md) · [GitHub-Release](https://github.com/Windwanderer74/novaspace-connector/releases/tag/ulc-v0.3.0-beta.1) · [NovaSpace-Downloads](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns73-ulc) · [Archiv: frühere Praxistests](docs/mcp-starter-1.38.0-rc.3.md#prüfstand-von-rc-3)
 
-Für eine neue Testinstanz enthält das ZIP die Steuer-App **0.6.2-projekt1**. Die Administration installiert sie manuell. Das Werkzeug zum Hinterlegen des Vertrauensprofils akzeptiert die App 0.6.3 nicht. Behalte deine vorhandene App und ihr Profil.
+Für die Beta wird die **[KI Connector-App 0.8.0-beta.3](docs/steuer-app-0.8.0-beta.3.md#deutsch)** separat auf einer Testinstanz eingerichtet. Praxistest am 29.12.2026: Kopplung, Freigabe und Dateinamensuche über generisches MCP/stdio in LM Studio 0.4.32 mit Gemma 4 e4b und Nextcloud 34.0.2 bestanden. Andere Clients, MCPB-Import und weitere Funktionen nicht praktisch geprüft. Bestehende Profile sichern und nicht überschreiben.
 
 <a name="vollständigen-connector-für-nextcloud-34-herunterladen"></a>
 

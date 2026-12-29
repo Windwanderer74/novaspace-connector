@@ -3,40 +3,44 @@
 
 # NovaSpace ULC · Universal Local Connector
 
-**1.38.0-rc.3.1** · [Deutsch](#deutsch) · [English](#english) · [ZIP](../downloads/novaspace-ulc-1.38.0-rc.3.1.zip?raw=true) · [SHA-256](../downloads/novaspace-ulc-1.38.0-rc.3.1.zip.sha256?raw=true) · [Linux MCPB](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3.1)
+**0.3.0-beta.1** · [Deutsch](#deutsch) · [English](#english) · [GitHub prerelease](https://github.com/Windwanderer74/novaspace-connector/releases/tag/ulc-v0.3.0-beta.1)
+
+[ZIP](https://github.com/Windwanderer74/novaspace-connector/releases/download/ulc-v0.3.0-beta.1/novaspace-ulc-0.3.0-beta.1.zip) · [SHA-256](https://github.com/Windwanderer74/novaspace-connector/releases/download/ulc-v0.3.0-beta.1/novaspace-ulc-0.3.0-beta.1.zip.sha256) · [Linux MCPB](https://github.com/Windwanderer74/novaspace-connector/releases/download/ulc-v0.3.0-beta.1/novaspace-mcp-connector-0.3.0-beta.1.mcpb) · [SHA-256](https://github.com/Windwanderer74/novaspace-connector/releases/download/ulc-v0.3.0-beta.1/novaspace-mcp-connector-0.3.0-beta.1.mcpb.sha256)
 
 ## Deutsch
 
-Dein KI-Programm kann einen lokalen MCP-Server über `stdio` starten? Mit dieser Vorabversion kannst du in deiner eigenen Nextcloud Dateien suchen, Mindmaps lesen und Deckkarten öffnen. Dafür brauchst du kein NovaSpace-Konto.
+Der ULC verbindet lokale MCP-fähige KI-Anwendungen mit deiner eigenen Nextcloud über `stdio`. Universal bezieht sich auf den KI-Client, nicht auf verschiedene Cloud-Systeme. Ein NovaSpace-Konto ist nicht erforderlich.
 
-- **Erste Einrichtung auf einer frischen Testinstanz** · Lade das [ULC-ZIP mit Prüfsumme](https://novaspace.info/index.php/apps/novaspace_site/downloads#ns73-ulc). Folge der `README.md` im Archiv. Die Administration installiert die mitgelieferte Steuer-App 0.6.2-projekt1 auf dem Server und richtet ein separates Dienstkonto ohne Adminrechte ein. Auf dem KI-Rechner brauchst du Linux oder Windows mit WSL und Node.js ab 22. Dort koppelst du dein privates Profil.
-- **Bereits gekoppeltes Profil unter Linux** · Wenn dein Programm MCPB unterstützt, kannst du die [Linux-Erweiterung](../packaging/mcpb/README.md) mit Node.js ab 22 nutzen. Wähle den vorhandenen Profilordner. Die Erweiterung enthält weder die Server-App noch dein Profil.
+1. Richte eine separate Nextcloud-Testinstanz mit der [KI Connector-App 0.8.0-beta.3](steuer-app-0.8.0-beta.3.md#deutsch) ein. Die App ist ein eigenständiger Download und nicht im ULC enthalten. Vorhandene Installationen und Vertrauensprofile nicht überschreiben.
+2. Lade das ZIP mit Prüfsumme herunter. Linux oder Windows mit WSL, Node.js ab 22, Python 3.10+ und OpenSSL sind erforderlich. Folge der README.md im ZIP; die Administration richtet ein separates Dienstkonto ohne Adminrechte ein.
+3. Das Eigentümerkonto bestätigt die Kopplung im Browser und erteilt die benötigten Funktions- und Inhaltsfreigaben. Der lokale MCP-Client startet den Connector über stdio.
+4. MCPB ist eine zusätzliche Linux-Option für kompatible Clients mit bereits gekoppeltem privatem Profil.
 
-**Schon eine Steuer-App installiert?** Behalte die App und das Vertrauensprofil. Überschreibe insbesondere keine 0.6.3 mit der älteren App aus dem ZIP. Das enthaltene Kopplungswerkzeug unterstützt nur die internen App-Versionen 0.6.1 und 0.6.2.
+**Praxistest 29.12.2026 bestanden:** ULC 0.3.0-beta.1 und App 0.8.0-beta.3, Nextcloud 34.0.2, WSL2, Node.js 24.23.0, LM Studio 0.4.32 als generischer MCP-Client, Gemma 4 e4b. Kopplung und Dateinamensuche über `files_search` erfolgreich; andere Clients, MCPB-Import und übrige Funktionen nicht praktisch geprüft. Die Laufzeit im Release ist byteidentisch mit dem geprüften Kandidaten.
 
-Das Eigentümerkonto bestätigt die Verbindung und gibt die benötigten Funktionen und Inhalte frei. Teile für den ersten Test ein Board mit dem Dienstkonto nur zum Lesen. Lies eine Testkarte, entziehe die Boardfreigabe und rufe die Karte erneut auf. Der zweite Zugriff muss scheitern.
-
-Für die [LM-Studio-Plugins](../README.md#wie-richte-ich-das-ein) und [ChatGPT über einen eigenen HTTPS-Dienst](novaspace-stufe-1-installationsanleitung.md) brauchst du ULC nicht.
+Für die [eigenständigen LM-Studio-Plugins](../README.md#wie-richte-ich-das-ein) und [Cloud-KI über HTTPS](novaspace-stufe-1-installationsanleitung.md) brauchst du ULC nicht.
 
 ## English
 
-If your AI app can run a local MCP server over `stdio`, this preview lets you search files and read mind maps and Deck cards in your own Nextcloud. No NovaSpace account is required.
+ULC connects local MCP-capable AI applications to your own Nextcloud through `stdio`. Universal refers to AI clients, not to different cloud systems. No NovaSpace account is required.
 
-- **Setting up a fresh test instance** · Get the [ULC ZIP and checksum](https://novaspace.info/index.php/apps/novaspace_site/downloads?downloads_lang=en#ns73-ulc). Follow `QUICKSTART.en.md` in the archive. Your administrator installs the bundled control app 0.6.2-projekt1 on the server and sets up a separate service account without admin rights. Pair your private profile on the client machine running Linux or Windows with WSL and Node.js 22 or later.
-- **Already paired on Linux** · If your client supports MCPB, use the [Linux extension](../packaging/mcpb/README.md#english) with Node.js 22 or later. Select the existing profile directory. The extension includes neither the server app nor your profile.
+1. Set up a separate Nextcloud test instance with the [required KI Connector app 0.8.0-beta.3](steuer-app-0.8.0-beta.3.md#english). The server app is a separate download and is not bundled with ULC. Do not overwrite existing installations or trust profiles.
+2. Download the ZIP and checksum. Linux or Windows with WSL, Node.js 22+, Python 3.10+ and OpenSSL are required. Follow QUICKSTART.en.md in the ZIP; your administrator sets up a dedicated non-admin service account.
+3. The owner approves pairing in the browser and grants the required functions and content. The local MCP client starts the connector over stdio.
+4. MCPB is an additional Linux option for compatible clients with an existing paired private profile.
 
-**Already have the control app?** Keep it and your trust profile. Never overwrite 0.6.3 with the older app in the ZIP. The bundled pairing tool supports only internal app versions 0.6.1 and 0.6.2.
+**Live test passed on 29 December 2026:** ULC 0.3.0-beta.1 with app 0.8.0-beta.3, Nextcloud 34.0.2, WSL2, Node.js 24.23.0, LM Studio 0.4.32 as a generic MCP client, Gemma 4 e4b. Pairing and filename search via `files_search` succeeded. Other clients, MCPB import and remaining functions were not live-tested. The released runtime is byte-identical to the tested candidate.
 
-The owner approves the connection, enables the tools and shares the relevant content. To test access, share a test board with the service account for reading only. Read one card, remove the board share and read the card again. The second call should fail.
+The [dedicated LM Studio plugins and the separate cloud AI HTTPS service](downloads.en.md) work independently of ULC.
 
-The [LM Studio plugins and the separate ChatGPT HTTPS service](downloads.en.md) work independently of ULC.
-
-## Lesewerkzeuge / Read-only tools
+## Standard-Lesewerkzeuge / Default reader tools
 
 | MCP | Deutsch | English |
 | --- | --- | --- |
-| `files_search` | Dateien suchen. Die Inhaltssuche benötigt zusätzlich einen RAG-Suchdienst. | Search for files. Searching document contents requires a separate RAG service. |
-| `mindmap_read` | Eine freigegebene Mindmap lesen. | Read a shared mind map. |
-| `deck_read_card` | Eine Karte von einem freigegebenen Board lesen. | Read a card on a shared board. |
+| `files_search` | Dateien suchen. Inhaltssuche benötigt zusätzlich einen RAG-Suchdienst. | Search for files. Content search requires a separate RAG service. |
+| `mindmap_read` | Freigegebene Mindmap lesen. | Read a shared mind map. |
+| `deck_read_card` | Freigegebene Deckkarte lesen. | Read a shared Deck card. |
 
-[Frühere Praxistests / Earlier live tests · 1.38.0-rc.3](mcp-starter-1.38.0-rc.3.md#prüfstand-von-rc-3) · [Änderungen und Testumfang / Changes and test scope](../packaging/mcpb/RELEASE-1.38.0-rc.3.1.md)
+Optionale erweiterte Modi benötigen ausdrückliche Freigaben. / Optional extended modes require explicit grants.
+
+[Archiv / Archive: 1.38.0-rc.3.1](https://github.com/Windwanderer74/novaspace-connector/releases/tag/mcpb-1.38.0-rc.3.1) · [Frühere Praxistests / Earlier live tests](mcp-starter-1.38.0-rc.3.md#prüfstand-von-rc-3)
