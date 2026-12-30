@@ -83,6 +83,85 @@ def ulc_contents(data, prefix):
     return files
 
 
+
+CURRENT_PRODUCTS = {"aio-windows", "lm-konto", "lm-nextcloud", "steuer-app", "ulc"}
+
+
+def current_entries(reg):
+    """Trenne aktuelle Ausgaben von historischen Paket- und Quellständen."""
+    mapping = reg["aktuelle_ausgaben"]
+    if set(mapping) != CURRENT_PRODUCTS or len(set(mapping.values())) != len(mapping):
+        raise ValueError("Aktuelle Ausgaben fehlen oder sind mehrdeutig")
+    packages = reg["pakete"]
+    entries = {product: one((item for item in packages if item["id"] == key), key)
+               for product, key in mapping.items()}
+    for product, entry in entries.items():
+        assets = entry["dateien"] + entry.get("pruefsummendateien", [])
+        names = [a["name"] for a in assets]
+        if not entry["dateien"] or len(set(names)) != len(names):
+            raise ValueError(f"{product}: fehlende oder doppelte Dateinamen")
+        for a in assets:
+            if (not re.fullmatch(r"[A-Za-z0-9._-]+", a["name"])
+                    or a["name"] in (".", "..")
+                    or not re.fullmatch(r"[0-9a-f]{64}", a["sha256"])
+                    or type(a["bytes"]) is not int or a["bytes"] <= 0):
+                raise ValueError(f"{product}: ungültige Dateimetadaten")
+        if product == "steuer-app":
+            if entry["tag"] is not None or entry["github_vorabversion"] is not None:
+                raise ValueError("Separates App-Archiv ist kein GitHub-Release")
+        else:
+            if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", entry["tag"])
+                    or not entry["tag"].endswith("-v" + entry["version"])
+                    or entry["github_unveraenderlich"] is not True
+                    or type(entry["github_vorabversion"]) is not bool
+                    or not entry["veroeffentlicht_utc"]
+                    or entry["beleg"] != reg["repository"] + "/releases/tag/" + entry["tag"]):
+                raise ValueError(f"{product}: ungültige Release-Metadaten")
+    tags = [e["tag"] for e in entries.values() if e["tag"] is not None]
+    if len(set(tags)) != len(tags):
+        raise ValueError("Aktuelle Release-Tags sind nicht eindeutig")
+    app, dependency = entries["steuer-app"], entries["ulc"]["steuer_app"]
+    asset = one(app["dateien"], "Aktuelles App-Archiv")
+    if (any(app[field] != dependency[field] for field in ("version", "app_id", "nextcloud"))
+            or asset["name"] != dependency["datei"] or asset["sha256"] != dependency["sha256"]):
+        raise ValueError("Aktuelles App-Archiv weicht von der ULC-Abhängigkeit ab")
+    return entries
+
+
+def check_release_metadata(reg, metadata_dir):
+    """Prüfe Release-Metadaten lokal; keine Netzwerk- oder Paketaufrufe."""
+    errors = []
+
+    def compare(field, actual, expected):
+        if type(actual) != type(expected) or actual != expected:
+            errors.append(f"{field}: {actual!r} statt {expected!r}")
+
+    for product, entry in current_entries(reg).items():
+        tag = entry["tag"]
+        if tag is None:
+            continue
+        release = read(metadata_dir / (tag + ".json"))
+        for field, expected in (
+                ("tag_name", tag), ("draft", False),
+                ("immutable", entry["github_unveraenderlich"]),
+                ("prerelease", entry["github_vorabversion"]),
+                ("published_at", entry["veroeffentlicht_utc"]), ("html_url", entry["beleg"])):
+            compare(f"{product} {field}", release.get(field), expected)
+        expected = entry["dateien"] + entry.get("pruefsummendateien", [])
+        actual = release["assets"]
+        compare(product + " Dateiliste",
+                sorted(a["name"] for a in actual), sorted(a["name"] for a in expected))
+        for item in expected:
+            name = item["name"]
+            asset = one((a for a in actual if a["name"] == name), name)
+            compare(name + " status", asset.get("state"), "uploaded")
+            compare(name + " bytes", asset.get("size"), item["bytes"])
+            compare(name + " SHA-256", asset.get("digest"), "sha256:" + item["sha256"])
+            compare(name + " URL", asset.get("browser_download_url"),
+                    reg["repository"] + "/releases/download/" + tag + "/" + name)
+    return errors
+
+
 def check(root, reg):
     errors = []
 
@@ -98,7 +177,7 @@ def check(root, reg):
         for bound in ("min", "max"):
             compare(f"{label} Nextcloud {bound}", nc.get(bound + "-version"), entry["nextcloud"][bound])
 
-    def download(entry, name):
+    def download(entry, name, individual_sidecar=False):
         if Path(name).name != name:
             raise ValueError("Ungültiger Archivname")
         path = root / "downloads" / name
@@ -108,10 +187,14 @@ def check(root, reg):
         digest = sha(data)
         target = one((f for f in entry["dateien"] if f["name"] == name), name)
         compare(entry["id"] + " Archiv", digest, target["sha256"])
-        compare(entry["id"] + " Prüfsumme", [s for s in sums if s.endswith("  " + name)],
-                [digest + "  " + name])
+        lines = ((path.parent / (name + ".sha256")).read_text(encoding="utf-8").splitlines()
+                 if individual_sidecar else [s for s in sums if s.endswith("  " + name)])
+        compare(entry["id"] + " Prüfsumme", lines, [digest + "  " + name])
+        if "bytes" in target:
+            compare(entry["id"] + " Archivgröße", len(data), target["bytes"])
         return data
 
+    current = current_entries(reg)
     rows = reg["pakete"] + reg["quellstaende"]
     items = {d["id"]: d for d in rows}
     compare("Eindeutige Paketkennungen", len(items), len(rows))
@@ -123,8 +206,8 @@ def check(root, reg):
     for a, b, _ in reg["beziehungen"]:
         compare("Bezug " + a + " / " + b, a in items and b in items, True)
 
-    for key, path in [("lm-konto", "components/local/lmstudio/connector/plugin"),
-                      ("lm-nextcloud", "packaging/lmstudio-nextcloud")]:
+    for key, path in [("lm-konto-main", "components/local/lmstudio/connector/plugin"),
+                      ("lm-nextcloud-main", "packaging/lmstudio-nextcloud")]:
         d = items[key]
         plug = read(root / path / "manifest.json")
         compare(key + " Produkt", plug["owner"] + "/" + plug["name"], d["plugin"])
@@ -146,6 +229,11 @@ def check(root, reg):
         name = "novaspace-platform-app-" + d["version"] + ".tar.gz"
         compare(key + " Dateiliste", [f["name"] for f in d["dateien"]], [name])
         check_app(key, app_xml(download(d, name)), d)
+
+    d = current["steuer-app"]
+    name = "novaspace-platform-app-" + d["version"] + ".tar.gz"
+    compare(d["id"] + " Dateiliste", [f["name"] for f in d["dateien"]], [name])
+    check_app(d["id"], app_xml(download(d, name, individual_sidecar=True)), d)
 
     d = items["ulc-registry-archive"]
     server = read(root / "server.json")
@@ -171,7 +259,7 @@ def check(root, reg):
 
 def check_ulc_release(root, reg, assets):
     """Prüfe veröffentlichte Pakete und die separat installierte App; führe nichts aus."""
-    entry = one((d for d in reg["pakete"] if d["id"] == "ulc"), "Aktueller ULC")
+    entry = current_entries(reg)["ulc"]
     errors = []
 
     def compare(field, actual, expected):
@@ -240,11 +328,17 @@ def main():
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--register", type=Path, default=Path(__file__).with_name("versions.json"))
     parser.add_argument("--release-assets", type=Path, help="Ordner mit den vier unveränderlichen ULC-Release-Assets (Standard: downloads/)")
+    parser.add_argument("--release-metadata", type=Path, help="Ordner mit JSON-Metadaten der aktuellen GitHub-Releases")
     args = parser.parse_args()
     try:
         reg = read(args.register)
         problems = check(args.repo, reg)
         problems += check_ulc_release(args.repo, reg, args.release_assets or args.repo / "downloads")
+        if args.release_metadata is not None:
+            problems += check_release_metadata(reg, args.release_metadata)
+            print("Aktuelle GitHub-Release-Metadaten geprüft.")
+        else:
+            print("Hinweis: GitHub-Release-Metadaten nicht geprüft (kein --release-metadata).")
     except (OSError, EOFError, ValueError, TypeError, KeyError, AttributeError, IndexError,
             SyntaxError, tarfile.TarError, zipfile.BadZipFile, zlib.error, RuntimeError) as err:
         print("Nicht prüfbar:", err, file=sys.stderr)
@@ -252,7 +346,7 @@ def main():
     for problem in problems:
         print("ABWEICHUNG:", problem)
     print("LM Studio (beide Plugins), ULC (Archiv und aktuelle Release-Assets, separate App), Online-Quellstand, "
-          f"Steuer-App (Entwicklung und zwei Archive): {len(problems)} Abweichung(en).")
+          f"Steuer-App (Entwicklung und drei Archive): {len(problems)} Abweichung(en).")
     return int(bool(problems))
 
 

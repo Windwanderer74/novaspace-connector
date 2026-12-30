@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "stand": "2026-12-26",
+  "stand": "2026-12-30",
   "bereich": "NovaSpace · Aktuelle Vertriebswege und ausgewählte interne Vergleichsstände",
   "repository": "https://github.com/Windwanderer74/novaspace-connector",
-  "commit": "d5164db9842471de3e588eccfc64614e70018f72",
+  "commit": "c4ce79ba1dd987ec878791d2abbb43e02fc0083c",
   "produktgeneration": null,
-  "grundlage": "https://github.com/Windwanderer74/novaspace-connector/blob/d5164db9842471de3e588eccfc64614e70018f72/docs/SOURCE_STATUS.md",
+  "grundlage": "https://github.com/Windwanderer74/novaspace-connector/blob/c4ce79ba1dd987ec878791d2abbb43e02fc0083c/docs/SOURCE_STATUS.md",
   "pakete": [
     {
       "id": "aio-windows",
@@ -174,10 +174,12 @@
       "dateien": [
         {
           "name": "novaspace-mcp-connector-0.3.0-beta.1.mcpb",
+          "bytes": 1168074,
           "sha256": "72cb97ecd7ff5f08b91d547761b7ffd88d057dc6989864af2fcf41c33ad39747"
         },
         {
           "name": "novaspace-ulc-0.3.0-beta.1.zip",
+          "bytes": 1170180,
           "sha256": "3be4980164aacac0c5bb7aec107ae4f63375506d357c15ab7b4ebf721ef5cfb2"
         }
       ],
@@ -195,7 +197,21 @@
         "datei": "novaspace-platform-app-0.8.0-beta.3.tar.gz"
       },
       "kern_sha256": "a331add86f27d18094234c3de6f05b52c222875e226734d0a199753ea914d3de",
-      "praxisprobe": "29.12.2026 · Nextcloud 34.0.2, WSL2, LM Studio 0.4.32 generisches MCP/stdio, Gemma 4 e4b: Kopplung, Freigabe und Dateinamensuche. Andere Clients und MCPB-Import nicht praktisch geprüft."
+      "praxisprobe": "29.12.2026 · Nextcloud 34.0.2, WSL2, LM Studio 0.4.32 generisches MCP/stdio, Gemma 4 e4b: Kopplung, Freigabe und Dateinamensuche. Andere Clients und MCPB-Import nicht praktisch geprüft.",
+      "github_unveraenderlich": true,
+      "veroeffentlicht_utc": "2026-12-29T20:37:12Z",
+      "pruefsummendateien": [
+        {
+          "name": "novaspace-mcp-connector-0.3.0-beta.1.mcpb.sha256",
+          "bytes": 108,
+          "sha256": "84568cd57384de9db2a75d5d7bf53c65bfaf74bec6e6dbcb2a1fbe2a56749888"
+        },
+        {
+          "name": "novaspace-ulc-0.3.0-beta.1.zip.sha256",
+          "bytes": 97,
+          "sha256": "7c33cdb0a3feaf2d54de9d057376c0be8f588bbe25add4feaf267bec5529ac49"
+        }
+      ]
     },
     {
       "id": "ulc-registry-archive",
@@ -274,6 +290,113 @@
           "sha256": "5f821b56eac163b64e66eecf0f55814ef9531a5208aea3568473bd7756ff4c35"
         }
       ]
+    },
+    {
+      "id": "aio-windows-beta5",
+      "produkt": "NovaSpace All-in-One für Windows",
+      "version": "0.11.16-beta.5",
+      "tag": "aio-v0.11.16-beta.5",
+      "github_vorabversion": true,
+      "github_unveraenderlich": true,
+      "veroeffentlicht_utc": "2026-12-30T05:10:21Z",
+      "beleg": "https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.5",
+      "dateien": [
+        {
+          "name": "NovaSpace-Lokal-11-R16-Beta5-Windows-x64.zip",
+          "bytes": 935931126,
+          "sha256": "642503769c7b651c94779df1574aa4a80b25ce9e4d63f4e193d02bcd53d65d52"
+        }
+      ],
+      "pruefsummendateien": [],
+      "verteilung": "Öffentliche Windows-Beta; ergänzende Quellenarchive von Beta 4 bleiben getrennt.",
+      "quelle": "Unveränderliches GitHub-Release; Windows-Prüfbau vom 30.12.2026",
+      "windows_dateiversion": "0.11.16.5",
+      "exe_sha256": "da66b05517d95aafe543778cc7d538d1dd6eb24ba2289c85d76ba671f6fccf1c",
+      "voraussetzungen": "Windows 11 x64, Docker Desktop mit Linux-Containern, Compose ab Version 2. LM Studio optional.",
+      "praxisprobe": "Windows-Bestand gestartet; Projektübersicht, JSON-Suche, BMP-OCR und ZIP-CSV-Suche belegt. Keine vollständige Neuinstallations- oder Wiederherstellungsabnahme dokumentiert."
+    },
+    {
+      "id": "lm-konto-030",
+      "produkt": "NovaSpace für LM Studio · NovaSpace-Konto",
+      "version": "0.3.0",
+      "tag": "lmstudio-novaspace-v0.3.0",
+      "github_vorabversion": true,
+      "github_unveraenderlich": true,
+      "veroeffentlicht_utc": "2026-12-28T01:21:04Z",
+      "beleg": "https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-novaspace-v0.3.0",
+      "dateien": [
+        {
+          "name": "NovaSpace-LMStudio-0.3.0-Quellcode.zip",
+          "bytes": 355980,
+          "sha256": "07653199686f1e9c29bdb4a8867728dfaf74c6335489e6ec9fee9f306c63c092"
+        }
+      ],
+      "pruefsummendateien": [
+        {
+          "name": "NovaSpace-LMStudio-0.3.0-Quellcode.zip.sha256",
+          "bytes": 105,
+          "sha256": "4c95229ae271939ec9040e1ae47ef27db5f1136d640ad0b0a684d7d969439f86"
+        }
+      ],
+      "verteilung": "Öffentliches Quellarchiv. Persönlicher Windows-Starter nur über angemeldetes NovaSpace-Konto.",
+      "quelle": "components/local/lmstudio/connector/plugin/package.json am Release-Tag",
+      "plugin": "novaspace/connector",
+      "revision": 39,
+      "kern_laut_dokumentation": "1.37.3-local.2",
+      "voraussetzungen": "Windows, LM Studio, freigeschaltetes NovaSpace-Konto"
+    },
+    {
+      "id": "lm-nextcloud-030",
+      "produkt": "NovaSpace für LM Studio · Eigene Nextcloud",
+      "version": "0.3.0",
+      "tag": "lmstudio-nextcloud-v0.3.0",
+      "github_vorabversion": true,
+      "github_unveraenderlich": true,
+      "veroeffentlicht_utc": "2026-12-28T01:15:13Z",
+      "beleg": "https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.3.0",
+      "dateien": [
+        {
+          "name": "NovaSpace-LMStudio-Nextcloud-0.3.0.zip",
+          "bytes": 3229879,
+          "sha256": "1d9fc514abe27ab8a282dc1ae7db11b292b44afd0b938d9b5f06d5fbfaf63c3e"
+        }
+      ],
+      "pruefsummendateien": [
+        {
+          "name": "NovaSpace-LMStudio-Nextcloud-0.3.0.zip.sha256",
+          "bytes": 105,
+          "sha256": "6e98cf3dd1cea0d060dea5c542de647678c8b1d434c61c8c2344e8e767908392"
+        }
+      ],
+      "verteilung": "Öffentlicher Plugin-Download für eigene Nextcloud.",
+      "quelle": "packaging/lmstudio-nextcloud/package.json am Release-Tag",
+      "plugin": "novaspace/nextcloud-connector",
+      "revision": 4,
+      "kern_laut_dokumentation": "1.38.0-pilot.18.1+ns030.r4",
+      "voraussetzungen": "Eigene Nextcloud mit Steuer-App und LM Studio. Linux oder Windows mit WSL."
+    },
+    {
+      "id": "steuer-app-beta3",
+      "produkt": "Steuer-App für eigene Nextcloud",
+      "version": "0.8.0-beta.3",
+      "tag": null,
+      "github_vorabversion": null,
+      "verteilung": "Öffentliches Beta-Archiv im Repository, eigener GitHub-Release nicht belegt.",
+      "beleg": "https://github.com/Windwanderer74/novaspace-connector/blob/c4ce79ba1dd987ec878791d2abbb43e02fc0083c/downloads/novaspace-platform-app-0.8.0-beta.3.tar.gz",
+      "quelle": "downloads/novaspace-platform-app-0.8.0-beta.3.tar.gz",
+      "app_id": "novaspace_platform",
+      "nextcloud": {
+        "min": "34",
+        "max": "35"
+      },
+      "dateien": [
+        {
+          "name": "novaspace-platform-app-0.8.0-beta.3.tar.gz",
+          "bytes": 160210,
+          "sha256": "5e771ac5c6418bf941d46c8f2692e05d1da9e8687db4eb9d6234514e93970fe3"
+        }
+      ],
+      "voraussetzungen": "Nextcloud-Administration; eigene Testinstanz. ULC benötigt diese separat installierte App."
     }
   ],
   "quellstaende": [
@@ -294,6 +417,22 @@
       "quelle": "components/online/connector/package.json",
       "katalog": "1.37.0",
       "hinweis": "Online-Quellstand auf main zum angegebenen Commit. Das gesonderte rc.2-Archiv und der laufende Dienst sind getrennt zu behandeln."
+    },
+    {
+      "id": "lm-konto-main",
+      "version": "0.1.38",
+      "revision": 38,
+      "plugin": "novaspace/connector",
+      "quelle": "components/local/lmstudio/connector/plugin/package.json",
+      "hinweis": "Entwicklungsbaum main am Basiscommit; veröffentlichte 0.3.0-Ausgabe separat anhand Release-Tag erfasst."
+    },
+    {
+      "id": "lm-nextcloud-main",
+      "version": "0.2.0",
+      "revision": 1,
+      "plugin": "novaspace/nextcloud-connector",
+      "quelle": "packaging/lmstudio-nextcloud/package.json",
+      "hinweis": "Entwicklungsbaum main am Basiscommit; veröffentlichte 0.3.0-Ausgabe separat anhand Release-Tag erfasst."
     }
   ],
   "beziehungen": [
@@ -321,12 +460,36 @@
       "steuer-app-test",
       "steuer-app",
       "Separater Testweg. 0.6.3 bleibt für den dokumentierten Einstieg gültig."
+    ],
+    [
+      "ulc",
+      "steuer-app-beta3",
+      "Erforderliche, separat installierte Nextcloud-App; Kopplung und Dateinamensuche praktisch geprüft."
+    ],
+    [
+      "aio-windows-beta5",
+      "aio-windows",
+      "Beta-4-Ergänzungsarchive bleiben separat erhalten."
     ]
   ],
   "hinweise": [
     "Eine leere Produktgeneration bedeutet, dass noch keine gemeinsame Produktnummer vergeben ist.",
     "Ein Quellarchiv belegt keinen laufenden Dienst. Ein Eintrag beschreibt die genannte Ausgabe, keine Freigabe beliebiger anderer Kombinationen.",
     "Die Versionswerte beziehen sich nur auf das jeweilige Produkt. Die laufende Portalinstallation und der LM-Studio-Hub sind getrennt nachzuweisen.",
-    "Ergänzung 29.12.2026: ULC 0.3.0-beta.1 ist der aktuelle öffentliche ULC. Die separat verfügbare App 0.8.0-beta.3 ist dafür erforderlich. Der frühere Registry- und Quellstand 1.38.0-rc.3.1 bleibt als eigener Archiveintrag erhalten. Die übrigen Einträge bilden weiterhin den erfassten 26.12.2026-Stand ab; kein automatischer Abgleich mit neueren LM-Studio-Releases."
-  ]
+    "aktuelle_ausgaben benennt die fünf aktuellen öffentlichen Download- und Einstiegswege. Ältere Paketdatensätze bleiben historische Belege, keine aktuellen Empfehlungen.",
+    "Die beiden LM-Studio-0.3.0-Ausgaben sind auf GitHub als Vorabversion markiert. Hub-Version und persönliche Portalinstallation werden nicht aus dem GitHub-Tag abgeleitet.",
+    "Die aktuellen unveränderlichen GitHub-Releases werden über Release-Metadaten (Tag, Status, Dateinamen, Bytezahl, SHA-256) abgeglichen; das große AIO-ZIP wird dafür nicht erneut heruntergeladen. Die bestehende ULC-Archivprüfung bleibt erhalten."
+  ],
+  "historischer_ausgangsstand": {
+    "stand": "2026-12-26",
+    "commit": "d5164db9842471de3e588eccfc64614e70018f72",
+    "grundlage": "https://github.com/Windwanderer74/novaspace-connector/blob/d5164db9842471de3e588eccfc64614e70018f72/docs/SOURCE_STATUS.md"
+  },
+  "aktuelle_ausgaben": {
+    "aio-windows": "aio-windows-beta5",
+    "lm-konto": "lm-konto-030",
+    "lm-nextcloud": "lm-nextcloud-030",
+    "steuer-app": "steuer-app-beta3",
+    "ulc": "ulc"
+  }
 }
