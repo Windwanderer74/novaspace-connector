@@ -1,5 +1,7 @@
 # Read one test file in LM Studio
 
+> **Current release:** [0.3.0 (R4) · English quick start](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.3.0/packaging/lmstudio-nextcloud/QUICKSTART.en.md) · [Deutsch](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.3.0/packaging/lmstudio-nextcloud/README.md) · [Download](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.3.0). This main-branch source snapshot and the guide below still describe 0.2.0.
+
 **NovaSpace for Nextcloud · Version 0.2.0 · English quick start**
 
 [Deutsche Anleitung](https://github.com/Windwanderer74/novaspace-connector/blob/main/packaging/lmstudio-nextcloud/README.md) · [Tool reference](TOOLS.en.md)

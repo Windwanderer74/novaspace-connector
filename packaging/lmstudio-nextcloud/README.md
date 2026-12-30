@@ -1,5 +1,7 @@
 # LM Studio mit deiner eigenen Nextcloud
 
+> **Aktuelle Veröffentlichung:** [0.3.0 (R4) · Anleitung Deutsch](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.3.0/packaging/lmstudio-nextcloud/README.md) · [English quick start](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.3.0/packaging/lmstudio-nextcloud/QUICKSTART.en.md) · [Download](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.3.0). Der Quellstand im Hauptzweig und die folgende Anleitung beziehen sich weiterhin auf 0.2.0.
+
 **Version 0.2.0 · Deutsch und Englisch · `novaspace/nextcloud-connector`**
 
 [English quick start](QUICKSTART.en.md) · [Tool reference in English](TOOLS.en.md) · [Versionshinweise](FREIGABE.md) · [Prüfbericht](PRUEFUNG.md)

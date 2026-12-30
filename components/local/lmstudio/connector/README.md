@@ -1,5 +1,7 @@
 # NovaSpace für LM Studio · 0.1.38
 
+> **Aktueller Quellrelease / current source release:** [0.3.0 R4 · Deutsch / English](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-novaspace-v0.3.0/components/local/lmstudio/connector/README.md). Persönliche Einrichtung nur über NovaSpace / personal setup through NovaSpace. Dieser Hauptzweig / this main-branch snapshot: 0.1.38.
+
 **Windows · Persönliches NovaSpace-Konto · Deutsch und Englisch**
 [English](#english) · [24 Einstellungen / 24 settings](Feldhilfe.md) · [Build](#build)
 

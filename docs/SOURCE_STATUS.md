@@ -1,6 +1,20 @@
 # Welche Quellen gehören zu welchem Paket?
 
-**26. Dezember 2026** · [Übersicht der Installationswege](../ROADMAP.md#was-ist-verfügbar)
+## Veröffentlichte Ausgaben · 30. Dezember 2026
+
+Die Release-Tags und die jeweils mitgelieferten Quellen beschreiben die veröffentlichten Ausgaben. Der Hauptzweig enthält teilweise ältere Quellstände; dessen Manifeste werden hier nicht auf neuere Versionsnummern umetikettiert.
+
+| Produkt | Aktuell veröffentlichte Quellen / Paket |
+| --- | --- |
+| Eigene Nextcloud · LM Studio | [0.3.0 R4](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.3.0) · [Quellstand und Anleitung](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.3.0/packaging/lmstudio-nextcloud/README.md) |
+| Persönlicher NovaSpace-Zugang | [0.3.0 R4](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-novaspace-v0.3.0) · [Quellstand](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-novaspace-v0.3.0/components/local/lmstudio/connector/README.md); persönliche Installation über NovaSpace |
+| Universal Local Connector | [0.3.0-beta.1](ulc.md), separate Server-App erforderlich |
+| Nextcloud-Steuer-App | [0.8.0-beta.3](steuer-app-0.8.0-beta.3.md), öffentliche Beta für getrennte Testinstanzen |
+| Windows All-in-One | [0.11.16-beta.5](https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.5), Quellcode im Windows-ZIP |
+
+## Historischer Quell- und Funktionsvergleich
+
+**26. Dezember 2026** · Der folgende Ausgangsvergleich bezieht sich auf den damaligen Quellstand und die damaligen Pakete. Spätere Nachträge sind jeweils datiert. [Aktuelle Installationswege](../ROADMAP.md#was-ist-verfügbar)
 
 | Bestandteil | Quelle und Abgrenzung |
 | --- | --- |
