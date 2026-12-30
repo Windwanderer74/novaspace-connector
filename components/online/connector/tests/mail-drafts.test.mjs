@@ -49,7 +49,7 @@ test('Native delegated target is checked and saved once via the exact draft-only
  assert.equal(r.structuredContent.messageId,41);assert.equal(r.structuredContent.draftFlag,true);
  assert.equal(mutations().length,1);const post=mutations()[0];
  assert.equal(new URL(post.url).pathname,'/portal/index.php/apps/mail/api/accounts/2/draft');
- assert.deepEqual(JSON.parse(post.options.body),{subject:input.subject,body:input.text,to:'',cc:'',bcc:'',isHtml:false});
+ assert.deepEqual(JSON.parse(post.options.body),{subject:input.subject,body:'<p>Draft probe only.</p>',to:'',cc:'',bcc:'',isHtml:true});
  assert.ok(requests.every(x=>x.options.redirect==='manual'&&new URL(x.url).hostname==='cloud.example.test'));
 });
 test('Draft addresses reject oversized, ambiguous and line-breaking values before any request', async () => {
@@ -120,6 +120,64 @@ test('Read-back confirms the whole displayed text and the current draft flag or 
  reset([...atDrafts,json({id:41}),...readBack.slice(0,-1),ocs({...mailBody,body:rendered})]);
  assert.equal((await call('mail_create_draft',{...input,text},scopes)).structuredContent.outcome,'verified');
  assert.equal(mutations().length,1);
+});
+test('44 line breaks, blank paragraphs, special characters, addresses and URLs are explicitly preserved as safe HTML', async () => {
+ const lines=['','Sehr geehrte Damen und Herren,','','Grüße & <Notiz> "Zitat" und \'Apostroph\'','- Punkt A','  - Unterpunkt','Kontakt: pilot@example.test','URL https://example.test/a?x=1&y=2','<script>alert(1)</script>','Literale Entity: &lt;','Emoji: 🌱 – äöüß',''];
+ while (lines.length < 44) lines.push('Fortsetzung ' + lines.length);
+ lines.push('');
+ const text=lines.join('\r\n');
+ const expected=['<p>&nbsp;</p>','<p>Sehr geehrte Damen und Herren,</p>','<p>&nbsp;</p>',
+  '<p>Grüße &amp; &lt;Notiz&gt; &quot;Zitat&quot; und &#39;Apostroph&#39;</p>',
+  '<p>- Punkt A</p>','<p>&nbsp;&nbsp;- Unterpunkt</p>','<p>Kontakt: pilot@example.test</p>',
+  '<p>URL https://example.test/a?x=1&amp;y=2</p>','<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>',
+  '<p>Literale Entity: &amp;lt;</p>','<p>Emoji: 🌱 – äöüß</p>','<p>&nbsp;</p>',
+  ...lines.slice(12,-1).map(l=>'<p>'+l+'</p>'),'<p>&nbsp;</p>'].join('');
+ assert.equal(lines.length-1,44);
+ // Mail may introduce links and use literal NBSP after sanitizing HTML.
+ const read=expected.replace('Kontakt: pilot@example.test','Kontakt: <a href="mailto:pilot@example.test">pilot@example.test</a>')
+  .replace('URL https://example.test/a?x=1&amp;y=2','URL <a href="https://example.test/a?x=1&amp;y=2">https://example.test/a?x=1&amp;y=2</a>')
+  .replaceAll('&nbsp;','\u00a0');
+ reset([...atDrafts,json({id:41}),...readBack.slice(0,-1),ocs({...mailBody,body:read})]);
+ const {structuredContent:r}=await call('mail_create_draft',{...input,text},scopes);
+ assert.equal(r.outcome,'verified');assert.equal(r.sent,false);assert.equal(mutations().length,1);
+ const payload=JSON.parse(mutations()[0].options.body);
+ assert.equal(payload.isHtml,true);assert.equal(payload.body,expected);
+ assert.equal([...payload.body.matchAll(/<p>/g)].length,45);
+ assert.doesNotMatch(payload.body,/<script>|href=/);
+});
+test('Read-back rejects collapsed or missing visual line boundaries and unexpected markup without a repeat POST', async () => {
+ const text='Zeile eins\n\nKontakt: pilot@example.test\nEnde';
+ const prefix=[...atDrafts,json({id:41}),...readBack.slice(0,-1)];
+ for(const body of [
+  '<p>Zeile eins\n\nKontakt: <a href="mailto:pilot@example.test">pilot@example.test</a>\nEnde</p>',
+  '<p>Zeile eins</p><p>Kontakt: pilot@example.test</p><p>Ende</p>',
+  '<p>Zeile eins Kontakt: pilot@example.test Ende</p>',
+  '<p>Zeile eins</p><p>&nbsp;</p><p>Kontakt: pilot@example.test</p><p>Ende</p><img src="x">',
+  '<p>Zeile eins</p><p>&nbsp;</p><p>Kontakt: pilot@example.test</p><p>Ende extra</p>',
+ ]) {
+  reset([...prefix,ocs({...mailBody,body})]);
+  const {structuredContent:r}=await call('mail_create_draft',{...input,text},scopes);
+  assert.equal(r.outcome,'unknown',body);assert.equal(r.retryAutomatically,false);
+  assert.equal(mutations().length,1);
+ }
+ for(const body of [
+  '<p>Zeile eins</p>\n<p>&nbsp;</p>\n<p>Kontakt: pilot@example.test</p>\n<p>Ende</p>',
+  '<p>Zeile eins</p><p><br /></p><p>Kontakt: pilot@example.test</p><p>Ende</p>',
+  '<p>Zeile eins<br />\n<br />\nKontakt: pilot@example.test<br />\nEnde</p>',
+ ]) {
+  reset([...prefix,ocs({...mailBody,body})]);
+  const {structuredContent:r}=await call('mail_create_draft',{...input,text},scopes);
+  assert.equal(r.outcome,'verified',body);assert.equal(mutations().length,1);
+ }
+});
+test('Maximum permitted text does not overflow read-back merely because HTML is longer',async()=>{
+ const text='A'+'\n'.repeat(7999);
+ const body='<p>A</p>'+'<p>&nbsp;</p>'.repeat(7999);
+ assert.equal(text.length,8000);assert.ok(body.length>64000);
+ reset([...atDrafts,json({id:41}),...readBack.slice(0,-1),ocs({...mailBody,body})]);
+ const {structuredContent:r}=await call('mail_create_draft',{...input,text},scopes);
+ assert.equal(r.outcome,'verified');assert.equal(mutations().length,1);
+ assert.equal(JSON.parse(mutations()[0].options.body).body,body);
 });
 test('Ambiguous save or wrong post-save metadata never sends a second POST or reads other mail content',async()=>{
  for(const bad of [{status:302,body:'redirect'},{status:500,body:'access log'},{body:'not JSON'},json({id:0})]){

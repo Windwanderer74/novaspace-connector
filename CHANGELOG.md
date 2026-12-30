@@ -37,6 +37,14 @@ Für größere Produktionsveröffentlichungen zusätzlich die
 [statische Prüfung des konkreten Kandidaten](docs/online-connector-static-analysis.md)
 vor der Freigabe durchführen.
 
+## Unveröffentlichter main-Nachtrag · K536 · 31. Dezember 2026
+
+**Online-Betrieb 1.38.4:** Mailentwürfe behalten beim Öffnen, Speichern und Wiederöffnen ihre Absatzstruktur. Der öffentliche Hauptzweig enthält die gezielte K536-Korrektur auf der Quellbasis 1.37.6-rc.1; kein neues Quellarchiv und kein vollständiges Abbild des laufenden Dienstes. [Prüfbericht](docs/updates/online-mail-k536.md) <!-- ns-online-live -->
+
+- Klartext wird intern in maskierte HTML-Absätze überführt; die Rückleseprüfung verlangt wirksame Zeilenumbrüche statt bloßer Quelltextumbrüche.
+- Berechtigungen bleiben unverändert: nur neue Entwürfe mit ausdrücklicher Freigabe, kein Versand und keine automatische Wiederholung bei unklarem Speicherausgang.
+- Die Abnahme verwendet Nextcloud 35.0.4 und Mail 5.13.7; 44 Umbrüche bleiben auch nach Speichern und erneutem Öffnen erhalten.
+
 ## 1.37.6-rc.2 · veröffentlichte Quellvorabversion
 
 [Quellarchiv und Prüfsumme](https://github.com/Windwanderer74/novaspace-connector/releases/tag/online-v1.37.6-rc.2) · [Änderung #77](https://github.com/Windwanderer74/novaspace-connector/pull/77)

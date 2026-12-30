@@ -15,23 +15,59 @@ export function isDraftAddress(value: string): boolean {
 const validId = (id: unknown): id is number => typeof id === 'number' && Number.isSafeInteger(id) && id > 0;
 const note = 'Nur neuer Entwurf. Kein Versand, keine Terminierung, keine Änderung bestehender Mails. Ein unklarer Speicherausgang darf nicht automatisch erneut angelegt werden.';
 
-function submittedTextMatches(body: string, submitted: string): boolean {
-  const lf = (value: string) => value.replace(/\r\n?/g, '\n');
-  const formatted = lf(body);
-  // Mail renders plain text with escaped entities and link markup. Only compare text, never an attribute or a substring.
-  const wrapped = formatted.endsWith('\n') ? formatted.slice(0, -1) : formatted;
-  const paragraph = wrapped.startsWith('<p>') && wrapped.endsWith('</p>') ? wrapped.slice(3, -4) : formatted;
-  const text = paragraph.replace(/<br ?\/?>\n?/gi, '\n').replace(/<a\b[^<>]*>|<\/a>/gi, '');
-  if (/[<>]/.test(text)) return false; // Unknown markup is not confirmation.
+const lf = (value: string) => value.replace(/\r\n?/g, '\n');
+
+// Mail's editor treats each paragraph as one line. An explicit non-breaking
+// space preserves an empty paragraph through the server's HTML sanitizer.
+// This is generated markup, never user-supplied HTML or a link destination.
+function draftHtml(text: string): string {
+  const escape: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '\t': '&#9;', '\u00a0': '&nbsp;' };
+  return lf(text).split('\n').map(line => {
+    const escaped = line.replace(/[&<>"'\t\u00a0]/g, c => escape[c]);
+    const preserved = escaped.replace(/^ +| +$| {2,}/g, spaces => '&nbsp;'.repeat(spaces.length));
+    return `<p>${preserved || '&nbsp;'}</p>`;
+  }).join('');
+}
+
+function decodeTextEntities(text: string): string {
   const entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
-  const decoded = text.replace(/&(amp|lt|gt|quot|apos|nbsp|#[0-9]{1,7}|#x[0-9a-f]{1,6});/gi, (original, entity: string) => {
+  return text.replace(/&(amp|lt|gt|quot|apos|nbsp|#[0-9]{1,7}|#x[0-9a-f]{1,6});/gi, (original, entity: string) => {
     const name = entity.toLowerCase();
     if (!name.startsWith('#')) return entities[name];
     const code = name.startsWith('#x') ? Number.parseInt(name.slice(2), 16) : Number(name.slice(1));
     return code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : original;
   });
-  const expected = lf(submitted);
-  return decoded === expected || decoded === expected + '\n'; // Allow the MIME trailing line break.
+}
+
+function submittedTextMatches(body: string, submitted: string): boolean {
+  // Require actual HTML line boundaries, not source newlines that the editor
+  // can collapse. Allow only the generated paragraphs, equivalent br breaks,
+  // and complete link wrappers introduced by Mail. Never compare attributes.
+  const formatted = lf(body);
+  const lines: string[] = [];
+  let end = 0;
+  for (const match of formatted.matchAll(/<p>([\s\S]*?)<\/p>/gi)) {
+    if (!/^[\t\n ]*$/.test(formatted.slice(end, match.index))) return false;
+    end = match.index + match[0].length;
+    const paragraph = match[1];
+    if (/^<br\s*\/?>$/i.test(paragraph)) { lines.push(''); continue; }
+    for (const line of paragraph.split(/<br\s*\/?>\n?/gi)) {
+      const visible = line.replace(/<a\b[^<>]*>([^<>]*)<\/a>/gi, '$1');
+      if (/[<>\n]/.test(visible)) return false;
+      lines.push(decodeTextEntities(visible));
+    }
+  }
+  if (!lines.length || !/^[\t\n ]*$/.test(formatted.slice(end))) return false;
+  const expected = lf(submitted).split('\n');
+  if (lines.length !== expected.length) return false;
+  return lines.every((actual, i) => {
+    const wanted = expected[i];
+    if (actual === wanted || (!wanted && actual === '\u00a0')) return true;
+    // The generator uses NBSP for spaces that would otherwise collapse. Only
+    // accept this substitution at a position where an ASCII space was supplied.
+    return actual.length === wanted.length
+      && actual.split('').every((c, j) => c === wanted[j] || (c === '\u00a0' && wanted[j] === ' '));
+  });
 }
 
 export async function createMailDraft(input: Input) {
@@ -57,7 +93,7 @@ export async function createMailDraft(input: Input) {
     const response = await fetch(`${url.origin}${url.pathname.replace(/\/$/, '')}/index.php/apps/mail/api/accounts/${accountId}/draft`, {
       method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(20000),
       headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'OCS-APIRequest': 'true', Authorization: `Basic ${credentials}` },
-      body: JSON.stringify({ subject, body: text, to: to.join(','), cc: '', bcc: '', isHtml: false }),
+      body: JSON.stringify({ subject, body: draftHtml(text), to: to.join(','), cc: '', bcc: '', isHtml: true }),
     });
     if (response.status !== 200) {
       await response.body?.cancel();
@@ -67,7 +103,7 @@ export async function createMailDraft(input: Input) {
     const saved: unknown = JSON.parse(await readBody(response, 16 * 1024));
     if (!saved || typeof saved !== 'object' || !('id' in saved) || !validId(saved.id)) throw new Error('Native Entwurfskennung fehlt.');
     messageId = saved.id;
-    const back = await readMailMessage(accountId, mailboxId, messageId, 64000, { subject, expectedAccount: target.account, to });
+    const back = await readMailMessage(accountId, mailboxId, messageId, 128000, { subject, expectedAccount: target.account, to });
     if (back.partial || back.body === null || back.truncated || back.message.flags.draft !== true
       || !submittedTextMatches(back.body, text)) throw new Error('Entwurfsstatus oder vollständiger Text nicht bestätigt.');
     return { outcome: 'verified', account: target.account, accountId, mailboxId, messageId, subject, recipientCount: to.length,

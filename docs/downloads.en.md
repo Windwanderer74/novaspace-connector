@@ -17,6 +17,10 @@ Use the **Nextcloud connector for LM Studio 0.3.0** on Linux or on Windows with 
 
 [ULC guide](ulc.md#english) · [GitHub prerelease](https://github.com/Windwanderer74/novaspace-connector/releases/tag/ulc-v0.3.0-beta.1) · [ZIP](https://github.com/Windwanderer74/novaspace-connector/releases/download/ulc-v0.3.0-beta.1/novaspace-ulc-0.3.0-beta.1.zip) · [SHA-256](https://github.com/Windwanderer74/novaspace-connector/releases/download/ulc-v0.3.0-beta.1/novaspace-ulc-0.3.0-beta.1.zip.sha256) · [Linux MCPB](https://github.com/Windwanderer74/novaspace-connector/releases/download/ulc-v0.3.0-beta.1/novaspace-mcp-connector-0.3.0-beta.1.mcpb) · [SHA-256 (MCPB)](https://github.com/Windwanderer74/novaspace-connector/releases/download/ulc-v0.3.0-beta.1/novaspace-mcp-connector-0.3.0-beta.1.mcpb.sha256) · [NovaSpace downloads](https://novaspace.info/index.php/apps/novaspace_site/downloads?downloads_lang=en#ns73-ulc)
 
+## Hosted online service · mail drafts
+
+**Hosted online service 1.38.4:** Mail drafts preserve paragraphs on opening, saving and reopening. The public main branch carries the targeted K536 fix on source base 1.37.6-rc.1; no new source archive or complete snapshot of the hosted service. [Acceptance report](updates/online-mail-k536.md#english) <!-- ns-online-live -->
+
 ## I have a hosted NovaSpace account
 
 Sign in to NovaSpace for the **NovaSpace connector for LM Studio 0.3.0 (R4)** on Windows. The server app is already installed. Keep the personal starter private. After signing in, use **KI einrichten → In LM Studio installieren** in your NovaSpace account. The [GitHub source release](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-novaspace-v0.3.0) is not a personal installer. <!-- ns-current: lm-konto -->

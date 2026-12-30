@@ -8,6 +8,7 @@ ns-archive-link kennzeichnet bewusst historische, unveränderte Linkziele.
 Keine Netzwerkzugriffe, keine Neufassung historischer Testberichte.
 """
 import argparse
+import hashlib
 from collections import Counter
 import posixpath
 import re
@@ -263,6 +264,33 @@ def self_test(documents, reg):
     print("PASS historischer Abschnitt bleibt unberührt")
 
 
+ONLINE_DOCS = ("README.md", "ROADMAP.md", "docs/SOURCE_STATUS.md",
+               "docs/downloads.en.md", "CHANGELOG.md", "components/online/connector/README.md")
+
+
+def check_online_status(root, reg, documents=None):
+    """Trenne den bestätigten Online-Betrieb vom unveröffentlichten main-Quellstand."""
+    info = reg["online_betrieb"]
+    expected = {info["betriebsversion"], info["quellbasis_main"]}
+    errors = []
+    package = read(root / "components/online/connector/package.json")
+    if package["version"] != info["quellbasis_main"]:
+        errors.append("Online-Quellbasis weicht vom Manifest ab")
+    for path in ONLINE_DOCS:
+        content = (root / path).read_text(encoding="utf-8") if documents is None else documents[path]
+        lines = [line for line in content.splitlines() if "<!-- ns-online-live -->" in line]
+        if len(lines) != 1 or version_tokens(lines[0]) != expected or info["korrektur"] not in lines[0]:
+            errors.append(f"{path}: Online-Betrieb / Quellbasis / Korrektur weichen ab")
+    if not (root / info["beleg"]).is_file():
+        errors.append("Online-Abnahmebericht fehlt")
+    if not info["dateien_sha256"]:
+        errors.append("Online-Korrekturdateien fehlen")
+    for path, digest in info["dateien_sha256"].items():
+        if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+            errors.append(f"{path}: Online-Korrektur-Hash weicht ab")
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, required=True)
@@ -270,8 +298,10 @@ def main():
     args = parser.parse_args()
     try:
         reg = read(args.repo / "tools/versions.json")
+        reg["online_betrieb"] = read(args.repo / "tools/online-betrieb.json")
         docs = {path: (args.repo / path).read_text(encoding="utf-8") for path in MIN_MARKERS}
         errors, stats = check_public_docs(docs, reg)
+        errors.extend(check_online_status(args.repo, reg))
         for error in errors:
             print("ABWEICHUNG:", error)
         print(f"Öffentliche Beschreibungen: {len(docs)} Dokumente, "
@@ -281,6 +311,24 @@ def main():
             return 1
         if args.self_test:
             self_test(docs, reg)
+            online_docs = {p: (args.repo / p).read_text(encoding="utf-8") for p in ONLINE_DOCS}
+            bad = dict(online_docs)
+            bad["README.md"] = bad["README.md"].replace(reg["online_betrieb"]["betriebsversion"], "0.0.0", 1)
+            if not check_online_status(args.repo, reg, bad):
+                raise ValueError("Selbsttest: falscher Online-Betriebsstand nicht erkannt")
+            print("PASS falscher Online-Betriebsstand")
+            bad = dict(online_docs)
+            bad["ROADMAP.md"] = bad["ROADMAP.md"].replace("<!-- ns-online-live -->", "")
+            if not check_online_status(args.repo, reg, bad):
+                raise ValueError("Selbsttest: fehlender Online-Marker nicht erkannt")
+            print("PASS fehlender Online-Marker")
+            badreg = dict(reg)
+            badreg["online_betrieb"] = dict(reg["online_betrieb"])
+            badreg["online_betrieb"]["dateien_sha256"] = {
+                k: "0" * 64 for k in reg["online_betrieb"]["dateien_sha256"]}
+            if not check_online_status(args.repo, badreg):
+                raise ValueError("Selbsttest: falscher Online-Korrekturhash nicht erkannt")
+            print("PASS falscher Online-Korrekturhash")
         return 0
     except (OSError, ValueError, KeyError, TypeError, IndexError) as err:
         print("Nicht prüfbar:", err, file=sys.stderr)

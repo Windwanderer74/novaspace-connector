@@ -1,0 +1,11 @@
+{
+  "stand": "2026-12-31",
+  "betriebsversion": "1.38.4",
+  "quellbasis_main": "1.37.6-rc.1",
+  "korrektur": "K536",
+  "beleg": "docs/updates/online-mail-k536.md",
+  "dateien_sha256": {
+    "components/online/connector/lib/nextcloud-mail-draft.ts": "21f33f9aac95f2ebd78ecc42a34a3d2159441a2ea2aed7046f0f9d78c79c3c6d",
+    "components/online/connector/tests/mail-drafts.test.mjs": "74e1ca279ad1d81f1282b9f300a3143698899668230bb484325258edca48307b"
+  }
+}

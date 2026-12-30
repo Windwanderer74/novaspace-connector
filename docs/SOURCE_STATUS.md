@@ -12,6 +12,10 @@ Die Release-Tags und die jeweils mitgelieferten Quellen beschreiben die veröffe
 | Nextcloud-Steuer-App | [0.8.0-beta.3](steuer-app-0.8.0-beta.3.md), öffentliche Beta für getrennte Testinstanzen <!-- ns-current: steuer-app --> |
 | Windows All-in-One | [0.11.16-beta.5](https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.5), Quellcode im Windows-ZIP <!-- ns-current: aio-windows --> |
 
+## Online-Betrieb · 31. Dezember 2026
+
+**Online-Betrieb 1.38.4:** Mailentwürfe behalten beim Öffnen, Speichern und Wiederöffnen ihre Absatzstruktur. Der öffentliche Hauptzweig enthält die gezielte K536-Korrektur auf der Quellbasis 1.37.6-rc.1; kein neues Quellarchiv und kein vollständiges Abbild des laufenden Dienstes. [Prüfbericht](updates/online-mail-k536.md) <!-- ns-online-live -->
+
 ## Historischer Quell- und Funktionsvergleich
 
 **26. Dezember 2026** · Der folgende Ausgangsvergleich bezieht sich auf den damaligen Quellstand und die damaligen Pakete. Spätere Nachträge sind jeweils datiert. [Aktuelle Installationswege](../ROADMAP.md#was-ist-verfügbar)

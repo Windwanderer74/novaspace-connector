@@ -19,6 +19,8 @@ Verbinde deine KI mit deiner eigenen Nextcloud: mit dem Nextcloud-Connector für
 
 **Gehostetes NovaSpace-Konto:** Der persönliche NovaSpace-Connector für LM Studio **0.3.0 (R4)** unter Windows wird im eigenen NovaSpace-Konto über **KI einrichten → In LM Studio installieren** eingerichtet. Melde dich auf [NovaSpace](https://novaspace.info/) an. Auf GitHub steht der [Quellcode](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-novaspace-v0.3.0), kein persönlicher Installer. <!-- ns-current: lm-konto -->
 
+**Online-Betrieb 1.38.4:** Mailentwürfe behalten beim Öffnen, Speichern und Wiederöffnen ihre Absatzstruktur. Der öffentliche Hauptzweig enthält die gezielte K536-Korrektur auf der Quellbasis 1.37.6-rc.1; kein neues Quellarchiv und kein vollständiges Abbild des laufenden Dienstes. [Abnahme und Quellabgleich](docs/updates/online-mail-k536.md) <!-- ns-online-live -->
+
 ### LM Studio mit deiner eigenen Nextcloud
 
 Die Administration installiert zuerst die Steuer-App und richtet das Dienstkonto ein. Für separate Testinstanzen steht die [öffentliche Beta 0.8.0-beta.3](docs/steuer-app-0.8.0-beta.3.md#deutsch) bereit; für die Leseprobe mit dem Plugin 0.3.0 bleibt eine vorhandene [0.6.3](docs/steuer-app-0.6.3.md)<!-- ns-archive-link --> laut Anleitung nutzbar. Dann öffnest du [`novaspace/nextcloud-connector`](https://lmstudio.ai/novaspace/nextcloud-connector) in LM Studio. Dafür brauchst du kein NovaSpace-Konto. [Deutsch](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.3.0/packaging/lmstudio-nextcloud/README.md) · [English](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.3.0/packaging/lmstudio-nextcloud/QUICKSTART.en.md) <!-- ns-current: steuer-app lm-nextcloud -->
