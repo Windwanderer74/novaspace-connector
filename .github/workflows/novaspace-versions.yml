@@ -12,6 +12,12 @@ on:
     paths:
       - '.github/workflows/novaspace-versions.yml'
       - 'tools/repo_check.py'
+      - 'tools/check_public_docs.py'
+      - 'README.md'
+      - 'ROADMAP.md'
+      - 'docs/downloads.en.md'
+      - 'docs/SOURCE_STATUS.md'
+      - 'docs/ulc.md'
       - 'tools/versions.json*'
       - 'server.json'
       - 'packaging/mcpb/manifest.json'
@@ -81,3 +87,5 @@ jobs:
           done < "$RUNNER_TEMP/novaspace-release-tags"
       - name: Check manifests, legacy archives and current release metadata
         run: python3 -I -B tools/repo_check.py --repo . --release-assets "$RUNNER_TEMP/ulc-release-assets" --release-metadata "$RUNNER_TEMP/novaspace-release-metadata"
+      - name: Check public version descriptions and download links (DE/EN)
+        run: python3 -I -B tools/check_public_docs.py --repo . --self-test

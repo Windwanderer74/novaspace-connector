@@ -6,11 +6,11 @@ Die Release-Tags und die jeweils mitgelieferten Quellen beschreiben die veröffe
 
 | Produkt | Aktuell veröffentlichte Quellen / Paket |
 | --- | --- |
-| Eigene Nextcloud · LM Studio | [0.3.0 R4](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.3.0) · [Quellstand und Anleitung](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.3.0/packaging/lmstudio-nextcloud/README.md) |
-| Persönlicher NovaSpace-Zugang | [0.3.0 R4](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-novaspace-v0.3.0) · [Quellstand](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-novaspace-v0.3.0/components/local/lmstudio/connector/README.md); persönliche Installation über NovaSpace |
-| Universal Local Connector | [0.3.0-beta.1](ulc.md), separate Server-App erforderlich |
-| Nextcloud-Steuer-App | [0.8.0-beta.3](steuer-app-0.8.0-beta.3.md), öffentliche Beta für getrennte Testinstanzen |
-| Windows All-in-One | [0.11.16-beta.5](https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.5), Quellcode im Windows-ZIP |
+| Eigene Nextcloud · LM Studio | [0.3.0 R4](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.3.0) · [Quellstand und Anleitung](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.3.0/packaging/lmstudio-nextcloud/README.md) <!-- ns-current: lm-nextcloud --> |
+| Persönlicher NovaSpace-Zugang | [0.3.0 R4](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-novaspace-v0.3.0) · [Quellstand](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-novaspace-v0.3.0/components/local/lmstudio/connector/README.md); persönliche Installation über NovaSpace <!-- ns-current: lm-konto --> |
+| Universal Local Connector | [0.3.0-beta.1](ulc.md), separate Server-App erforderlich <!-- ns-current: ulc --> |
+| Nextcloud-Steuer-App | [0.8.0-beta.3](steuer-app-0.8.0-beta.3.md), öffentliche Beta für getrennte Testinstanzen <!-- ns-current: steuer-app --> |
+| Windows All-in-One | [0.11.16-beta.5](https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.5), Quellcode im Windows-ZIP <!-- ns-current: aio-windows --> |
 
 ## Historischer Quell- und Funktionsvergleich
 
