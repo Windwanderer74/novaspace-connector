@@ -13,7 +13,7 @@ Der [Praxistest für Forms, Bookmarks und Mailentwürfe](https://github.com/Wind
 bezieht sich auf eine bereits eingerichtete Online-Verbindung. Für die eigene
 Nextcloud gibt es [separate Pakete](https://github.com/Windwanderer74/novaspace-connector/blob/main/ROADMAP.md#was-ist-verfügbar).
 
-**Online-Betrieb 1.38.4:** Mailentwürfe behalten beim Öffnen, Speichern und Wiederöffnen ihre Absatzstruktur. Der öffentliche Hauptzweig enthält die gezielte K536-Korrektur auf der Quellbasis 1.37.6-rc.1; kein neues Quellarchiv und kein vollständiges Abbild des laufenden Dienstes. [Abnahme und Quellabgleich](../../../docs/updates/online-mail-k536.md) <!-- ns-online-live -->
+**Online-Betrieb 1.38.5:** Zusätzlich zur Absatzkorrektur unterstützt K489 den Entwurfsweg von Nextcloud Mail 6 in der geprüften IMAP-Konfiguration. Der öffentliche Hauptzweig bleibt auf der Quellbasis 1.37.6-rc.1; kein neues Quellarchiv und kein vollständiges Abbild des laufenden Dienstes. [Prüfbericht](../../../docs/updates/online-mail-k489.md) <!-- ns-online-live -->
 
 [Lokaler Aufbau und Prüfungen](BUILD.md)
 

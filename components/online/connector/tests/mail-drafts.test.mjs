@@ -220,3 +220,53 @@ test('Old policies preserve Mail reading but cannot grant writing a draft; revok
  assert.equal((await invoke()).structuredContent.outcome,'verified');assert.equal(mutations().length,1);
 });
 process.on('exit',()=>{globalThis.fetch=nativeFetch;});
+
+// Mail 6.0.2: local draft IDs are not IMAP message IDs. The actual editor
+// save/reopen acceptance is separate from these deterministic MCP regressions.
+const modernAccount=[{...account[0],saveSentCopy:true,oauthNeedsReauth:false,protocol:'imap'}];
+const modernTarget=[identity(),json(modernAccount),json({id:2,mailboxes:[mailbox]}),json(modernAccount)];
+const modernBefore=[...modernTarget,json({}),json([])];
+const localDraft={id:7,type:1,accountId:2,sendAt:null,subject:input.subject,isHtml:true,
+ bodyPlain:input.text,bodyHtml:mailBody.body,editorBody:mailBody.body,failed:false,
+ smimeSign:false,smimeEncrypt:false,isPgpMime:false,attachments:[],to:[],cc:[],bcc:[]};
+const localSaved={status:201,body:JSON.stringify({status:'success',data:localDraft})};
+const localMoved={status:202,body:JSON.stringify({status:'success',data:'Message moved to IMAP'})};
+const modernRead=[identity(),json(modernAccount),json({id:2,mailboxes:[mailbox]}),json(header),ocs(mailBody)];
+const draftWrites=()=>mutations().filter(x=>!new URL(x.url).pathname.endsWith('/sync'));
+test('Mail 6 native draft and move are once-only, with identity checked independently in IMAP',async()=>{
+ reset([...modernBefore,localSaved,localMoved,json({}),json([header]),...modernRead]);
+ const {structuredContent:r}=await call('mail_create_draft',input,scopes);
+ assert.equal(r.outcome,'verified');assert.equal(r.localDraftId,7);assert.equal(r.messageId,41);
+ assert.equal(r.sent,false);assert.equal(r.matchMethod,'unique-new-draft');assert.equal(replies.length,0);
+ const writes=draftWrites();
+ assert.deepEqual(writes.map(x=>new URL(x.url).pathname),['/portal/index.php/apps/mail/api/drafts','/portal/index.php/apps/mail/api/drafts/move/7']);
+ const payload=JSON.parse(writes[0].options.body);
+ assert.equal(payload.sendAt,null);assert.equal(payload.draftId,null);assert.equal(payload.bodyHtml,mailBody.body);
+ assert.deepEqual(payload.to,[]);assert.deepEqual(payload.cc,[]);assert.deepEqual(payload.bcc,[]);
+ assert.equal(mutations().length,4);
+ assert.ok(requests.every(x=>x.options.redirect==='manual'&&new URL(x.url).hostname==='cloud.example.test'));
+});
+test('Mail 6 uncertain create, validation or move never falls back to another draft write',async()=>{
+ for(const [responses,writes] of [
+  [[...modernBefore,{status:500,body:'unknown'}],1],
+  [[...modernBefore,{status:201,body:JSON.stringify({status:'success',data:{...localDraft,bodyHtml:'bad'}})}],1],
+  [[...modernBefore,localSaved,{status:500,body:'unknown'}],2],
+  [[...modernBefore,localSaved,localMoved,json({}),json([header,{...header,databaseId:42,uid:52}])],2],
+  [[...modernTarget,json({}),json([header]),localSaved,localMoved,json({}),json([header])],2],
+ ]){
+  reset(responses);
+  const {structuredContent:r}=await call('mail_create_draft',input,scopes);
+  assert.equal(r.outcome,'unknown');assert.equal(r.retryAutomatically,false);
+  assert.equal(draftWrites().length,writes);assert.equal(replies.length,0);
+ }
+});
+test('Mail 6 rejects unknown contract and unconfirmed cache before creating a draft',async()=>{
+ for(const a of [[{...account[0],saveSentCopy:true}],[{...modernAccount[0],protocol:'jmap'}]]){
+  reset([identity(),json(a)]);
+  assert.equal((await call('mail_create_draft',input,scopes)).isError,true);
+  assert.equal(mutations().length,0);
+ }
+ reset([...modernTarget,json({}),{status:400,body:'unconfirmed cache'}]);
+ assert.equal((await call('mail_create_draft',input,scopes)).structuredContent.outcome,'not_confirmed');
+ assert.equal(draftWrites().length,0);
+});

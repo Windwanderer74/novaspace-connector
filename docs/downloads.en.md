@@ -19,7 +19,7 @@ Use the **Nextcloud connector for LM Studio 0.3.0** on Linux or on Windows with 
 
 ## Hosted online service · mail drafts
 
-**Hosted online service 1.38.4:** Mail drafts preserve paragraphs on opening, saving and reopening. The public main branch carries the targeted K536 fix on source base 1.37.6-rc.1; no new source archive or complete snapshot of the hosted service. [Acceptance report](updates/online-mail-k536.md#english) <!-- ns-online-live -->
+**Hosted online service 1.38.5:** In addition to the Mail draft formatting fix, the K489 update supports Nextcloud Mail 6 in the tested IMAP configuration. Public main remains on source base 1.37.6-rc.1; no new archive or complete hosted snapshot. [Acceptance report](updates/online-mail-k489.md#english) <!-- ns-online-live -->
 
 ## I have a hosted NovaSpace account
 

@@ -19,7 +19,7 @@ Verbinde deine KI mit deiner eigenen Nextcloud: mit dem Nextcloud-Connector für
 
 **Gehostetes NovaSpace-Konto:** Der persönliche NovaSpace-Connector für LM Studio **0.3.0 (R4)** unter Windows wird im eigenen NovaSpace-Konto über **KI einrichten → In LM Studio installieren** eingerichtet. Melde dich auf [NovaSpace](https://novaspace.info/) an. Auf GitHub steht der [Quellcode](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-novaspace-v0.3.0), kein persönlicher Installer. <!-- ns-current: lm-konto -->
 
-**Online-Betrieb 1.38.4:** Mailentwürfe behalten beim Öffnen, Speichern und Wiederöffnen ihre Absatzstruktur. Der öffentliche Hauptzweig enthält die gezielte K536-Korrektur auf der Quellbasis 1.37.6-rc.1; kein neues Quellarchiv und kein vollständiges Abbild des laufenden Dienstes. [Abnahme und Quellabgleich](docs/updates/online-mail-k536.md) <!-- ns-online-live -->
+**Online-Betrieb 1.38.5:** Zusätzlich zur Absatzkorrektur unterstützt K489 den Entwurfsweg von Nextcloud Mail 6 in der geprüften IMAP-Konfiguration. Der öffentliche Hauptzweig bleibt auf der Quellbasis 1.37.6-rc.1; kein neues Quellarchiv und kein vollständiges Abbild des laufenden Dienstes. [Prüfbericht](docs/updates/online-mail-k489.md) <!-- ns-online-live -->
 
 ### LM Studio mit deiner eigenen Nextcloud
 

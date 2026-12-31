@@ -1,11 +1,12 @@
 {
   "stand": "2026-12-31",
-  "betriebsversion": "1.38.4",
+  "betriebsversion": "1.38.5",
   "quellbasis_main": "1.37.6-rc.1",
-  "korrektur": "K536",
-  "beleg": "docs/updates/online-mail-k536.md",
+  "korrektur": "K489",
+  "beleg": "docs/updates/online-mail-k489.md",
   "dateien_sha256": {
-    "components/online/connector/lib/nextcloud-mail-draft.ts": "21f33f9aac95f2ebd78ecc42a34a3d2159441a2ea2aed7046f0f9d78c79c3c6d",
-    "components/online/connector/tests/mail-drafts.test.mjs": "74e1ca279ad1d81f1282b9f300a3143698899668230bb484325258edca48307b"
+    "components/online/connector/lib/nextcloud-mail-read.ts": "9d8dc302ac3a90883b681715cf0aa0246fe82ec88eaae2829b73742d1a72a252",
+    "components/online/connector/lib/nextcloud-mail-draft.ts": "2ac46c510a09cf70673d3233735419500a61d40238ea36b04c40e646b0830c77",
+    "components/online/connector/tests/mail-drafts.test.mjs": "0e8111f9821d0da06f64691c22c4f996e9307e9ba8c29f705ae5116c310f12f2"
   }
 }

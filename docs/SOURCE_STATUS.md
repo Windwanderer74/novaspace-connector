@@ -14,7 +14,7 @@ Die Release-Tags und die jeweils mitgelieferten Quellen beschreiben die veröffe
 
 ## Online-Betrieb · 31. Dezember 2026
 
-**Online-Betrieb 1.38.4:** Mailentwürfe behalten beim Öffnen, Speichern und Wiederöffnen ihre Absatzstruktur. Der öffentliche Hauptzweig enthält die gezielte K536-Korrektur auf der Quellbasis 1.37.6-rc.1; kein neues Quellarchiv und kein vollständiges Abbild des laufenden Dienstes. [Prüfbericht](updates/online-mail-k536.md) <!-- ns-online-live -->
+**Online-Betrieb 1.38.5:** Zusätzlich zur Absatzkorrektur unterstützt K489 den Entwurfsweg von Nextcloud Mail 6 in der geprüften IMAP-Konfiguration. Der öffentliche Hauptzweig bleibt auf der Quellbasis 1.37.6-rc.1; kein neues Quellarchiv und kein vollständiges Abbild des laufenden Dienstes. [Prüfbericht](updates/online-mail-k489.md) <!-- ns-online-live -->
 
 ## Historischer Quell- und Funktionsvergleich
 

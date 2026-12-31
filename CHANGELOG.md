@@ -37,9 +37,17 @@ Für größere Produktionsveröffentlichungen zusätzlich die
 [statische Prüfung des konkreten Kandidaten](docs/online-connector-static-analysis.md)
 vor der Freigabe durchführen.
 
+## Unveröffentlichter main-Nachtrag · K489 · 31. Dezember 2026
+
+**Online-Betrieb 1.38.5:** Zusätzlich zur Absatzkorrektur unterstützt K489 den Entwurfsweg von Nextcloud Mail 6 in der geprüften IMAP-Konfiguration. Der öffentliche Hauptzweig bleibt auf der Quellbasis 1.37.6-rc.1; kein neues Quellarchiv und kein vollständiges Abbild des laufenden Dienstes. [Prüfbericht](docs/updates/online-mail-k489.md) <!-- ns-online-live -->
+
+- Mail 6: eindeutiger lokaler Entwurf, einmalige IMAP-Übernahme und vollständige Rückleseprüfung; Mail 5 bleibt unterstützt.
+- Labor: 45 Zeilen / 44 Umbrüche beim Speichern und Wiederöffnen, kein Versand.
+- Online-Connector 1.38.5 bereitgestellt. Kein Mail-App-Update durch diese Veröffentlichung.
+
 ## Unveröffentlichter main-Nachtrag · K536 · 31. Dezember 2026
 
-**Online-Betrieb 1.38.4:** Mailentwürfe behalten beim Öffnen, Speichern und Wiederöffnen ihre Absatzstruktur. Der öffentliche Hauptzweig enthält die gezielte K536-Korrektur auf der Quellbasis 1.37.6-rc.1; kein neues Quellarchiv und kein vollständiges Abbild des laufenden Dienstes. [Prüfbericht](docs/updates/online-mail-k536.md) <!-- ns-online-live -->
+Historischer Online-Betrieb 1.38.4: [Abnahmebericht](docs/updates/online-mail-k536.md).
 
 - Klartext wird intern in maskierte HTML-Absätze überführt; die Rückleseprüfung verlangt wirksame Zeilenumbrüche statt bloßer Quelltextumbrüche.
 - Berechtigungen bleiben unverändert: nur neue Entwürfe mit ausdrücklicher Freigabe, kein Versand und keine automatische Wiederholung bei unklarem Speicherausgang.
