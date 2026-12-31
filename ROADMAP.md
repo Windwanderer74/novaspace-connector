@@ -31,7 +31,7 @@ Für eine Freigabe halten wir fest, welche App, welcher Connector und welcher Cl
 
 **Historische Prüfungen des LM-Studio-Plugins.** Ein Testprogramm prüfte 0.2.0-rc.1 mit Nextcloud 35.0.4 und Steuer-App 0.6.6-rc.1: Lesen und Entzug bestanden in beiden Sprachen. Die automatisierten R4-Prüfungen und früheren Integrationsläufe von 0.3.0 sind im [aktuellen Prüfbericht](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.3.0/packaging/lmstudio-nextcloud/PRUEFUNG.md) getrennt dokumentiert. Das Plugin `novaspace/nextcloud-connector` ist vom persönlichen Anschluss `novaspace/connector` getrennt. <!-- ns-current: lm-nextcloud -->
 
-**Online-Betrieb 1.38.4:** Mailentwürfe behalten beim Öffnen, Speichern und Wiederöffnen ihre Absatzstruktur. Der öffentliche Hauptzweig enthält die gezielte K536-Korrektur auf der Quellbasis 1.37.6-rc.1; kein neues Quellarchiv und kein vollständiges Abbild des laufenden Dienstes. [Prüfbericht](docs/updates/online-mail-k536.md) <!-- ns-online-live -->
+**Online-Betrieb 1.38.5:** Zusätzlich zur Absatzkorrektur unterstützt K489 den Entwurfsweg von Nextcloud Mail 6 in der geprüften IMAP-Konfiguration. Der öffentliche Hauptzweig bleibt auf der Quellbasis 1.37.6-rc.1; kein neues Quellarchiv und kein vollständiges Abbild des laufenden Dienstes. [Prüfbericht](docs/updates/online-mail-k489.md) <!-- ns-online-live -->
 
 ## Wo stehen die drei Lieferpakete?
 

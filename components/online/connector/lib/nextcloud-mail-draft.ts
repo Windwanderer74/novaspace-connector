@@ -70,6 +70,100 @@ function submittedTextMatches(body: string, submitted: string): boolean {
   });
 }
 
+
+type DraftObject = Record<string, unknown>;
+const draftObject = (value: unknown): value is DraftObject => value !== null && typeof value === 'object' && !Array.isArray(value);
+function localRecipientsMatch(saved: DraftObject, to: string[]): boolean {
+  if (!Array.isArray(saved.to) || saved.to.length !== to.length || !Array.isArray(saved.cc) || saved.cc.length
+    || !Array.isArray(saved.bcc) || saved.bcc.length) return false;
+  const actual: string[] = [];
+  for (const recipient of saved.to) {
+    if (!draftObject(recipient) || typeof recipient.email !== 'string') return false;
+    actual.push(recipient.email.toLowerCase());
+  }
+  return actual.sort().every((address, i) => address === to.map(a => a.toLowerCase()).sort()[i]);
+}
+
+// Mail 6 native draft-only path: create one local draft, immediately move that
+// exact local id to IMAP, then independently identify and verify the new draft.
+// Never reuse the local id as an IMAP/cache database id. No fallback write.
+async function createLocalImapDraft(input: Input, target: { account: string; mailboxId: number }, root: string, credentials: string) {
+  const { accountId, mailboxId, subject, text, to } = input;
+  const localNote = note + ' Synchronisiert nur den gewählten Entwurfsordner zur Bestätigung.';
+  let localDraftId: number | null = null;
+  let messageId: number | null = null;
+  let attempted = false;
+  let moved = false;
+  const headers = { Accept: 'application/json', 'Content-Type': 'application/json', 'OCS-APIRequest': 'true', Authorization: `Basic ${credentials}`, 'Cache-Control': 'no-cache' };
+  const request = (path: string, method: 'GET'|'POST', payload?: unknown) => fetch(root+path, {
+    method, redirect: 'manual', signal: AbortSignal.timeout(20000), headers,
+    ...(payload === undefined ? {} : {body: JSON.stringify(payload)})
+  });
+  async function syncDraftMailbox() {
+    // Sync is cache maintenance scoped to the already confirmed Drafts folder.
+    // Retry only transient cache-lock responses, not a draft write.
+    for (let attempt=0; attempt<3; attempt++) {
+      const r=await request(`/mailboxes/${mailboxId}/sync`,'POST',{init:true,view:'singleton'});
+      await r.body?.cancel();
+      if (r.status===200) return;
+      if (![409,202,428].includes(r.status)) break;
+      await new Promise(resolve=>setTimeout(resolve,750));
+    }
+    throw new Error('Entwurfsordner nicht synchronisiert.');
+  }
+  async function snapshot() {
+    const query=new URLSearchParams({mailboxId:String(mailboxId),limit:'100',view:'singleton',filter:'subject:'+encodeURIComponent(subject)});
+    const r=await request('/messages?'+query,'GET');
+    if(r.status!==200){await r.body?.cancel();throw new Error('Entwurfsbestand nicht bestaetigt.');}
+    const data: unknown=JSON.parse(await readBody(r,2*1024*1024));
+    if(!Array.isArray(data)||data.length>=100)throw new Error('Entwurfsbestand nicht eindeutig begrenzt.');
+    const rows: {id:number;uid:number;subject:string;draft:boolean;deleted:boolean}[]=[];
+    for(const entry of data) {
+      if(!draftObject(entry)||!validId(entry.databaseId)||!validId(entry.uid)||entry.mailboxId!==mailboxId
+        ||typeof entry.subject!=='string'||!draftObject(entry.flags)||typeof entry.flags.draft!=='boolean')throw new Error('Ungueltige Entwurfsidentitaet.');
+      rows.push({id:entry.databaseId,uid:entry.uid,subject:entry.subject,draft:entry.flags.draft,deleted:entry.flags.deleted===true});
+    }
+    if(new Set(rows.map(r=>r.id)).size!==rows.length||new Set(rows.map(r=>r.uid)).size!==rows.length)throw new Error('Mehrdeutige Entwurfsidentitaet.');
+    return rows.filter(r=>r.subject===subject);
+  }
+  try {
+    await syncDraftMailbox();
+    const before=await snapshot();
+    const html=draftHtml(text);
+    attempted=true;
+    const r=await request('/drafts','POST',{accountId,subject,bodyPlain:lf(text),bodyHtml:html,editorBody:html,isHtml:true,
+      smimeSign:false,smimeEncrypt:false,to:to.map(email=>({label:email,email})),cc:[],bcc:[],attachments:[],
+      aliasId:null,inReplyToMessageId:null,smimeCertificateId:null,sendAt:null,draftId:null,requestMdn:false,isPgpMime:false,isAiGenerated:false});
+    if(r.status!==201){await r.body?.cancel();return {outcome:'unknown',httpStatus:r.status,accountId,mailboxId,messageId,localDraftId,retryAutomatically:false,note:localNote};}
+    const result: unknown=JSON.parse(await readBody(r,512*1024));
+    if(!draftObject(result)||result.status!=='success'||!draftObject(result.data)||!validId(result.data.id))throw new Error('Lokale Entwurfskennung fehlt.');
+    const saved=result.data;
+    localDraftId=saved.id as number;
+    if(saved.accountId!==accountId||saved.type!==1||saved.sendAt!==null||saved.subject!==subject||saved.isHtml!==true
+      ||saved.bodyHtml!==html||saved.bodyPlain!==lf(text)||saved.editorBody!==html
+      ||saved.failed!==false||saved.smimeSign!==false||saved.smimeEncrypt!==false||saved.isPgpMime!==false
+      ||!Array.isArray(saved.attachments)||saved.attachments.length!==0||!localRecipientsMatch(saved,to))throw new Error('Lokaler Entwurf nicht bestaetigt.');
+    const mv=await request(`/drafts/move/${localDraftId}`,'POST',{});
+    if(mv.status!==202){await mv.body?.cancel();throw new Error('IMAP-Uebernahme nicht bestaetigt.');}
+    const movedReply: unknown=JSON.parse(await readBody(mv,16384));
+    if(!draftObject(movedReply)||movedReply.status!=='success'||movedReply.data!=='Message moved to IMAP')throw new Error('IMAP-Uebernahme nicht bestaetigt.');
+    moved=true;
+    await syncDraftMailbox();
+    const after=await snapshot();
+    if(!before.every(b=>after.some(a=>a.id===b.id&&a.uid===b.uid)))throw new Error('Entwurfsbestand gleichzeitig veraendert.');
+    const fresh=after.filter(a=>!before.some(b=>a.id===b.id||a.uid===b.uid));
+    if(fresh.length!==1||!fresh[0].draft||fresh[0].deleted)throw new Error('Neuer IMAP-Entwurf nicht eindeutig.');
+    messageId=fresh[0].id;
+    const back=await readMailMessage(accountId,mailboxId,messageId,128000,{subject,expectedAccount:target.account,to});
+    if(back.partial||back.body===null||back.truncated||back.message.flags.draft!==true||back.message.uid!==fresh[0].uid
+      ||!submittedTextMatches(back.body,text))throw new Error('Neuer IMAP-Entwurf nicht vollstaendig bestaetigt.');
+    return {outcome:'verified',account:target.account,accountId,mailboxId,messageId,localDraftId,subject,recipientCount:to.length,
+      draftFlag:true,bodyReadBack:true,submittedTextFound:true,sent:false,matchMethod:'unique-new-draft',note:localNote};
+  } catch {
+    return {outcome:attempted?'unknown':'not_confirmed',accountId,mailboxId,messageId,localDraftId,imapMoveConfirmed:moved,retryAutomatically:false,note:localNote};
+  }
+}
+
 export async function createMailDraft(input: Input) {
   const { accountId, mailboxId, expectedAddress, subject, text, to } = input;
   if (!validId(accountId) || !validId(mailboxId) || !isDraftAddress(expectedAddress)
@@ -86,6 +180,7 @@ export async function createMailDraft(input: Input) {
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) throw new Error('Ungültige Nextcloud-Basisadresse.');
   const target = await verifyMailDraftTarget(accountId, mailboxId, expectedAddress);
   const credentials = btoa(Array.from(new TextEncoder().encode(`${login}:${password}`), byte => String.fromCharCode(byte)).join(''));
+  if (target.draftApi === "local-imap") return createLocalImapDraft(input,target,url.origin+url.pathname.replace(/\/$/,"")+"/index.php/apps/mail/api",credentials);
   let messageId: number | null = null;
   try {
     // Audited Nextcloud Mail 5.11.5 and 5.13.5 AccountsController::draft. The route appends
@@ -113,3 +208,4 @@ export async function createMailDraft(input: Input) {
     return { outcome: 'unknown', accountId, mailboxId, messageId, retryAutomatically: false, note };
   }
 }
+

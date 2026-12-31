@@ -3,7 +3,9 @@
 
 # K536 · Absatzstruktur in Mailentwürfen
 
-**Stand: 31. Dezember 2026.** Der produktive Online-Connector 1.38.4 wurde nach erfolgreicher Laborabnahme aktualisiert. Die anschließende Nutzung im Produktivbetrieb wurde vom Betreiber bestätigt.
+**Historischer Nachweis · Stand: 31. Dezember 2026.** Der spätere Mail-6-Stand ist im [K489-Bericht](online-mail-k489.md) dokumentiert.
+
+Der produktive Online-Connector 1.38.4 wurde nach erfolgreicher Laborabnahme aktualisiert. Die anschließende Nutzung im Produktivbetrieb wurde vom Betreiber bestätigt.
 
 ## Ursache und Korrektur
 
@@ -27,8 +29,8 @@ Die Prüfung betrifft die konkrete Entwurfsfunktion und die genannten Versionen.
 
 Der öffentliche bereinigte Hauptzweig hat weiterhin die Paketbasis **1.37.6-rc.1**. Er enthält nun dieselben zwei K536-Dateien wie der abgenommene Online-Dienst 1.38.4. Die übrigen Quellstände unterscheiden sich; aus dieser Übernahme folgt weder ein vollständiger öffentlicher 1.38.4-Quellbuild noch ein neues Release. Die veröffentlichten rc.1-/rc.2-Archive und die übrigen Paketversionen bleiben unverändert.
 
-- [`lib/nextcloud-mail-draft.ts`](../../components/online/connector/lib/nextcloud-mail-draft.ts) · SHA-256 `21f33f9aac95f2ebd78ecc42a34a3d2159441a2ea2aed7046f0f9d78c79c3c6d`
-- [`tests/mail-drafts.test.mjs`](../../components/online/connector/tests/mail-drafts.test.mjs) · SHA-256 `74e1ca279ad1d81f1282b9f300a3143698899668230bb484325258edca48307b`
+- [`lib/nextcloud-mail-draft.ts`](https://github.com/Windwanderer74/novaspace-connector/blob/112beca264c87fc7af03aa959fff8d87f4477357/components/online/connector/lib/nextcloud-mail-draft.ts) · SHA-256 `21f33f9aac95f2ebd78ecc42a34a3d2159441a2ea2aed7046f0f9d78c79c3c6d`
+- [`tests/mail-drafts.test.mjs`](https://github.com/Windwanderer74/novaspace-connector/blob/112beca264c87fc7af03aa959fff8d87f4477357/components/online/connector/tests/mail-drafts.test.mjs) · SHA-256 `74e1ca279ad1d81f1282b9f300a3143698899668230bb484325258edca48307b`
 
 ## English
 
