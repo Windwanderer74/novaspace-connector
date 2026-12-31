@@ -15,6 +15,7 @@ path = [
   "novaspace-platform-app-0.6.6-rc.1.tar.gz.sha256",
   "novaspace-platform-app-0.6.6-rc.3.tar.gz.sha256",
   "novaspace-platform-app-0.8.0-beta.3.tar.gz.sha256",
+  "novaspace-platform-app-0.8.0-beta.4.tar.gz.sha256",
   "prepare-063.php.sha256",
   "novaspace-mcp-starter-1.38.0-rc.1.zip.sha256",
   "novaspace-mcp-starter-1.38.0-rc.3.zip.sha256",
@@ -78,7 +79,7 @@ SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free S
 
 # The UI assets in RC 1 and RC 3 are AGPL-3.0-only. Other files retain their own licenses.
 [[annotations]]
-path = ["novaspace-platform-app-0.6.6-rc.1.tar.gz", "novaspace-platform-app-0.6.6-rc.3.tar.gz", "novaspace-platform-app-0.8.0-beta.3.tar.gz"]
+path = ["novaspace-platform-app-0.6.6-rc.1.tar.gz", "novaspace-platform-app-0.6.6-rc.3.tar.gz", "novaspace-platform-app-0.8.0-beta.3.tar.gz", "novaspace-platform-app-0.8.0-beta.4.tar.gz"]
 SPDX-License-Identifier = "AGPL-3.0-only AND AGPL-3.0-or-later AND GPL-3.0-or-later AND LicenseRef-FSF-Verbatim-License-Document"
 SPDX-FileCopyrightText = ["Arne Dammann <https://novaspace.info/>", "2007 Free Software Foundation, Inc. <http://fsf.org/>", "2019 Nextcloud GmbH and Nextcloud contributors"]
 
