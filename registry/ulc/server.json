@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Windwanderer74/novaspace-ulc",
+  "title": "NovaSpace ULC · Universal Local Connector",
+  "description": "Local Nextcloud file, mind map and Deck access. Requires paired ULC profile and Connector App.",
+  "version": "0.3.0-beta.1",
+  "repository": {
+    "url": "https://github.com/Windwanderer74/novaspace-connector",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/Windwanderer74/novaspace-connector/blob/main/docs/ulc.md",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Windwanderer74/novaspace-connector/releases/download/ulc-v0.3.0-beta.1/novaspace-mcp-connector-0.3.0-beta.1.mcpb",
+      "fileSha256": "72cb97ecd7ff5f08b91d547761b7ffd88d057dc6989864af2fcf41c33ad39747",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
