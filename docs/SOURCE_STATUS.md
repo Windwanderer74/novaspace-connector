@@ -1,6 +1,6 @@
 # Welche Quellen gehören zu welchem Paket?
 
-## Veröffentlichte Ausgaben · 30. Dezember 2026
+## Veröffentlichte Ausgaben · 31. Dezember 2026
 
 Die Release-Tags und die jeweils mitgelieferten Quellen beschreiben die veröffentlichten Ausgaben. Der Hauptzweig enthält teilweise ältere Quellstände; dessen Manifeste werden hier nicht auf neuere Versionsnummern umetikettiert.
 
@@ -9,8 +9,10 @@ Die Release-Tags und die jeweils mitgelieferten Quellen beschreiben die veröffe
 | Eigene Nextcloud · LM Studio | [0.3.0 R4](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-nextcloud-v0.3.0) · [Quellstand und Anleitung](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-nextcloud-v0.3.0/packaging/lmstudio-nextcloud/README.md) <!-- ns-current: lm-nextcloud --> |
 | Persönlicher NovaSpace-Zugang | [0.3.0 R4](https://github.com/Windwanderer74/novaspace-connector/releases/tag/lmstudio-novaspace-v0.3.0) · [Quellstand](https://github.com/Windwanderer74/novaspace-connector/blob/lmstudio-novaspace-v0.3.0/components/local/lmstudio/connector/README.md); persönliche Installation über NovaSpace <!-- ns-current: lm-konto --> |
 | Universal Local Connector | [0.3.0-beta.1](ulc.md), separate Server-App erforderlich <!-- ns-current: ulc --> |
-| Nextcloud-Steuer-App | [0.8.0-beta.3](steuer-app-0.8.0-beta.3.md), öffentliche Beta für getrennte Testinstanzen <!-- ns-current: steuer-app --> |
+| Nextcloud-Steuer-App | [0.8.0-beta.4](steuer-app-0.8.0-beta.4.md), öffentliche Beta für getrennte Testinstanzen <!-- ns-current: steuer-app --> |
 | Windows All-in-One | [0.11.16-beta.5](https://github.com/Windwanderer74/novaspace-connector/releases/tag/aio-v0.11.16-beta.5), Quellcode im Windows-ZIP <!-- ns-current: aio-windows --> |
+
+**Server-App Beta.4:** Das eigenständige öffentliche General-Archiv (91 Dateien) ist im nativen Upgrade von Beta.3 auf Nextcloud 35.0.4.3 geprüft. Die produktive Hosting-Fassung (81 Dateien) ist separat aktualisiert und verifiziert; sie enthält instanzspezifische Erweiterungen, die nicht Teil dieses Archivs sind. ULC benötigt weiterhin Beta.3. Windows bleibt bei Beta 5.
 
 ## Online-Betrieb · 31. Dezember 2026
 

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "stand": "2026-12-30",
+  "stand": "2026-12-31",
   "bereich": "NovaSpace · Aktuelle Vertriebswege und ausgewählte interne Vergleichsstände",
   "repository": "https://github.com/Windwanderer74/novaspace-connector",
   "commit": "c4ce79ba1dd987ec878791d2abbb43e02fc0083c",
@@ -397,6 +397,29 @@
         }
       ],
       "voraussetzungen": "Nextcloud-Administration; eigene Testinstanz. ULC benötigt diese separat installierte App."
+    },
+    {
+      "id": "steuer-app-beta4",
+      "produkt": "Steuer-App für eigene Nextcloud",
+      "version": "0.8.0-beta.4",
+      "tag": null,
+      "github_vorabversion": null,
+      "verteilung": "Öffentliches eigenständiges Beta-Archiv im Repository, kein eigenes GitHub-Release.",
+      "beleg": "https://github.com/Windwanderer74/novaspace-connector/blob/main/downloads/novaspace-platform-app-0.8.0-beta.4.tar.gz",
+      "quelle": "downloads/novaspace-platform-app-0.8.0-beta.4.tar.gz",
+      "app_id": "novaspace_platform",
+      "nextcloud": {
+        "min": "34",
+        "max": "35"
+      },
+      "dateien": [
+        {
+          "name": "novaspace-platform-app-0.8.0-beta.4.tar.gz",
+          "bytes": 160206,
+          "sha256": "5bd1824c2bf5656e2f727eaaba2f31d537e2e9a9bef5222eb415b95db4dac19b"
+        }
+      ],
+      "voraussetzungen": "Separate Nextcloud-Testinstanz; nativer Upgradepfad Beta.3 auf 35.0.4.3 geprüft. ULC 0.3.0-beta.1 verlangt weiterhin Beta.3."
     }
   ],
   "quellstaende": [
@@ -470,6 +493,11 @@
       "aio-windows-beta5",
       "aio-windows",
       "Beta-4-Ergänzungsarchive bleiben separat erhalten."
+    ],
+    [
+      "steuer-app-beta4",
+      "steuer-app-beta3",
+      "Nativer Upgradepfad der allgemeinen Server-App in Nextcloud 35.0.4.3 abgenommen; ULC nicht auf Beta.4 freigegeben."
     ]
   ],
   "hinweise": [
@@ -478,7 +506,8 @@
     "Die Versionswerte beziehen sich nur auf das jeweilige Produkt. Die laufende Portalinstallation und der LM-Studio-Hub sind getrennt nachzuweisen.",
     "aktuelle_ausgaben benennt die fünf aktuellen öffentlichen Download- und Einstiegswege. Ältere Paketdatensätze bleiben historische Belege, keine aktuellen Empfehlungen.",
     "Die beiden LM-Studio-0.3.0-Ausgaben sind auf GitHub als Vorabversion markiert. Hub-Version und persönliche Portalinstallation werden nicht aus dem GitHub-Tag abgeleitet.",
-    "Die aktuellen unveränderlichen GitHub-Releases werden über Release-Metadaten (Tag, Status, Dateinamen, Bytezahl, SHA-256) abgeglichen; das große AIO-ZIP wird dafür nicht erneut heruntergeladen. Die bestehende ULC-Archivprüfung bleibt erhalten."
+    "Die aktuellen unveränderlichen GitHub-Releases werden über Release-Metadaten (Tag, Status, Dateinamen, Bytezahl, SHA-256) abgeglichen; das große AIO-ZIP wird dafür nicht erneut heruntergeladen. Die bestehende ULC-Archivprüfung bleibt erhalten.",
+    "Die aktuelle eigenständige Server-App und eine fest gepinnte Connector-Abhängigkeit können verschiedene Versionen haben. ULC 0.3.0-beta.1 erfordert weiterhin exakt Beta.3; dessen Paket und Belege bleiben unverändert."
   ],
   "historischer_ausgangsstand": {
     "stand": "2026-12-26",
@@ -489,7 +518,7 @@
     "aio-windows": "aio-windows-beta5",
     "lm-konto": "lm-konto-030",
     "lm-nextcloud": "lm-nextcloud-030",
-    "steuer-app": "steuer-app-beta3",
+    "steuer-app": "steuer-app-beta4",
     "ulc": "ulc"
   }
 }

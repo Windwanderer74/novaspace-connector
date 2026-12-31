@@ -120,11 +120,18 @@ def current_entries(reg):
     tags = [e["tag"] for e in entries.values() if e["tag"] is not None]
     if len(set(tags)) != len(tags):
         raise ValueError("Aktuelle Release-Tags sind nicht eindeutig")
-    app, dependency = entries["steuer-app"], entries["ulc"]["steuer_app"]
-    asset = one(app["dateien"], "Aktuelles App-Archiv")
-    if (any(app[field] != dependency[field] for field in ("version", "app_id", "nextcloud"))
-            or asset["name"] != dependency["datei"] or asset["sha256"] != dependency["sha256"]):
-        raise ValueError("Aktuelles App-Archiv weicht von der ULC-Abhängigkeit ab")
+    ulc = entries["ulc"]
+    dependency = ulc["steuer_app"]
+    # A released client pins the archived server app, not the latest standalone app.
+    app = one((p for p in packages if p.get("app_id") == dependency["app_id"]
+               and p["version"] == dependency["version"] and p["tag"] is None),
+              "Gepinntes ULC-App-Archiv")
+    asset = one(app["dateien"], "Gepinntes App-Archiv")
+    if (app["nextcloud"] != dependency["nextcloud"]
+            or asset["name"] != dependency["datei"] or asset["sha256"] != dependency["sha256"]
+            or ulc["komponenten"]["novaspace_platform"] != dependency["version"]
+            or dependency["version"] not in dependency["gateway_unterstuetzt"]):
+        raise ValueError("Gepinntes App-Archiv weicht von der ULC-Abhängigkeit ab")
     return entries
 
 
